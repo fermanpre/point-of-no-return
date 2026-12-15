@@ -4,33 +4,72 @@ Puntos acumulados de cada equipo en cada jornada, para dibujar la **línea de no
 
 Ejemplo de referencia: el West Brom de 2004-05 (la «Great Escape») tenía 10 puntos tras 19 jornadas y 13 tras 23, y se salvó.
 
+## Estado
+
+- **LaLiga, 1997-98 a 2025-26** (29 temporadas, 20 equipos, tres puntos por victoria): datos, tablas y validación hechos.
+- Otras ligas: previstas.
+
 ## Dos órdenes
 
 Cada equipo se puede ver de dos formas, que solo coinciden mientras no haya aplazamientos:
 
 | Orden | Significado |
 |---|---|
-| Por jornada oficial | Puntos tras su partido de la jornada k |
+| Por jornada oficial | Puntos tras sumar los partidos de las jornadas 1 a k, se hayan jugado cuando se hayan jugado |
 | Por partidos jugados | Puntos tras su n-ésimo partido en orden cronológico real |
+
+## Dos criterios de «salvarse»
+
+| Criterio | Qué cuenta como salvado |
+|---|---|
+| Deportivo | No bajar en el campo (descenso directo o play-off perdido). El Elche de 2014-15 cuenta como salvado y el Eibar de 2014-15, que quedó 18.º, como descendido |
+| Real | No bajar de categoría. El Elche de 2014-15 desciende (administrativo) y el Eibar se salva |
 
 ## Estructura
 
 | Ruta | Contenido |
 |---|---|
-| `data/<liga>/matches.csv` | Fuente de verdad: temporada, jornada, fecha, local, visitante, goles, fuente |
-| `data/<liga>/adjustments.csv` | Sanciones de puntos y descensos administrativos |
-| `data/<liga>/standings_final.csv` | Clasificación oficial final, para validar |
-| `data/<liga>/review_jornadas.csv` | Partidos con jornada inferida dudosa |
-| `scripts/` | Descarga, inferencia de jornada, generación de tablas y validación |
-| `output/<liga>/` | Tablas generadas |
+| `data/laliga/matches.csv` | Fuente de verdad: temporada, jornada, fecha, local, visitante, goles y origen de la jornada |
+| `data/laliga/standings_final.csv` | Clasificación final oficial, para validar |
+| `data/laliga/relegated.csv` | Descendidos de cada temporada y tipo de descenso |
+| `data/laliga/adjustments.csv` | Sanciones de puntos (Racing 2003-04 y Almería 2014-15) |
+| `data/laliga/team_aliases.csv` | Nombres de equipo de cada fuente y nombre canónico |
+| `data/laliga/review_jornadas.csv` | Partidos con jornada inferida más dudosa |
+| `output/laliga/points_by_matchday.csv` | Puntos acumulados por equipo y jornada oficial |
+| `output/laliga/points_by_games_played.csv` | Puntos acumulados por equipo y partido jugado |
+| `output/laliga/line_of_no_return.csv` | La línea, con ambos órdenes y ambos criterios |
 
-## Estado
+## Cómo reproducirlo
 
-- LaLiga: desde 1997-98 (tres puntos y veinte equipos), en construcción.
-- Otras ligas: previstas.
+```
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python scripts\fetch_sources.py          # descarga resultados y jornadas
+.venv\Scripts\python scripts\build_matches.py          # data/laliga/matches.csv
+.venv\Scripts\python scripts\fetch_relegations.py      # descendidos (Wikipedia)
+.venv\Scripts\python scripts\build_standings_final.py  # clasificación oficial y sanciones
+.venv\Scripts\python scripts\build_tables.py           # output/laliga/
+.venv\Scripts\python scripts\validate.py               # sale con 1 si algo falla
+```
 
-## Fuentes
+## De dónde sale cada cosa
 
-- footballcsv/espana (CC0): jornada y fecha desde 2012-13.
-- football-data.co.uk: resultados y fechas, sin jornada.
-- Jornada oficial de las temporadas anteriores: inferida por la estructura del calendario y contrastada con otra fuente.
+| Dato | Fuente |
+|---|---|
+| Resultados y fechas | football-data.co.uk |
+| Jornada oficial, 2012-13 a 2025-26 (con partidos aplazados bajo su jornada real) | openfootball/espana (dominio público), contrastada con footballcsv/espana (CC0) |
+| Jornada, 1997-98 a 2011-12 | Inferida por la estructura del calendario (script `infer_matchday.py`), comprobada con BDFutbol |
+| Jornada en 2005-06 y 2011-12 | BDFutbol, porque la inferencia falla cuando se juegan jornadas completas fuera de orden |
+| Descendidos y clasificaciones finales | Wikipedia (solo hechos: equipos, posiciones, partidos y goles) |
+
+## Cómo se infiere la jornada
+
+Cada mitad de la temporada es una liga completa y cada equipo juega una vez por jornada. Para cada mitad se resuelve un problema de asignación entera que minimiza la distancia a la fecha típica de cada jornada. Contra las 14 temporadas con jornada real conocida acierta el 100% en 12 y falla en 2020-21 y 2025-26, que tienen aplazamientos fuertes. Por eso la inferencia se aplica solo antes de 2012-13, donde BDFutbol confirma el 100% de las 13 temporadas inferidas.
+
+## Avisos
+
+- **BDFutbol:** sus condiciones no permiten redistribuir sus datos como dataset. La jornada de 2005-06 y 2011-12 (760 filas, `matchday_source = bdfutbol`) viene de ahí y **debe sustituirse por otra fuente antes de hacer público el repositorio**. El comprobador `scripts/check_with_bdfutbol.py` solo compara y no guarda datos suyos; su caché local está en `data/bdfutbol_cache/`, fuera de git.
+- **Sanciones de puntos:** se aplican solo en la última jornada de la temporada, porque no se conoce con precisión en qué momento se aplicaron.
+- **Errores de Wikipedia detectados:** en 2000-01 su tabla da al Espanyol 15 victorias y 7 empates (los resultados dan 14 y 8) y en 2006-07 difiere en goles de cuatro equipos, sin efecto en puntos ni en el orden. Los resultados se contrastaron entre football-data y BDFutbol.
+- **Jornada inferida:** 13 temporadas (1997-98 a 2010-11) tienen jornada inferida y confirmada por BDFutbol, pero la comprobación no es oficial.
+- **Fechas:** algunas fechas difieren en un día entre fuentes; no afectan a la jornada.

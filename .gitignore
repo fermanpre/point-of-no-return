@@ -2,3 +2,4 @@ data/raw/
 data/bdfutbol_cache/
 __pycache__/
 .venv/
+data/wikipedia_cache/

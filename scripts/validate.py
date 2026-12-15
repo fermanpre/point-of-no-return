@@ -1,0 +1,189 @@
+"""Valida los datos y las tablas generadas. Sale con código 1 si algo falla.
+
+Comprobaciones por temporada:
+- 380 partidos, 20 equipos, 38 jornadas de 10 partidos.
+- Cada equipo juega 38 partidos y exactamente uno por jornada.
+- Cada par de equipos se enfrenta dos veces, con el campo invertido.
+- La clasificación calculada (con ajustes) coincide en orden y puntos con
+  standings_final.csv, salvo los errores de origen documentados.
+- Los descendidos de relegated.csv existen en la temporada y los de campo están en la
+  parte baja de la clasificación.
+- Las tablas de salida terminan en los puntos finales y nunca bajan.
+
+Avisos (no fallan): filas cuya jornada no es oficial.
+
+Uso:
+    .venv\\Scripts\\python scripts\\validate.py
+"""
+
+import csv
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_tables
+import laliga_sources as sources
+import standings
+
+DATA_DIRECTORY = sources.REPOSITORY_ROOT / "data" / "laliga"
+OUTPUT_DIRECTORY = sources.REPOSITORY_ROOT / "output" / "laliga"
+STANDINGS_PATH = DATA_DIRECTORY / "standings_final.csv"
+
+MATCHDAYS_PER_SEASON = 38
+MATCHES_PER_MATCHDAY = 10
+LOWEST_POSITION_OF_A_PITCH_RELEGATION = 17
+
+# Errores de la fuente de la clasificación oficial (Wikipedia), comprobados: en su tabla
+# de 2000-01 hay 282 victorias y 281 derrotas, así que alguna cifra es errónea, mientras
+# que los resultados de football-data y de BDFutbol coinciden entre sí.
+KNOWN_ERRORS_IN_OFFICIAL_TABLE = {("2000-01", "Espanyol")}
+
+failures = []
+
+
+def fail(message):
+    failures.append(message)
+    print(f"  FALLO: {message}")
+
+
+def validate_structure(season, season_matches):
+    if len(season_matches) != sources.MATCHES_PER_SEASON:
+        fail(f"{season}: {len(season_matches)} partidos en lugar de {sources.MATCHES_PER_SEASON}")
+
+    matches_per_matchday = {}
+    matchdays_by_team = {}
+    pairs = {}
+    for match in season_matches:
+        matches_per_matchday[match["matchday"]] = matches_per_matchday.get(match["matchday"], 0) + 1
+        for team in (match["home_team"], match["away_team"]):
+            matchdays_by_team.setdefault(team, []).append(match["matchday"])
+        pairs.setdefault(frozenset((match["home_team"], match["away_team"])), []).append(
+            (match["home_team"], match["away_team"])
+        )
+
+    if sorted(matches_per_matchday) != list(range(1, MATCHDAYS_PER_SEASON + 1)):
+        fail(f"{season}: las jornadas no son exactamente 1..{MATCHDAYS_PER_SEASON}")
+    for matchday, count in matches_per_matchday.items():
+        if count != MATCHES_PER_MATCHDAY:
+            fail(f"{season}: la jornada {matchday} tiene {count} partidos")
+
+    if len(matchdays_by_team) != sources.TEAMS_PER_SEASON:
+        fail(f"{season}: {len(matchdays_by_team)} equipos en lugar de {sources.TEAMS_PER_SEASON}")
+    for team, matchdays in matchdays_by_team.items():
+        if sorted(matchdays) != list(range(1, MATCHDAYS_PER_SEASON + 1)):
+            fail(f"{season}: {team} no juega exactamente una vez por jornada")
+
+    for pair, meetings in pairs.items():
+        if len(meetings) != 2 or meetings[0] != meetings[1][::-1]:
+            fail(f"{season}: el par {sorted(pair)} no son dos partidos con el campo invertido")
+
+
+def load_official_standings():
+    official = {}
+    with open(STANDINGS_PATH, encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            official.setdefault(row["season"], []).append(row)
+    return official
+
+
+def validate_standings(season, season_matches, official_rows, adjustments):
+    season_adjustments = {team: points for (adj_season, team), points in adjustments.items()
+                          if adj_season == season}
+    computed = standings.final_standings(season_matches, season_adjustments)
+    computed_order = [team for team, *_ in computed]
+    official_order = [row["team"] for row in sorted(official_rows, key=lambda row: int(row["position"]))]
+    if computed_order != official_order:
+        fail(f"{season}: el orden calculado no coincide con la clasificación oficial")
+
+    official_points = {row["team"]: int(row["points"]) for row in official_rows}
+    for team, points, _, _ in computed:
+        if (season, team) in KNOWN_ERRORS_IN_OFFICIAL_TABLE:
+            continue
+        if official_points.get(team) != points:
+            fail(f"{season}: {team} tiene {points} puntos calculados y "
+                 f"{official_points.get(team)} oficiales")
+    return computed
+
+
+def validate_relegations(season, computed, kinds):
+    position_by_team = {team: position for position, (team, *_) in enumerate(computed, start=1)}
+    season_kinds = {team: kind for (kind_season, team), kind in kinds.items() if kind_season == season}
+    for team, kind in season_kinds.items():
+        if team not in position_by_team:
+            fail(f"{season}: {team} aparece en relegated.csv pero no jugó la temporada")
+            continue
+        if kind in ("campo", "salvado_administrativo") and position_by_team[team] < LOWEST_POSITION_OF_A_PITCH_RELEGATION:
+            fail(f"{season}: {team} ({kind}) quedó {position_by_team[team]}.º")
+    actual = [team for team, kind in season_kinds.items() if kind in build_tables.KINDS_RELEGATED_IN_REALITY]
+    if len(actual) not in (3, 4):
+        fail(f"{season}: {len(actual)} descendidos reales")
+
+
+def read_output(path):
+    with open(path, encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def validate_outputs(computed_by_season, adjustments):
+    final_points = {
+        (season, team): points
+        for season, computed in computed_by_season.items()
+        for team, points, _, _ in computed
+    }
+    for file_name, position_column in (("points_by_matchday.csv", "matchday"),
+                                       ("points_by_games_played.csv", "games_played")):
+        rows = read_output(OUTPUT_DIRECTORY / file_name)
+        previous = {}
+        for row in rows:
+            key = (row["season"], row["team"])
+            points = int(row["points"])
+            allowed_drop = (
+                int(row[position_column]) == MATCHDAYS_PER_SEASON
+                and previous.get(key, 0) + adjustments.get(key, 0) == points
+            )
+            if key in previous and points < previous[key] and not allowed_drop:
+                fail(f"{file_name}: {key} baja de {previous[key]} a {points} en {row[position_column]}")
+            previous[key] = points
+            if int(row[position_column]) == MATCHDAYS_PER_SEASON and points != final_points[key]:
+                fail(f"{file_name}: {key} termina con {points} y debería tener {final_points[key]}")
+        if len(rows) != 29 * 20 * MATCHDAYS_PER_SEASON:
+            fail(f"{file_name}: {len(rows)} filas")
+
+
+def warn_about_non_official_matchdays(matches_by_season):
+    counts = {}
+    for season, season_matches in matches_by_season.items():
+        for match in season_matches:
+            if match["matchday_source"] != "openfootball":
+                counts.setdefault(match["matchday_source"], set()).add(season)
+    for source, seasons in sorted(counts.items()):
+        print(f"AVISO: jornada de origen «{source}» en {len(seasons)} temporadas "
+              f"({min(seasons)} a {max(seasons)})")
+
+
+def main():
+    matches_by_season = standings.load_matches_by_season()
+    official = load_official_standings()
+    kinds = build_tables.load_relegation_kinds()
+    adjustments = build_tables.load_adjustments()
+
+    computed_by_season = {}
+    for season in sources.all_season_labels():
+        print(season)
+        season_matches = matches_by_season[season]
+        validate_structure(season, season_matches)
+        computed = validate_standings(season, season_matches, official[season], adjustments)
+        computed_by_season[season] = computed
+        validate_relegations(season, computed, kinds)
+
+    validate_outputs(computed_by_season, adjustments)
+    warn_about_non_official_matchdays(matches_by_season)
+
+    if failures:
+        print(f"\n{len(failures)} fallos")
+        sys.exit(1)
+    print("\nValidación correcta: 29 temporadas sin fallos")
+
+
+if __name__ == "__main__":
+    main()
