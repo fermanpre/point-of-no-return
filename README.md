@@ -41,15 +41,15 @@ Cada equipo se puede ver de dos formas, que solo coinciden mientras no haya apla
 
 ## Cómo reproducirlo
 
+Crea un entorno virtual (mejor fuera de la carpeta del proyecto) e instala `requirements.txt`; después, con ese Python:
+
 ```
-python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python scripts\fetch_sources.py          # descarga resultados y jornadas
-.venv\Scripts\python scripts\build_matches.py          # data/laliga/matches.csv
-.venv\Scripts\python scripts\fetch_relegations.py      # descendidos (Wikipedia)
-.venv\Scripts\python scripts\build_standings_final.py  # clasificación oficial y sanciones
-.venv\Scripts\python scripts\build_tables.py           # output/laliga/
-.venv\Scripts\python scripts\validate.py               # sale con 1 si algo falla
+python scripts\fetch_sources.py          # descarga resultados y jornadas
+python scripts\build_matches.py          # data/laliga/matches.csv
+python scripts\fetch_relegations.py      # descendidos (Wikipedia)
+python scripts\build_standings_final.py  # clasificación oficial y sanciones
+python scripts\build_tables.py           # output/laliga/
+python scripts\validate.py               # sale con 1 si algo falla
 ```
 
 ## De dónde sale cada cosa
@@ -68,7 +68,7 @@ Cada mitad de la temporada es una liga completa y cada equipo juega una vez por 
 
 ## Avisos
 
-- **BDFutbol:** sus condiciones no permiten redistribuir sus datos como dataset. La jornada de 2005-06 y 2011-12 (760 filas, `matchday_source = bdfutbol`) viene de ahí y **debe sustituirse por otra fuente antes de hacer público el repositorio**. El comprobador `scripts/check_with_bdfutbol.py` solo compara y no guarda datos suyos; su caché local está en `data/bdfutbol_cache/`, fuera de git.
+- **BDFutbol:** sus condiciones no permiten redistribuir sus datos como dataset. La jornada de 2005-06 y 2011-12 (760 filas, `matchday_source = bdfutbol`) viene de ahí y **debe sustituirse por otra fuente antes de hacer público el repositorio**. El comprobador `scripts/check_with_bdfutbol.py` solo compara y no guarda datos suyos; su caché local queda fuera de la carpeta del proyecto (`..\\_point_of_no_return_cache_bdfutbol`).
 - **Sanciones de puntos:** se aplican solo en la última jornada de la temporada, porque no se conoce con precisión en qué momento se aplicaron.
 - **Errores de Wikipedia detectados:** en 2000-01 su tabla da al Espanyol 15 victorias y 7 empates (los resultados dan 14 y 8) y en 2006-07 difiere en goles de cuatro equipos, sin efecto en puntos ni en el orden. Los resultados se contrastaron entre football-data y BDFutbol.
 - **Jornada inferida:** 13 temporadas (1997-98 a 2010-11) tienen jornada inferida y confirmada por BDFutbol, pero la comprobación no es oficial.

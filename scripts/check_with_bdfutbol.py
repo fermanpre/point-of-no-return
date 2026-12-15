@@ -2,7 +2,7 @@
 
 Uso restringido: BDFutbol no permite redistribuir sus datos como dataset, así que
 este script NO escribe sus datos en el repositorio. Descarga una página por
-temporada a data/bdfutbol_cache/ (ignorada por git), compara y solo imprime
+temporada a ..\\_point_of_no_return_cache_bdfutbol\\ (fuera del proyecto), compara y solo imprime
 las discrepancias. Fuente citada: BDFutbol (bdfutbol.com).
 
 Uso:
@@ -23,7 +23,9 @@ from urllib.request import Request, urlopen
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import laliga_sources as sources
 
-CACHE_DIRECTORY = sources.REPOSITORY_ROOT / "data" / "bdfutbol_cache"
+# Caché fuera de la carpeta del proyecto: son datos de terceros que no deben acabar en el
+# repositorio ni en las copias del proyecto.
+CACHE_DIRECTORY = sources.REPOSITORY_ROOT.parent / "_point_of_no_return_cache_bdfutbol"
 MATCHES_PATH = sources.REPOSITORY_ROOT / "data" / "laliga" / "matches.csv"
 PAGE_URL = "https://www.bdfutbol.com/es/t/t{season}.html?tab=results&jornada=1"
 USER_AGENT = "point-of-no-return/0.1 (personal research, verification only)"
