@@ -115,6 +115,22 @@ def parse_page(path, lookup):
     return matches, unmatched_names
 
 
+def load_matchday_overrides(season):
+    """Jornada de BDFutbol por partido, leída de la caché local: {(local, visitante): jornada}.
+
+    Devuelve None si la página de la temporada no está en la caché (no descarga nada).
+    """
+    page_path = CACHE_DIRECTORY / f"{season}.html"
+    if not page_path.exists():
+        return None
+    reference_matches, unmatched_names = parse_page(page_path, canonical_name_lookup())
+    if unmatched_names:
+        return None
+    return {
+        (match["home_team"], match["away_team"]): match["matchday"] for match in reference_matches
+    }
+
+
 def load_repository_matches():
     matches_by_season = {}
     with open(MATCHES_PATH, encoding="utf-8", newline="") as handle:
@@ -168,7 +184,7 @@ def main():
     else:
         seasons = [
             season for season, rows in repository_matches.items()
-            if any(row["matchday_source"] == "inferida" for row in rows)
+            if any(row["matchday_source"] in ("inferida", "bdfutbol") for row in rows)
         ]
     lookup = canonical_name_lookup()
     for season in sorted(seasons):
