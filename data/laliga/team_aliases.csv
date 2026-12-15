@@ -1,0 +1,128 @@
+source,source_name,canonical_name
+football-data,Alaves,Alavés
+football-data,Albacete,Albacete
+football-data,Almeria,Almería
+football-data,Ath Bilbao,Athletic Club
+football-data,Ath Madrid,Atlético de Madrid
+football-data,Barcelona,FC Barcelona
+football-data,Betis,Real Betis
+football-data,Cadiz,Cádiz
+football-data,Celta,Celta de Vigo
+football-data,Compostela,Compostela
+football-data,Cordoba,Córdoba
+football-data,Eibar,Eibar
+football-data,Elche,Elche
+football-data,Espanol,Espanyol
+football-data,Extremadura,Extremadura
+football-data,Getafe,Getafe
+football-data,Gimnastic,Gimnàstic de Tarragona
+football-data,Girona,Girona
+football-data,Granada,Granada
+football-data,Hercules,Hércules
+football-data,Huesca,Huesca
+football-data,La Coruna,Deportivo de La Coruña
+football-data,Las Palmas,Las Palmas
+football-data,Leganes,Leganés
+football-data,Levante,Levante
+football-data,Malaga,Málaga
+football-data,Mallorca,Mallorca
+football-data,Merida,Mérida
+football-data,Murcia,Real Murcia
+football-data,Numancia,Numancia
+football-data,Osasuna,Osasuna
+football-data,Oviedo,Real Oviedo
+football-data,Real Madrid,Real Madrid
+football-data,Recreativo,Recreativo de Huelva
+football-data,Salamanca,UD Salamanca
+football-data,Santander,Racing de Santander
+football-data,Sevilla,Sevilla
+football-data,Sociedad,Real Sociedad
+football-data,Sp Gijon,Sporting de Gijón
+football-data,Tenerife,Tenerife
+football-data,Valencia,Valencia
+football-data,Valladolid,Real Valladolid
+football-data,Vallecano,Rayo Vallecano
+football-data,Villareal,Villarreal
+football-data,Villarreal,Villarreal
+football-data,Xerez,Xerez
+football-data,Zaragoza,Real Zaragoza
+footballcsv,Athletic Club Bilbao,Athletic Club
+footballcsv,Atlético Madrid,Atlético de Madrid
+footballcsv,CA Osasuna,Osasuna
+footballcsv,CD Leganés,Leganés
+footballcsv,Cádiz CF,Cádiz
+footballcsv,Córdoba CF,Córdoba
+footballcsv,Deportivo Alavés,Alavés
+footballcsv,Elche CF,Elche
+footballcsv,FC Barcelona,FC Barcelona
+footballcsv,Getafe CF,Getafe
+footballcsv,Girona FC,Girona
+footballcsv,Granada CF,Granada
+footballcsv,Levante UD,Levante
+footballcsv,Málaga CF,Málaga
+footballcsv,RC Celta Vigo,Celta de Vigo
+footballcsv,RCD Espanyol,Espanyol
+footballcsv,RCD La Coruña,Deportivo de La Coruña
+footballcsv,RCD Mallorca,Mallorca
+footballcsv,Rayo Vallecano,Rayo Vallecano
+footballcsv,Real Betis,Real Betis
+footballcsv,Real Madrid,Real Madrid
+footballcsv,Real Sociedad,Real Sociedad
+footballcsv,Real Valladolid CF,Real Valladolid
+footballcsv,Real Zaragoza,Real Zaragoza
+footballcsv,SD Eibar,Eibar
+footballcsv,SD Huesca,Huesca
+footballcsv,Sevilla FC,Sevilla
+footballcsv,Sporting Gijón,Sporting de Gijón
+footballcsv,UD Almería,Almería
+footballcsv,UD Las Palmas,Las Palmas
+footballcsv,Valencia CF,Valencia
+footballcsv,Villarreal CF,Villarreal
+openfootball,Athletic Club,Athletic Club
+openfootball,Atlético Madrid,Atlético de Madrid
+openfootball,Atlético de Madrid,Atlético de Madrid
+openfootball,Barcelona,FC Barcelona
+openfootball,CA Osasuna,Osasuna
+openfootball,CD Alavés,Alavés
+openfootball,CD Leganés,Leganés
+openfootball,Club Atlético de Madrid,Atlético de Madrid
+openfootball,Cádiz CF,Cádiz
+openfootball,Córdoba CF,Córdoba
+openfootball,Deportivo Alavés,Alavés
+openfootball,Deportivo La Coruña,Deportivo de La Coruña
+openfootball,Elche CF,Elche
+openfootball,Espanyol Barcelona,Espanyol
+openfootball,FC Barcelona,FC Barcelona
+openfootball,Getafe CF,Getafe
+openfootball,Girona FC,Girona
+openfootball,Granada CF,Granada
+openfootball,Levante UD,Levante
+openfootball,Málaga CF,Málaga
+openfootball,RC Celta,Celta de Vigo
+openfootball,RC Celta de Vigo,Celta de Vigo
+openfootball,RCD Espanyol,Espanyol
+openfootball,RCD Espanyol de Barcelona,Espanyol
+openfootball,RCD Mallorca,Mallorca
+openfootball,Rayo Vallecano,Rayo Vallecano
+openfootball,Rayo Vallecano de Madrid,Rayo Vallecano
+openfootball,Real Betis,Real Betis
+openfootball,Real Betis Balompié,Real Betis
+openfootball,Real Madrid,Real Madrid
+openfootball,Real Madrid C.F.,Real Madrid
+openfootball,Real Madrid CF,Real Madrid
+openfootball,Real Oviedo,Real Oviedo
+openfootball,Real Sociedad,Real Sociedad
+openfootball,Real Sociedad de Fútbol,Real Sociedad
+openfootball,Real Valladolid,Real Valladolid
+openfootball,Real Valladolid CF,Real Valladolid
+openfootball,Real Zaragoza,Real Zaragoza
+openfootball,SD Eibar,Eibar
+openfootball,SD Huesca,Huesca
+openfootball,Sevilla,Sevilla
+openfootball,Sevilla FC,Sevilla
+openfootball,Sporting Gijón,Sporting de Gijón
+openfootball,UD Almería,Almería
+openfootball,UD Las Palmas,Las Palmas
+openfootball,Valencia CF,Valencia
+openfootball,Villarreal,Villarreal
+openfootball,Villarreal CF,Villarreal

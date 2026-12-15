@@ -3,6 +3,8 @@
 Fuentes:
 - footballcsv/espana (CC0): jornada y fecha, de 2012-13 a 2020-21.
 - football-data.co.uk: fecha y resultado, de 1997-98 a 2025-26, sin jornada.
+- openfootball/espana (dominio público): jornada oficial, incluidos los partidos
+  aplazados bajo su jornada real, de 2012-13 a 2025-26.
 
 Uso:
     python scripts/fetch_sources.py
@@ -21,12 +23,14 @@ USER_AGENT = "point-of-no-return/0.1 (personal research)"
 FOOTBALLCSV_URL = (
     "https://raw.githubusercontent.com/footballcsv/espana/master/{decade}/{season}/es.1.csv"
 )
+OPENFOOTBALL_URL = "https://raw.githubusercontent.com/openfootball/espana/master/{season}/1-liga.txt"
 FOOTBALL_DATA_URL = "https://www.football-data.co.uk/mmz4281/{code}/SP1.csv"
 
 FIRST_START_YEAR = 1997
 LAST_START_YEAR = 2025
 FOOTBALLCSV_FIRST_START_YEAR = 2012
 FOOTBALLCSV_LAST_START_YEAR = 2020
+OPENFOOTBALL_FIRST_START_YEAR = 2012
 
 
 def season_label(start_year):
@@ -71,6 +75,12 @@ def main():
             url = FOOTBALLCSV_URL.format(decade=decade_folder(start_year), season=label)
             downloaded = download_if_missing(url, footballcsv_destination)
             print(f"footballcsv   {label}: {'descargado' if downloaded else 'ya estaba'}")
+
+        if start_year >= OPENFOOTBALL_FIRST_START_YEAR:
+            openfootball_destination = RAW_DIRECTORY / "openfootball" / f"{label}.txt"
+            url = OPENFOOTBALL_URL.format(season=label)
+            downloaded = download_if_missing(url, openfootball_destination)
+            print(f"openfootball  {label}: {'descargado' if downloaded else 'ya estaba'}")
 
 
 if __name__ == "__main__":
