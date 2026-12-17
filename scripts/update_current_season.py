@@ -1,17 +1,20 @@
-"""Actualiza la temporada en curso y regenera el gráfico.
+"""Actualiza la temporada en curso, regenera el gráfico y lo sube al repositorio.
 
 La jornada de cada partido sale del calendario de openfootball/espana y el resultado y
 la fecha, de football-data.co.uk (openfootball tarda semanas en anotar resultados).
 La temporada en curso no entra en las curvas históricas.
 
 Pensado para ejecutarse a diario desde el Programador de tareas de Windows: solo
-regenera y vuelca a P: cuando hay resultados nuevos o corregidos.
+regenera y vuelca a P: cuando hay resultados nuevos o corregidos. El commit incluye
+solo los datos de la temporada en curso y el gráfico; si un push falla, se reintenta en
+la siguiente ejecución.
 
 Uso:
     python scripts\\update_current_season.py
 """
 
 import csv
+import os
 import re
 import subprocess
 import sys
@@ -31,6 +34,8 @@ CURRENT_PATH = sources.REPOSITORY_ROOT / "data" / "laliga" / "current_season.csv
 LOG_PATH = sources.REPOSITORY_ROOT.parent / "_point_of_no_return_update.log"
 SYNC_TOOL_PATH = Path(r"P:\Claude Code\Trabajo_Local\sincronizar_proyecto.py")
 COLUMNS = ["season", "matchday", "date", "home_team", "away_team", "home_goals", "away_goals"]
+
+PUBLISHED_FILES = ["data/laliga/current_season.csv", "output/laliga/line_of_no_return.html"]
 
 # Línea de partido del calendario, con o sin resultado.
 FIXTURE_PATTERN = re.compile(
@@ -100,6 +105,38 @@ def read_previous():
         return list(csv.DictReader(handle))
 
 
+def run_git(*arguments):
+    """Ejecuta git sin abrir ventana ni esperar contraseñas. Lanza un error si falla."""
+    result = subprocess.run(
+        ["git", *arguments],
+        cwd=sources.REPOSITORY_ROOT,
+        capture_output=True,
+        encoding="utf-8",
+        errors="replace",
+        env={**os.environ, "GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "never"},
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        timeout=120,
+    )
+    if result.returncode != 0:
+        raise RuntimeError(f"git {arguments[0]}: {result.stderr.strip()}")
+    return result.stdout.strip()
+
+
+def publish():
+    """Hace commit de los ficheros de la temporada en curso y push de lo pendiente."""
+    branch = run_git("rev-parse", "--abbrev-ref", "HEAD")
+    if branch != "main":
+        log(f"Sin commit ni push: la rama activa es {branch} y no main")
+        return
+    if run_git("status", "--porcelain", "--", *PUBLISHED_FILES):
+        run_git("add", "--", *PUBLISHED_FILES)
+        run_git("commit", "-m", f"Temporada {CURRENT_SEASON}: actualización automática", "--", *PUBLISHED_FILES)
+        log("Commit hecho")
+    if run_git("rev-list", "--count", "origin/main..HEAD") != "0":
+        run_git("push", "origin", "main")
+        log("Push hecho")
+
+
 def update():
     aliases = sources.load_aliases()
     calendar_text = download(fetch_sources.OPENFOOTBALL_URL.format(season=CURRENT_SEASON)).decode("utf-8")
@@ -132,6 +169,7 @@ def update():
 def main():
     try:
         update()
+        publish()
     except Exception as error:
         log(f"ERROR: {type(error).__name__}: {error}")
         sys.exit(1)

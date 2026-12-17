@@ -51,13 +51,13 @@ python scripts\fetch_relegations.py      # descendidos (Wikipedia)
 python scripts\build_standings_final.py  # clasificación oficial y sanciones
 python scripts\build_tables.py           # output/laliga/
 python scripts\plot_line.py              # output/laliga/line_of_no_return.html
-python scripts\update_current_season.py  # temporada en curso, gráfico y volcado a P:
+python scripts\update_current_season.py  # temporada en curso, gráfico, volcado a P:, commit y push
 python scripts\validate.py               # sale con 1 si algo falla
 ```
 
 ## Temporada en curso
 
-`data/laliga/current_season.csv` guarda la 2026-27 y no entra en las curvas históricas. La jornada sale del calendario de openfootball y el resultado, de football-data.co.uk. La tarea de Windows «point-of-no-return: temporada en curso» ejecuta `update_current_season.py` a diario y deja su registro en `..\_point_of_no_return_update.log`. Al cambiar de temporada hay que actualizar `CURRENT_START_YEAR`, añadir los alias de los equipos nuevos e incorporar la anterior al histórico.
+`data/laliga/current_season.csv` guarda la 2026-27 y no entra en las curvas históricas. La jornada sale del calendario de openfootball y el resultado, de football-data.co.uk. La tarea de Windows «point-of-no-return: temporada en curso» ejecuta `update_current_season.py` a diario, hace commit y push de los datos y el gráfico, y deja su registro en `..\_point_of_no_return_update.log`. Al cambiar de temporada hay que actualizar `CURRENT_START_YEAR`, añadir los alias de los equipos nuevos e incorporar la anterior al histórico.
 
 ## De dónde sale cada cosa
 
