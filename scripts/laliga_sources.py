@@ -1,4 +1,4 @@
-"""Carga de las fuentes crudas de LaLiga con nombres de equipo normalizados.
+"""Carga de las fuentes crudas de Primera División con nombres de equipo normalizados.
 
 Cada partido se devuelve como un diccionario con las claves:
 season, matchday (None si la fuente no la trae), date (datetime.date),

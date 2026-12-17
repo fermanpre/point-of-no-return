@@ -6,7 +6,7 @@ Ejemplo de referencia: el West Brom de 2004-05 (la «Great Escape») tenía 10 p
 
 ## Estado
 
-- **LaLiga, 1997-98 a 2025-26** (29 temporadas, 20 equipos, tres puntos por victoria): datos, tablas y validación hechos.
+- **Primera División, 1997-98 a 2025-26** (29 temporadas, 20 equipos, tres puntos por victoria): datos, tablas y validación hechos.
 - Otras ligas: previstas.
 
 ## Dos órdenes
@@ -37,7 +37,8 @@ Cada equipo se puede ver de dos formas, que solo coinciden mientras no haya apla
 | `data/laliga/review_jornadas.csv` | Partidos con jornada inferida más dudosa |
 | `output/laliga/points_by_matchday.csv` | Puntos acumulados por equipo y jornada oficial |
 | `output/laliga/points_by_games_played.csv` | Puntos acumulados por equipo y partido jugado |
-| `output/laliga/line_of_no_return.csv` | La línea, con ambos órdenes y ambos criterios |
+| `output/laliga/line_of_no_return.csv` | Mínimo de un salvado y máximo de un descendido (`max_relegated_*`), con ambos órdenes y ambos criterios |
+| `output/laliga/line_of_no_return.html` | Gráfico interactivo de la línea, con comparación por equipo y temporada |
 
 ## Cómo reproducirlo
 
@@ -49,8 +50,14 @@ python scripts\build_matches.py          # data/laliga/matches.csv
 python scripts\fetch_relegations.py      # descendidos (Wikipedia)
 python scripts\build_standings_final.py  # clasificación oficial y sanciones
 python scripts\build_tables.py           # output/laliga/
+python scripts\plot_line.py              # output/laliga/line_of_no_return.html
+python scripts\update_current_season.py  # temporada en curso, gráfico y volcado a P:
 python scripts\validate.py               # sale con 1 si algo falla
 ```
+
+## Temporada en curso
+
+`data/laliga/current_season.csv` guarda la 2026-27 y no entra en las curvas históricas. La jornada sale del calendario de openfootball y el resultado, de football-data.co.uk. La tarea de Windows «point-of-no-return: temporada en curso» ejecuta `update_current_season.py` a diario y deja su registro en `..\_point_of_no_return_update.log`. Al cambiar de temporada hay que actualizar `CURRENT_START_YEAR`, añadir los alias de los equipos nuevos e incorporar la anterior al histórico.
 
 ## De dónde sale cada cosa
 

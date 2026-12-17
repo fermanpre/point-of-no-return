@@ -6,7 +6,9 @@
 - points_by_games_played.csv: puntos acumulados por equipo tras su partido n-ésimo en
   orden cronológico real.
 - line_of_no_return.csv: para cada jornada o partido n, el mínimo de puntos acumulados
-  entre los equipos que acabaron salvándose, con el equipo y la temporada que lo logran.
+  entre los equipos que acabaron salvándose, con el equipo y la temporada que lo logran;
+  y el máximo de puntos entre los equipos que acabaron descendiendo (columnas
+  max_relegated_*).
 
 Los ajustes de puntos (sanciones) se aplican solo en la última jornada o partido de la
 temporada: no se conoce con precisión en qué punto de la temporada se aplicaron.
@@ -101,6 +103,14 @@ def find_minimum(candidates):
     return minimum, holders_text
 
 
+def find_maximum(candidates):
+    """Como find_minimum, pero devuelve el máximo."""
+    maximum = max(points for points, _, _ in candidates)
+    holders = sorted((season, team) for points, season, team in candidates if points == maximum)
+    holders_text = " | ".join(f"{team} {season}" for season, team in holders)
+    return maximum, holders_text
+
+
 def main():
     OUTPUT_DIRECTORY.mkdir(parents=True, exist_ok=True)
     matches_by_season = standings.load_matches_by_season()
@@ -111,6 +121,8 @@ def main():
     games_played_rows = []
     matchday_candidates = {"deportivo": {}, "real": {}}
     games_played_candidates = {"deportivo": {}, "real": {}}
+    matchday_relegated = {"deportivo": {}, "real": {}}
+    games_played_relegated = {"deportivo": {}, "real": {}}
 
     for season in sources.all_season_labels():
         for team, matches_of_team in sorted(team_matches(matches_by_season[season]).items()):
@@ -130,10 +142,8 @@ def main():
                      "outcome": kind}
                 )
                 for criterion, saved in (("deportivo", saved_on_the_pitch), ("real", saved_in_reality)):
-                    if saved:
-                        matchday_candidates[criterion].setdefault(matchday, []).append(
-                            (shown_points, season, team)
-                        )
+                    group = matchday_candidates if saved else matchday_relegated
+                    group[criterion].setdefault(matchday, []).append((shown_points, season, team))
 
             for index, (match_date, matchday, points) in enumerate(by_games):
                 games_played = index + 1
@@ -144,15 +154,13 @@ def main():
                      "points": shown_points, "outcome": kind}
                 )
                 for criterion, saved in (("deportivo", saved_on_the_pitch), ("real", saved_in_reality)):
-                    if saved:
-                        games_played_candidates[criterion].setdefault(games_played, []).append(
-                            (shown_points, season, team)
-                        )
+                    group = games_played_candidates if saved else games_played_relegated
+                    group[criterion].setdefault(games_played, []).append((shown_points, season, team))
 
     line_rows = []
-    for order_name, candidates_by_criterion in (
-        ("jornada", matchday_candidates),
-        ("partidos", games_played_candidates),
+    for order_name, candidates_by_criterion, relegated_by_criterion in (
+        ("jornada", matchday_candidates, matchday_relegated),
+        ("partidos", games_played_candidates, games_played_relegated),
     ):
         for position in range(1, MATCHES_PER_TEAM + 1):
             row = {"order": order_name, "position": position}
@@ -160,6 +168,9 @@ def main():
                 minimum, holders_text = find_minimum(candidates_by_criterion[criterion][position])
                 row[f"min_points_{criterion}"] = minimum
                 row[f"holders_{criterion}"] = holders_text
+                maximum, holders_text = find_maximum(relegated_by_criterion[criterion][position])
+                row[f"max_relegated_{criterion}"] = maximum
+                row[f"holders_relegated_{criterion}"] = holders_text
             line_rows.append(row)
 
     write_csv(OUTPUT_DIRECTORY / "points_by_matchday.csv",
@@ -169,7 +180,9 @@ def main():
               games_played_rows)
     write_csv(OUTPUT_DIRECTORY / "line_of_no_return.csv",
               ["order", "position", "min_points_deportivo", "holders_deportivo",
-               "min_points_real", "holders_real"], line_rows)
+               "min_points_real", "holders_real",
+               "max_relegated_deportivo", "holders_relegated_deportivo",
+               "max_relegated_real", "holders_relegated_real"], line_rows)
     print(f"{len(matchday_rows)} filas por jornada, {len(games_played_rows)} por partidos, "
           f"{len(line_rows)} de la línea")
 

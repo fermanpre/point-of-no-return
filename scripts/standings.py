@@ -1,6 +1,6 @@
 """Clasificación final de cada temporada calculada a partir de data/laliga/matches.csv.
 
-Desempate de LaLiga entre equipos igualados a puntos: puntos en los enfrentamientos
+Desempate de Primera División entre equipos igualados a puntos: puntos en los enfrentamientos
 directos entre los igualados, diferencia de goles en esos enfrentamientos, diferencia
 de goles global y goles a favor globales.
 

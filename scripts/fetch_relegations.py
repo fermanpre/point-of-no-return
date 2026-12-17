@@ -1,4 +1,4 @@
-"""Obtiene los equipos descendidos de cada temporada de LaLiga y los guarda en
+"""Obtiene los equipos descendidos de cada temporada de Primera División y los guarda en
 data/laliga/relegated.csv.
 
 Fuente: campo «relegated» de la ficha de cada temporada en Wikipedia (en inglés).

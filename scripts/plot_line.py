@@ -1,0 +1,124 @@
+"""Genera output/laliga/line_of_no_return.html a partir de las tablas de salida.
+
+El HTML es autocontenido (datos, estilos y código dentro), así que se abre con doble clic.
+
+Uso:
+    python scripts\\plot_line.py
+"""
+
+import csv
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import standings
+
+REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
+OUTPUT_DIRECTORY = REPOSITORY_ROOT / "output" / "laliga"
+TEMPLATE_PATH = Path(__file__).resolve().parent / "plot_line_template.html"
+CHART_PATH = OUTPUT_DIRECTORY / "line_of_no_return.html"
+MATCHES_TO_REACH_A_MATCHDAY = 5
+
+
+def read_rows(file_name):
+    with open(OUTPUT_DIRECTORY / file_name, encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def load_line():
+    """Devuelve {orden: {criterio: [{points, holders}, ...]}}."""
+    line = {}
+    for row in read_rows("line_of_no_return.csv"):
+        by_criterion = line.setdefault(row["order"], {"deportivo": [], "real": []})
+        for criterion in ("deportivo", "real"):
+            by_criterion[criterion].append(
+                {
+                    "points": int(row["min_points_" + criterion]),
+                    "holders": row["holders_" + criterion].split(" | "),
+                    "maximum": int(row["max_relegated_" + criterion]),
+                    "maximumHolders": row["holders_relegated_" + criterion].split(" | "),
+                }
+            )
+    return line
+
+
+def load_trajectories(file_name, position_column):
+    """Devuelve {"temporada equipo": {points, outcome}}, con la misma clave que los «holders»."""
+    rows = read_rows(file_name)
+    rows.sort(key=lambda row: (row["season"], row["team"], int(row[position_column])))
+    trajectories = {}
+    for row in rows:
+        key = row["team"] + " " + row["season"]
+        trajectory = trajectories.setdefault(key, {"points": [], "outcome": row["outcome"]})
+        trajectory["points"].append(int(row["points"]))
+    return trajectories
+
+
+def add_current_season(trajectories):
+    """Añade a las trayectorias los equipos de la temporada en curso. Devuelve su etiqueta."""
+    path = REPOSITORY_ROOT / "data" / "laliga" / "current_season.csv"
+    if not path.exists():
+        return None
+    with open(path, encoding="utf-8", newline="") as handle:
+        matches = list(csv.DictReader(handle))
+    if not matches:
+        return None
+    # La jornada en curso es la más alta con al menos la mitad de sus partidos jugados: un
+    # partido adelantado suelto no alarga la línea.
+    played_by_matchday = Counter(int(match["matchday"]) for match in matches)
+    current_matchday = max(
+        matchday for matchday, played in played_by_matchday.items()
+        if played >= MATCHES_TO_REACH_A_MATCHDAY
+    )
+    by_team = {}
+    for match in sorted(matches, key=lambda match: (match["date"], int(match["matchday"]))):
+        home_goals = int(match["home_goals"])
+        away_goals = int(match["away_goals"])
+        for team, goals_for, goals_against in (
+            (match["home_team"], home_goals, away_goals),
+            (match["away_team"], away_goals, home_goals),
+        ):
+            points = standings.match_points(goals_for, goals_against)
+            by_team.setdefault(team, []).append((int(match["matchday"]), points))
+    season = matches[0]["season"]
+    for team, played in by_team.items():
+        by_matchday = [
+            sum(points for matchday, points in played if matchday <= limit)
+            for limit in range(1, current_matchday + 1)
+        ]
+        by_games = [sum(points for _, points in played[:count]) for count in range(1, len(played) + 1)]
+        key = team + " " + season
+        advanced = [
+            {"matchday": matchday, "points": points}
+            for matchday, points in played if matchday > current_matchday
+        ]
+        trajectories["jornada"][key] = {"points": by_matchday, "outcome": "en curso", "advanced": advanced}
+        trajectories["partidos"][key] = {"points": by_games, "outcome": "en curso"}
+    return {"season": season, "lastDate": max(match["date"] for match in matches)}
+
+
+def main():
+    matchday_columns = read_rows("points_by_games_played.csv")[0].keys()
+    games_column = next(
+        name for name in matchday_columns
+        if name not in ("season", "team", "points", "outcome")
+    )
+    data = {
+        "line": load_line(),
+        "trajectories": {
+            "jornada": load_trajectories("points_by_matchday.csv", "matchday"),
+            "partidos": load_trajectories("points_by_games_played.csv", games_column),
+        },
+    }
+    data["current"] = add_current_season(data["trajectories"])
+    template = TEMPLATE_PATH.read_text(encoding="utf-8")
+    page = template.replace("__DATA__", json.dumps(data, ensure_ascii=False, separators=(",", ":")))
+    CHART_PATH.write_text(page, encoding="utf-8")
+    if sys.stdout is not None:
+        print("Escrito", CHART_PATH)
+
+
+if __name__ == "__main__":
+    main()

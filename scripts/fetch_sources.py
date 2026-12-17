@@ -1,4 +1,4 @@
-"""Descarga los ficheros crudos de LaLiga a data/raw/ (caché local, fuera de git).
+"""Descarga los ficheros crudos de Primera División a data/raw/ (caché local, fuera de git).
 
 Fuentes:
 - footballcsv/espana (CC0): jornada y fecha, de 2012-13 a 2020-21.
