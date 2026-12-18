@@ -1,4 +1,5 @@
-"""Genera output/laliga/line_of_no_return.html a partir de las tablas de salida.
+"""Genera output/laliga/line_of_no_return.html (y su copia docs/index.html para GitHub Pages)
+a partir de las tablas de salida.
 
 El HTML es autocontenido (datos, estilos y código dentro), así que se abre con doble clic.
 
@@ -19,6 +20,8 @@ REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_DIRECTORY = REPOSITORY_ROOT / "output" / "laliga"
 TEMPLATE_PATH = Path(__file__).resolve().parent / "plot_line_template.html"
 CHART_PATH = OUTPUT_DIRECTORY / "line_of_no_return.html"
+# Copia que sirve GitHub Pages (origen: rama main, carpeta /docs).
+SITE_PATH = REPOSITORY_ROOT / "docs" / "index.html"
 MATCHES_TO_REACH_A_MATCHDAY = 5
 
 
@@ -147,6 +150,8 @@ def main():
     template = TEMPLATE_PATH.read_text(encoding="utf-8")
     page = template.replace("__DATA__", json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     CHART_PATH.write_text(page, encoding="utf-8")
+    SITE_PATH.parent.mkdir(exist_ok=True)
+    SITE_PATH.write_text(page, encoding="utf-8")
     if sys.stdout is not None:
         print("Escrito", CHART_PATH)
 

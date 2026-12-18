@@ -1,5 +1,7 @@
 # point-of-no-return
 
+**Verlo en la web:** https://fermanpre.github.io/point-of-no-return/ (se actualiza solo tras cada jornada de la Primera División).
+
 Puntos acumulados de cada equipo en cada jornada, para dibujar la **línea de no retorno**: el mínimo de puntos, jornada a jornada, con el que algún equipo ha logrado salvarse del descenso.
 
 Ejemplo de referencia: el West Brom de 2004-05 (la «Great Escape») tenía 10 puntos tras 19 jornadas y 13 tras 23, y se salvó.
@@ -68,7 +70,8 @@ python scripts\validate.py               # sale con 1 si algo falla
 | Resultados y fechas | football-data.co.uk |
 | Jornada oficial, 2012-13 a 2025-26 (con partidos aplazados bajo su jornada real) | openfootball/espana (dominio público), contrastada con footballcsv/espana (CC0) |
 | Jornada, 1997-98 a 2011-12 | Inferida por la estructura del calendario (script `infer_matchday.py`), comprobada con BDFutbol |
-| Jornada en 2005-06 y 2011-12 | BDFutbol, porque la inferencia falla cuando se juegan jornadas completas fuera de orden |
+| Jornada en 2005-06 | Calendario de la Liga 2005-06 de elmundo.es (solo el número de jornada de cada partido), porque la inferencia falla en las jornadas 9 a 11 |
+| Jornada en 2011-12 | Calendario oficial publicado por as.com (jornadas 1 a 19 y su espejo en 20 a 38), contrastado con las tablas «Jornada N» de la Wikipedia en español (CC BY-SA 4.0); la inferencia falla porque las dos primeras jornadas se aplazaron |
 | Descendidos y clasificaciones finales | Wikipedia (solo hechos: equipos, posiciones, partidos y goles) |
 
 ## Cómo se infiere la jornada
@@ -77,7 +80,7 @@ Cada mitad de la temporada es una liga completa y cada equipo juega una vez por 
 
 ## Avisos
 
-- **BDFutbol:** sus condiciones no permiten redistribuir sus datos como dataset. La jornada de 2005-06 y 2011-12 (760 filas, `matchday_source = bdfutbol`) viene de ahí y **debe sustituirse por otra fuente antes de hacer público el repositorio**. El comprobador `scripts/check_with_bdfutbol.py` solo compara y no guarda datos suyos; su caché local queda fuera de la carpeta del proyecto (`..\\_point_of_no_return_cache_bdfutbol`).
+- **Jornada de 2005-06 y 2011-12:** viene de calendarios públicos (`scripts/fetch_matchdays_external.py`; `matchday_source` = `elmundo` o `as`). Solo se guarda el número de jornada de cada partido; las páginas descargadas quedan en una caché fuera del repositorio. Las tres fuentes coinciden al 100% con la jornada que había antes (de BDFutbol) en las 760 filas. **BDFutbol** no permite redistribuir sus datos: el comprobador `scripts/check_with_bdfutbol.py` solo compara y no guarda datos suyos (su caché local queda fuera de la carpeta del proyecto, `..\\_point_of_no_return_cache_bdfutbol`). El historial de git de este repositorio conserva una versión antigua de `matches.csv` con la jornada de BDFutbol en esas dos temporadas.
 - **Sanciones de puntos:** se aplican solo en la última jornada de la temporada, porque no se conoce con precisión en qué momento se aplicaron.
 - **Errores de Wikipedia detectados:** en 2000-01 su tabla da al Espanyol 15 victorias y 7 empates (los resultados dan 14 y 8) y en 2006-07 difiere en goles de cuatro equipos, sin efecto en puntos ni en el orden. Los resultados se contrastaron entre football-data y BDFutbol.
 - **Jornada inferida:** 13 temporadas (1997-98 a 2010-11) tienen jornada inferida y confirmada por BDFutbol, pero la comprobación no es oficial.

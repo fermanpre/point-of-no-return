@@ -35,7 +35,7 @@ LOWEST_POSITION_OF_A_PITCH_RELEGATION = 17
 
 # Errores de la fuente de la clasificación oficial (Wikipedia), comprobados: en su tabla
 # de 2000-01 hay 282 victorias y 281 derrotas, así que alguna cifra es errónea, mientras
-# que los resultados de football-data y de BDFutbol coinciden entre sí.
+# que los resultados de football-data y de BDFutbol (comprobación local) coinciden entre sí.
 KNOWN_ERRORS_IN_OFFICIAL_TABLE = {("2000-01", "Espanyol")}
 
 failures = []

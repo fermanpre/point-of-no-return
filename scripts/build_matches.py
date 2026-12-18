@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import check_with_bdfutbol
+import fetch_matchdays_external
 import infer_matchday
 import laliga_sources as sources
 
@@ -23,10 +23,9 @@ DATA_DIRECTORY = sources.REPOSITORY_ROOT / "data" / "laliga"
 MATCHES_PATH = DATA_DIRECTORY / "matches.csv"
 REVIEW_PATH = DATA_DIRECTORY / "review_jornadas.csv"
 
-# Temporadas en las que la inferencia falla (jornadas jugadas en otro orden) y se usa
-# la jornada de BDFutbol, leída de su caché local. Sustituir por otra fuente antes de
-# publicar el repositorio.
-SEASONS_WITH_BDFUTBOL_MATCHDAY = ["2005-06", "2011-12"]
+# Temporadas en las que la inferencia falla (jornadas jugadas en otro orden) y la jornada
+# sale de calendarios públicos (El Mundo en 2005-06; AS contrastado con Wikipedia en 2011-12).
+SEASONS_WITH_EXTERNAL_MATCHDAY = fetch_matchdays_external.SEASONS_WITH_EXTERNAL_MATCHDAY
 
 MATCH_COLUMNS = [
     "season", "matchday", "date", "home_team", "away_team",
@@ -77,19 +76,19 @@ def build_season(season, aliases):
         return built, [], warnings
 
     inferred = infer_matchday.infer_season(football_data_matches)
-    bdfutbol_matchday = None
-    if season in SEASONS_WITH_BDFUTBOL_MATCHDAY:
-        bdfutbol_matchday = check_with_bdfutbol.load_matchday_overrides(season)
-        if bdfutbol_matchday is None:
-            warnings.append(f"{season}: falta la caché de BDFutbol; se deja la jornada inferida")
+    external_matchday = None
+    external_source = None
+    if season in SEASONS_WITH_EXTERNAL_MATCHDAY:
+        external_matchday = fetch_matchdays_external.load_matchday_overrides(season, aliases)
+        external_source = fetch_matchdays_external.matchday_source_label(season)
 
     built = []
     to_review = []
     for match in inferred:
         enriched = dict(match)
-        if bdfutbol_matchday is not None:
-            enriched["matchday"] = bdfutbol_matchday[match_key(match)]
-            enriched["matchday_source"] = "bdfutbol"
+        if external_matchday is not None:
+            enriched["matchday"] = external_matchday[match_key(match)]
+            enriched["matchday_source"] = external_source
             built.append(enriched)
             continue
         enriched["matchday_source"] = "inferida"

@@ -35,7 +35,7 @@ LOG_PATH = sources.REPOSITORY_ROOT.parent / "_point_of_no_return_update.log"
 SYNC_TOOL_PATH = Path(r"P:\Claude Code\Trabajo_Local\sincronizar_proyecto.py")
 COLUMNS = ["season", "matchday", "date", "home_team", "away_team", "home_goals", "away_goals"]
 
-PUBLISHED_FILES = ["data/laliga/current_season.csv", "output/laliga/line_of_no_return.html"]
+PUBLISHED_FILES = ["data/laliga/current_season.csv", "output/laliga/line_of_no_return.html", "docs/index.html"]
 
 # Línea de partido del calendario, con o sin resultado.
 FIXTURE_PATTERN = re.compile(
