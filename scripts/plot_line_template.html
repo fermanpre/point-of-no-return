@@ -437,8 +437,8 @@ function draw() {
     crosshair.setAttribute("visibility", "visible");
     const shorten = holders => holders.slice(0, 5).map(flagged).join("<br>") + (holders.length > 5 ? "<br>" + t("and_more", holders.length - 5) : "");
     let html = unit + " " + (index + 1) +
-      "<br><br><b>" + pointsText(line[index].maximum) + "</b> · " + t("max_holder") + "<br>" + shorten(line[index].maximumHolders) +
-      (index + 1 >= FIRST_POSITION_SHOWN ? "<br><br><b>" + pointsText(line[index].points) + "</b> · " + t("min_holder") + "<br>" + shorten(line[index].holders) : "");
+      "<br><br><b>" + t("max_holder") + ": " + pointsText(line[index].maximum) + "</b><br>" + shorten(line[index].maximumHolders) +
+      (index + 1 >= FIRST_POSITION_SHOWN ? "<br><br><b>" + t("min_holder") + ": " + pointsText(line[index].points) + "</b><br>" + shorten(line[index].holders) : "");
     if (compare && index < compare.points.length) {
       html += "<br><br><b>" + pointsText(compare.points[index]) + "</b> · " + flagged(compareKey);
       if (index + 1 >= FIRST_POSITION_SHOWN) {

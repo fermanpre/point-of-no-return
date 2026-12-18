@@ -21,8 +21,9 @@ Dos criterios de «salvarse»:
 Descenso por promoción (1997-98 y 1998-99): en esas dos temporadas el 17.º clasificado
 también jugaba una promoción de descenso y podía bajar, y el 18.º podía salvarse. No se
 tiene en cuenta: se cuenta como descendidos solo a quien acabó 18.º, 19.º o 20.º, y como
-salvados al resto (Compostela 1997-98 y Extremadura 1998-99 cuentan como salvados; Real
-Oviedo 1997-98 y Villarreal 1998-99, como descendidos).
+salvados al resto (Compostela 1997-98 y Extremadura 1998-99, 17.º y descendidos por la
+promoción, pasan a salvados; Real Oviedo 1997-98, 18.º y salvado por la promoción, pasa a
+descendido; Villarreal 1998-99, 18.º, ya contaba como descendido).
 
 Uso:
     .venv\\Scripts\\python scripts\\build_tables.py
