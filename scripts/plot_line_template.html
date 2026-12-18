@@ -44,6 +44,7 @@
   .opcion-idioma.activa { background:var(--grid); color:var(--ink); font-weight:700; }
   .bandera-boton { width:14px; height:10px; object-fit:cover; border-radius:1px; box-shadow:0 0 0 1px var(--axis); }
   .boton-tema:hover, .opcion-idioma:hover { border-color:var(--muted); }
+  .tipnote { display:block; margin-top:8px; padding-top:6px; border-top:1px solid var(--grid); font-size:11px; color:var(--muted); }
   .footnote { font-size:12px; color:var(--muted); max-width:900px; }
   [data-lang="es"] .i18n-en, [data-lang="en"] .i18n-es { display:none; }
 </style>
@@ -77,32 +78,27 @@
   </div>
   <div class="legend" id="legend"></div>
   <div id="chart"><svg id="svg" viewBox="0 0 1100 520" role="img" data-i18n-aria="chart_aria"></svg><div id="tooltip"></div></div>
-  <details><summary data-i18n="view_table"></summary><table id="table"></table></details>
-  <p class="footnote" id="note" data-i18n="promotion_note" hidden></p>
+  <details><summary data-i18n="view_table"></summary><table id="table"></table><p class="footnote" id="note" data-i18n="promotion_note" hidden></p></details>
   <h2 data-i18n="above_h"></h2>
   <p data-i18n="above_p"></p>
   <div class="legend" id="above-legend"></div>
   <div class="chart"><svg id="above-svg" viewBox="0 0 1100 360" role="img" data-i18n-aria="above_h"></svg><div class="tooltip" id="above-tooltip"></div></div>
-  <details><summary data-i18n="view_table"></summary><table id="above-table"></table></details>
-  <p class="footnote" id="above-note" data-i18n="promotion_note" hidden></p>
+  <details><summary data-i18n="view_table"></summary><table id="above-table"></table><p class="footnote" id="above-note" data-i18n="promotion_note" hidden></p></details>
   <h2 data-i18n="below_h"></h2>
   <p data-i18n="below_p"></p>
   <div class="legend" id="below-legend"></div>
   <div class="chart"><svg id="below-svg" viewBox="0 0 1100 360" role="img" data-i18n-aria="below_h"></svg><div class="tooltip" id="below-tooltip"></div></div>
-  <details><summary data-i18n="view_table"></summary><table id="below-table"></table></details>
-  <p class="footnote" id="below-note" data-i18n="promotion_note" hidden></p>
+  <details><summary data-i18n="view_table"></summary><table id="below-table"></table><p class="footnote" id="below-note" data-i18n="promotion_note" hidden></p></details>
   <h2 data-i18n="fell_h"></h2>
   <p data-i18n="fell_p"></p>
   <div class="legend" id="fell-legend"></div>
   <div class="chart"><svg id="fell-svg" viewBox="0 0 1100 360" role="img" data-i18n-aria="fell_h"></svg><div class="tooltip" id="fell-tooltip"></div></div>
-  <details><summary data-i18n="view_table"></summary><table id="fell-table"></table></details>
-  <p class="footnote" id="fell-note" data-i18n="promotion_note" hidden></p>
+  <details><summary data-i18n="view_table"></summary><table id="fell-table"></table><p class="footnote" id="fell-note" data-i18n="promotion_note" hidden></p></details>
   <h2 data-i18n="escaped_h"></h2>
   <p data-i18n="escaped_p"></p>
   <div class="legend" id="escaped-legend"></div>
   <div class="chart"><svg id="escaped-svg" viewBox="0 0 1100 360" role="img" data-i18n-aria="escaped_h"></svg><div class="tooltip" id="escaped-tooltip"></div></div>
-  <details><summary data-i18n="view_table"></summary><table id="escaped-table"></table></details>
-  <p class="footnote" id="escaped-note" data-i18n="promotion_note" hidden></p>
+  <details><summary data-i18n="view_table"></summary><table id="escaped-table"></table><p class="footnote" id="escaped-note" data-i18n="promotion_note" hidden></p></details>
   <section id="current"></section>
 </main>
 <script>
@@ -151,6 +147,7 @@ const TEXT = {
     season_intro: date => "Resultados hasta el " + date + ". Cada equipo se compara con las curvas tras el mismo número de partidos jugados.",
     col_team: "Equipo", col_played: "PJ", col_points: "Puntos", col_zone: "Situación",
     zone_above: "Por encima: nadie ha descendido así", zone_below: "Por debajo: nadie se ha salvado así", zone_middle: "Zona intermedia",
+    promotion_tip: "† 1997-98 y 1998-99: el 17.º podía descender por promoción y el 18.º salvarse; no lo hemos tenido en cuenta (descendidos = los tres últimos).",
     promotion_note: "† En 1997-98 y 1998-99 el 17.º clasificado también jugaba una promoción de descenso y podía bajar (y el 18.º podía salvarse), pero no lo hemos tenido en cuenta: contamos como descendidos solo a los tres últimos (del 18.º al 20.º) y como salvados a todos los demás."
   },
   en: {
@@ -189,6 +186,7 @@ const TEXT = {
     season_intro: date => "Results up to " + date + ". Each team is compared with the curves after the same number of matches played.",
     col_team: "Team", col_played: "MP", col_points: "Points", col_zone: "Status",
     zone_above: "Above: no one has been relegated like this", zone_below: "Below: no one has survived like this", zone_middle: "Middle zone",
+    promotion_tip: "† 1997-98 and 1998-99: the 17th could go down via play-off and the 18th survive; we have not taken that into account (relegated = the bottom three).",
     promotion_note: "† In 1997-98 and 1998-99 the team finishing 17th also played a relegation play-off and could go down (and the 18th could survive), but we have not taken that into account: we count only the bottom three (18th to 20th) as relegated and everyone else as survivors."
   }
 };
@@ -200,6 +198,8 @@ const t = (key, ...args) => {
 // Temporadas con promoción de descenso para el 17.º: sus equipos llevan un † que remite a la nota al pie.
 const PROMOTION_SEASONS = ["1997-98", "1998-99"];
 const flagged = name => name + (PROMOTION_SEASONS.includes(name.slice(-7)) ? " †" : "");
+// Si el recuadro enseña algún equipo con †, la indicación va al pie del propio recuadro.
+const withTipNote = html => html.includes("†") ? html + '<span class="tipnote">' + t("promotion_tip") + "</span>" : html;
 function toggleNote(noteId, ...containers) {
   document.getElementById(noteId).hidden = !containers.some(node => node.textContent.includes("†"));
 }
@@ -342,7 +342,7 @@ function drawDistance(chart) {
     let html = t("matchday") + " " + (index + 1) + "<br><b>" + (line[index][chart.value] === null ? t("no_later") : pointsText(line[index][chart.value])) + "</b><br>" +
       holders.slice(0, 5).map(flagged).join("<br>") + (holders.length > 5 ? "<br>" + t("and_more", holders.length - 5) : "");
     if (compare && index < compare.length && compare[index] !== null) html += "<br><br><b>" + pointsText(compare[index]) + "</b> · " + flagged(compareKey);
-    tip.innerHTML = html;
+    tip.innerHTML = withTipNote(html);
     tip.style.display = "block";
     const left = x(index + 1) * scale;
     tip.style.left = (left > box.width / 2 ? left - tip.offsetWidth - 12 : left + 12) + "px";
@@ -446,7 +446,7 @@ function draw() {
         html += "<br>" + (margin >= 0 ? "+" : "−") + Math.abs(margin) + " " + t("over_min");
       }
     }
-    tooltip.innerHTML = html;
+    tooltip.innerHTML = withTipNote(html);
     tooltip.style.display = "block";
     const left = x(index + 1) * scale;
     tooltip.style.left = (left > box.width / 2 ? left - tooltip.offsetWidth - 12 : left + 12) + "px";
