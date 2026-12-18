@@ -38,6 +38,8 @@ Cada equipo se puede ver de dos formas, que solo coinciden mientras no haya apla
 | `output/laliga/points_by_matchday.csv` | Puntos acumulados por equipo y jornada oficial |
 | `output/laliga/points_by_games_played.csv` | Puntos acumulados por equipo y partido jugado |
 | `output/laliga/line_of_no_return.csv` | Mínimo de un salvado y máximo de un descendido (`max_relegated_*`), con ambos órdenes y ambos criterios |
+| `output/laliga/margins.csv` | Tras cada jornada: máxima ventaja sobre el 18.º de un descendido y máxima desventaja respecto al 17.º de un salvado |
+| `output/laliga/movements.csv` | Tras cada jornada: máxima ventaja de quien después cayó a los tres últimos y se salvó, y máxima desventaja de quien después salió de ellos y descendió |
 | `output/laliga/line_of_no_return.html` | Gráfico interactivo de la línea, con comparación por equipo y temporada |
 
 ## Cómo reproducirlo

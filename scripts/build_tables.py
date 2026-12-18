@@ -111,6 +111,133 @@ def find_maximum(candidates):
     return maximum, holders_text
 
 
+def build_margin_rows(matchday_rows):
+    """Distancias récord con el corte del descenso tras cada jornada oficial.
+
+    - margin_relegated: máxima ventaja sobre el 18.º de un equipo que acabó descendiendo.
+    - deficit_saved: máxima desventaja respecto al 17.º de un equipo que acabó salvándose.
+    """
+    tables = {}
+    for row in matchday_rows:
+        tables.setdefault((row["matchday"], row["season"]), []).append(row)
+
+    margins = {}
+    deficits = {}
+    for (matchday, season), table in tables.items():
+        ranked_points = sorted((row["points"] for row in table), reverse=True)
+        points_of_17th = ranked_points[16]
+        points_of_18th = ranked_points[17]
+        for row in table:
+            for criterion, kinds_relegated in (("deportivo", KINDS_RELEGATED_ON_THE_PITCH),
+                                               ("real", KINDS_RELEGATED_IN_REALITY)):
+                if is_saved(row["outcome"], kinds_relegated):
+                    group, distance = deficits, points_of_17th - row["points"]
+                else:
+                    group, distance = margins, row["points"] - points_of_18th
+                group.setdefault((criterion, matchday), []).append((distance, season, row["team"]))
+
+    margin_rows = []
+    for matchday in range(1, MATCHES_PER_TEAM + 1):
+        row = {"matchday": matchday}
+        for criterion in ("deportivo", "real"):
+            for name, group in (("margin_relegated", margins), ("deficit_saved", deficits)):
+                distance, holders_text = find_maximum(group[(criterion, matchday)])
+                row[f"{name}_{criterion}"] = distance
+                row[f"holders_{name}_{criterion}"] = holders_text
+        margin_rows.append(row)
+    return margin_rows
+
+
+def provisional_ranking(played_matches):
+    """Clasificación a mitad de temporada, de primero a último.
+
+    Entre equipos igualados a puntos se miran los enfrentamientos directos solo si todos
+    ellos ya han jugado ida y vuelta; si no, decide la diferencia de goles general.
+    """
+    overall = standings.accumulate(played_matches)
+    teams_by_points = {}
+    for team, entry in overall.items():
+        teams_by_points.setdefault(entry["points"], []).append(team)
+
+    ranking = []
+    for points in sorted(teams_by_points, reverse=True):
+        tied_teams = set(teams_by_points[points])
+        direct_matches = [match for match in played_matches
+                          if match["home_team"] in tied_teams and match["away_team"] in tied_teams]
+        all_legs_played = len(direct_matches) == len(tied_teams) * (len(tied_teams) - 1)
+        direct = standings.accumulate(direct_matches) if all_legs_played else {}
+
+        def tie_break_key(team):
+            head_to_head = direct.get(team, {"points": 0, "goals_for": 0, "goals_against": 0})
+            total = overall[team]
+            return (head_to_head["points"],
+                    head_to_head["goals_for"] - head_to_head["goals_against"],
+                    total["goals_for"] - total["goals_against"],
+                    total["goals_for"])
+
+        ranking.extend(sorted(tied_teams, key=tie_break_key, reverse=True))
+    return ranking
+
+
+def bottom_three_by_matchday(season_matches, adjustments):
+    """Lista de 38 conjuntos: los equipos en los tres últimos puestos tras cada jornada."""
+    bottom_three = []
+    for matchday in range(1, MATCHES_PER_TEAM):
+        played = [match for match in season_matches if match["matchday"] <= matchday]
+        bottom_three.append(set(provisional_ranking(played)[-3:]))
+    final_ranking = [row[0] for row in standings.final_standings(season_matches, adjustments)]
+    bottom_three.append(set(final_ranking[-3:]))
+    return bottom_three
+
+
+def build_movement_rows(matchday_rows, matches_by_season, adjustments, relegation_kinds):
+    """Dos casos que cambian de signo a mitad de temporada, según cómo acabó el equipo.
+
+    - margin_fell_saved: máxima ventaja sobre el 18.º de un equipo que estaba fuera de los
+      tres últimos, más adelante entró en ellos y aun así acabó salvándose.
+    - deficit_escaped_relegated: máxima desventaja respecto al 17.º de un equipo que estaba
+      entre los tres últimos, más adelante salió de ellos y aun así acabó descendiendo.
+    Los equipos que acabaron igual que estaban (descendidos que cayeron desde fuera,
+    salvados que salieron del pozo) van en margins.csv.
+    """
+    points = {(row["season"], row["team"], row["matchday"]): row["points"] for row in matchday_rows}
+    candidates = {}
+    for season, season_matches in matches_by_season.items():
+        season_adjustments = {team: value for (adjusted_season, team), value in adjustments.items()
+                              if adjusted_season == season}
+        bottom_three = bottom_three_by_matchday(season_matches, season_adjustments)
+        teams = sorted({match["home_team"] for match in season_matches})
+        for matchday in range(1, MATCHES_PER_TEAM + 1):
+            ranked_points = sorted((points[(season, team, matchday)] for team in teams), reverse=True)
+            later = bottom_three[matchday:]
+            for team in teams:
+                own_points = points[(season, team, matchday)]
+                kind = relegation_kinds.get((season, team), "salvado")
+                for criterion, kinds_relegated in (("deportivo", KINDS_RELEGATED_ON_THE_PITCH),
+                                                   ("real", KINDS_RELEGATED_IN_REALITY)):
+                    saved = is_saved(kind, kinds_relegated)
+                    if team in bottom_three[matchday - 1]:
+                        if not saved and any(team not in group for group in later):
+                            candidates.setdefault(("deficit_escaped_relegated", criterion, matchday), []).append(
+                                (ranked_points[16] - own_points, season, team))
+                    elif saved and any(team in group for group in later):
+                        candidates.setdefault(("margin_fell_saved", criterion, matchday), []).append(
+                            (own_points - ranked_points[17], season, team))
+
+    movement_rows = []
+    for matchday in range(1, MATCHES_PER_TEAM + 1):
+        row = {"matchday": matchday}
+        for name in ("margin_fell_saved", "deficit_escaped_relegated"):
+            for criterion in ("deportivo", "real"):
+                group = candidates.get((name, criterion, matchday))
+                # Sin ningún equipo así en esa jornada, las celdas quedan vacías.
+                distance, holders_text = find_maximum(group) if group else ("", "")
+                row[f"{name}_{criterion}"] = distance
+                row[f"holders_{name}_{criterion}"] = holders_text
+        movement_rows.append(row)
+    return movement_rows
+
+
 def main():
     OUTPUT_DIRECTORY.mkdir(parents=True, exist_ok=True)
     matches_by_season = standings.load_matches_by_season()
@@ -183,6 +310,10 @@ def main():
                "min_points_real", "holders_real",
                "max_relegated_deportivo", "holders_relegated_deportivo",
                "max_relegated_real", "holders_relegated_real"], line_rows)
+    margin_rows = build_margin_rows(matchday_rows)
+    write_csv(OUTPUT_DIRECTORY / "margins.csv", list(margin_rows[0]), margin_rows)
+    movement_rows = build_movement_rows(matchday_rows, matches_by_season, adjustments, relegation_kinds)
+    write_csv(OUTPUT_DIRECTORY / "movements.csv", list(movement_rows[0]), movement_rows)
     print(f"{len(matchday_rows)} filas por jornada, {len(games_played_rows)} por partidos, "
           f"{len(line_rows)} de la línea")
 

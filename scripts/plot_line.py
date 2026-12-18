@@ -44,6 +44,35 @@ def load_line():
     return line
 
 
+def load_margins():
+    """Devuelve {criterio: [{margin, marginHolders, deficit, deficitHolders}, ...]}."""
+    margins = {"deportivo": [], "real": []}
+    for row in read_rows("margins.csv"):
+        for criterion, items in margins.items():
+            items.append(
+                {
+                    "margin": int(row["margin_relegated_" + criterion]),
+                    "marginHolders": row["holders_margin_relegated_" + criterion].split(" | "),
+                    "deficit": int(row["deficit_saved_" + criterion]),
+                    "deficitHolders": row["holders_deficit_saved_" + criterion].split(" | "),
+                }
+            )
+    return margins
+
+
+def load_movements():
+    """Devuelve {criterio: [{fell, fellHolders, escaped, escapedHolders}, ...]}, con None sin dato."""
+    movements = {"deportivo": [], "real": []}
+    for row in read_rows("movements.csv"):
+        for criterion, items in movements.items():
+            item = {}
+            for name, column in (("fell", "margin_fell_saved_"), ("escaped", "deficit_escaped_relegated_")):
+                item[name] = int(row[column + criterion]) if row[column + criterion] else None
+                item[name + "Holders"] = row["holders_" + column + criterion].split(" | ") if row[column + criterion] else []
+            items.append(item)
+    return movements
+
+
 def load_trajectories(file_name, position_column):
     """Devuelve {"temporada equipo": {points, outcome}}, con la misma clave que los «holders»."""
     rows = read_rows(file_name)
@@ -107,6 +136,8 @@ def main():
     )
     data = {
         "line": load_line(),
+        "margins": load_margins(),
+        "movements": load_movements(),
         "trajectories": {
             "jornada": load_trajectories("points_by_matchday.csv", "matchday"),
             "partidos": load_trajectories("points_by_games_played.csv", games_column),
