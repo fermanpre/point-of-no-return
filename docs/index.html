@@ -203,6 +203,13 @@ const flagged = name => name + (PROMOTION_SEASONS.includes(name.slice(-7)) ? " �
 function toggleNote(noteId, ...containers) {
   document.getElementById(noteId).hidden = !containers.some(node => node.textContent.includes("†"));
 }
+function hideTooltips() {
+  document.querySelectorAll("#tooltip, .tooltip").forEach(panel => { panel.style.display = "none"; });
+  document.querySelectorAll('svg line[visibility="visible"]').forEach(cursor => cursor.setAttribute("visibility", "hidden"));
+}
+document.addEventListener("pointerdown", event => {
+  if (!event.target.closest("#chart, .chart")) hideTooltips();
+});
 const pointsText = count => count + " " + t(count === 1 ? "point" : "points");
 const outcomeLabel = outcome => TEXT[language]["outcome_" + outcome] || outcome.replaceAll("_", " ");
 const svg = document.getElementById("svg");
@@ -322,8 +329,8 @@ function drawDistance(chart) {
   }
 
   const crosshair = add("line", { y1:TOP, y2:height - BOTTOM, stroke:"var(--axis)", visibility:"hidden" });
-  const hitArea = add("rect", { x:LEFT - 10, y:TOP, width:WIDTH - LEFT - RIGHT + 20, height:height - TOP - BOTTOM, fill:"transparent" });
-  hitArea.addEventListener("pointermove", event => {
+  const hitArea = add("rect", { x:LEFT - 10, y:TOP, width:WIDTH - LEFT - RIGHT + 20, height:height - TOP - BOTTOM, fill:"transparent", style:"touch-action:pan-y" });
+  const showTooltip = event => {
     const box = canvas.getBoundingClientRect();
     const scale = box.width / WIDTH;
     const step = (WIDTH - LEFT - RIGHT) / (line.length - 1);
@@ -340,8 +347,11 @@ function drawDistance(chart) {
     const left = x(index + 1) * scale;
     tip.style.left = (left > box.width / 2 ? left - tip.offsetWidth - 12 : left + 12) + "px";
     tip.style.top = "12px";
-  });
-  hitArea.addEventListener("pointerleave", () => { tip.style.display = "none"; crosshair.setAttribute("visibility", "hidden"); });
+  };
+  hitArea.addEventListener("pointermove", showTooltip);
+  hitArea.addEventListener("pointerdown", showTooltip);
+  // Con el ratón el panel se va al salir; con el dedo se queda hasta tocar otro punto o fuera del gráfico.
+  hitArea.addEventListener("pointerleave", event => { if (event.pointerType === "mouse") hideTooltips(); });
 
   document.getElementById(chart.id + "-legend").innerHTML =
     series.map(item => '<span><span class="key" style="background:' + item.color + '"></span>' + item.name + "</span>").join("");
@@ -416,8 +426,8 @@ function draw() {
   }
 
   const crosshair = element("line", { y1:TOP, y2:HEIGHT - BOTTOM, stroke:"var(--axis)", visibility:"hidden" });
-  const hitArea = element("rect", { x:LEFT - 10, y:TOP, width:WIDTH - LEFT - RIGHT + 20, height:HEIGHT - TOP - BOTTOM, fill:"transparent" });
-  hitArea.addEventListener("pointermove", event => {
+  const hitArea = element("rect", { x:LEFT - 10, y:TOP, width:WIDTH - LEFT - RIGHT + 20, height:HEIGHT - TOP - BOTTOM, fill:"transparent", style:"touch-action:pan-y" });
+  const showTooltip = event => {
     const box = svg.getBoundingClientRect();
     const scale = box.width / WIDTH;
     const step = (WIDTH - LEFT - RIGHT) / (line.length - 1);
@@ -441,8 +451,10 @@ function draw() {
     const left = x(index + 1) * scale;
     tooltip.style.left = (left > box.width / 2 ? left - tooltip.offsetWidth - 12 : left + 12) + "px";
     tooltip.style.top = "12px";
-  });
-  hitArea.addEventListener("pointerleave", () => { tooltip.style.display = "none"; crosshair.setAttribute("visibility", "hidden"); });
+  };
+  hitArea.addEventListener("pointermove", showTooltip);
+  hitArea.addEventListener("pointerdown", showTooltip);
+  hitArea.addEventListener("pointerleave", event => { if (event.pointerType === "mouse") hideTooltips(); });
 
   document.getElementById("legend").innerHTML =
     series.map(item => '<span><span class="key" style="background:' + item.color + '"></span>' + item.name + "</span>").join("");
