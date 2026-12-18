@@ -44,6 +44,7 @@
   .opcion-idioma.activa { background:var(--grid); color:var(--ink); font-weight:700; }
   .bandera-boton { width:14px; height:10px; object-fit:cover; border-radius:1px; box-shadow:0 0 0 1px var(--axis); }
   .boton-tema:hover, .opcion-idioma:hover { border-color:var(--muted); }
+  .footnote { font-size:12px; color:var(--muted); max-width:900px; }
   [data-lang="es"] .i18n-en, [data-lang="en"] .i18n-es { display:none; }
 </style>
 <script>try{var savedTheme=localStorage.getItem('ponr-tema');if(savedTheme==='light'||savedTheme==='dark'){document.documentElement.setAttribute('data-theme',savedTheme);}}catch(e){}</script>
@@ -77,26 +78,31 @@
   <div class="legend" id="legend"></div>
   <div id="chart"><svg id="svg" viewBox="0 0 1100 520" role="img" data-i18n-aria="chart_aria"></svg><div id="tooltip"></div></div>
   <details><summary data-i18n="view_table"></summary><table id="table"></table></details>
+  <p class="footnote" id="note" data-i18n="promotion_note" hidden></p>
   <h2 data-i18n="above_h"></h2>
   <p data-i18n="above_p"></p>
   <div class="legend" id="above-legend"></div>
   <div class="chart"><svg id="above-svg" viewBox="0 0 1100 360" role="img" data-i18n-aria="above_h"></svg><div class="tooltip" id="above-tooltip"></div></div>
   <details><summary data-i18n="view_table"></summary><table id="above-table"></table></details>
+  <p class="footnote" id="above-note" data-i18n="promotion_note" hidden></p>
   <h2 data-i18n="below_h"></h2>
   <p data-i18n="below_p"></p>
   <div class="legend" id="below-legend"></div>
   <div class="chart"><svg id="below-svg" viewBox="0 0 1100 360" role="img" data-i18n-aria="below_h"></svg><div class="tooltip" id="below-tooltip"></div></div>
   <details><summary data-i18n="view_table"></summary><table id="below-table"></table></details>
+  <p class="footnote" id="below-note" data-i18n="promotion_note" hidden></p>
   <h2 data-i18n="fell_h"></h2>
   <p data-i18n="fell_p"></p>
   <div class="legend" id="fell-legend"></div>
   <div class="chart"><svg id="fell-svg" viewBox="0 0 1100 360" role="img" data-i18n-aria="fell_h"></svg><div class="tooltip" id="fell-tooltip"></div></div>
   <details><summary data-i18n="view_table"></summary><table id="fell-table"></table></details>
+  <p class="footnote" id="fell-note" data-i18n="promotion_note" hidden></p>
   <h2 data-i18n="escaped_h"></h2>
   <p data-i18n="escaped_p"></p>
   <div class="legend" id="escaped-legend"></div>
   <div class="chart"><svg id="escaped-svg" viewBox="0 0 1100 360" role="img" data-i18n-aria="escaped_h"></svg><div class="tooltip" id="escaped-tooltip"></div></div>
   <details><summary data-i18n="view_table"></summary><table id="escaped-table"></table></details>
+  <p class="footnote" id="escaped-note" data-i18n="promotion_note" hidden></p>
   <section id="current"></section>
 </main>
 <script>
@@ -144,7 +150,8 @@ const TEXT = {
     season_title: season => "Temporada " + season,
     season_intro: date => "Resultados hasta el " + date + ". Cada equipo se compara con las curvas tras el mismo número de partidos jugados.",
     col_team: "Equipo", col_played: "PJ", col_points: "Puntos", col_zone: "Situación",
-    zone_above: "Por encima: nadie ha descendido así", zone_below: "Por debajo: nadie se ha salvado así", zone_middle: "Zona intermedia"
+    zone_above: "Por encima: nadie ha descendido así", zone_below: "Por debajo: nadie se ha salvado así", zone_middle: "Zona intermedia",
+    promotion_note: "† En 1997-98 y 1998-99 el 17.º clasificado también jugaba una promoción de descenso y podía bajar (y el 18.º podía salvarse), pero no lo hemos tenido en cuenta: contamos como descendidos solo a los tres últimos (del 18.º al 20.º) y como salvados a todos los demás."
   },
   en: {
     doc_title: "The point of no return · Primera División",
@@ -181,7 +188,8 @@ const TEXT = {
     season_title: season => season + " season",
     season_intro: date => "Results up to " + date + ". Each team is compared with the curves after the same number of matches played.",
     col_team: "Team", col_played: "MP", col_points: "Points", col_zone: "Status",
-    zone_above: "Above: no one has been relegated like this", zone_below: "Below: no one has survived like this", zone_middle: "Middle zone"
+    zone_above: "Above: no one has been relegated like this", zone_below: "Below: no one has survived like this", zone_middle: "Middle zone",
+    promotion_note: "† In 1997-98 and 1998-99 the team finishing 17th also played a relegation play-off and could go down (and the 18th could survive), but we have not taken that into account: we count only the bottom three (18th to 20th) as relegated and everyone else as survivors."
   }
 };
 let language = "es";
@@ -189,6 +197,12 @@ const t = (key, ...args) => {
   const value = TEXT[language][key];
   return typeof value === "function" ? value(...args) : value;
 };
+// Temporadas con promoción de descenso para el 17.º: sus equipos llevan un † que remite a la nota al pie.
+const PROMOTION_SEASONS = ["1997-98", "1998-99"];
+const flagged = name => name + (PROMOTION_SEASONS.includes(name.slice(-7)) ? " †" : "");
+function toggleNote(noteId, ...containers) {
+  document.getElementById(noteId).hidden = !containers.some(node => node.textContent.includes("†"));
+}
 const pointsText = count => count + " " + t(count === 1 ? "point" : "points");
 const outcomeLabel = outcome => TEXT[language]["outcome_" + outcome] || outcome.replaceAll("_", " ");
 const svg = document.getElementById("svg");
@@ -265,7 +279,7 @@ function drawDistance(chart) {
     : null;
   const height = 360;
   const series = [{ points:line.map(item => item[chart.value]), color:chart.color, name:t(chart.id + "_name") }];
-  if (compare) series.push({ points:compare, color:teamColor(compareKey), width:3, name:compareKey });
+  if (compare) series.push({ points:compare, color:teamColor(compareKey), width:3, name:flagged(compareKey) });
   const yMax = Math.ceil((Math.max(0, ...series.flatMap(item => item.points.filter(value => value !== null))) + 2) / 5) * 5;
   const x = position => LEFT + (position - 1) * (WIDTH - LEFT - RIGHT) / (line.length - 1);
   const y = points => height - BOTTOM - points * (height - TOP - BOTTOM) / yMax;
@@ -301,7 +315,7 @@ function drawDistance(chart) {
       if (previous.length === 1 && current.length === 1 && current[0] === previous[0]) continue;
       if (previous.length === 1 && index - start >= 3) {
         const highest = Math.max(...line.slice(start, index).map(item => item[chart.value]));
-        add("text", { x:(x(start + 1) + x(index)) / 2, y:y(highest) - 12, "text-anchor":"middle", class:"label" }, previous[0]);
+        add("text", { x:(x(start + 1) + x(index)) / 2, y:y(highest) - 12, "text-anchor":"middle", class:"label" }, flagged(previous[0]));
       }
       start = index;
     }
@@ -319,8 +333,8 @@ function drawDistance(chart) {
     crosshair.setAttribute("visibility", "visible");
     const holders = line[index][chart.holders];
     let html = t("matchday") + " " + (index + 1) + "<br><b>" + (line[index][chart.value] === null ? t("no_later") : pointsText(line[index][chart.value])) + "</b><br>" +
-      holders.slice(0, 5).join("<br>") + (holders.length > 5 ? "<br>" + t("and_more", holders.length - 5) : "");
-    if (compare && index < compare.length && compare[index] !== null) html += "<br><br><b>" + pointsText(compare[index]) + "</b> · " + compareKey;
+      holders.slice(0, 5).map(flagged).join("<br>") + (holders.length > 5 ? "<br>" + t("and_more", holders.length - 5) : "");
+    if (compare && index < compare.length && compare[index] !== null) html += "<br><br><b>" + pointsText(compare[index]) + "</b> · " + flagged(compareKey);
     tip.innerHTML = html;
     tip.style.display = "block";
     const left = x(index + 1) * scale;
@@ -332,7 +346,8 @@ function drawDistance(chart) {
   document.getElementById(chart.id + "-legend").innerHTML =
     series.map(item => '<span><span class="key" style="background:' + item.color + '"></span>' + item.name + "</span>").join("");
   document.getElementById(chart.id + "-table").innerHTML = "<tr><th>" + t("matchday") + "</th><th>" + t(chart.id + "_col") + "</th><th>" + t("who") + "</th></tr>" +
-    line.map((item, index) => "<tr><td>" + [index + 1, item[chart.value] ?? "", item[chart.holders].join(", ")].join("</td><td>") + "</td></tr>").join("");
+    line.map((item, index) => "<tr><td>" + [index + 1, item[chart.value] ?? "", item[chart.holders].map(flagged).join(", ")].join("</td><td>") + "</td></tr>").join("");
+  toggleNote(chart.id + "-note", canvas, document.getElementById(chart.id + "-legend"), document.getElementById(chart.id + "-table"));
 }
 
 function drawDistances() {
@@ -362,7 +377,7 @@ function draw() {
     { points:line.map((item, index) => index + 1 >= FIRST_POSITION_SHOWN ? item.points : null), color:"var(--minimum-line)", square:false, width:2, name:t("min_name") },
     { points:line.map(item => item.maximum), color:"var(--maximum-line)", square:true, width:2, name:t("max_name") }
   ];
-  if (compare) series.push({ points:compare.points, color:teamColor(compareKey), square:false, width:3, label:compareKey.slice(0, -8), name:compareKey + " (" + outcomeLabel(compare.outcome) + ")" });
+  if (compare) series.push({ points:compare.points, color:teamColor(compareKey), square:false, width:3, label:compareKey.slice(0, -8), name:flagged(compareKey) + " (" + outcomeLabel(compare.outcome) + ")" });
   series.forEach(item => {
     // El trazo se interrumpe donde no hay dato (el mínimo, antes de la posición 5).
     let path = "";
@@ -393,7 +408,7 @@ function draw() {
         if (previous.length === 1 && current.length === 1 && current[0] === previous[0]) continue;
         if (previous.length === 1 && index - start >= 3 && (value === "maximum" || start + 1 >= FIRST_POSITION_SHOWN)) {
           const middle = Math.floor((start + index - 1) / 2);
-          element("text", { x:(x(start + 1) + x(index)) / 2, y:y(line[middle][value]) + offset > HEIGHT - BOTTOM - 4 ? y(line[middle][value]) - 16 : y(line[middle][value]) + offset, "text-anchor":"middle", class:"label" }, previous[0]);
+          element("text", { x:(x(start + 1) + x(index)) / 2, y:y(line[middle][value]) + offset > HEIGHT - BOTTOM - 4 ? y(line[middle][value]) - 16 : y(line[middle][value]) + offset, "text-anchor":"middle", class:"label" }, flagged(previous[0]));
         }
         start = index;
       }
@@ -410,12 +425,12 @@ function draw() {
     crosshair.setAttribute("x1", x(index + 1));
     crosshair.setAttribute("x2", x(index + 1));
     crosshair.setAttribute("visibility", "visible");
-    const shorten = holders => holders.slice(0, 5).join("<br>") + (holders.length > 5 ? "<br>" + t("and_more", holders.length - 5) : "");
+    const shorten = holders => holders.slice(0, 5).map(flagged).join("<br>") + (holders.length > 5 ? "<br>" + t("and_more", holders.length - 5) : "");
     let html = unit + " " + (index + 1) +
       "<br><br><b>" + pointsText(line[index].maximum) + "</b> · " + t("max_holder") + "<br>" + shorten(line[index].maximumHolders) +
       (index + 1 >= FIRST_POSITION_SHOWN ? "<br><br><b>" + pointsText(line[index].points) + "</b> · " + t("min_holder") + "<br>" + shorten(line[index].holders) : "");
     if (compare && index < compare.points.length) {
-      html += "<br><br><b>" + pointsText(compare.points[index]) + "</b> · " + compareKey;
+      html += "<br><br><b>" + pointsText(compare.points[index]) + "</b> · " + flagged(compareKey);
       if (index + 1 >= FIRST_POSITION_SHOWN) {
         const margin = compare.points[index] - line[index].points;
         html += "<br>" + (margin >= 0 ? "+" : "−") + Math.abs(margin) + " " + t("over_min");
@@ -435,8 +450,9 @@ function draw() {
     document.getElementById("legend").innerHTML += "<span>" +
       t("advanced", compare.advanced.map(item => t("advanced_item", item.matchday, pointsText(item.points))).join(", ")) + "</span>";
   }
-  document.getElementById("table").innerHTML = "<tr><th>" + unit + "</th><th>" + t("col_min") + "</th>" + (compare ? "<th>" + compareKey + "</th>" : "") + "<th>" + t("who") + "</th><th>" + t("col_max") + "</th><th>" + t("who") + "</th></tr>" +
-    line.map((item, index) => "<tr><td>" + (index + 1) + "</td><td>" + (index + 1 >= FIRST_POSITION_SHOWN ? item.points : "") + "</td>" + (compare ? "<td>" + (compare.points[index] ?? "") + "</td>" : "") + "<td>" + (index + 1 >= FIRST_POSITION_SHOWN ? item.holders.join(", ") : "") + "</td><td>" + item.maximum + "</td><td>" + item.maximumHolders.join(", ") + "</td></tr>").join("");
+  document.getElementById("table").innerHTML = "<tr><th>" + unit + "</th><th>" + t("col_min") + "</th>" + (compare ? "<th>" + flagged(compareKey) + "</th>" : "") + "<th>" + t("who") + "</th><th>" + t("col_max") + "</th><th>" + t("who") + "</th></tr>" +
+    line.map((item, index) => "<tr><td>" + (index + 1) + "</td><td>" + (index + 1 >= FIRST_POSITION_SHOWN ? item.points : "") + "</td>" + (compare ? "<td>" + (compare.points[index] ?? "") + "</td>" : "") + "<td>" + (index + 1 >= FIRST_POSITION_SHOWN ? item.holders.map(flagged).join(", ") : "") + "</td><td>" + item.maximum + "</td><td>" + item.maximumHolders.map(flagged).join(", ") + "</td></tr>").join("");
+  toggleNote("note", svg, document.getElementById("legend"), document.getElementById("table"));
 }
 
 function drawCurrent() {

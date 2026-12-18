@@ -18,6 +18,12 @@ Dos criterios de «salvarse»:
   cuenta como salvado y Eibar 2014-15 como descendido.
 - real: no bajar de categoría. Elche 2014-15 descendido y Eibar 2014-15 salvado.
 
+Descenso por promoción (1997-98 y 1998-99): en esas dos temporadas el 17.º clasificado
+también jugaba una promoción de descenso y podía bajar, y el 18.º podía salvarse. No se
+tiene en cuenta: se cuenta como descendidos solo a quien acabó 18.º, 19.º o 20.º, y como
+salvados al resto (Compostela 1997-98 y Extremadura 1998-99 cuentan como salvados; Real
+Oviedo 1997-98 y Villarreal 1998-99, como descendidos).
+
 Uso:
     .venv\\Scripts\\python scripts\\build_tables.py
 """
@@ -38,14 +44,33 @@ ADJUSTMENTS_PATH = DATA_DIRECTORY / "adjustments.csv"
 KINDS_RELEGATED_IN_REALITY = {"campo", "play-off", "administrativo"}
 KINDS_RELEGATED_ON_THE_PITCH = {"campo", "play-off", "salvado_administrativo"}
 MATCHES_PER_TEAM = 38
+STANDINGS_FINAL_PATH = DATA_DIRECTORY / "standings_final.csv"
+
+# Temporadas con promoción de descenso para el 17.º (y la salvación posible del 18.º).
+PROMOTION_PLAYOFF_SEASONS = {"1997-98", "1998-99"}
+FIRST_RELEGATED_POSITION = 18
+
+
+def apply_final_position_rule(kinds):
+    """En las temporadas con promoción, descendido = acabar 18.º o peor; el resto, salvado."""
+    with open(STANDINGS_FINAL_PATH, encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            if row["season"] not in PROMOTION_PLAYOFF_SEASONS:
+                continue
+            key = (row["season"], row["team"])
+            if int(row["position"]) >= FIRST_RELEGATED_POSITION:
+                kinds[key] = "campo"
+            else:
+                kinds.pop(key, None)
 
 
 def load_relegation_kinds():
-    """Devuelve {(temporada, equipo): tipo}."""
+    """Devuelve {(temporada, equipo): tipo}, con la regla de la posición final en 1997-98 y 1998-99."""
     kinds = {}
     with open(RELEGATED_PATH, encoding="utf-8", newline="") as handle:
         for row in csv.DictReader(handle):
             kinds[(row["season"], row["team"])] = row["kind"]
+    apply_final_position_rule(kinds)
     return kinds
 
 
