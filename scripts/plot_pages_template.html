@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El punto de no retorno · Primera División</title>
+<style>
+  :root { --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781; --grid:#e1e0d9; --axis:#c3c2b7; --line:#2a78d6; --maximum:#eb6834; --compare:#4a3aa7; --minimum-line:#a31515; --maximum-line:#2fa866; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --surface:#1a1a19; --ink:#ffffff; --ink-2:#c3c2b7; --muted:#898781; --grid:#2c2c2a; --axis:#383835; --line:#3987e5; --maximum:#d95926; --compare:#9085e9; --minimum-line:#c9282d; --maximum-line:#3fb872; }
+  }
+  :root[data-theme="dark"] { --surface:#1a1a19; --ink:#ffffff; --ink-2:#c3c2b7; --muted:#898781; --grid:#2c2c2a; --axis:#383835; --line:#3987e5; --maximum:#d95926; --compare:#9085e9; --minimum-line:#c9282d; --maximum-line:#3fb872; }
+  body { margin:0; padding:0; background:var(--surface); color:var(--ink); font:14px system-ui, "Segoe UI", sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:24px; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  p { color:var(--ink-2); margin:0 0 16px; }
+  .filters { display:flex; flex-wrap:wrap; gap:16px; margin-bottom:12px; color:var(--ink-2); }
+  select { font:inherit; color:var(--ink); background:var(--surface); border:1px solid var(--axis); border-radius:6px; padding:4px 8px; }
+  .legend { display:flex; gap:20px; color:var(--ink-2); min-height:20px; }
+  .key { display:inline-block; width:18px; height:2px; vertical-align:middle; margin-right:6px; }
+  #chart, .chart { position:relative; }
+  svg { display:block; width:100%; height:auto; overflow:visible; }
+  svg text { fill:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; }
+  svg text.label { fill:var(--ink-2); }
+  #tooltip, .tooltip { position:absolute; display:none; pointer-events:none; background:var(--surface); border:1px solid var(--axis); border-radius:8px; padding:8px 10px; max-width:280px; box-shadow:0 4px 14px #0002; color:var(--ink-2); }
+  #tooltip b, .tooltip b { color:var(--ink); }
+  details { margin-top:20px; }
+  table { border-collapse:collapse; margin-top:8px; }
+  h2 { font-size:17px; margin:24px 0 4px; }
+  th, td { text-align:left; padding:3px 14px 3px 0; border-bottom:1px solid var(--grid); vertical-align:top; }
+  td { font-variant-numeric:tabular-nums; }
+
+  header.sitio { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:10px 20px; border-bottom:1px solid var(--axis); background:var(--surface); }
+  header.sitio .marca { font-weight:700; font-size:16px; color:var(--ink); }
+  header.sitio .migas { color:var(--ink-2); font-size:13px; }
+  header.sitio .acciones { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+  .enlace-autor { display:inline-flex; align-items:center; justify-content:center; min-width:40px; min-height:40px; color:var(--line); }
+  .enlace-autor:hover { color:var(--ink); }
+  .enlace-autor svg { width:18px; height:18px; display:block; }
+  .boton-tema, .opcion-idioma { min-height:40px; font:inherit; font-size:12px; border:1px solid var(--axis); background:var(--surface); color:var(--ink-2); border-radius:6px; padding:6px 10px; cursor:pointer; }
+  .boton-tema { color:var(--ink); }
+  .selector-idioma { display:flex; gap:4px; }
+  .opcion-idioma { display:flex; align-items:center; gap:4px; }
+  .opcion-idioma.activa { background:var(--grid); color:var(--ink); font-weight:700; }
+  .bandera-boton { width:14px; height:10px; object-fit:cover; border-radius:1px; box-shadow:0 0 0 1px var(--axis); }
+  .boton-tema:hover, .opcion-idioma:hover { border-color:var(--muted); }
+  .tipnote { display:block; margin-top:8px; padding-top:6px; border-top:1px solid var(--grid); font-size:11px; color:var(--muted); }
+  .footnote { font-size:12px; color:var(--muted); max-width:900px; }
+  [data-lang="es"] .i18n-en, [data-lang="en"] .i18n-es { display:none; }
+  .paginas { margin-top:2px; font-size:13px; }
+  .paginas a { color:var(--line); text-decoration:none; }
+  .paginas a:hover { text-decoration:underline; }
+  .paginas a[aria-current="page"] { color:var(--ink); font-weight:700; }
+  .band-key { display:inline-block; width:18px; height:10px; vertical-align:middle; margin-right:6px; opacity:.28; }
+  .key.dashed { background:none !important; border-top:2px dashed currentColor; height:0; }
+</style>
+<script>try{var savedTheme=localStorage.getItem('ponr-tema');if(savedTheme==='light'||savedTheme==='dark'){document.documentElement.setAttribute('data-theme',savedTheme);}}catch(e){}</script>
+</head>
+<body>
+<header class="sitio">
+  <div>
+    <div class="marca" data-i18n="title"></div>
+    <div class="migas" data-i18n="breadcrumb"></div>
+    <div class="paginas"><a href="__MAIN_HREF__" data-i18n="nav_main"></a> · <a href="no_return.html" data-i18n="nav_min" data-page="min"></a> · <a href="max_return.html" data-i18n="nav_max" data-page="max"></a></div>
+  </div>
+  <div class="acciones">
+    <a class="enlace-autor" href="https://github.com/fermanpre" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    <a class="enlace-autor" href="https://www.linkedin.com/in/fernandomanzanarespreciado/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg></a>
+    <a class="enlace-autor" href="https://github.com/sponsors/fermanpre" target="_blank" rel="noopener" aria-label="GitHub Sponsors" title="GitHub Sponsors"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4.25 2.5c-1.336 0-2.75 1.164-2.75 3 0 2.15 1.58 4.144 3.365 5.682A20.565 20.565 0 008 13.393a20.561 20.561 0 003.135-2.211C12.92 9.644 14.5 7.65 14.5 5.5c0-1.836-1.414-3-2.75-3 -1.373 0-2.609.986-3.029 2.456a.75.75 0 01-1.442 0C6.859 3.486 5.623 2.5 4.25 2.5z"/></svg></a>
+    <div class="selector-idioma">
+      <button class="opcion-idioma" data-lang-opcion="es" type="button"><img class="bandera-boton" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NDAgNDgwJz48cGF0aCBmaWxsPScjQUExNTFCJyBkPSdNMCAwaDY0MHY0ODBIMHonLz48cGF0aCBmaWxsPScjRjFCRjAwJyBkPSdNMCAxMjBoNjQwdjI0MEgweicvPjwvc3ZnPg==" alt="ES"> ESP</button>
+      <button class="opcion-idioma" data-lang-opcion="en" type="button"><img class="bandera-boton" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJmbGFnLWljb25zLWdiIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCI+IDxwYXRoIGZpbGw9IiMwMTIxNjkiIGQ9Ik0wIDBoNjQwdjQ4MEgweiIvPiA8cGF0aCBmaWxsPSIjRkZGIiBkPSJtNzUgMCAyNDQgMTgxTDU2MiAwaDc4djYyTDQwMCAyNDFsMjQwIDE3OHY2MWgtODBMMzIwIDMwMSA4MSA0ODBIMHYtNjBsMjM5LTE3OEwwIDY0VjB6Ii8+IDxwYXRoIGZpbGw9IiNDODEwMkUiIGQ9Im00MjQgMjgxIDIxNiAxNTl2NDBMMzY5IDI4MXptLTE4NCAyMCA2IDM1TDU0IDQ4MEgwek02NDAgMHYzTDM5MSAxOTFsMi00NEw1OTAgMHpNMCAwbDIzOSAxNzZoLTYwTDAgNDJ6Ii8+IDxwYXRoIGZpbGw9IiNGRkYiIGQ9Ik0yNDEgMHY0ODBoMTYwVjB6TTAgMTYwdjE2MGg2NDBWMTYweiIvPiA8cGF0aCBmaWxsPSIjQzgxMDJFIiBkPSJNMCAxOTN2OTZoNjQwdi05NnpNMjczIDB2NDgwaDk2VjB6Ii8+IDwvc3ZnPg==" alt="EN"> ENG</button>
+    </div>
+    <button class="boton-tema" type="button" data-i18n="theme_button"></button>
+  </div>
+</header>
+<main>
+  <h1 data-i18n="page_title"></h1>
+  <p data-i18n="page_intro"></p>
+  <div class="filters">
+    <label><span data-i18n="criterion_label"></span> <select id="criterion"><option value="deportivo" data-i18n="criterion_pitch"></option><option value="real" data-i18n="criterion_actual"></option></select></label>
+    <label><span data-i18n="compare_label"></span> <select id="compareSeason"><option value="" data-i18n="compare_season_none"></option></select>
+      <select id="compareTeam" disabled><option value="" data-i18n="compare_none"></option></select></label>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div id="chart" class="chart"><svg id="svg" viewBox="0 0 1100 520" role="img" data-i18n-aria="page_title"></svg><div id="tooltip" class="tooltip"></div></div>
+  <p class="footnote" data-i18n="foot"></p>
+  <details><summary data-i18n="view_table"></summary><table id="table"></table><p class="footnote" id="note" data-i18n="promotion_note" hidden></p></details>
+  <h2 data-i18n="page_rec_h"></h2>
+  <p data-i18n="page_rec_p"></p>
+  <div class="legend" id="rec-legend"></div>
+  <div class="chart"><svg id="rec-svg" viewBox="0 0 1100 360" role="img" data-i18n-aria="page_rec_h"></svg><div class="tooltip" id="rec-tooltip"></div></div>
+  <details><summary data-i18n="view_table"></summary><table id="rec-table"></table><p class="footnote" id="rec-note" data-i18n="promotion_note" hidden></p></details>
+</main>
+<script>
+const DATA = __DATA__;
+// «min»: página del punto de no retorno; «max»: página del punto de máximo retorno.
+const PAGE = "__PAGE__";
+const IS_MIN = PAGE === "min";
+// Las curvas del mínimo no se dibujan antes de esta jornada: hasta entonces las fijan
+// demasiados equipos a cero puntos.
+const FIRST_POSITION_SHOWN = 5;
+// Color representativo de cada equipo (tono medio, legible sobre fondo claro y oscuro).
+const TEAM_COLORS = {"Alavés": "#2a66c3", "Albacete": "#a8892b", "Almería": "#d0312d", "Athletic Club": "#d62828", "Atlético de Madrid": "#c9242f", "Celta de Vigo": "#3297db", "Compostela": "#3662cc", "Cádiz": "#ad8b00", "Córdoba": "#2e8b57", "Deportivo de La Coruña": "#3662cd", "Eibar": "#c32859", "Elche": "#2f9e44", "Espanyol": "#2a6fc4", "Extremadura": "#3e65bc", "FC Barcelona": "#ce0055", "Getafe": "#3b65bc", "Gimnàstic de Tarragona": "#c6244a", "Girona": "#d9382f", "Granada": "#c8333a", "Huesca": "#3367b6", "Hércules": "#3569b8", "Las Palmas": "#ad8b00", "Leganés": "#3b6fb6", "Levante": "#bf2f60", "Mallorca": "#ca2030", "Málaga": "#2c7fd1", "Mérida": "#8c49b7", "Numancia": "#cf3333", "Osasuna": "#c8272f", "Racing de Santander": "#2e9150", "Rayo Vallecano": "#d63a3a", "Real Betis": "#2f9b4f", "Real Madrid": "#3860d4", "Real Murcia": "#c42952", "Real Oviedo": "#3167ba", "Real Sociedad": "#2a6fc9", "Real Valladolid": "#8251ba", "Real Zaragoza": "#2c67be", "Recreativo de Huelva": "#3a6cc0", "Sevilla": "#d8372f", "Sporting de Gijón": "#d03a3a", "Tenerife": "#3366bb", "UD Salamanca": "#4a63b5", "Valencia": "#e16f0c", "Villarreal": "#ae8b00", "Xerez": "#3f67b5"};
+const teamColor = key => TEAM_COLORS[key.slice(0, -8)] || "var(--compare)";
+const WIDTH = 1100, LEFT = 36, RIGHT = 40, TOP = 16, BOTTOM = 40;
+const TEXT = {
+  es: {
+    nav_main: "Principal", nav_min: "Punto de no retorno", nav_max: "Punto de máximo retorno",
+    breadcrumb: "Primera División, de 1997-98 a hoy",
+    theme_button: "Claro / oscuro",
+    min_title: "El punto de no retorno",
+    min_doc_title: "El punto de no retorno · Primera División",
+    min_intro: "Mínimo de puntos, tras cada jornada, con el que algún equipo acabó salvándose del descenso (línea clásica), frente al «true point of no return»: el mínimo con el que algún equipo estuvo entre los tres últimos y logró salir de ellos en alguna jornada posterior, aunque después volviera a caer. Primera División, de 1997-98 a 2025-26 (29 temporadas).",
+    min_classic: "Mínimo con el que alguien se ha salvado",
+    min_true: "True point of no return: mínimo con el que alguien ha salido del pozo",
+    min_band: "Solo salieron del pozo equipos que después descendieron",
+    min_holder_classic: "mínimo de un salvado", min_holder_true: "true point of no return",
+    min_vs_true: "respecto al true point of no return",
+    min_col_classic: "Mínimo salvado", min_col_true: "True point of no return",
+    min_rec_h: "Recuperaron mucho y no salieron",
+    min_rec_p: "Entre los equipos que estaban entre los tres últimos tras cada jornada y no llegaron a salir de ellos en ninguna jornada posterior, la mayor distancia al 17.º que consiguieron recuperar (déficit en esa jornada menos el mejor déficit posterior).",
+    min_rec_name: "Máxima recuperación sin salir del pozo", min_rec_col: "Puntos recuperados",
+    max_title: "El punto de máximo retorno",
+    max_doc_title: "El punto de máximo retorno · Primera División",
+    max_intro: "Máximo de puntos, tras cada jornada, con el que algún equipo acabó descendiendo (línea clásica), frente al «true point of maximum return»: el máximo con el que algún equipo estaba fuera de los tres últimos y acabó entrando en ellos en alguna jornada posterior, aunque después se salvara. Primera División, de 1997-98 a 2025-26 (29 temporadas).",
+    max_classic: "Máximo con el que alguien ha descendido",
+    max_true: "True point of maximum return: máximo con el que alguien ha caído al pozo",
+    max_band: "Solo cayeron al pozo equipos que después se salvaron",
+    max_holder_classic: "máximo de un descendido", max_holder_true: "true point of maximum return",
+    max_vs_true: "respecto al true point of maximum return",
+    max_col_classic: "Máximo descendido", max_col_true: "True point of maximum return",
+    max_rec_h: "Perdieron mucho y no entraron",
+    max_rec_p: "Entre los equipos que estaban fuera de los tres últimos tras cada jornada y no llegaron a entrar en ellos en ninguna jornada posterior, la mayor ventaja sobre el 18.º que llegaron a perder (margen en esa jornada menos el peor margen posterior).",
+    max_rec_name: "Máxima ventaja perdida sin entrar en el pozo", max_rec_col: "Puntos perdidos",
+    foot: "En la jornada 38 no quedan jornadas posteriores, así que las curvas «true» y la de abajo terminan en la 37. Solo hay orden por jornada oficial: pertenecer a los tres últimos no tiene equivalente «por partidos jugados».",
+    criterion_label: "Salvarse", criterion_pitch: "Deportivo (en el campo)", criterion_actual: "Real (no bajar de categoría)",
+    compare_label: "Comparar con", compare_season_none: "— temporada —", compare_none: "— equipo —",
+    view_table: "Ver como tabla",
+    matchday: "Jornada", who: "Quién", point: "punto", points: "puntos",
+    no_later: "Sin jornadas posteriores",
+    and_more: count => "y " + count + " más",
+    outcome_salvado: "salvado", outcome_campo: "descendido", outcome_administrativo: "descendido administrativamente",
+    "outcome_salvado_administrativo": "salvado por vía administrativa", "outcome_play-off": "descendido en la promoción", "outcome_en curso": "en curso",
+    promotion_tip: "† 1997-98 y 1998-99: el 17.º podía descender por promoción y el 18.º salvarse; no lo hemos tenido en cuenta (descendidos = los tres últimos).",
+    promotion_note: "† En 1997-98 y 1998-99 el 17.º clasificado también jugaba una promoción de descenso y podía bajar (y el 18.º podía salvarse), pero no lo hemos tenido en cuenta: contamos como descendidos solo a los tres últimos (del 18.º al 20.º) y como salvados a todos los demás."
+  },
+  en: {
+    nav_main: "Main", nav_min: "Point of no return", nav_max: "Point of maximum return",
+    breadcrumb: "Primera División, from 1997-98 to date",
+    theme_button: "Light / Dark",
+    min_title: "The point of no return",
+    min_doc_title: "The point of no return · Primera División",
+    min_intro: "The minimum number of points, after each matchday, with which some team went on to avoid relegation (classic line), against the “true point of no return”: the minimum with which some team was in the bottom three and managed to climb out of it on a later matchday, even if it fell back afterwards. Spain's Primera División, from 1997-98 to 2025-26 (29 seasons).",
+    min_classic: "Minimum with which anyone has survived",
+    min_true: "True point of no return: minimum with which anyone has climbed out of the bottom three",
+    min_band: "Only teams that were later relegated climbed out here",
+    min_holder_classic: "minimum of a surviving team", min_holder_true: "true point of no return",
+    min_vs_true: "relative to the true point of no return",
+    min_col_classic: "Minimum (survived)", min_col_true: "True point of no return",
+    min_rec_h: "Recovered a lot and never got out",
+    min_rec_p: "Among the teams that were in the bottom three after each matchday and never climbed out of it on a later matchday, the biggest distance to 17th place they managed to recover (the deficit on that matchday minus the best later deficit).",
+    min_rec_name: "Maximum recovery without leaving the bottom three", min_rec_col: "Points recovered",
+    max_title: "The point of maximum return",
+    max_doc_title: "The point of maximum return · Primera División",
+    max_intro: "The maximum number of points, after each matchday, with which some team went on to be relegated (classic line), against the “true point of maximum return”: the maximum with which some team was outside the bottom three and ended up in it on a later matchday, even if it was saved afterwards. Spain's Primera División, from 1997-98 to 2025-26 (29 seasons).",
+    max_classic: "Maximum with which anyone has been relegated",
+    max_true: "True point of maximum return: maximum with which anyone has dropped into the bottom three",
+    max_band: "Only teams that were later saved dropped in here",
+    max_holder_classic: "maximum of a relegated team", max_holder_true: "true point of maximum return",
+    max_vs_true: "relative to the true point of maximum return",
+    max_col_classic: "Maximum (relegated)", max_col_true: "True point of maximum return",
+    max_rec_h: "Lost a lot and never fell in",
+    max_rec_p: "Among the teams that were outside the bottom three after each matchday and never dropped into it on a later matchday, the biggest lead over 18th place they lost (the margin on that matchday minus the worst later margin).",
+    max_rec_name: "Maximum lead lost without entering the bottom three", max_rec_col: "Points lost",
+    foot: "On matchday 38 there are no later matchdays, so the “true” curves and the lower chart end on 37. There is only the official-matchday order: being in the bottom three has no “by matches played” equivalent.",
+    criterion_label: "Avoiding relegation", criterion_pitch: "On the pitch", criterion_actual: "Actual (not dropping a division)",
+    compare_label: "Compare with", compare_season_none: "— season —", compare_none: "— team —",
+    view_table: "View as table",
+    matchday: "Matchday", who: "Who", point: "point", points: "points",
+    no_later: "No later matchdays",
+    and_more: count => "and " + count + " more",
+    outcome_salvado: "survived", outcome_campo: "relegated", outcome_administrativo: "relegated administratively",
+    "outcome_salvado_administrativo": "saved administratively", "outcome_play-off": "relegated in the play-off", "outcome_en curso": "in progress",
+    promotion_tip: "† 1997-98 and 1998-99: the 17th could go down via play-off and the 18th survive; we have not taken that into account (relegated = the bottom three).",
+    promotion_note: "† In 1997-98 and 1998-99 the team finishing 17th also played a relegation play-off and could go down (and the 18th could survive), but we have not taken that into account: we count only the bottom three (18th to 20th) as relegated and everyone else as survivors."
+  }
+};
+let language = "es";
+// Las claves que empiezan por «page_» apuntan al texto de la página actual (min_* o max_*).
+const t = (key, ...args) => {
+  const resolved = key.startsWith("page_") ? PAGE + "_" + key.slice(5) : key;
+  const value = TEXT[language][resolved];
+  return typeof value === "function" ? value(...args) : value;
+};
+// Temporadas con promoción de descenso para el 17.º: sus equipos llevan un † que remite a la nota al pie.
+const PROMOTION_SEASONS = ["1997-98", "1998-99"];
+const flagged = name => name + (PROMOTION_SEASONS.includes(name.slice(-7)) ? " †" : "");
+const withTipNote = html => html.includes("†") ? html + '<span class="tipnote">' + t("promotion_tip") + "</span>" : html;
+function toggleNote(noteId, ...containers) {
+  document.getElementById(noteId).hidden = !containers.some(node => node.textContent.includes("†"));
+}
+function hideTooltips() {
+  document.querySelectorAll(".tooltip").forEach(panel => { panel.style.display = "none"; });
+  document.querySelectorAll('svg line[visibility="visible"]').forEach(cursor => cursor.setAttribute("visibility", "hidden"));
+}
+document.addEventListener("pointerdown", event => {
+  if (!event.target.closest(".chart")) hideTooltips();
+});
+const pointsText = count => count + " " + t(count === 1 ? "point" : "points");
+const outcomeLabel = outcome => TEXT[language]["outcome_" + outcome] || outcome.replaceAll("_", " ");
+const shorten = holders => holders.slice(0, 5).map(flagged).join("<br>") + (holders.length > 5 ? "<br>" + t("and_more", holders.length - 5) : "");
+const seasonSelect = document.getElementById("compareSeason");
+const teamSelect = document.getElementById("compareTeam");
+
+// El equipo comparado se elige en dos desplegables: primero la temporada y luego uno de sus equipos.
+function fillTeams(season, selectedKey) {
+  teamSelect.length = 1;
+  Object.keys(DATA.trajectories.jornada)
+    .filter(key => key.endsWith(season))
+    .sort((first, second) => first.localeCompare(second, "es"))
+    .forEach(key => teamSelect.add(new Option(key.slice(0, -8), key)));
+  teamSelect.disabled = !season;
+  teamSelect.value = selectedKey || "";
+}
+const compareChooser = {
+  get value() { return teamSelect.value; },
+  set value(key) {
+    seasonSelect.value = key ? key.slice(-7) : "";
+    fillTeams(seasonSelect.value, key);
+  },
+  addEventListener: (type, listener) => teamSelect.addEventListener(type, listener)
+};
+const selectors = { criterion:document.getElementById("criterion"), compare:compareChooser };
+
+[...new Set(Object.keys(DATA.trajectories.jornada).map(key => key.slice(-7)))]
+  .sort().reverse()
+  .forEach(season => seasonSelect.add(new Option(season, season)));
+seasonSelect.addEventListener("change", () => {
+  const hadTeam = teamSelect.value !== "";
+  fillTeams(seasonSelect.value, "");
+  if (hadTeam) teamSelect.dispatchEvent(new Event("change"));
+});
+
+function element(canvas, name, attributes, text) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const [attribute, value] of Object.entries(attributes)) node.setAttribute(attribute, value);
+  if (text !== undefined) node.textContent = text;
+  canvas.appendChild(node);
+  return node;
+}
+
+// Panel de datos: con el ratón sigue al cursor y se va al salir; con el dedo se queda hasta
+// tocar otro punto o fuera del gráfico.
+function bindTooltip(canvas, panel, height, count, x, buildHtml) {
+  const crosshair = element(canvas, "line", { y1:TOP, y2:height - BOTTOM, stroke:"var(--axis)", visibility:"hidden" });
+  const hitArea = element(canvas, "rect", { x:LEFT - 10, y:TOP, width:WIDTH - LEFT - RIGHT + 20, height:height - TOP - BOTTOM, fill:"transparent", style:"touch-action:pan-y" });
+  const show = event => {
+    const box = canvas.getBoundingClientRect();
+    const scale = box.width / WIDTH;
+    const step = (WIDTH - LEFT - RIGHT) / (count - 1);
+    const index = Math.max(0, Math.min(count - 1, Math.round(((event.clientX - box.left) / scale - LEFT) / step)));
+    crosshair.setAttribute("x1", x(index + 1));
+    crosshair.setAttribute("x2", x(index + 1));
+    crosshair.setAttribute("visibility", "visible");
+    panel.innerHTML = withTipNote(buildHtml(index));
+    panel.style.display = "block";
+    const left = x(index + 1) * scale;
+    panel.style.left = (left > box.width / 2 ? left - panel.offsetWidth - 12 : left + 12) + "px";
+    panel.style.top = "12px";
+  };
+  hitArea.addEventListener("pointermove", show);
+  hitArea.addEventListener("pointerdown", show);
+  hitArea.addEventListener("pointerleave", event => { if (event.pointerType === "mouse") hideTooltips(); });
+}
+
+// Rótulos de quien marca en solitario una curva durante tres o más jornadas seguidas.
+function drawSoloLabels(canvas, holdersList, valuesList, x, y, offset, limitY) {
+  let start = 0;
+  for (let index = 1; index <= holdersList.length; index++) {
+    const previous = holdersList[start];
+    const current = index < holdersList.length ? holdersList[index] : [];
+    if (previous.length === 1 && current.length === 1 && current[0] === previous[0]) continue;
+    if (previous.length === 1 && valuesList[start] !== null && index - start >= 3 && start + 1 >= FIRST_POSITION_SHOWN) {
+      const middle = Math.floor((start + index - 1) / 2);
+      const wanted = y(valuesList[middle]) + offset;
+      const labelY = wanted > limitY || wanted < TOP + 12 ? y(valuesList[middle]) - offset : wanted;
+      element(canvas, "text", { x:(x(start + 1) + x(index)) / 2, y:labelY, "text-anchor":"middle", class:"label" }, flagged(previous[0]));
+    }
+    start = index;
+  }
+}
+
+function drawMain() {
+  const canvas = document.getElementById("svg");
+  const panel = document.getElementById("tooltip");
+  const height = 520;
+  const criterion = selectors.criterion.value;
+  const line = DATA.line[criterion];
+  const exact = DATA.trueLine;
+  const compareKey = selectors.compare.value;
+  const compare = compareKey ? DATA.trajectories.jornada[compareKey] : null;
+  const shown = index => !IS_MIN || index + 1 >= FIRST_POSITION_SHOWN;
+  const classic = line.map((item, index) => shown(index) ? (IS_MIN ? item.points : item.maximum) : null);
+  const classicHolders = line.map(item => IS_MIN ? item.holders : item.maximumHolders);
+  const truth = exact.map((item, index) => shown(index) ? (IS_MIN ? item.trueMin : item.trueMax) : null);
+  const truthHolders = exact.map(item => IS_MIN ? item.trueMinHolders : item.trueMaxHolders);
+  const color = IS_MIN ? "var(--minimum-line)" : "var(--maximum-line)";
+
+  const values = [...classic, ...truth, ...(compare ? compare.points : [])].filter(value => value !== null);
+  const yMax = Math.ceil((Math.max(...values) + 2) / 10) * 10;
+  const x = position => LEFT + (position - 1) * (WIDTH - LEFT - RIGHT) / (line.length - 1);
+  const y = points => height - BOTTOM - points * (height - TOP - BOTTOM) / yMax;
+  const add = (name, attributes, content) => element(canvas, name, attributes, content);
+
+  canvas.textContent = "";
+  for (let points = 0; points <= yMax; points += 5) {
+    add("line", { x1:LEFT, x2:WIDTH - RIGHT, y1:y(points), y2:y(points), stroke:points ? "var(--grid)" : "var(--axis)" });
+    add("text", { x:LEFT - 8, y:y(points) + 4, "text-anchor":"end" }, points);
+  }
+  line.forEach((item, index) => add("text", { x:x(index + 1), y:height - BOTTOM + 18, "text-anchor":"middle" }, index + 1));
+  add("text", { x:(LEFT + WIDTH - RIGHT) / 2, y:height - 4, "text-anchor":"middle" }, t("matchday"));
+
+  // Banda entre la línea clásica y la «true»: solo la pisaron equipos que acabaron al revés.
+  let band = [];
+  const closeBand = () => {
+    if (band.length > 1) {
+      const forward = band.map(index => x(index + 1) + " " + y(classic[index]));
+      const backward = band.slice().reverse().map(index => x(index + 1) + " " + y(truth[index]));
+      add("path", { d:"M" + forward.join("L") + "L" + backward.join("L") + "Z", fill:color, opacity:"0.2" });
+    }
+    band = [];
+  };
+  classic.forEach((value, index) => { if (value !== null && truth[index] !== null) band.push(index); else closeBand(); });
+  closeBand();
+
+  const series = [
+    { points:classic, color, hollow:false, dashed:false, width:2, name:t("page_classic") },
+    { points:truth, color, hollow:true, dashed:true, width:2.5, name:t("page_true") }
+  ];
+  if (compare) series.push({ points:compare.points, color:teamColor(compareKey), hollow:false, dashed:false, width:3, label:compareKey.slice(0, -8), name:flagged(compareKey) + " (" + outcomeLabel(compare.outcome) + ")" });
+  const usedLabelHeights = [];
+  series.forEach(item => {
+    let path = "";
+    item.points.forEach((value, index) => {
+      if (value !== null) path += (path && item.points[index - 1] !== null ? "L" : "M") + x(index + 1) + " " + y(value);
+    });
+    if (item.label) add("path", { d:path, fill:"none", stroke:"var(--surface)", "stroke-width":item.width + 4, "stroke-linejoin":"round" });
+    const attributes = { d:path, fill:"none", stroke:item.color, "stroke-width":item.width, "stroke-linejoin":"round" };
+    if (item.dashed) attributes["stroke-dasharray"] = "7 5";
+    add("path", attributes);
+    item.points.forEach((value, index) => {
+      if (value === null) return;
+      const fill = item.hollow ? "var(--surface)" : item.color;
+      if (item.hollow) add("rect", { x:x(index + 1) - 4, y:y(value) - 4, width:8, height:8, fill, stroke:item.color, "stroke-width":2 });
+      else add("circle", { cx:x(index + 1), cy:y(value), r:item.width + 1.5, fill, stroke:"var(--surface)", "stroke-width":2 });
+    });
+    const lastIndex = item.points.findLastIndex(value => value !== null);
+    // Si dos cifras finales caen casi a la misma altura, la segunda se baja para que no se pisen.
+    let valueHeight = y(item.points[lastIndex]) + 4;
+    while (usedLabelHeights.some(used => Math.abs(used - valueHeight) < 12)) valueHeight += 12;
+    usedLabelHeights.push(valueHeight);
+    add("text", { x:x(lastIndex + 1) + 9, y:valueHeight, class:"label" }, item.points[lastIndex]);
+    if (item.label) add("text", { x:x(lastIndex + 1), y:y(item.points[lastIndex]) - 12, "text-anchor":"end", class:"label" }, item.label);
+  });
+
+  if (!compare) drawSoloLabels(canvas, truthHolders, truth, x, y, IS_MIN ? 32 : -34, height - BOTTOM - 4);
+
+  bindTooltip(canvas, panel, height, line.length, x, index => {
+    let html = t("matchday") + " " + (index + 1);
+    if (classic[index] !== null) html += "<br><br><b>" + t("page_holder_classic") + ": " + pointsText(classic[index]) + "</b><br>" + shorten(classicHolders[index]);
+    html += truth[index] !== null
+      ? "<br><br><b>" + t("page_holder_true") + ": " + pointsText(truth[index]) + "</b><br>" + shorten(truthHolders[index])
+      : (shown(index) ? "<br><br>" + t("no_later") : "");
+    if (compare && index < compare.points.length) {
+      html += "<br><br><b>" + pointsText(compare.points[index]) + "</b> · " + flagged(compareKey);
+      if (truth[index] !== null) {
+        const gap = compare.points[index] - truth[index];
+        html += "<br>" + (gap >= 0 ? "+" : "−") + Math.abs(gap) + " " + t("page_vs_true");
+      }
+    }
+    return html;
+  });
+
+  document.getElementById("legend").innerHTML =
+    '<span><span class="key" style="background:' + color + '"></span>' + t("page_classic") + "</span>" +
+    '<span><span class="key dashed" style="color:' + color + '"></span>' + t("page_true") + "</span>" +
+    '<span><span class="band-key" style="background:' + color + '"></span>' + t("page_band") + "</span>" +
+    (compare ? '<span><span class="key" style="background:' + teamColor(compareKey) + '"></span>' + series[2].name + "</span>" : "");
+  document.getElementById("table").innerHTML =
+    "<tr><th>" + t("matchday") + "</th><th>" + t("page_col_classic") + "</th><th>" + t("who") + "</th><th>" + t("page_col_true") + "</th><th>" + t("who") + "</th>" + (compare ? "<th>" + flagged(compareKey) + "</th>" : "") + "</tr>" +
+    line.map((item, index) => "<tr><td>" + [index + 1, classic[index] ?? "", shown(index) ? classicHolders[index].map(flagged).join(", ") : "", truth[index] ?? "", truth[index] !== null ? truthHolders[index].map(flagged).join(", ") : ""].join("</td><td>") +
+      "</td>" + (compare ? "<td>" + (compare.points[index] ?? "") + "</td>" : "") + "</tr>").join("");
+  toggleNote("note", canvas, document.getElementById("legend"), document.getElementById("table"));
+}
+
+// Segundo gráfico: recuperación máxima sin cambiar de lado (min) o ventaja máxima perdida sin entrar (max).
+function drawRecovery() {
+  const canvas = document.getElementById("rec-svg");
+  const panel = document.getElementById("rec-tooltip");
+  const height = 360;
+  const color = IS_MIN ? "var(--minimum-line)" : "var(--maximum-line)";
+  const exact = DATA.trueLine;
+  const valueOf = item => IS_MIN ? item.recovery : item.slip;
+  const holdersOf = item => IS_MIN ? item.recoveryHolders : item.slipHolders;
+  const yMax = Math.ceil((Math.max(...exact.map(valueOf).filter(value => value !== null)) + 2) / 5) * 5;
+  const x = position => LEFT + (position - 1) * (WIDTH - LEFT - RIGHT) / (exact.length - 1);
+  const y = points => height - BOTTOM - points * (height - TOP - BOTTOM) / yMax;
+  const add = (name, attributes, content) => element(canvas, name, attributes, content);
+
+  canvas.textContent = "";
+  for (let points = 0; points <= yMax; points += 5) {
+    add("line", { x1:LEFT, x2:WIDTH - RIGHT, y1:y(points), y2:y(points), stroke:points ? "var(--grid)" : "var(--axis)" });
+    add("text", { x:LEFT - 8, y:y(points) + 4, "text-anchor":"end" }, points);
+  }
+  exact.forEach((item, index) => add("text", { x:x(index + 1), y:height - BOTTOM + 18, "text-anchor":"middle" }, index + 1));
+  add("text", { x:(LEFT + WIDTH - RIGHT) / 2, y:height - 4, "text-anchor":"middle" }, t("matchday"));
+
+  let path = "";
+  exact.forEach((item, index) => {
+    if (valueOf(item) !== null) path += (path && valueOf(exact[index - 1]) !== null ? "L" : "M") + x(index + 1) + " " + y(valueOf(item));
+  });
+  add("path", { d:path, fill:"none", stroke:color, "stroke-width":2, "stroke-linejoin":"round" });
+  exact.forEach((item, index) => {
+    if (valueOf(item) !== null) add("circle", { cx:x(index + 1), cy:y(valueOf(item)), r:3.5, fill:color, stroke:"var(--surface)", "stroke-width":2 });
+  });
+  const lastIndex = exact.findLastIndex(item => valueOf(item) !== null);
+  add("text", { x:x(lastIndex + 1) + 9, y:y(valueOf(exact[lastIndex])) + 4, class:"label" }, valueOf(exact[lastIndex]));
+  drawSoloLabels(canvas, exact.map(holdersOf), exact.map(valueOf), x, y, -12, height - BOTTOM - 4);
+
+  bindTooltip(canvas, panel, height, exact.length, x, index => {
+    const value = valueOf(exact[index]);
+    return t("matchday") + " " + (index + 1) + "<br><b>" + (value === null ? t("no_later") : pointsText(value)) + "</b><br>" + shorten(holdersOf(exact[index]));
+  });
+
+  document.getElementById("rec-legend").innerHTML = '<span><span class="key" style="background:' + color + '"></span>' + t("page_rec_name") + "</span>";
+  document.getElementById("rec-table").innerHTML = "<tr><th>" + t("matchday") + "</th><th>" + t("page_rec_col") + "</th><th>" + t("who") + "</th></tr>" +
+    exact.map((item, index) => "<tr><td>" + [index + 1, valueOf(item) ?? "", holdersOf(item).map(flagged).join(", ")].join("</td><td>") + "</td></tr>").join("");
+  toggleNote("rec-note", canvas, document.getElementById("rec-legend"), document.getElementById("rec-table"));
+}
+
+function draw() { drawMain(); drawRecovery(); }
+selectors.criterion.addEventListener("change", draw);
+selectors.compare.addEventListener("change", draw);
+const requested = new URLSearchParams(location.hash.slice(1)).get("equipo");
+if (requested && DATA.trajectories.jornada[requested]) selectors.compare.value = requested;
+
+function applyLanguage(newLanguage, redraw) {
+  language = newLanguage;
+  document.documentElement.setAttribute("lang", language);
+  document.documentElement.setAttribute("data-lang", language);
+  document.title = t("page_doc_title");
+  document.querySelectorAll("[data-i18n]").forEach(node => { node.textContent = t(node.getAttribute("data-i18n")); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(node => { node.setAttribute("aria-label", t(node.getAttribute("data-i18n-aria"))); });
+  document.querySelectorAll(".opcion-idioma").forEach(button => {
+    button.classList.toggle("activa", button.getAttribute("data-lang-opcion") === language);
+  });
+  if (redraw) draw();
+}
+// Marca la página actual en la navegación y rellena el título de la marca.
+document.querySelectorAll(".paginas a[data-page]").forEach(link => {
+  if (link.getAttribute("data-page") === PAGE) link.setAttribute("aria-current", "page");
+});
+document.querySelector(".marca").setAttribute("data-i18n", "page_title");
+
+document.querySelectorAll(".opcion-idioma").forEach(button => {
+  button.addEventListener("click", () => {
+    const chosen = button.getAttribute("data-lang-opcion");
+    try { localStorage.setItem("ponr-idioma", chosen); } catch (error) { /* sin almacenamiento */ }
+    applyLanguage(chosen, true);
+  });
+});
+
+document.querySelector(".boton-tema").addEventListener("click", () => {
+  const explicit = document.documentElement.getAttribute("data-theme");
+  const isDark = explicit ? explicit === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const next = isDark ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  try { localStorage.setItem("ponr-tema", next); } catch (error) { /* sin almacenamiento */ }
+});
+
+let savedLanguage = null;
+try { savedLanguage = localStorage.getItem("ponr-idioma"); } catch (error) { /* sin almacenamiento */ }
+applyLanguage(savedLanguage === "es" || savedLanguage === "en" ? savedLanguage : (navigator.language || "es").toLowerCase().startsWith("es") ? "es" : "en", false);
+draw();
+
+</script>
+</body>
+</html>

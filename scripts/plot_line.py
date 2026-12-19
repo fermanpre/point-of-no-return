@@ -19,6 +19,7 @@ import standings
 REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_DIRECTORY = REPOSITORY_ROOT / "output" / "laliga"
 TEMPLATE_PATH = Path(__file__).resolve().parent / "plot_line_template.html"
+PAGES_TEMPLATE_PATH = Path(__file__).resolve().parent / "plot_pages_template.html"
 CHART_PATH = OUTPUT_DIRECTORY / "line_of_no_return.html"
 # Copia que sirve GitHub Pages (origen: rama main, carpeta /docs).
 SITE_PATH = REPOSITORY_ROOT / "docs" / "index.html"
@@ -76,6 +77,28 @@ def load_movements():
     return movements
 
 
+def load_true_line():
+    """Devuelve una lista de 38 elementos con las líneas «true» y las recuperaciones de cada jornada."""
+    def number(text):
+        return int(text) if text else None
+
+    def names(text):
+        return text.split(" | ") if text else []
+
+    true_line = []
+    for row in read_rows("true_line.csv"):
+        true_line.append(
+            {
+                "trueMin": number(row["true_min"]), "trueMinHolders": names(row["holders_true_min"]),
+                "trueMax": number(row["true_max"]), "trueMaxHolders": names(row["holders_true_max"]),
+                "recovery": number(row["recovery_stuck"]), "recoveryHolders": names(row["holders_recovery_stuck"]),
+                "slip": number(row["slip_without_entering"]),
+                "slipHolders": names(row["holders_slip_without_entering"]),
+            }
+        )
+    return true_line
+
+
 def load_trajectories(file_name, position_column):
     """Devuelve {"temporada equipo": {points, outcome}}, con la misma clave que los «holders»."""
     rows = read_rows(file_name)
@@ -131,6 +154,29 @@ def add_current_season(trajectories):
     return {"season": season, "lastDate": max(match["date"] for match in matches)}
 
 
+def write_threshold_pages(data):
+    """Escribe las páginas «punto de no retorno» y «punto de máximo retorno».
+
+    Cada una va en output/laliga (enlace a la principal: line_of_no_return.html) y en docs
+    (enlace a la principal: index.html). Solo usan el orden por jornada oficial.
+    """
+    page_data = {
+        "line": data["line"]["jornada"],
+        "trueLine": data["trueLine"],
+        "trajectories": {"jornada": data["trajectories"]["jornada"]},
+        "current": data["current"],
+    }
+    template = PAGES_TEMPLATE_PATH.read_text(encoding="utf-8")
+    serialized = json.dumps(page_data, ensure_ascii=False, separators=(",", ":"))
+    for page, file_name in (("min", "no_return.html"), ("max", "max_return.html")):
+        for directory, main_href in ((OUTPUT_DIRECTORY, "line_of_no_return.html"), (SITE_PATH.parent, "index.html")):
+            directory.mkdir(exist_ok=True)
+            html = (template.replace("__DATA__", serialized)
+                    .replace("__PAGE__", page)
+                    .replace("__MAIN_HREF__", main_href))
+            (directory / file_name).write_text(html, encoding="utf-8")
+
+
 def main():
     matchday_columns = read_rows("points_by_games_played.csv")[0].keys()
     games_column = next(
@@ -141,6 +187,7 @@ def main():
         "line": load_line(),
         "margins": load_margins(),
         "movements": load_movements(),
+        "trueLine": load_true_line(),
         "trajectories": {
             "jornada": load_trajectories("points_by_matchday.csv", "matchday"),
             "partidos": load_trajectories("points_by_games_played.csv", games_column),
@@ -150,6 +197,7 @@ def main():
     template = TEMPLATE_PATH.read_text(encoding="utf-8")
     page = template.replace("__DATA__", json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     CHART_PATH.write_text(page, encoding="utf-8")
+    write_threshold_pages(data)
     SITE_PATH.parent.mkdir(exist_ok=True)
     SITE_PATH.write_text(page, encoding="utf-8")
     if sys.stdout is not None:

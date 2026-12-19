@@ -1,6 +1,6 @@
 # point-of-no-return
 
-**Verlo en la web:** https://fermanpre.github.io/point-of-no-return/ (se actualiza solo tras cada jornada de la Primera División).
+**Verlo en la web:** https://fermanpre.github.io/point-of-no-return/ (se actualiza solo tras cada jornada de la Primera División). Páginas aparte: [punto de no retorno](https://fermanpre.github.io/point-of-no-return/no_return.html) y [punto de máximo retorno](https://fermanpre.github.io/point-of-no-return/max_return.html).
 
 Puntos acumulados de cada equipo en cada jornada, para dibujar la **línea de no retorno**: el mínimo de puntos, jornada a jornada, con el que algún equipo ha logrado salvarse del descenso.
 
@@ -42,7 +42,22 @@ Cada equipo se puede ver de dos formas, que solo coinciden mientras no haya apla
 | `output/laliga/line_of_no_return.csv` | Mínimo de un salvado y máximo de un descendido (`max_relegated_*`), con ambos órdenes y ambos criterios |
 | `output/laliga/margins.csv` | Tras cada jornada: máxima ventaja sobre el 18.º de un descendido y máxima desventaja respecto al 17.º de un salvado |
 | `output/laliga/movements.csv` | Tras cada jornada: máxima ventaja de quien después cayó a los tres últimos y se salvó, y máxima desventaja de quien después salió de ellos y descendió |
+| `output/laliga/true_line.csv` | Tras cada jornada (1 a 37): las líneas «true» y las recuperaciones máximas (ver «Las líneas true») |
+| `output/laliga/no_return.html`, `max_return.html` | Páginas del punto de no retorno y del punto de máximo retorno (copias en `docs/`) |
 | `output/laliga/line_of_no_return.html` | Gráfico interactivo de la línea, con comparación por equipo y temporada |
+
+## Las líneas «true»
+
+Las líneas clásicas miran cómo **acabó** cada equipo. Las «true» miran si **llegó a cambiar de lado** de los tres últimos en alguna jornada posterior (basta una), acabara como acabara. La pertenencia a los tres últimos tras cada jornada sale de la clasificación provisional de `build_tables.bottom_three_by_matchday`, que desempata de forma determinista (orden alfabético si todo empata).
+
+| Columna de `true_line.csv` | Significado |
+|---|---|
+| `true_min` | Mínimo de puntos tras la jornada J de un equipo que estaba entre los tres últimos y salió de ellos más adelante («true point of no return»); nunca supera a la línea clásica |
+| `true_max` | Máximo de puntos de un equipo que estaba fuera de los tres últimos y entró en ellos más adelante («true point of maximum return»); nunca es menor que la línea clásica |
+| `recovery_stuck` | Entre los que estaban en el pozo y no salieron nunca, la mayor distancia al 17.º que recuperaron |
+| `slip_without_entering` | Entre los que estaban fuera y no entraron nunca, la mayor ventaja sobre el 18.º que perdieron |
+
+En la jornada 38 no queda un «después», así que esas columnas van vacías. Solo se calcula por jornada oficial.
 
 ## Cómo reproducirlo
 

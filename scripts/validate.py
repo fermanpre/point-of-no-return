@@ -9,6 +9,7 @@ Comprobaciones por temporada:
 - Los descendidos de relegated.csv existen en la temporada y los de campo están en la
   parte baja de la clasificación.
 - Las tablas de salida terminan en los puntos finales y nunca bajan.
+- true_line.csv: el true mínimo no supera al clásico, el true máximo no es menor, y sus equipos existen.
 
 Avisos (no fallan): filas cuya jornada no es oficial.
 
@@ -161,6 +162,38 @@ def warn_about_non_official_matchdays(matches_by_season):
               f"({min(seasons)} a {max(seasons)})")
 
 
+def validate_true_line():
+    """Las líneas «true» quedan al lado esperado de las clásicas y sus equipos existen."""
+    true_rows = read_output(OUTPUT_DIRECTORY / "true_line.csv")
+    if len(true_rows) != MATCHDAYS_PER_SEASON:
+        fail(f"true_line.csv: {len(true_rows)} filas")
+    line_by_matchday = {
+        int(row["position"]): row
+        for row in read_output(OUTPUT_DIRECTORY / "line_of_no_return.csv")
+        if row["order"] == "jornada"
+    }
+    known_teams = {
+        row["team"] + " " + row["season"]
+        for row in read_output(OUTPUT_DIRECTORY / "points_by_matchday.csv")
+    }
+    for row in true_rows:
+        matchday = int(row["matchday"])
+        line = line_by_matchday[matchday]
+        if matchday == MATCHDAYS_PER_SEASON:
+            if any(row[name] for name in ("true_min", "true_max", "recovery_stuck", "slip_without_entering")):
+                fail("true_line.csv: la jornada 38 no puede tener valores")
+            continue
+        if row["true_min"] and int(row["true_min"]) > int(line["min_points_deportivo"]):
+            fail(f"true_line.csv: jornada {matchday}: el true mínimo supera al clásico")
+        if row["true_max"] and int(row["true_max"]) < int(line["max_relegated_deportivo"]):
+            fail(f"true_line.csv: jornada {matchday}: el true máximo es menor que el clásico")
+        for column in ("holders_true_min", "holders_true_max", "holders_recovery_stuck",
+                       "holders_slip_without_entering"):
+            for holder in filter(None, row[column].split(" | ")):
+                if holder not in known_teams:
+                    fail(f"true_line.csv: jornada {matchday}: equipo desconocido «{holder}»")
+
+
 def main():
     matches_by_season = standings.load_matches_by_season()
     official = load_official_standings()
@@ -177,6 +210,7 @@ def main():
         validate_relegations(season, computed, kinds)
 
     validate_outputs(computed_by_season, adjustments)
+    validate_true_line()
     warn_about_non_official_matchdays(matches_by_season)
 
     if failures:
