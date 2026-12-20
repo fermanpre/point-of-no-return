@@ -83,6 +83,10 @@ python scripts\validate.py               # sale con 1 si algo falla
 
 `data/laliga/current_season.csv` guarda la 2026-27 y no entra en las curvas históricas. La jornada sale del calendario de openfootball y el resultado, de football-data.co.uk. La tarea de Windows «point-of-no-return: temporada en curso» ejecuta `update_current_season.py` a diario, hace commit y push de los datos y el gráfico, y deja su registro en `..\_point_of_no_return_update.log`. Al cambiar de temporada hay que actualizar `CURRENT_START_YEAR`, añadir los alias de los equipos nuevos e incorporar la anterior al histórico.
 
+## Licencia
+
+Código bajo licencia MIT (`LICENSE`); datos, tablas y páginas generadas bajo CC BY-SA 4.0 (`LICENSE-DATA.md`, con las condiciones de cada fuente).
+
 ## De dónde sale cada cosa
 
 | Dato | Fuente |
