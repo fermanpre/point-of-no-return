@@ -514,12 +514,12 @@ function distances(key) {
 // a los equipos que cambiaron de lado y acabaron al revés.
 const DISTANCE_CHARTS = IS_MIN
   ? [
-      { id:"below", value:"deficit", holders:"deficitHolders", color:"var(--line)", sign:-1 },
-      { id:"escaped", value:"escaped", holders:"escapedHolders", color:"var(--line)", sign:-1, movement:true }
+      { id:"below", value:"deficit", holders:"deficitHolders", color:"var(--minimum-line)", sign:-1 },
+      { id:"escaped", value:"escaped", holders:"escapedHolders", color:"var(--minimum-line)", sign:-1, movement:true }
     ]
   : [
-      { id:"above", value:"margin", holders:"marginHolders", color:"var(--maximum)", sign:1 },
-      { id:"fell", value:"fell", holders:"fellHolders", color:"var(--maximum)", sign:1, movement:true }
+      { id:"above", value:"margin", holders:"marginHolders", color:"var(--maximum-line)", sign:1 },
+      { id:"fell", value:"fell", holders:"fellHolders", color:"var(--maximum-line)", sign:1, movement:true }
     ];
 
 function drawDistance(chart) {
