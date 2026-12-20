@@ -45,6 +45,9 @@ ADJUSTMENTS_PATH = DATA_DIRECTORY / "adjustments.csv"
 KINDS_RELEGATED_IN_REALITY = {"campo", "play-off", "administrativo"}
 KINDS_RELEGATED_ON_THE_PITCH = {"campo", "play-off", "salvado_administrativo"}
 MATCHES_PER_TEAM = 38
+POINTS_PER_WIN = 3
+# Para acabar entre los tres últimos hay que tener 17 equipos por encima.
+SAFE_POSITION_COUNT = 17
 STANDINGS_FINAL_PATH = DATA_DIRECTORY / "standings_final.csv"
 
 # Temporadas con promoción de descenso para el 17.º (y la salvación posible del 18.º).
@@ -300,6 +303,37 @@ def build_standings_rows(matches_by_season, adjustments):
     return standings_rows
 
 
+def is_relegation_still_possible(points_of_all_teams, own_points, matches_left):
+    """¿Puede el equipo acabar todavía entre los tres últimos?
+
+    Caso más desfavorable: el equipo no suma nada más y los demás suman todo lo que pueden. Un
+    equipo lo bastante lejos como para que se pueda dar alcance con un empate a puntos se cuenta
+    como posible rival por encima (el desempate no se conoce). Si al menos 17 equipos pueden
+    acabar por encima o igualados, el descenso sigue siendo posible.
+    """
+    teams_that_can_reach_it = 0
+    for other_points in points_of_all_teams:
+        if other_points + POINTS_PER_WIN * matches_left >= own_points:
+            teams_that_can_reach_it += 1
+    # El propio equipo también cumple la condición, así que se descuenta.
+    return teams_that_can_reach_it - 1 >= SAFE_POSITION_COUNT
+
+
+def is_survival_still_possible(points_of_all_teams, own_points, matches_left):
+    """¿Puede el equipo acabar todavía fuera de los tres últimos?
+
+    Caso más favorable: el equipo gana todo lo que le queda y los demás no suman nada más.
+    Está condenado si al menos 17 equipos ya tienen más puntos de los que él puede llegar a
+    sumar.
+    """
+    best_final_points = own_points + POINTS_PER_WIN * matches_left
+    teams_certainly_above = 0
+    for other_points in points_of_all_teams:
+        if other_points > best_final_points:
+            teams_certainly_above += 1
+    return teams_certainly_above < SAFE_POSITION_COUNT
+
+
 def build_true_line_rows(matchday_rows, matches_by_season, adjustments):
     """Líneas «true»: según se mueven los equipos por la zona de descenso, no según cómo acaban.
 
@@ -313,8 +347,11 @@ def build_true_line_rows(matchday_rows, matches_by_season, adjustments):
       en ellos más adelante.
     - recovery_stuck: entre los que estaban en el pozo en J y no salieron nunca, la mayor
       distancia recuperada respecto al 17.º (déficit en J menos el mejor déficit posterior).
+      No cuentan los equipos ya condenados matemáticamente en J.
     - slip_without_entering: entre los que estaban fuera en J y no entraron nunca, la mayor
-      ventaja perdida sobre el 18.º (margen en J menos el peor margen posterior).
+      ventaja perdida sobre el 18.º (margen en J menos el peor margen posterior). No cuentan
+      los equipos que en J ya no podían descender matemáticamente: su margen baja por cómo
+      puntúan los demás, no porque ellos estuvieran en apuros.
     """
     points = {(row["season"], row["team"], row["matchday"]): row["points"] for row in matchday_rows}
     candidates = {}
@@ -333,6 +370,8 @@ def build_true_line_rows(matchday_rows, matches_by_season, adjustments):
 
         for matchday in range(1, MATCHES_PER_TEAM):
             later_matchdays = range(matchday + 1, MATCHES_PER_TEAM + 1)
+            points_of_all_teams = [points[(season, other_team, matchday)] for other_team in teams]
+            matches_left = MATCHES_PER_TEAM - matchday
             for team in teams:
                 own_points = points[(season, team, matchday)]
                 was_in_the_zone = team in bottom_three[matchday - 1]
@@ -347,6 +386,8 @@ def build_true_line_rows(matchday_rows, matches_by_season, adjustments):
                 elif not was_in_the_zone and changed_side:
                     candidates.setdefault(("true_max", matchday), []).append((own_points, season, team))
                 elif was_in_the_zone:
+                    if not is_survival_still_possible(points_of_all_teams, own_points, matches_left):
+                        continue
                     deficit_now = points_of_17th[matchday] - own_points
                     best_deficit = deficit_now
                     for later in later_matchdays:
@@ -354,6 +395,8 @@ def build_true_line_rows(matchday_rows, matches_by_season, adjustments):
                     candidates.setdefault(("recovery_stuck", matchday), []).append(
                         (deficit_now - best_deficit, season, team))
                 else:
+                    if not is_relegation_still_possible(points_of_all_teams, own_points, matches_left):
+                        continue
                     margin_now = own_points - points_of_18th[matchday]
                     worst_margin = margin_now
                     for later in later_matchdays:

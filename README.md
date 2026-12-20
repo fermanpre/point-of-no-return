@@ -87,6 +87,10 @@ python scripts\validate.py               # sale con 1 si algo falla
 
 Todas las páginas llevan el mismo pie que PONDERA y F1-stats (Licencia, Privacidad, Acerca de, Sobre el autor, Enlaces, Invítame a una cerveza y GitHub). Se genera desde `scripts/footer_fragment.html`; las seis páginas informativas (`acerca`, `autor`, `cerveza`, `enlaces`, `privacidad`, `licencia`) salen de `scripts/info_pages.py`, bilingües y con la cabecera de la principal. No hay cookies ni analítica, y la página de privacidad lo dice así.
 
+## Equipos ya decididos matemáticamente
+
+En las curvas de recuperación («recuperación máxima sin salir» y «ventaja perdida sin entrar») no cuentan los equipos cuyo destino ya estaba decidido en esa jornada: en la ventaja perdida, los que ya no podían descender; en la recuperación, los que ya no podían salvarse. Se mide con el caso más desfavorable (el equipo no suma más y los demás suman todo) y los empates a puntos cuentan como posible rival por encima, porque el desempate no se conoce. Sin esta regla, en la jornada 37 empataban a 3 puntos de «ventaja perdida» 39 equipos, entre ellos campeones.
+
 ## Licencia
 
 Código bajo licencia MIT (`LICENSE`); datos, tablas y páginas generadas bajo CC BY-SA 4.0 (`LICENSE-DATA.md`, con las condiciones de cada fuente).
