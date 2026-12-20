@@ -47,6 +47,7 @@
   .tipnote { display:block; margin-top:8px; padding-top:6px; border-top:1px solid var(--grid); font-size:11px; color:var(--muted); }
   .footnote { font-size:12px; color:var(--muted); max-width:900px; }
   [data-lang="es"] .i18n-en, [data-lang="en"] .i18n-es { display:none; }
+__STANDINGS_CSS__
 </style>
 <script>try{var savedTheme=localStorage.getItem('ponr-tema');if(savedTheme==='light'||savedTheme==='dark'){document.documentElement.setAttribute('data-theme',savedTheme);}}catch(e){}</script>
 </head>
@@ -103,6 +104,7 @@
 </main>
 <script>
 const DATA = __DATA__;
+__STANDINGS_JS__
 // La curva del mínimo no se dibuja antes de esta jornada o partido: hasta entonces la fijan
 // demasiados equipos a cero puntos.
 const FIRST_POSITION_SHOWN = 5;
@@ -204,7 +206,7 @@ function toggleNote(noteId, ...containers) {
   document.getElementById(noteId).hidden = !containers.some(node => node.textContent.includes("†"));
 }
 function hideTooltips() {
-  document.querySelectorAll("#tooltip, .tooltip").forEach(panel => { panel.style.display = "none"; });
+  document.querySelectorAll("#tooltip, .tooltip").forEach(panel => { panel.style.display = "none"; panel.classList.remove("pinned", "touch"); });
   document.querySelectorAll('svg line[visibility="visible"]').forEach(cursor => cursor.setAttribute("visibility", "hidden"));
 }
 document.addEventListener("pointerdown", event => {
@@ -340,7 +342,7 @@ function drawDistance(chart) {
     crosshair.setAttribute("visibility", "visible");
     const holders = line[index][chart.holders];
     let html = t("matchday") + " " + (index + 1) + "<br><b>" + (line[index][chart.value] === null ? t("no_later") : pointsText(line[index][chart.value])) + "</b><br>" +
-      holders.slice(0, 5).map(flagged).join("<br>") + (holders.length > 5 ? "<br>" + t("and_more", holders.length - 5) : "");
+      holders.slice(0, 5).map(name => teamLink(name, index + 1)).join("<br>") + (holders.length > 5 ? "<br>" + t("and_more", holders.length - 5) : "");
     if (compare && index < compare.length && compare[index] !== null) html += "<br><br><b>" + pointsText(compare[index]) + "</b> · " + flagged(compareKey);
     tip.innerHTML = withTipNote(html);
     tip.style.display = "block";
@@ -348,10 +350,8 @@ function drawDistance(chart) {
     tip.style.left = (left > box.width / 2 ? left - tip.offsetWidth - 12 : left + 12) + "px";
     tip.style.top = "12px";
   };
-  hitArea.addEventListener("pointermove", showTooltip);
-  hitArea.addEventListener("pointerdown", showTooltip);
-  // Con el ratón el panel se va al salir; con el dedo se queda hasta tocar otro punto o fuera del gráfico.
-  hitArea.addEventListener("pointerleave", event => { if (event.pointerType === "mouse") hideTooltips(); });
+  // Con el ratón el panel sigue al cursor y un clic lo fija; con el dedo se queda al tocar.
+  wireTooltip(hitArea, tip, showTooltip);
 
   document.getElementById(chart.id + "-legend").innerHTML =
     series.map(item => '<span><span class="key" style="background:' + item.color + '"></span>' + item.name + "</span>").join("");
@@ -435,7 +435,7 @@ function draw() {
     crosshair.setAttribute("x1", x(index + 1));
     crosshair.setAttribute("x2", x(index + 1));
     crosshair.setAttribute("visibility", "visible");
-    const shorten = holders => holders.slice(0, 5).map(flagged).join("<br>") + (holders.length > 5 ? "<br>" + t("and_more", holders.length - 5) : "");
+    const shorten = holders => holders.slice(0, 5).map(name => teamLink(name, order === "jornada" ? index + 1 : null)).join("<br>") + (holders.length > 5 ? "<br>" + t("and_more", holders.length - 5) : "");
     let html = unit + " " + (index + 1) +
       "<br><br><b>" + t("max_holder") + ": " + pointsText(line[index].maximum) + "</b><br>" + shorten(line[index].maximumHolders) +
       (index + 1 >= FIRST_POSITION_SHOWN ? "<br><br><b>" + t("min_holder") + ": " + pointsText(line[index].points) + "</b><br>" + shorten(line[index].holders) : "");
@@ -452,9 +452,7 @@ function draw() {
     tooltip.style.left = (left > box.width / 2 ? left - tooltip.offsetWidth - 12 : left + 12) + "px";
     tooltip.style.top = "12px";
   };
-  hitArea.addEventListener("pointermove", showTooltip);
-  hitArea.addEventListener("pointerdown", showTooltip);
-  hitArea.addEventListener("pointerleave", event => { if (event.pointerType === "mouse") hideTooltips(); });
+  wireTooltip(hitArea, tooltip, showTooltip);
 
   document.getElementById("legend").innerHTML =
     series.map(item => '<span><span class="key" style="background:' + item.color + '"></span>' + item.name + "</span>").join("");
@@ -507,6 +505,7 @@ function applyLanguage(newLanguage, redraw) {
   document.querySelectorAll(".opcion-idioma").forEach(button => {
     button.classList.toggle("activa", button.getAttribute("data-lang-opcion") === language);
   });
+  refreshStandingsLanguage();
   if (redraw) { draw(); drawDistances(); drawCurrent(); }
 }
 

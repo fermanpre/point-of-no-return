@@ -42,9 +42,14 @@ Cada equipo se puede ver de dos formas, que solo coinciden mientras no haya apla
 | `output/laliga/line_of_no_return.csv` | Mínimo de un salvado y máximo de un descendido (`max_relegated_*`), con ambos órdenes y ambos criterios |
 | `output/laliga/margins.csv` | Tras cada jornada: máxima ventaja sobre el 18.º de un descendido y máxima desventaja respecto al 17.º de un salvado |
 | `output/laliga/movements.csv` | Tras cada jornada: máxima ventaja de quien después cayó a los tres últimos y se salvó, y máxima desventaja de quien después salió de ellos y descendió |
+| `output/laliga/standings_by_matchday.csv` | Clasificación completa de cada temporada tras cada jornada oficial (puesto, PJ, puntos, goles); la 38 es la final con ajustes, y las anteriores usan el desempate provisional |
 | `output/laliga/true_line.csv` | Tras cada jornada (1 a 37): las líneas «true» y las recuperaciones máximas (ver «Las líneas true») |
 | `output/laliga/no_return.html`, `max_return.html` | Páginas del punto de no retorno y del punto de máximo retorno (copias en `docs/`) |
 | `output/laliga/line_of_no_return.html` | Gráfico interactivo de la línea, con comparación por equipo y temporada |
+
+## Clasificación de cada jornada
+
+En los recuadros de datos de las tres páginas, los equipos son enlaces: con el ratón, un clic fija el recuadro y luego se pulsa el equipo; con el dedo basta tocarlo. Se abre un diálogo con la clasificación completa de esa temporada tras esa jornada oficial, con el 18.º al 20.º sombreados, botones para pasar de jornada y el aviso del desempate provisional. BDFutbol no admite enlazar una jornada concreta, así que la clasificación se calcula aquí (`build_standings_rows`) y viaja dentro de cada HTML (`scripts/standings_dialog.js` y `.css`, compartidos por las tres plantillas). Los enlaces solo existen con el orden «por jornada oficial» y para las temporadas históricas.
 
 ## Las líneas «true»
 

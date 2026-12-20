@@ -20,6 +20,8 @@ REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_DIRECTORY = REPOSITORY_ROOT / "output" / "laliga"
 TEMPLATE_PATH = Path(__file__).resolve().parent / "plot_line_template.html"
 PAGES_TEMPLATE_PATH = Path(__file__).resolve().parent / "plot_pages_template.html"
+STANDINGS_JS_PATH = Path(__file__).resolve().parent / "standings_dialog.js"
+STANDINGS_CSS_PATH = Path(__file__).resolve().parent / "standings_dialog.css"
 CHART_PATH = OUTPUT_DIRECTORY / "line_of_no_return.html"
 # Copia que sirve GitHub Pages (origen: rama main, carpeta /docs).
 SITE_PATH = REPOSITORY_ROOT / "docs" / "index.html"
@@ -99,6 +101,43 @@ def load_true_line():
     return true_line
 
 
+def load_standings():
+    """Clasificación de cada temporada tras cada jornada oficial, en forma compacta.
+
+    Devuelve {temporada: {teams, order, played, goalsFor, goalsAgainst}}: «teams» son los
+    equipos por orden alfabético; «order[j]» son sus índices del primero al último tras la
+    jornada j + 1; el resto son listas por equipo y jornada. Los puntos salen de las trayectorias.
+    """
+    rows_by_season = {}
+    for row in read_rows("standings_by_matchday.csv"):
+        rows_by_season.setdefault(row["season"], []).append(row)
+    standings_by_season = {}
+    for season, rows in rows_by_season.items():
+        teams = sorted({row["team"] for row in rows})
+        index_of = {team: index for index, team in enumerate(teams)}
+        matchdays = max(int(row["matchday"]) for row in rows)
+        order = [[] for _ in range(matchdays)]
+        played = [[0] * matchdays for _ in teams]
+        goals_for = [[0] * matchdays for _ in teams]
+        goals_against = [[0] * matchdays for _ in teams]
+        for row in sorted(rows, key=lambda row: (int(row["matchday"]), int(row["position"]))):
+            matchday_index = int(row["matchday"]) - 1
+            team_index = index_of[row["team"]]
+            order[matchday_index].append(team_index)
+            played[team_index][matchday_index] = int(row["played"])
+            goals_for[team_index][matchday_index] = int(row["goals_for"])
+            goals_against[team_index][matchday_index] = int(row["goals_against"])
+        standings_by_season[season] = {"teams": teams, "order": order, "played": played,
+                                       "goalsFor": goals_for, "goalsAgainst": goals_against}
+    return standings_by_season
+
+
+def with_standings_dialog(template):
+    """Inserta el diálogo de clasificación compartido (estilos y código) en una plantilla."""
+    return (template.replace("__STANDINGS_CSS__", STANDINGS_CSS_PATH.read_text(encoding="utf-8").rstrip("\n"))
+            .replace("__STANDINGS_JS__", STANDINGS_JS_PATH.read_text(encoding="utf-8")))
+
+
 def load_trajectories(file_name, position_column):
     """Devuelve {"temporada equipo": {points, outcome}}, con la misma clave que los «holders»."""
     rows = read_rows(file_name)
@@ -164,9 +203,10 @@ def write_threshold_pages(data):
         "line": data["line"]["jornada"],
         "trueLine": data["trueLine"],
         "trajectories": {"jornada": data["trajectories"]["jornada"]},
+        "standings": data["standings"],
         "current": data["current"],
     }
-    template = PAGES_TEMPLATE_PATH.read_text(encoding="utf-8")
+    template = with_standings_dialog(PAGES_TEMPLATE_PATH.read_text(encoding="utf-8"))
     serialized = json.dumps(page_data, ensure_ascii=False, separators=(",", ":"))
     for page, file_name in (("min", "no_return.html"), ("max", "max_return.html")):
         for directory, main_href in ((OUTPUT_DIRECTORY, "line_of_no_return.html"), (SITE_PATH.parent, "index.html")):
@@ -188,13 +228,14 @@ def main():
         "margins": load_margins(),
         "movements": load_movements(),
         "trueLine": load_true_line(),
+        "standings": load_standings(),
         "trajectories": {
             "jornada": load_trajectories("points_by_matchday.csv", "matchday"),
             "partidos": load_trajectories("points_by_games_played.csv", games_column),
         },
     }
     data["current"] = add_current_season(data["trajectories"])
-    template = TEMPLATE_PATH.read_text(encoding="utf-8")
+    template = with_standings_dialog(TEMPLATE_PATH.read_text(encoding="utf-8"))
     page = template.replace("__DATA__", json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     CHART_PATH.write_text(page, encoding="utf-8")
     write_threshold_pages(data)

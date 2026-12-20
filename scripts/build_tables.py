@@ -266,6 +266,40 @@ def build_movement_rows(matchday_rows, matches_by_season, adjustments, relegatio
     return movement_rows
 
 
+def build_standings_rows(matches_by_season, adjustments):
+    """Clasificación completa de cada temporada tras cada jornada oficial.
+
+    Una fila por temporada, jornada y equipo, con su puesto, partidos jugados, puntos y goles.
+    Tras las jornadas 1 a 37 el orden es el provisional de `provisional_ranking`; tras la 38 es
+    la clasificación final, con los ajustes de puntos.
+    """
+    standings_rows = []
+    for season, season_matches in matches_by_season.items():
+        season_adjustments = {team: value for (adjusted_season, team), value in adjustments.items()
+                              if adjusted_season == season}
+        for matchday in range(1, MATCHES_PER_TEAM + 1):
+            played_matches = [match for match in season_matches if match["matchday"] <= matchday]
+            overall = standings.accumulate(played_matches)
+            matches_played = {}
+            for match in played_matches:
+                for team in (match["home_team"], match["away_team"]):
+                    matches_played[team] = matches_played.get(team, 0) + 1
+            if matchday == MATCHES_PER_TEAM:
+                ranking = [row[0] for row in standings.final_standings(season_matches, season_adjustments)]
+            else:
+                ranking = provisional_ranking(played_matches)
+            for position, team in enumerate(ranking, start=1):
+                points = overall[team]["points"]
+                if matchday == MATCHES_PER_TEAM:
+                    points += season_adjustments.get(team, 0)
+                standings_rows.append(
+                    {"season": season, "matchday": matchday, "position": position, "team": team,
+                     "played": matches_played[team], "points": points,
+                     "goals_for": overall[team]["goals_for"],
+                     "goals_against": overall[team]["goals_against"]})
+    return standings_rows
+
+
 def build_true_line_rows(matchday_rows, matches_by_season, adjustments):
     """Líneas «true»: según se mueven los equipos por la zona de descenso, no según cómo acaban.
 
@@ -419,6 +453,8 @@ def main():
     write_csv(OUTPUT_DIRECTORY / "margins.csv", list(margin_rows[0]), margin_rows)
     movement_rows = build_movement_rows(matchday_rows, matches_by_season, adjustments, relegation_kinds)
     write_csv(OUTPUT_DIRECTORY / "movements.csv", list(movement_rows[0]), movement_rows)
+    standings_rows = build_standings_rows(matches_by_season, adjustments)
+    write_csv(OUTPUT_DIRECTORY / "standings_by_matchday.csv", list(standings_rows[0]), standings_rows)
     true_line_rows = build_true_line_rows(matchday_rows, matches_by_season, adjustments)
     write_csv(OUTPUT_DIRECTORY / "true_line.csv", list(true_line_rows[0]), true_line_rows)
     print(f"{len(matchday_rows)} filas por jornada, {len(games_played_rows)} por partidos, "

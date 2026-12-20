@@ -53,6 +53,7 @@
   .paginas a[aria-current="page"] { color:var(--ink); font-weight:700; }
   .band-key { display:inline-block; width:18px; height:10px; vertical-align:middle; margin-right:6px; opacity:.28; }
   .key.dashed { background:none !important; border-top:2px dashed currentColor; height:0; }
+__STANDINGS_CSS__
 </style>
 <script>try{var savedTheme=localStorage.getItem('ponr-tema');if(savedTheme==='light'||savedTheme==='dark'){document.documentElement.setAttribute('data-theme',savedTheme);}}catch(e){}</script>
 </head>
@@ -94,6 +95,7 @@
 </main>
 <script>
 const DATA = __DATA__;
+__STANDINGS_JS__
 // «min»: página del punto de no retorno; «max»: página del punto de máximo retorno.
 const PAGE = "__PAGE__";
 const IS_MIN = PAGE === "min";
@@ -201,7 +203,7 @@ function toggleNote(noteId, ...containers) {
   document.getElementById(noteId).hidden = !containers.some(node => node.textContent.includes("†"));
 }
 function hideTooltips() {
-  document.querySelectorAll(".tooltip").forEach(panel => { panel.style.display = "none"; });
+  document.querySelectorAll(".tooltip").forEach(panel => { panel.style.display = "none"; panel.classList.remove("pinned", "touch"); });
   document.querySelectorAll('svg line[visibility="visible"]').forEach(cursor => cursor.setAttribute("visibility", "hidden"));
 }
 document.addEventListener("pointerdown", event => {
@@ -209,7 +211,7 @@ document.addEventListener("pointerdown", event => {
 });
 const pointsText = count => count + " " + t(count === 1 ? "point" : "points");
 const outcomeLabel = outcome => TEXT[language]["outcome_" + outcome] || outcome.replaceAll("_", " ");
-const shorten = holders => holders.slice(0, 5).map(flagged).join("<br>") + (holders.length > 5 ? "<br>" + t("and_more", holders.length - 5) : "");
+const shorten = (holders, matchday) => holders.slice(0, 5).map(name => teamLink(name, matchday)).join("<br>") + (holders.length > 5 ? "<br>" + t("and_more", holders.length - 5) : "");
 const seasonSelect = document.getElementById("compareSeason");
 const teamSelect = document.getElementById("compareTeam");
 
@@ -269,9 +271,7 @@ function bindTooltip(canvas, panel, height, count, x, buildHtml) {
     panel.style.left = (left > box.width / 2 ? left - panel.offsetWidth - 12 : left + 12) + "px";
     panel.style.top = "12px";
   };
-  hitArea.addEventListener("pointermove", show);
-  hitArea.addEventListener("pointerdown", show);
-  hitArea.addEventListener("pointerleave", event => { if (event.pointerType === "mouse") hideTooltips(); });
+  wireTooltip(hitArea, panel, show);
 }
 
 // Rótulos de quien marca en solitario una curva durante tres o más jornadas seguidas.
@@ -368,9 +368,9 @@ function drawMain() {
 
   bindTooltip(canvas, panel, height, line.length, x, index => {
     let html = t("matchday") + " " + (index + 1);
-    if (classic[index] !== null) html += "<br><br><b>" + t("page_holder_classic") + ": " + pointsText(classic[index]) + "</b><br>" + shorten(classicHolders[index]);
+    if (classic[index] !== null) html += "<br><br><b>" + t("page_holder_classic") + ": " + pointsText(classic[index]) + "</b><br>" + shorten(classicHolders[index], index + 1);
     html += truth[index] !== null
-      ? "<br><br><b>" + t("page_holder_true") + ": " + pointsText(truth[index]) + "</b><br>" + shorten(truthHolders[index])
+      ? "<br><br><b>" + t("page_holder_true") + ": " + pointsText(truth[index]) + "</b><br>" + shorten(truthHolders[index], index + 1)
       : (shown(index) ? "<br><br>" + t("no_later") : "");
     if (compare && index < compare.points.length) {
       html += "<br><br><b>" + pointsText(compare.points[index]) + "</b> · " + flagged(compareKey);
@@ -430,7 +430,7 @@ function drawRecovery() {
 
   bindTooltip(canvas, panel, height, exact.length, x, index => {
     const value = valueOf(exact[index]);
-    return t("matchday") + " " + (index + 1) + "<br><b>" + (value === null ? t("no_later") : pointsText(value)) + "</b><br>" + shorten(holdersOf(exact[index]));
+    return t("matchday") + " " + (index + 1) + "<br><b>" + (value === null ? t("no_later") : pointsText(value)) + "</b><br>" + shorten(holdersOf(exact[index]), index + 1);
   });
 
   document.getElementById("rec-legend").innerHTML = '<span><span class="key" style="background:' + color + '"></span>' + t("page_rec_name") + "</span>";
@@ -455,6 +455,7 @@ function applyLanguage(newLanguage, redraw) {
   document.querySelectorAll(".opcion-idioma").forEach(button => {
     button.classList.toggle("activa", button.getAttribute("data-lang-opcion") === language);
   });
+  refreshStandingsLanguage();
   if (redraw) draw();
 }
 // Marca la página actual en la navegación y rellena el título de la marca.

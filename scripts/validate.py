@@ -9,6 +9,7 @@ Comprobaciones por temporada:
 - Los descendidos de relegated.csv existen en la temporada y los de campo están en la
   parte baja de la clasificación.
 - Las tablas de salida terminan en los puntos finales y nunca bajan.
+- standings_by_matchday.csv: 20 puestos por jornada, puntos iguales a points_by_matchday y orden por puntos.
 - true_line.csv: el true mínimo no supera al clásico, el true máximo no es menor, y sus equipos existen.
 
 Avisos (no fallan): filas cuya jornada no es oficial.
@@ -194,6 +195,32 @@ def validate_true_line():
                     fail(f"true_line.csv: jornada {matchday}: equipo desconocido «{holder}»")
 
 
+def validate_standings_by_matchday():
+    """standings_by_matchday.csv: 20 puestos por jornada, puntos coherentes y orden por puntos."""
+    points_by_matchday = {
+        (row["season"], row["team"], int(row["matchday"])): int(row["points"])
+        for row in read_output(OUTPUT_DIRECTORY / "points_by_matchday.csv")
+    }
+    tables = {}
+    for row in read_output(OUTPUT_DIRECTORY / "standings_by_matchday.csv"):
+        tables.setdefault((row["season"], int(row["matchday"])), []).append(row)
+    if len(tables) != 29 * MATCHDAYS_PER_SEASON:
+        fail(f"standings_by_matchday.csv: {len(tables)} tablas")
+    for (season, matchday), table in tables.items():
+        positions = [int(row["position"]) for row in table]
+        if positions != list(range(1, 21)):
+            fail(f"standings_by_matchday.csv: {season} jornada {matchday}: puestos {positions}")
+        previous_points = None
+        for row in table:
+            points = int(row["points"])
+            if points != points_by_matchday[(season, row["team"], matchday)]:
+                fail(f"standings_by_matchday.csv: {season} jornada {matchday} {row['team']}: "
+                     f"{points} puntos y points_by_matchday dice {points_by_matchday[(season, row['team'], matchday)]}")
+            if previous_points is not None and points > previous_points:
+                fail(f"standings_by_matchday.csv: {season} jornada {matchday}: {row['team']} está por debajo con más puntos")
+            previous_points = points
+
+
 def main():
     matches_by_season = standings.load_matches_by_season()
     official = load_official_standings()
@@ -211,6 +238,7 @@ def main():
 
     validate_outputs(computed_by_season, adjustments)
     validate_true_line()
+    validate_standings_by_matchday()
     warn_about_non_official_matchdays(matches_by_season)
 
     if failures:
