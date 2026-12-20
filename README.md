@@ -83,6 +83,16 @@ python scripts\validate.py               # sale con 1 si algo falla
 
 `data/laliga/current_season.csv` guarda la 2026-27 y no entra en las curvas históricas. La jornada sale del calendario de openfootball y el resultado, de football-data.co.uk. La tarea de Windows «point-of-no-return: temporada en curso» ejecuta `update_current_season.py` a diario, hace commit y push de los datos y el gráfico, y deja su registro en `..\_point_of_no_return_update.log`. Al cambiar de temporada hay que actualizar `CURRENT_START_YEAR`, añadir los alias de los equipos nuevos e incorporar la anterior al histórico.
 
+## Qué gráfico va en cada página
+
+| Página | Gráficos |
+|---|---|
+| Principal | La línea general (mínimo de un salvado y máximo de un descendido), la comparación con un equipo y la temporada en curso |
+| Punto de no retorno | La línea con su versión «verdadera», «Se salvaron estando hundidos», «Recuperaron mucho y no salieron» y «Sacaron la cabeza y descendieron» |
+| Punto de máximo retorno | La línea con su versión «verdadera», «Descendieron teniendo colchón», «Perdieron mucho y no entraron» y «Cayeron con colchón y se salvaron» |
+
+Las dos páginas llevan el selector «Salvarse» (deportivo o real) y la comparación con un equipo. Cada una abre con un índice con enlaces a sus gráficos.
+
 ## Pie y páginas informativas
 
 Todas las páginas llevan el mismo pie que PONDERA y F1-stats (Licencia, Privacidad, Acerca de, Sobre el autor, Enlaces, Invítame a una cerveza y GitHub). Se genera desde `scripts/footer_fragment.html`; las seis páginas informativas (`acerca`, `autor`, `cerveza`, `enlaces`, `privacidad`, `licencia`) salen de `scripts/info_pages.py`, bilingües y con la cabecera de la principal. No hay cookies ni analítica, y la página de privacidad lo dice así.

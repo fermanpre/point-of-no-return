@@ -50,6 +50,7 @@
   .boton-tema:hover, .opcion-idioma:hover { border-color:var(--muted); }
   .tipnote { display:block; margin-top:8px; padding-top:6px; border-top:1px solid var(--grid); font-size:11px; color:var(--muted); }
   .footnote { font-size:12px; color:var(--muted); max-width:900px; }
+  .footnote a { color:var(--line); }
   [data-lang="es"] .i18n-en, [data-lang="en"] .i18n-es { display:none; }
 __STANDINGS_CSS__
 </style>
@@ -85,26 +86,7 @@ __STANDINGS_CSS__
   <div class="legend" id="legend"></div>
   <div id="chart"><svg id="svg" viewBox="0 0 1100 520" role="img" data-i18n-aria="chart_aria"></svg><div id="tooltip"></div></div>
   <details><summary data-i18n="view_table"></summary><table id="table"></table><p class="footnote" id="note" data-i18n="promotion_note" hidden></p></details>
-  <h2 data-i18n="above_h"></h2>
-  <p data-i18n="above_p"></p>
-  <div class="legend" id="above-legend"></div>
-  <div class="chart"><svg id="above-svg" viewBox="0 0 1100 360" role="img" data-i18n-aria="above_h"></svg><div class="tooltip" id="above-tooltip"></div></div>
-  <details><summary data-i18n="view_table"></summary><table id="above-table"></table><p class="footnote" id="above-note" data-i18n="promotion_note" hidden></p></details>
-  <h2 data-i18n="below_h"></h2>
-  <p data-i18n="below_p"></p>
-  <div class="legend" id="below-legend"></div>
-  <div class="chart"><svg id="below-svg" viewBox="0 0 1100 360" role="img" data-i18n-aria="below_h"></svg><div class="tooltip" id="below-tooltip"></div></div>
-  <details><summary data-i18n="view_table"></summary><table id="below-table"></table><p class="footnote" id="below-note" data-i18n="promotion_note" hidden></p></details>
-  <h2 data-i18n="fell_h"></h2>
-  <p data-i18n="fell_p"></p>
-  <div class="legend" id="fell-legend"></div>
-  <div class="chart"><svg id="fell-svg" viewBox="0 0 1100 360" role="img" data-i18n-aria="fell_h"></svg><div class="tooltip" id="fell-tooltip"></div></div>
-  <details><summary data-i18n="view_table"></summary><table id="fell-table"></table><p class="footnote" id="fell-note" data-i18n="promotion_note" hidden></p></details>
-  <h2 data-i18n="escaped_h"></h2>
-  <p data-i18n="escaped_p"></p>
-  <div class="legend" id="escaped-legend"></div>
-  <div class="chart"><svg id="escaped-svg" viewBox="0 0 1100 360" role="img" data-i18n-aria="escaped_h"></svg><div class="tooltip" id="escaped-tooltip"></div></div>
-  <details><summary data-i18n="view_table"></summary><table id="escaped-table"></table><p class="footnote" id="escaped-note" data-i18n="promotion_note" hidden></p></details>
+  <p class="footnote"><span class="i18n-es">Más detalle: <a href="no_return.html">punto de no retorno</a> (los equipos que estaban en el pozo) y <a href="max_return.html">punto de máximo retorno</a> (los que tenían colchón), con sus gráficos de distancia, recuperación y movimientos.</span><span class="i18n-en">More detail: <a href="no_return.html">point of no return</a> (teams that were in the pit) and <a href="max_return.html">point of maximum return</a> (teams with a cushion), with their distance, recovery and movement charts.</span></p>
   <section id="current"></section>
 </main>
 __FOOTER__
@@ -130,18 +112,6 @@ const TEXT = {
     criterion_label: "Salvarse", criterion_pitch: "Deportivo (en el campo)", criterion_actual: "Real (no bajar de categoría)",
     compare_label: "Comparar con", compare_season_none: "— temporada —", compare_none: "— equipo —",
     chart_aria: "Línea de no retorno por jornada", view_table: "Ver como tabla",
-    above_h: "Descendieron teniendo colchón",
-    above_p: "La mayor ventaja sobre el 18.º (el mejor de los tres últimos) que ha llegado a tener, tras cada jornada oficial, un equipo que acabó descendiendo.",
-    above_name: "Récord de puntos sobre el 18.º de un equipo que acabó descendiendo", above_col: "Sobre el 18.º",
-    below_h: "Se salvaron estando hundidos",
-    below_p: "La mayor distancia al 17.º (la permanencia) a la que ha llegado a estar, tras cada jornada oficial, un equipo que acabó salvándose.",
-    below_name: "Récord de puntos bajo el 17.º de un equipo que acabó salvándose", below_col: "Bajo el 17.º",
-    fell_h: "Cayeron con colchón y se salvaron",
-    fell_p: "La mayor ventaja sobre el 18.º que ha tenido, tras cada jornada oficial, un equipo que más adelante entró en los tres últimos y aun así acabó salvándose.",
-    fell_name: "Récord de puntos sobre el 18.º de un equipo que después cayó a los tres últimos y se salvó", fell_col: "Sobre el 18.º",
-    escaped_h: "Sacaron la cabeza y descendieron",
-    escaped_p: "La mayor distancia al 17.º desde la que un equipo llegó más adelante a salir de los tres últimos y aun así acabó descendiendo.",
-    escaped_name: "Récord de puntos bajo el 17.º de un equipo que después salió de los tres últimos y descendió", escaped_col: "Bajo el 17.º",
     matchday: "Jornada", match: "Partido", who: "Quién", point: "punto", points: "puntos",
     no_later: "Sin jornadas posteriores",
     and_more: count => "y " + count + " más",
@@ -170,18 +140,6 @@ const TEXT = {
     criterion_label: "Avoiding relegation", criterion_pitch: "On the pitch", criterion_actual: "Actual (not dropping a division)",
     compare_label: "Compare with", compare_season_none: "— season —", compare_none: "— team —",
     chart_aria: "Point-of-no-return line by matchday", view_table: "View as table",
-    above_h: "Relegated despite a cushion",
-    above_p: "The biggest lead over 18th place (the best of the bottom three) that a team that ended up relegated has had after any official matchday.",
-    above_name: "Record points above 18th place for a team that ended up relegated", above_col: "Above 18th",
-    below_h: "Survived while sinking",
-    below_p: "The greatest distance from 17th place (safety) at which a team that ended up surviving has been after any official matchday.",
-    below_name: "Record points below 17th place for a team that ended up surviving", below_col: "Below 17th",
-    fell_h: "Fell from a cushion and survived",
-    fell_p: "The biggest lead over 18th place that a team has had after any official matchday and that later dropped into the bottom three yet still ended up surviving.",
-    fell_name: "Record points above 18th place for a team that later dropped into the bottom three and survived", fell_col: "Above 18th",
-    escaped_h: "Got their heads above water and were relegated",
-    escaped_p: "The greatest distance from 17th place from which a team went on to climb out of the bottom three and yet still ended up relegated.",
-    escaped_name: "Record points below 17th place for a team that later climbed out of the bottom three and was relegated", escaped_col: "Below 17th",
     matchday: "Matchday", match: "Match", who: "Who", point: "point", points: "points",
     no_later: "No later matchdays",
     and_more: count => "and " + count + " more",
@@ -263,113 +221,6 @@ function element(name, attributes, text) {
   if (text !== undefined) node.textContent = text;
   svg.appendChild(node);
   return node;
-}
-
-// Distancia de un equipo con el corte tras cada jornada: ventaja sobre el 18.º si está fuera
-// de los tres últimos (positiva) o desventaja respecto al 17.º si está en ellos (negativa).
-function distances(key) {
-  const season = key.slice(-7);
-  const rivals = Object.entries(DATA.trajectories.jornada).filter(([name]) => name.endsWith(season)).map(([, item]) => item.points);
-  return DATA.trajectories.jornada[key].points.map((points, index) => {
-    const ranked = rivals.map(item => item[index]).sort((first, second) => second - first);
-    return points >= ranked[16] ? points - ranked[17] : points - ranked[16];
-  });
-}
-
-// Los dos gráficos de distancia con el corte. «distance» es la ventaja sobre el 18.º (positiva)
-// o la desventaja respecto al 17.º (negativa) del equipo comparado; cada gráfico pinta su lado.
-const DISTANCE_CHARTS = [
-  { id:"above", value:"margin", holders:"marginHolders", color:"var(--maximum)", sign:1 },
-  { id:"below", value:"deficit", holders:"deficitHolders", color:"var(--line)", sign:-1 },
-  { id:"fell", value:"fell", holders:"fellHolders", color:"var(--maximum)", sign:1, movement:true },
-  { id:"escaped", value:"escaped", holders:"escapedHolders", color:"var(--line)", sign:-1, movement:true }
-];
-
-function drawDistance(chart) {
-  const canvas = document.getElementById(chart.id + "-svg");
-  const tip = document.getElementById(chart.id + "-tooltip");
-  const line = chart.movement ? DATA.movements[selectors.criterion.value] : DATA.margins[selectors.criterion.value];
-  const compareKey = selectors.compare.value;
-  // null cuando el equipo está en el otro lado del corte: ahí su línea se interrumpe.
-  const compare = compareKey
-    ? distances(compareKey).map(distance => distance * chart.sign >= 0 ? distance * chart.sign : null)
-    : null;
-  const height = 360;
-  const series = [{ points:line.map(item => item[chart.value]), color:chart.color, name:t(chart.id + "_name") }];
-  if (compare) series.push({ points:compare, color:teamColor(compareKey), width:3, name:flagged(compareKey) });
-  const yMax = Math.ceil((Math.max(0, ...series.flatMap(item => item.points.filter(value => value !== null))) + 2) / 5) * 5;
-  const x = position => LEFT + (position - 1) * (WIDTH - LEFT - RIGHT) / (line.length - 1);
-  const y = points => height - BOTTOM - points * (height - TOP - BOTTOM) / yMax;
-  const add = (name, attributes, content) => canvas.appendChild(element(name, attributes, content));
-
-  canvas.textContent = "";
-  for (let points = 0; points <= yMax; points += 5) {
-    add("line", { x1:LEFT, x2:WIDTH - RIGHT, y1:y(points), y2:y(points), stroke:points ? "var(--grid)" : "var(--axis)" });
-    add("text", { x:LEFT - 8, y:y(points) + 4, "text-anchor":"end" }, points);
-  }
-  line.forEach((item, index) => add("text", { x:x(index + 1), y:height - BOTTOM + 18, "text-anchor":"middle" }, index + 1));
-  add("text", { x:(LEFT + WIDTH - RIGHT) / 2, y:height - 4, "text-anchor":"middle" }, t("matchday"));
-  series.forEach(item => {
-    let path = "";
-    item.points.forEach((value, index) => {
-      if (value !== null) path += (index && item.points[index - 1] !== null ? "L" : "M") + x(index + 1) + " " + y(value);
-    });
-    if (item.width) add("path", { d:path, fill:"none", stroke:"var(--surface)", "stroke-width":item.width + 4, "stroke-linejoin":"round" });
-    add("path", { d:path, fill:"none", stroke:item.color, "stroke-width":item.width || 2, "stroke-linejoin":"round" });
-    item.points.forEach((value, index) => {
-      if (value !== null) add("circle", { cx:x(index + 1), cy:y(value), r:(item.width || 2) + 1.5 + (item.width ? 0 : 0.5), fill:item.color, stroke:"var(--surface)", "stroke-width":2 });
-    });
-  });
-  const last = line.findLastIndex(item => item[chart.value] !== null);
-  add("text", { x:x(last + 1) + 9, y:y(line[last][chart.value]) + 4, class:"label" }, line[last][chart.value]);
-
-  // Rótulos de quien tiene el récord en solitario durante tres o más jornadas seguidas.
-  if (!compare) {
-    let start = 0;
-    for (let index = 1; index <= line.length; index++) {
-      const previous = line[start][chart.holders];
-      const current = index < line.length ? line[index][chart.holders] : [];
-      if (previous.length === 1 && current.length === 1 && current[0] === previous[0]) continue;
-      if (previous.length === 1 && index - start >= 3) {
-        const highest = Math.max(...line.slice(start, index).map(item => item[chart.value]));
-        add("text", { x:(x(start + 1) + x(index)) / 2, y:y(highest) - 12, "text-anchor":"middle", class:"label" }, flagged(previous[0]));
-      }
-      start = index;
-    }
-  }
-
-  const crosshair = add("line", { y1:TOP, y2:height - BOTTOM, stroke:"var(--axis)", visibility:"hidden" });
-  const hitArea = add("rect", { x:LEFT - 10, y:TOP, width:WIDTH - LEFT - RIGHT + 20, height:height - TOP - BOTTOM, fill:"transparent", style:"touch-action:pan-y" });
-  const showTooltip = event => {
-    const box = canvas.getBoundingClientRect();
-    const scale = box.width / WIDTH;
-    const step = (WIDTH - LEFT - RIGHT) / (line.length - 1);
-    const index = Math.max(0, Math.min(line.length - 1, Math.round(((event.clientX - box.left) / scale - LEFT) / step)));
-    crosshair.setAttribute("x1", x(index + 1));
-    crosshair.setAttribute("x2", x(index + 1));
-    crosshair.setAttribute("visibility", "visible");
-    const holders = line[index][chart.holders];
-    let html = t("matchday") + " " + (index + 1) + "<br><b>" + (line[index][chart.value] === null ? t("no_later") : pointsText(line[index][chart.value])) + "</b><br>" +
-      holders.slice(0, 5).map(name => teamLink(name, index + 1)).join("<br>") + (holders.length > 5 ? "<br>" + t("and_more", holders.length - 5) : "");
-    if (compare && index < compare.length && compare[index] !== null) html += "<br><br><b>" + pointsText(compare[index]) + "</b> · " + flagged(compareKey);
-    tip.innerHTML = withTipNote(html);
-    tip.style.display = "block";
-    const left = x(index + 1) * scale;
-    tip.style.left = (left > box.width / 2 ? left - tip.offsetWidth - 12 : left + 12) + "px";
-    tip.style.top = "12px";
-  };
-  // Con el ratón el panel sigue al cursor y un clic lo fija; con el dedo se queda al tocar.
-  wireTooltip(hitArea, tip, showTooltip);
-
-  document.getElementById(chart.id + "-legend").innerHTML =
-    series.map(item => '<span><span class="key" style="background:' + item.color + '"></span>' + item.name + "</span>").join("");
-  document.getElementById(chart.id + "-table").innerHTML = "<tr><th>" + t("matchday") + "</th><th>" + t(chart.id + "_col") + "</th><th>" + t("who") + "</th></tr>" +
-    line.map((item, index) => "<tr><td>" + [index + 1, item[chart.value] ?? "", item[chart.holders].map(flagged).join(", ")].join("</td><td>") + "</td></tr>").join("");
-  toggleNote(chart.id + "-note", canvas, document.getElementById(chart.id + "-legend"), document.getElementById(chart.id + "-table"));
-}
-
-function drawDistances() {
-  DISTANCE_CHARTS.forEach(drawDistance);
 }
 
 function draw() {
@@ -497,8 +348,6 @@ function drawCurrent() {
 }
 
 selectors.criterion.addEventListener("change", drawCurrent);
-selectors.criterion.addEventListener("change", drawDistances);
-selectors.compare.addEventListener("change", drawDistances);
 Object.values(selectors).forEach(selector => selector.addEventListener("change", draw));
 const requested = new URLSearchParams(location.hash.slice(1)).get("equipo");
 if (requested) selectors.compare.value = requested;
@@ -514,7 +363,7 @@ function applyLanguage(newLanguage, redraw) {
     button.classList.toggle("activa", button.getAttribute("data-lang-opcion") === language);
   });
   refreshStandingsLanguage();
-  if (redraw) { draw(); drawDistances(); drawCurrent(); }
+  if (redraw) { draw(); drawCurrent(); }
 }
 
 document.querySelectorAll(".opcion-idioma").forEach(button => {
@@ -537,7 +386,6 @@ let savedLanguage = null;
 try { savedLanguage = localStorage.getItem("ponr-idioma"); } catch (error) { /* sin almacenamiento */ }
 applyLanguage(savedLanguage === "es" || savedLanguage === "en" ? savedLanguage : (navigator.language || "es").toLowerCase().startsWith("es") ? "es" : "en", false);
 draw();
-drawDistances();
 drawCurrent();
 </script>
 </body>

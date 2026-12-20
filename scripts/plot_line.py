@@ -219,6 +219,8 @@ def write_threshold_pages(data):
     page_data = {
         "line": data["line"]["jornada"],
         "trueLine": data["trueLine"],
+        "margins": data["margins"],
+        "movements": data["movements"],
         "trajectories": {"jornada": data["trajectories"]["jornada"]},
         "standings": data["standings"],
         "current": data["current"],
@@ -254,7 +256,9 @@ def main():
     data["current"] = add_current_season(data["trajectories"])
     main_template_text = TEMPLATE_PATH.read_text(encoding="utf-8")
     template = with_footer(with_standings_dialog(main_template_text))
-    page = template.replace("__DATA__", json.dumps(data, ensure_ascii=False, separators=(",", ":")))
+    # Los márgenes y movimientos solo los usan las páginas de no retorno y de máximo retorno.
+    main_data = {key: value for key, value in data.items() if key not in ("margins", "movements")}
+    page = template.replace("__DATA__", json.dumps(main_data, ensure_ascii=False, separators=(",", ":")))
     CHART_PATH.write_text(page, encoding="utf-8")
     write_threshold_pages(data)
     write_info_pages(main_template_text)
