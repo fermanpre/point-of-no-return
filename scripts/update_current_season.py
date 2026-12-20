@@ -43,6 +43,12 @@ PUBLISHED_FILES = [
     "docs/index.html",
     "docs/no_return.html",
     "docs/max_return.html",
+    "docs/acerca.html",
+    "docs/autor.html",
+    "docs/cerveza.html",
+    "docs/enlaces.html",
+    "docs/privacidad.html",
+    "docs/licencia.html",
 ]
 
 # Línea de partido del calendario, con o sin resultado.

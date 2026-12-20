@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invítame a una cerveza · Primera División</title>
+<style>
+  :root { --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781; --grid:#e1e0d9; --axis:#c3c2b7; --line:#2a78d6; --maximum:#eb6834; --compare:#4a3aa7; --minimum-line:#a31515; --maximum-line:#2fa866; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --surface:#1a1a19; --ink:#ffffff; --ink-2:#c3c2b7; --muted:#898781; --grid:#2c2c2a; --axis:#383835; --line:#3987e5; --maximum:#d95926; --compare:#9085e9; --minimum-line:#c9282d; --maximum-line:#3fb872; }
+  }
+  :root[data-theme="dark"] { --surface:#1a1a19; --ink:#ffffff; --ink-2:#c3c2b7; --muted:#898781; --grid:#2c2c2a; --axis:#383835; --line:#3987e5; --maximum:#d95926; --compare:#9085e9; --minimum-line:#c9282d; --maximum-line:#3fb872; }
+  body { margin:0; padding:0; background:var(--surface); color:var(--ink); font:14px system-ui, "Segoe UI", sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:24px; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  p { color:var(--ink-2); margin:0 0 16px; }
+  .filters { display:flex; flex-wrap:wrap; gap:16px; margin-bottom:12px; color:var(--ink-2); }
+  select { font:inherit; color:var(--ink); background:var(--surface); border:1px solid var(--axis); border-radius:6px; padding:4px 8px; }
+  .legend { display:flex; gap:20px; color:var(--ink-2); min-height:20px; }
+  .key { display:inline-block; width:18px; height:2px; vertical-align:middle; margin-right:6px; }
+  #chart, .chart { position:relative; }
+  svg { display:block; width:100%; height:auto; overflow:visible; }
+  svg text { fill:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; }
+  svg text.label { fill:var(--ink-2); }
+  #tooltip, .tooltip { position:absolute; display:none; pointer-events:none; background:var(--surface); border:1px solid var(--axis); border-radius:8px; padding:8px 10px; max-width:280px; box-shadow:0 4px 14px #0002; color:var(--ink-2); }
+  #tooltip b, .tooltip b { color:var(--ink); }
+  details { margin-top:20px; }
+  table { border-collapse:collapse; margin-top:8px; }
+  h2 { font-size:17px; margin:24px 0 4px; }
+  th, td { text-align:left; padding:3px 14px 3px 0; border-bottom:1px solid var(--grid); vertical-align:top; }
+  td { font-variant-numeric:tabular-nums; }
+
+  header.sitio { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:10px 20px; border-bottom:1px solid var(--axis); background:var(--surface); }
+  header.sitio .marca { font-weight:700; font-size:16px; color:var(--ink); }
+  header.sitio .migas { color:var(--ink-2); font-size:13px; }
+  header.sitio .paginas { margin-top:2px; font-size:13px; }
+  header.sitio .paginas a { color:var(--line); text-decoration:none; }
+  header.sitio .paginas a:hover { text-decoration:underline; }
+  header.sitio .paginas a[aria-current="page"] { color:var(--ink); font-weight:700; }
+  header.sitio .acciones { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+  .enlace-autor { display:inline-flex; align-items:center; justify-content:center; min-width:40px; min-height:40px; color:var(--line); }
+  .enlace-autor:hover { color:var(--ink); }
+  .enlace-autor svg { width:18px; height:18px; display:block; }
+  .boton-tema, .opcion-idioma { min-height:40px; font:inherit; font-size:12px; border:1px solid var(--axis); background:var(--surface); color:var(--ink-2); border-radius:6px; padding:6px 10px; cursor:pointer; }
+  .boton-tema { color:var(--ink); }
+  .selector-idioma { display:flex; gap:4px; }
+  .opcion-idioma { display:flex; align-items:center; gap:4px; }
+  .opcion-idioma.activa { background:var(--grid); color:var(--ink); font-weight:700; }
+  .bandera-boton { width:14px; height:10px; object-fit:cover; border-radius:1px; box-shadow:0 0 0 1px var(--axis); }
+  .boton-tema:hover, .opcion-idioma:hover { border-color:var(--muted); }
+  .tipnote { display:block; margin-top:8px; padding-top:6px; border-top:1px solid var(--grid); font-size:11px; color:var(--muted); }
+  .footnote { font-size:12px; color:var(--muted); max-width:900px; }
+  [data-lang="es"] .i18n-en, [data-lang="en"] .i18n-es { display:none; }
+
+  .prosa { max-width:760px; line-height:1.55; }
+  .prosa h2 { font-size:17px; margin:24px 0 6px; }
+  .prosa p, .prosa li { color:var(--ink-2); }
+  .prosa a { color:var(--line); }
+  .prosa code { background:var(--grid); padding:1px 5px; border-radius:4px; }
+  .prosa ul.lista-enlaces { list-style:none; padding:0; }
+  .prosa ul.lista-enlaces li { margin:8px 0; }
+  .prosa ul.lista-enlaces li span { display:block; font-size:13px; color:var(--muted); }
+
+</style>
+<script>try{var savedTheme=localStorage.getItem('ponr-tema');if(savedTheme==='light'||savedTheme==='dark'){document.documentElement.setAttribute('data-theme',savedTheme);}}catch(e){}</script>
+</head>
+<body data-title-es="Invítame a una cerveza · Primera División" data-title-en="Buy me a beer · Primera División">
+<header class="sitio">
+  <div>
+    <div class="marca" data-i18n="title"></div>
+    <div class="migas" data-i18n="breadcrumb"></div>
+    <div class="paginas"><a href="line_of_no_return.html" data-i18n="nav_main"></a> · <a href="no_return.html" data-i18n="nav_min"></a> · <a href="max_return.html" data-i18n="nav_max"></a></div>
+  </div>
+  <div class="acciones">
+    <a class="enlace-autor" href="https://github.com/fermanpre" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    <a class="enlace-autor" href="https://www.linkedin.com/in/fernandomanzanarespreciado/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg></a>
+    <a class="enlace-autor" href="https://github.com/sponsors/fermanpre" target="_blank" rel="noopener" aria-label="GitHub Sponsors" title="GitHub Sponsors"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4.25 2.5c-1.336 0-2.75 1.164-2.75 3 0 2.15 1.58 4.144 3.365 5.682A20.565 20.565 0 008 13.393a20.561 20.561 0 003.135-2.211C12.92 9.644 14.5 7.65 14.5 5.5c0-1.836-1.414-3-2.75-3 -1.373 0-2.609.986-3.029 2.456a.75.75 0 01-1.442 0C6.859 3.486 5.623 2.5 4.25 2.5z"/></svg></a>
+    <div class="selector-idioma">
+      <button class="opcion-idioma" data-lang-opcion="es" type="button"><img class="bandera-boton" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NDAgNDgwJz48cGF0aCBmaWxsPScjQUExNTFCJyBkPSdNMCAwaDY0MHY0ODBIMHonLz48cGF0aCBmaWxsPScjRjFCRjAwJyBkPSdNMCAxMjBoNjQwdjI0MEgweicvPjwvc3ZnPg==" alt="ES"> ESP</button>
+      <button class="opcion-idioma" data-lang-opcion="en" type="button"><img class="bandera-boton" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJmbGFnLWljb25zLWdiIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCI+IDxwYXRoIGZpbGw9IiMwMTIxNjkiIGQ9Ik0wIDBoNjQwdjQ4MEgweiIvPiA8cGF0aCBmaWxsPSIjRkZGIiBkPSJtNzUgMCAyNDQgMTgxTDU2MiAwaDc4djYyTDQwMCAyNDFsMjQwIDE3OHY2MWgtODBMMzIwIDMwMSA4MSA0ODBIMHYtNjBsMjM5LTE3OEwwIDY0VjB6Ii8+IDxwYXRoIGZpbGw9IiNDODEwMkUiIGQ9Im00MjQgMjgxIDIxNiAxNTl2NDBMMzY5IDI4MXptLTE4NCAyMCA2IDM1TDU0IDQ4MEgwek02NDAgMHYzTDM5MSAxOTFsMi00NEw1OTAgMHpNMCAwbDIzOSAxNzZoLTYwTDAgNDJ6Ii8+IDxwYXRoIGZpbGw9IiNGRkYiIGQ9Ik0yNDEgMHY0ODBoMTYwVjB6TTAgMTYwdjE2MGg2NDBWMTYweiIvPiA8cGF0aCBmaWxsPSIjQzgxMDJFIiBkPSJNMCAxOTN2OTZoNjQwdi05NnpNMjczIDB2NDgwaDk2VjB6Ii8+IDwvc3ZnPg==" alt="EN"> ENG</button>
+    </div>
+    <button class="boton-tema" type="button" data-i18n="theme_button"></button>
+  </div>
+</header>
+<main>
+  <h1><span class="i18n-es">Invítame a una cerveza</span><span class="i18n-en">Buy me a beer</span></h1>
+  <p class="subtitulo" style="color:var(--ink-2)"><span class="i18n-es">Sin expectativas, solo una opción para quien le apetezca.</span><span class="i18n-en">No expectations, just an option for anyone who feels like it.</span></p>
+  <div class="prosa">
+    <p><span class="i18n-es">Este sitio no lleva anuncios, no vende tus datos y no tiene intención de cobrar nada por nada. Lo hago porque me gusta, y seguiría haciéndolo igual aunque nadie donara un euro. Dicho esto, he pensado que estaría bien habilitar una opción para que quien quiera invitarme a algo lo pueda hacer.</span><span class="i18n-en">This site has no ads, does not sell your data and has no intention of charging for anything. I do it because I enjoy it, and I would keep doing it even if nobody gave a cent. That said, I thought it would be nice to offer an option for anyone who wants to buy me something.</span></p>
+    <p><a href="https://github.com/sponsors/fermanpre" target="_blank" rel="noopener">GitHub Sponsors</a></p>
+    <p><span class="i18n-es">Con eso, o sin eso, gracias por pasarte por aquí.</span><span class="i18n-en">With or without that, thanks for stopping by.</span></p>
+  </div>
+</main>
+<style>
+  footer.pie { max-width:1100px; margin:8px auto 0; padding:16px 24px 32px; border-top:1px solid var(--axis); font-size:12px; color:var(--muted); }
+  footer.pie p { margin:0 0 8px; max-width:900px; }
+  footer.pie nav { display:flex; flex-wrap:wrap; gap:6px 16px; }
+  footer.pie a { color:var(--line); text-decoration:none; }
+  footer.pie a:hover { text-decoration:underline; }
+</style>
+<footer class="pie">
+  <p><span class="i18n-es">Proyecto personal, no asociado a ninguna liga, club ni medio. Resultados: football-data.co.uk; jornadas: openfootball y footballcsv; clasificaciones y descensos: Wikipedia (CC BY-SA 4.0).</span><span class="i18n-en">Personal project, not affiliated with any league, club or media outlet. Results: football-data.co.uk; matchdays: openfootball and footballcsv; standings and relegations: Wikipedia (CC BY-SA 4.0).</span></p>
+  <nav aria-label="Footer">
+    <a href="licencia.html"><span class="i18n-es">Licencia</span><span class="i18n-en">Licence</span></a>
+    <a href="privacidad.html"><span class="i18n-es">Privacidad</span><span class="i18n-en">Privacy</span></a>
+    <a href="acerca.html"><span class="i18n-es">Acerca de</span><span class="i18n-en">About</span></a>
+    <a href="autor.html"><span class="i18n-es">Sobre el autor</span><span class="i18n-en">About the author</span></a>
+    <a href="enlaces.html"><span class="i18n-es">Enlaces</span><span class="i18n-en">Links</span></a>
+    <a href="cerveza.html"><span class="i18n-es">Invítame a una cerveza</span><span class="i18n-en">Buy me a beer</span></a>
+    <a href="https://github.com/fermanpre/point-of-no-return" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</footer>
+
+<script>
+const SITE_TEXT = {
+  es: { title: "La línea de no retorno", breadcrumb: "Primera División, de 1997-98 a hoy", nav_main: "Principal", nav_min: "Punto de no retorno", nav_max: "Punto de máximo retorno", theme_button: "Claro / oscuro" },
+  en: { title: "The point of no return", breadcrumb: "Primera División, from 1997-98 to date", nav_main: "Main", nav_min: "Point of no return", nav_max: "Point of maximum return", theme_button: "Light / Dark" }
+};
+function applyLanguage(language) {
+  document.documentElement.setAttribute("lang", language);
+  document.documentElement.setAttribute("data-lang", language);
+  document.title = document.body.getAttribute("data-title-" + language);
+  document.querySelectorAll("[data-i18n]").forEach(node => { node.textContent = SITE_TEXT[language][node.getAttribute("data-i18n")]; });
+  document.querySelectorAll(".opcion-idioma").forEach(button => {
+    button.classList.toggle("activa", button.getAttribute("data-lang-opcion") === language);
+  });
+}
+document.querySelectorAll(".opcion-idioma").forEach(button => {
+  button.addEventListener("click", () => {
+    const chosen = button.getAttribute("data-lang-opcion");
+    try { localStorage.setItem("ponr-idioma", chosen); } catch (error) { /* sin almacenamiento */ }
+    applyLanguage(chosen);
+  });
+});
+document.querySelector(".boton-tema").addEventListener("click", () => {
+  const explicit = document.documentElement.getAttribute("data-theme");
+  const isDark = explicit ? explicit === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const next = isDark ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  try { localStorage.setItem("ponr-tema", next); } catch (error) { /* sin almacenamiento */ }
+});
+let savedLanguage = null;
+try { savedLanguage = localStorage.getItem("ponr-idioma"); } catch (error) { /* sin almacenamiento */ }
+applyLanguage(savedLanguage === "es" || savedLanguage === "en" ? savedLanguage : (navigator.language || "es").toLowerCase().startsWith("es") ? "es" : "en");
+</script>
+</body>
+</html>

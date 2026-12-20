@@ -14,6 +14,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import info_pages
 import standings
 
 REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
@@ -21,6 +22,7 @@ OUTPUT_DIRECTORY = REPOSITORY_ROOT / "output" / "laliga"
 TEMPLATE_PATH = Path(__file__).resolve().parent / "plot_line_template.html"
 PAGES_TEMPLATE_PATH = Path(__file__).resolve().parent / "plot_pages_template.html"
 STANDINGS_JS_PATH = Path(__file__).resolve().parent / "standings_dialog.js"
+FOOTER_PATH = Path(__file__).resolve().parent / "footer_fragment.html"
 STANDINGS_CSS_PATH = Path(__file__).resolve().parent / "standings_dialog.css"
 CHART_PATH = OUTPUT_DIRECTORY / "line_of_no_return.html"
 # Copia que sirve GitHub Pages (origen: rama main, carpeta /docs).
@@ -132,6 +134,21 @@ def load_standings():
     return standings_by_season
 
 
+def with_footer(template):
+    """Inserta el pie común (licencia, privacidad, acerca de, autor, enlaces, cerveza y GitHub)."""
+    return template.replace("__FOOTER__", FOOTER_PATH.read_text(encoding="utf-8"))
+
+
+def write_info_pages(main_template):
+    """Escribe las páginas informativas en output/laliga y en docs, con el pie común."""
+    footer_html = FOOTER_PATH.read_text(encoding="utf-8")
+    for directory, main_href in ((OUTPUT_DIRECTORY, "line_of_no_return.html"), (SITE_PATH.parent, "index.html")):
+        directory.mkdir(exist_ok=True)
+        for file_name, builder in info_pages.PAGES.items():
+            html = info_pages.build_info_page(main_template, footer_html, builder, main_href)
+            (directory / file_name).write_text(html, encoding="utf-8")
+
+
 def with_standings_dialog(template):
     """Inserta el diálogo de clasificación compartido (estilos y código) en una plantilla."""
     return (template.replace("__STANDINGS_CSS__", STANDINGS_CSS_PATH.read_text(encoding="utf-8").rstrip("\n"))
@@ -206,7 +223,7 @@ def write_threshold_pages(data):
         "standings": data["standings"],
         "current": data["current"],
     }
-    template = with_standings_dialog(PAGES_TEMPLATE_PATH.read_text(encoding="utf-8"))
+    template = with_footer(with_standings_dialog(PAGES_TEMPLATE_PATH.read_text(encoding="utf-8")))
     serialized = json.dumps(page_data, ensure_ascii=False, separators=(",", ":"))
     for page, file_name in (("min", "no_return.html"), ("max", "max_return.html")):
         for directory, main_href in ((OUTPUT_DIRECTORY, "line_of_no_return.html"), (SITE_PATH.parent, "index.html")):
@@ -235,10 +252,12 @@ def main():
         },
     }
     data["current"] = add_current_season(data["trajectories"])
-    template = with_standings_dialog(TEMPLATE_PATH.read_text(encoding="utf-8"))
+    main_template_text = TEMPLATE_PATH.read_text(encoding="utf-8")
+    template = with_footer(with_standings_dialog(main_template_text))
     page = template.replace("__DATA__", json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     CHART_PATH.write_text(page, encoding="utf-8")
     write_threshold_pages(data)
+    write_info_pages(main_template_text)
     SITE_PATH.parent.mkdir(exist_ok=True)
     SITE_PATH.write_text(page, encoding="utf-8")
     if sys.stdout is not None:
