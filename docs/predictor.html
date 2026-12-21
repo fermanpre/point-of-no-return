@@ -272,7 +272,7 @@ document.head.insertAdjacentHTML("beforeend", "<style>" +
   ".escudo.del-selector { width:32px; height:32px; vertical-align:middle; }" +
   // Clasificaciones en el móvil: nombre corto, en una línea, y columnas más juntas.
   ".solo-estrecho { display:none; }" +
-  "td.equipo { white-space:nowrap; }" +
+  "td.equipo, .boton-equipo { white-space:nowrap; }" +
   "@media (max-width:600px) {" +
   " .solo-ancho { display:none; }" +
   " .solo-estrecho { display:inline; }" +
@@ -754,7 +754,7 @@ function drawPicker(team) {
     const buttons = ["W", "D", "L"].map(pick =>
       '<button type="button" class="opcion-resultado ' + PICK_CLASS[pick] + '" data-index="' + index + '" data-pick="' + pick + '" aria-pressed="' + (picks[index] === pick) + '">' +
       t({ W: "result_won", D: "result_drawn", L: "result_lost" }[pick]) + "</button>").join("");
-    return '<div class="fila-pronostico"><span class="descripcion">' + t("fixture_line", matchday, dateLabel, opponent, home === team) + '</span><span class="opciones">' + buttons + "</span></div>";
+    return '<div class="fila-pronostico"><span class="descripcion">' + t("fixture_line", matchday, dateLabel, teamName(opponent), home === team) + '</span><span class="opciones">' + buttons + "</span></div>";
   }).join("");
   container.querySelectorAll(".opcion-resultado").forEach(button => {
     button.addEventListener("click", () => {
