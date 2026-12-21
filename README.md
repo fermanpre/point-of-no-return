@@ -81,7 +81,9 @@ python scripts\validate.py               # sale con 1 si algo falla
 
 ## Temporada en curso
 
-`data/laliga/current_season.csv` guarda la 2026-27 y no entra en las curvas históricas. La jornada sale del calendario de openfootball y el resultado, de football-data.co.uk. La tarea de Windows «point-of-no-return: temporada en curso» ejecuta `update_current_season.py` a diario, hace commit y push de los datos y el gráfico, y deja su registro en `..\_point_of_no_return_update.log`. Al cambiar de temporada hay que actualizar `CURRENT_START_YEAR`, añadir los alias de los equipos nuevos e incorporar la anterior al histórico.
+`data/laliga/current_season.csv` guarda la 2026-27 y no entra en las curvas históricas. La jornada sale del calendario de openfootball y el resultado, de football-data.co.uk. La tarea de Windows «point-of-no-return: temporada en curso» ejecuta `update_current_season.py` cada tres horas, hace commit y push de los datos y el gráfico, y deja su registro en `..\_point_of_no_return_update.log`. Al cambiar de temporada hay que actualizar `CURRENT_START_YEAR`, añadir los alias de los equipos nuevos e incorporar la anterior al histórico.
+
+football-data publica con días de retraso, así que los partidos que todavía no trae se toman de la página de la temporada en Wikipedia en español (`scripts/wikipedia_results.py`): la tabla cruzada y las tablas por jornada. Si las dos se contradicen en un partido, no se toma. En cuanto football-data lo publica, manda su resultado, y las diferencias quedan anotadas en el registro. La tarea se ejecuta cada tres horas desde las 10:00, mientras CASH esté encendido.
 
 ## Qué gráfico va en cada página
 
@@ -99,7 +101,7 @@ Las dos páginas de las líneas llevan el selector «Salvarse» (deportivo o rea
 
 ### Calendario (próximo partido y predictor)
 
-`data/laliga/fixtures_current.csv` guarda los partidos que faltan de la temporada en curso. Lo regenera la tarea diaria (`scripts/current_fixtures.py`): el calendario de openfootball/espana trae la jornada de los 380 partidos, pero una sola fecha orientativa por jornada y, en las jornadas lejanas, sin hora; la fecha y la hora reales de la próxima jornada salen de `fixtures.csv` de football-data.co.uk, que da la hora del Reino Unido, y se pasa a la hora peninsular sumando una hora (los dos países cambian de hora el mismo día). La columna `exact` vale 1 cuando fecha y hora vienen de football-data. Si esa descarga falla, se conservan las horas ya conocidas. Los enfrentamientos directos salen de `matches.csv` y de la temporada en curso, para los equipos de la 2026-27.
+`data/laliga/fixtures_current.csv` guarda los partidos que faltan de la temporada en curso. Lo regenera la tarea automática (`scripts/current_fixtures.py`): el calendario de openfootball/espana trae la jornada de los 380 partidos, pero una sola fecha orientativa por jornada y, en las jornadas lejanas, sin hora; la fecha y la hora reales de la próxima jornada salen de `fixtures.csv` de football-data.co.uk, que da la hora del Reino Unido, y se pasa a la hora peninsular sumando una hora (los dos países cambian de hora el mismo día). La columna `exact` vale 1 cuando fecha y hora vienen de football-data. Si esa descarga falla, se conservan las horas ya conocidas. Los enfrentamientos directos salen de `matches.csv` y de la temporada en curso, para los equipos de la 2026-27.
 
 El predictor no es un modelo: suma los puntos de los resultados que elige el usuario y cuenta a los equipos históricos con exactamente esos puntos. El estado de sus elecciones va en la dirección (`#equipo=Getafe&p=WD-L`, con `-` para un partido sin elegir) para poder compartirlo.
 

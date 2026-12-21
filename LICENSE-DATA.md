@@ -29,5 +29,5 @@ Suggested attribution: "Point of no return · Primera División", `fermanpre/poi
 | football-data.co.uk | Resultados y fechas / results and dates | Sin licencia explícita publicada: se usan solo resultados (hechos) / no explicit licence published: only results (facts) are used |
 | openfootball/espana | Jornada oficial 2012-13 a 2025-26 / official matchday | Dominio público / public domain |
 | footballcsv/espana | Contraste de la jornada / matchday cross-check | CC0 |
-| Wikipedia (es, en) | Descendidos, clasificaciones finales, contraste de 2011-12 / relegated teams, final standings, 2011-12 cross-check | CC BY-SA 4.0 |
+| Wikipedia (es, en) | Descendidos, clasificaciones finales, contraste de 2011-12, resultados recientes de la temporada en curso / relegated teams, final standings, 2011-12 cross-check, latest results of the current season | CC BY-SA 4.0 |
 | elmundo.es, as.com | Solo el número de jornada de cada partido de 2005-06 y 2011-12 / only the matchday number of each match | Calendarios públicos; no se redistribuye su contenido / public calendars; their content is not redistributed |

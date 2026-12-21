@@ -2,6 +2,8 @@
 
 La jornada de cada partido sale del calendario de openfootball/espana y el resultado y
 la fecha, de football-data.co.uk (openfootball tarda semanas en anotar resultados).
+Como football-data publica con días de retraso, lo que aún no trae se toma de la tabla
+cruzada de Wikipedia en español (wikipedia_results.py).
 La temporada en curso no entra en las curvas históricas.
 
 Pensado para ejecutarse a diario desde el Programador de tareas de Windows: solo
@@ -27,6 +29,7 @@ import current_fixtures
 import fetch_sources
 import laliga_sources as sources
 import plot_line
+import wikipedia_results
 
 CURRENT_START_YEAR = 2026
 CURRENT_SEASON = sources.season_label(CURRENT_START_YEAR)
@@ -122,6 +125,45 @@ def load_results(text, fixtures, aliases):
     return matches
 
 
+def add_wikipedia_results(matches, fixtures, previous, calendar, previous_fixtures, aliases):
+    """Añade los partidos ya jugados que football-data todavía no ha publicado."""
+    published = {(match["home_team"], match["away_team"]): match for match in matches}
+    previous_by_pair = {(row["home_team"], row["away_team"]): row for row in previous}
+    try:
+        text = download(wikipedia_results.page_url(CURRENT_SEASON)).decode("utf-8")
+        results, conflicts = wikipedia_results.parse_results(text, aliases)
+    except Exception as error:
+        log(f"AVISO: no se pudo leer Wikipedia ({type(error).__name__}: {error}); se conserva lo que ya había")
+        return matches + [row for pair, row in previous_by_pair.items() if pair not in published]
+
+    known_dates = {(row["home_team"], row["away_team"]): row["date"] for row in calendar}
+    known_dates.update({(row["home_team"], row["away_team"]): row["date"] for row in previous_fixtures})
+    known_dates.update({pair: row["date"] for pair, row in previous_by_pair.items()})
+
+    for home_team, away_team in conflicts:
+        log(f"AVISO: Wikipedia se contradice en {home_team} - {away_team}; no se toma")
+
+    today = datetime.now().date().isoformat()
+    added = []
+    for pair, (home_goals, away_goals) in results.items():
+        if pair in published:
+            official = (int(published[pair]["home_goals"]), int(published[pair]["away_goals"]))
+            if official != (home_goals, away_goals):
+                log(f"AVISO: {pair[0]} - {pair[1]}: football-data dice {official[0]}-{official[1]} "
+                    f"y Wikipedia {home_goals}-{away_goals}; vale football-data")
+            continue
+        if known_dates[pair] > today:
+            log(f"AVISO: Wikipedia da resultado a {pair[0]} - {pair[1]} antes de su fecha ({known_dates[pair]}); se ignora")
+            continue
+        added.append({
+            "season": CURRENT_SEASON, "matchday": fixtures[pair], "date": known_dates[pair],
+            "home_team": pair[0], "away_team": pair[1], "home_goals": home_goals, "away_goals": away_goals,
+        })
+    if added:
+        log(f"{len(added)} partidos tomados de Wikipedia, aún sin publicar en football-data")
+    return matches + added
+
+
 def read_previous():
     if not CURRENT_PATH.exists():
         return []
@@ -166,15 +208,19 @@ def update():
     calendar_text = download(fetch_sources.OPENFOOTBALL_URL.format(season=CURRENT_SEASON)).decode("utf-8")
     results_url = fetch_sources.FOOTBALL_DATA_URL.format(code=fetch_sources.football_data_code(CURRENT_START_YEAR))
     results_text = download(results_url).decode("utf-8-sig", errors="replace")
-    matches = load_results(results_text, load_fixtures(calendar_text, aliases), aliases)
+    fixtures = load_fixtures(calendar_text, aliases)
+    matches = load_results(results_text, fixtures, aliases)
 
     previous = read_previous()
+    calendar = current_fixtures.parse_calendar(calendar_text, aliases, CURRENT_SEASON)
+    previous_fixtures = current_fixtures.read_fixtures()
+    matches = add_wikipedia_results(matches, fixtures, previous, calendar, previous_fixtures, aliases)
+    matches.sort(key=lambda match: (int(match["matchday"]), match["date"], match["home_team"]))
     if len(matches) < len(previous):
         raise ValueError(f"La fuente trae {len(matches)} partidos y ya había {len(previous)}: no se toca nada")
     current = [{column: str(match[column]) for column in COLUMNS} for match in matches]
 
     # Partidos que faltan: calendario de openfootball con la fecha y la hora reales de la próxima jornada.
-    calendar = current_fixtures.parse_calendar(calendar_text, aliases, CURRENT_SEASON)
     try:
         fixtures_text = download(fetch_sources.FOOTBALL_DATA_FIXTURES_URL).decode("utf-8-sig", errors="replace")
         exact_by_pair = current_fixtures.parse_football_data_fixtures(fixtures_text, aliases)
@@ -182,7 +228,6 @@ def update():
         log(f"AVISO: no se pudo leer fixtures.csv de football-data ({type(error).__name__}: {error}); se conservan las horas ya conocidas")
         exact_by_pair = {}
     played_pairs = {(match["home_team"], match["away_team"]) for match in matches}
-    previous_fixtures = current_fixtures.read_fixtures()
     remaining = current_fixtures.remaining_fixtures(calendar, played_pairs, exact_by_pair, previous_fixtures)
     fixtures_changed = current_fixtures.to_text_rows(remaining) != previous_fixtures
 
