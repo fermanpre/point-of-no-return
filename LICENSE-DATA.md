@@ -31,3 +31,9 @@ Suggested attribution: "Point of no return · Primera División", `fermanpre/poi
 | footballcsv/espana | Contraste de la jornada / matchday cross-check | CC0 |
 | Wikipedia (es, en) | Descendidos, clasificaciones finales, contraste de 2011-12, resultados recientes de la temporada en curso / relegated teams, final standings, 2011-12 cross-check, latest results of the current season | CC BY-SA 4.0 |
 | elmundo.es, as.com | Solo el número de jornada de cada partido de 2005-06 y 2011-12 / only the matchday number of each match | Calendarios públicos; no se redistribuye su contenido / public calendars; their content is not redistributed |
+
+## Escudos / Club crests
+
+Los escudos son marcas de sus clubes y quedan fuera de esta licencia. No se copian al repositorio: las páginas los enlazan desde TheSportsDB (`data/laliga/crests.csv` guarda solo sus direcciones).
+
+The crests are trademarks of their clubs and are not covered by this licence. They are not copied into the repository: the pages link to them on TheSportsDB (`data/laliga/crests.csv` holds their addresses only).

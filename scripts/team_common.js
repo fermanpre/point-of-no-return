@@ -259,7 +259,7 @@ function leagueHtml(highlighted) {
     table.map((entry, index) => {
       const classes = (highlighted.includes(entry.team) ? "propio " : "") + (index >= table.length - 3 ? "descenso" : "");
       const difference = entry.goalsFor - entry.goalsAgainst;
-      return '<tr class="' + classes.trim() + '"><td>' + (index + 1) + '</td><td><button type="button" class="boton-equipo" data-team="' + entry.team + '">' + entry.team + "</button></td><td>" +
+      return '<tr class="' + classes.trim() + '"><td>' + (index + 1) + '</td><td><button type="button" class="boton-equipo" data-team="' + entry.team + '">' + crest(entry.team) + entry.team + "</button></td><td>" +
         [entry.played, entry.won, entry.drawn, entry.lost, entry.goalsFor, entry.goalsAgainst, (difference > 0 ? "+" : "") + difference, entry.points].join("</td><td>") + "</td></tr>";
     }).join("") + "</table></div>";
 }
@@ -271,6 +271,12 @@ function fillTeamSelect() {
     .forEach(team => teamSelect.add(new Option(team, team)));
   const requested = new URLSearchParams(location.hash.slice(1)).get("equipo");
   if (requested && DATA.current.teams[requested]) teamSelect.value = requested;
+  // Escudo del equipo elegido, delante del desplegable.
+  const holder = document.createElement("span");
+  teamSelect.parentNode.insertBefore(holder, teamSelect);
+  const showCrest = () => { holder.innerHTML = crest(teamSelect.value, "del-selector"); };
+  teamSelect.addEventListener("change", showCrest);
+  showCrest();
 }
 
 // Fecha larga («sábado, 19 de diciembre de 2026») de una fecha ISO, sin depender de la zona horaria.

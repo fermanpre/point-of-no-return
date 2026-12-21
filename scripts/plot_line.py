@@ -16,6 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_tables
 import current_fixtures
+import fetch_crests
 import info_pages
 import standings
 import tracker_pages
@@ -299,7 +300,7 @@ def write_info_pages(main_template):
 def with_standings_dialog(template):
     """Inserta el diálogo de clasificación compartido (estilos y código) en una plantilla."""
     return (template.replace("__STANDINGS_CSS__", STANDINGS_CSS_PATH.read_text(encoding="utf-8").rstrip("\n"))
-            .replace("__STANDINGS_JS__", STANDINGS_JS_PATH.read_text(encoding="utf-8")))
+            .replace("__STANDINGS_JS__", fetch_crests.crests_script() + STANDINGS_JS_PATH.read_text(encoding="utf-8")))
 
 
 def load_trajectories(file_name, position_column):

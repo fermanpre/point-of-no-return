@@ -117,6 +117,10 @@ Todas las páginas llevan el mismo pie que PONDERA y F1-stats (Licencia, Privaci
 
 En las curvas de recuperación («recuperación máxima sin salir» y «ventaja perdida sin entrar») no cuentan los equipos cuyo destino ya estaba decidido en esa jornada: en la ventaja perdida, los que ya no podían descender; en la recuperación, los que ya no podían salvarse. Se mide con el caso más desfavorable (el equipo no suma más y los demás suman todo) y los empates a puntos cuentan como posible rival por encima, porque el desempate no se conoce. Sin esta regla, en la jornada 37 empataban a 3 puntos de «ventaja perdida» 39 equipos, entre ellos campeones.
 
+## Escudos
+
+`python scripts\fetch_crests.py` busca en TheSportsDB el escudo de cada equipo y guarda su dirección en `data/laliga/crests.csv`; las páginas lo enlazan desde allí. Solo hace falta ejecutarlo cuando aparece un equipo nuevo. Los escudos son marcas de sus clubes y no se copian al repositorio.
+
 ## Licencia
 
 Código bajo licencia MIT (`LICENSE`); datos, tablas y páginas generadas bajo CC BY-SA 4.0 (`LICENSE-DATA.md`, con las condiciones de cada fuente).

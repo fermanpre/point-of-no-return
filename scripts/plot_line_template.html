@@ -344,7 +344,7 @@ function drawCurrent() {
   document.getElementById("current").innerHTML =
     "<h2>" + t("season_title", season) + "</h2><p>" + t("season_intro", lastDate) + "</p>" +
     "<table><tr><th>" + t("col_team") + "</th><th>" + t("col_played") + "</th><th>" + t("col_points") + "</th><th>" + t("col_min") + "</th><th>" + t("col_max") + "</th><th>" + t("col_zone") + "</th></tr>" +
-    teams.map(item => "<tr><td>" + [item.team, item.played, item.points, item.minimum, item.maximum, item.zone].join("</td><td>") + "</td></tr>").join("") + "</table>";
+    teams.map(item => "<tr><td>" + [crest(item.team) + item.team, item.played, item.points, item.minimum, item.maximum, item.zone].join("</td><td>") + "</td></tr>").join("") + "</table>";
 }
 
 selectors.criterion.addEventListener("change", drawCurrent);

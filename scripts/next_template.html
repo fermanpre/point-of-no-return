@@ -3,6 +3,8 @@ __TEAM_CSS__
   .partido { border:1px solid var(--axis); border-radius:10px; padding:14px 16px; margin:12px 0; background:var(--surface); }
   .partido .jornada { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
   .partido .enfrentamiento { font-size:24px; font-weight:700; color:var(--ink); margin:4px 0; }
+  .partido .enfrentamiento { display:flex; justify-content:center; align-items:flex-end; flex-wrap:wrap; }
+  .partido .enfrentamiento .bando { text-align:center; }
   .partido .enfrentamiento .contra { font-weight:400; color:var(--muted); font-size:16px; padding:0 8px; }
   .partido .fecha { color:var(--ink-2); font-size:15px; }
   .partido .aviso { color:var(--muted); font-size:12px; margin-top:4px; }
@@ -128,7 +130,7 @@ function drawFixture(team, fixture) {
   const rival = home === team ? away : home;
   const dateLine = exact ? t("date_exact", longDateText(date), time) : t("date_provisional", longDateText(date));
   container.innerHTML = '<div class="partido"><div class="jornada">' + t("matchday_label", matchday) + " · " + t(home === team ? "at_home" : "away_from_home") + "</div>" +
-    '<div class="enfrentamiento">' + home + '<span class="contra">' + t("versus_word") + "</span>" + away + "</div>" +
+    '<div class="enfrentamiento"><span class="bando">' + crest(home, "grande") + home + '</span><span class="contra">' + t("versus_word") + '</span><span class="bando">' + crest(away, "grande") + away + "</span></div>" +
     '<div class="fecha">' + dateLine + "</div>" + (exact ? "" : '<div class="aviso">' + t("date_note") + "</div>") + "</div>";
 }
 
@@ -136,7 +138,7 @@ function drawVersus(team, rival) {
   const rows = [summaryOf(team), summaryOf(rival)];
   const cell = (rowSummary, content) => "<td>" + content + "</td>";
   const relegatedText = rowSummary => rowSummary.exact.total ? percentOf(rowSummary.exact.relegated, rowSummary.exact.total) + "% <small>" + t("of_total", rowSummary.exact.relegated, rowSummary.exact.total) + "</small>" : t("none");
-  const header = rows.map(rowSummary => '<th><button type="button" class="boton-equipo" data-team="' + rowSummary.team + '">' + rowSummary.team + "</button></th>").join("");
+  const header = rows.map(rowSummary => '<th><button type="button" class="boton-equipo" data-team="' + rowSummary.team + '">' + crest(rowSummary.team) + rowSummary.team + "</button></th>").join("");
   const line = (label, valueFor) => '<tr><td class="etiqueta">' + label + "</td>" + rows.map(rowSummary => cell(rowSummary, valueFor(rowSummary))).join("") + "</tr>";
   document.getElementById("versus").innerHTML = '<div class="tabla-ancha"><table class="frente"><tr><td></td>' + header + "</tr>" +
     line(t("stat_position"), rowSummary => '<span class="valor' + (rowSummary.position >= 18 ? " alerta" : "") + '">' + ordinal(rowSummary.position) + "</span>") +

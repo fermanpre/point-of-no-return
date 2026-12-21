@@ -10,6 +10,8 @@ import json
 import re
 from pathlib import Path
 
+import fetch_crests
+
 SCRIPTS_DIRECTORY = Path(__file__).resolve().parent
 COMMON_SCRIPT_PATH = SCRIPTS_DIRECTORY / "page_common.js"
 TEAM_SCRIPT_PATH = SCRIPTS_DIRECTORY / "team_common.js"
@@ -52,7 +54,7 @@ def build_page(main_template, footer_html, main_href, page_template, navigation_
             .replace("__DATA__", serialized_data)
             .replace("__TEAM_COLORS__", extract_team_colors(main_template))
             .replace("__TEAM_CSS__", TEAM_CSS_PATH.read_text(encoding="utf-8"))
-            .replace("__COMMON__", COMMON_SCRIPT_PATH.read_text(encoding="utf-8"))
+            .replace("__COMMON__", fetch_crests.crests_script() + COMMON_SCRIPT_PATH.read_text(encoding="utf-8"))
             .replace("__TEAM_COMMON__", TEAM_SCRIPT_PATH.read_text(encoding="utf-8")))
     # El pie se coloca entre el contenido y el script, igual que en el resto de páginas.
     script_start = body.index("<script>")
