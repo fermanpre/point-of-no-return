@@ -352,7 +352,17 @@ const FIRST_POSITION_SHOWN = 5;
 // Color representativo de cada equipo (tono medio, legible sobre fondo claro y oscuro).
 const TEAM_COLORS = {"Alavés": "#2a66c3", "Albacete": "#a8892b", "Almería": "#d0312d", "Athletic Club": "#d62828", "Atlético de Madrid": "#c9242f", "Celta de Vigo": "#3297db", "Compostela": "#3662cc", "Cádiz": "#ad8b00", "Córdoba": "#2e8b57", "Deportivo de La Coruña": "#3662cd", "Eibar": "#c32859", "Elche": "#2f9e44", "Espanyol": "#2a6fc4", "Extremadura": "#3e65bc", "FC Barcelona": "#ce0055", "Getafe": "#3b65bc", "Gimnàstic de Tarragona": "#c6244a", "Girona": "#d9382f", "Granada": "#c8333a", "Huesca": "#3367b6", "Hércules": "#3569b8", "Las Palmas": "#ad8b00", "Leganés": "#3b6fb6", "Levante": "#bf2f60", "Mallorca": "#ca2030", "Málaga": "#2c7fd1", "Mérida": "#8c49b7", "Numancia": "#cf3333", "Osasuna": "#c8272f", "Racing de Santander": "#2e9150", "Rayo Vallecano": "#d63a3a", "Real Betis": "#2f9b4f", "Real Madrid": "#3860d4", "Real Murcia": "#c42952", "Real Oviedo": "#3167ba", "Real Sociedad": "#2a6fc9", "Real Valladolid": "#8251ba", "Real Zaragoza": "#2c67be", "Recreativo de Huelva": "#3a6cc0", "Sevilla": "#d8372f", "Sporting de Gijón": "#d03a3a", "Tenerife": "#3366bb", "UD Salamanca": "#4a63b5", "Valencia": "#e16f0c", "Villarreal": "#ae8b00", "Xerez": "#3f67b5"};
 const teamColor = key => TEAM_COLORS[key.slice(0, -8)] || "var(--compare)";
-const WIDTH = 1100, LEFT = 36, RIGHT = 40, TOP = 16, BOTTOM = 40;
+// En el móvil el dibujo se hace casi a tamaño real (340 unidades de ancho), para que se lea.
+const narrowScreen = window.matchMedia("(max-width:600px)");
+let WIDTH, HEIGHT, LEFT, RIGHT;
+function setChartSize() {
+  [WIDTH, HEIGHT, LEFT, RIGHT] = narrowScreen.matches ? [340, 420, 26, 14] : [1100, 520, 36, 40];
+}
+setChartSize();
+// En pantalla estrecha solo se rotulan algunas marcas del eje horizontal.
+const showTick = (number, total) => !narrowScreen.matches || number === 1 || number === total || (number % 5 === 0 && total - number >= 3);
+narrowScreen.addEventListener("change", () => { setChartSize(); draw(); });
+const TOP = 16, BOTTOM = 40;
 const TEXT = {
   es: {
     nav_main: "Principal", nav_track: "Seguimiento", nav_next: "Próximo partido", nav_pred: "Predictor", nav_hist: "Historial", nav_min: "Punto de no retorno", nav_max: "Punto de máximo retorno",
@@ -541,7 +551,7 @@ function bindTooltip(canvas, panel, height, count, x, buildHtml) {
     panel.innerHTML = withTipNote(buildHtml(index));
     panel.style.display = "block";
     const left = x(index + 1) * scale;
-    panel.style.left = (left > box.width / 2 ? left - panel.offsetWidth - 12 : left + 12) + "px";
+    panel.style.left = Math.max(0, Math.min(box.width - panel.offsetWidth, left > box.width / 2 ? left - panel.offsetWidth - 12 : left + 12)) + "px";
     panel.style.top = "12px";
   };
   wireTooltip(hitArea, panel, show);
@@ -550,7 +560,7 @@ function bindTooltip(canvas, panel, height, count, x, buildHtml) {
 // Rótulos de quien marca en solitario una curva durante tres o más jornadas seguidas.
 function drawSoloLabels(canvas, holdersList, valuesList, x, y, offset, limitY) {
   let start = 0;
-  for (let index = 1; index <= holdersList.length; index++) {
+  for (let index = 1; !narrowScreen.matches && index <= holdersList.length; index++) {
     const previous = holdersList[start];
     const current = index < holdersList.length ? holdersList[index] : [];
     if (previous.length === 1 && current.length === 1 && current[0] === previous[0]) continue;
@@ -567,7 +577,8 @@ function drawSoloLabels(canvas, holdersList, valuesList, x, y, offset, limitY) {
 function drawMain() {
   const canvas = document.getElementById("svg");
   const panel = document.getElementById("tooltip");
-  const height = 520;
+  const height = HEIGHT;
+  canvas.setAttribute("viewBox", "0 0 " + WIDTH + " " + height);
   const criterion = selectors.criterion.value;
   const line = DATA.line[criterion];
   const exact = DATA.trueLine;
@@ -591,7 +602,7 @@ function drawMain() {
     add("line", { x1:LEFT, x2:WIDTH - RIGHT, y1:y(points), y2:y(points), stroke:points ? "var(--grid)" : "var(--axis)" });
     add("text", { x:LEFT - 8, y:y(points) + 4, "text-anchor":"end" }, points);
   }
-  line.forEach((item, index) => add("text", { x:x(index + 1), y:height - BOTTOM + 18, "text-anchor":"middle" }, index + 1));
+  line.forEach((item, index) => showTick(index + 1, line.length) && add("text", { x:x(index + 1), y:height - BOTTOM + 18, "text-anchor":"middle" }, index + 1));
   add("text", { x:(LEFT + WIDTH - RIGHT) / 2, y:height - 4, "text-anchor":"middle" }, t("matchday"));
 
   // Banda entre la línea clásica y la «true»: solo la pisaron equipos que acabaron al revés.
@@ -671,7 +682,8 @@ function drawMain() {
 function drawRecovery() {
   const canvas = document.getElementById("rec-svg");
   const panel = document.getElementById("rec-tooltip");
-  const height = 360;
+  const height = narrowScreen.matches ? 300 : 360;
+  canvas.setAttribute("viewBox", "0 0 " + WIDTH + " " + height);
   const color = IS_MIN ? "var(--minimum-line)" : "var(--maximum-line)";
   const exact = DATA.trueLine;
   const valueOf = item => IS_MIN ? item.recovery : item.slip;
@@ -686,7 +698,7 @@ function drawRecovery() {
     add("line", { x1:LEFT, x2:WIDTH - RIGHT, y1:y(points), y2:y(points), stroke:points ? "var(--grid)" : "var(--axis)" });
     add("text", { x:LEFT - 8, y:y(points) + 4, "text-anchor":"end" }, points);
   }
-  exact.forEach((item, index) => add("text", { x:x(index + 1), y:height - BOTTOM + 18, "text-anchor":"middle" }, index + 1));
+  exact.forEach((item, index) => showTick(index + 1, exact.length) && add("text", { x:x(index + 1), y:height - BOTTOM + 18, "text-anchor":"middle" }, index + 1));
   add("text", { x:(LEFT + WIDTH - RIGHT) / 2, y:height - 4, "text-anchor":"middle" }, t("matchday"));
 
   let path = "";
@@ -745,7 +757,8 @@ function drawDistance(chart) {
   const compare = compareKey
     ? distances(compareKey).map(distance => distance * chart.sign >= 0 ? distance * chart.sign : null)
     : null;
-  const height = 360;
+  const height = narrowScreen.matches ? 300 : 360;
+  canvas.setAttribute("viewBox", "0 0 " + WIDTH + " " + height);
   const series = [{ points:line.map(item => item[chart.value]), color:chart.color, name:t(chart.id + "_name") }];
   if (compare) series.push({ points:compare, color:teamColor(compareKey), width:3, name:flagged(compareKey) });
   const yMax = Math.ceil((Math.max(0, ...series.flatMap(item => item.points.filter(value => value !== null))) + 2) / 5) * 5;
@@ -758,7 +771,7 @@ function drawDistance(chart) {
     add("line", { x1:LEFT, x2:WIDTH - RIGHT, y1:y(points), y2:y(points), stroke:points ? "var(--grid)" : "var(--axis)" });
     add("text", { x:LEFT - 8, y:y(points) + 4, "text-anchor":"end" }, points);
   }
-  line.forEach((item, index) => add("text", { x:x(index + 1), y:height - BOTTOM + 18, "text-anchor":"middle" }, index + 1));
+  line.forEach((item, index) => showTick(index + 1, line.length) && add("text", { x:x(index + 1), y:height - BOTTOM + 18, "text-anchor":"middle" }, index + 1));
   add("text", { x:(LEFT + WIDTH - RIGHT) / 2, y:height - 4, "text-anchor":"middle" }, t("matchday"));
   series.forEach(item => {
     let path = "";

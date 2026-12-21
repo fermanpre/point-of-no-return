@@ -386,7 +386,17 @@ const TEAM_TEXT = {
 };
 Object.keys(TEAM_TEXT).forEach(code => Object.assign(TEXT[code], TEAM_TEXT[code]));
 
-const WIDTH = 1100, HEIGHT = 520, LEFT = 36, RIGHT = 40, TOP = 16, BOTTOM = 40;
+// En el móvil el dibujo se hace casi a tamaño real (340 unidades de ancho), para que se lea.
+const narrowScreen = window.matchMedia("(max-width:600px)");
+let WIDTH, HEIGHT, LEFT, RIGHT;
+function setChartSize() {
+  [WIDTH, HEIGHT, LEFT, RIGHT] = narrowScreen.matches ? [340, 420, 26, 14] : [1100, 520, 36, 40];
+}
+setChartSize();
+// En pantalla estrecha solo se rotulan algunas marcas del eje horizontal.
+const showTick = (number, total) => !narrowScreen.matches || number === 1 || number === total || (number % 5 === 0 && total - number >= 3);
+narrowScreen.addEventListener("change", () => { setChartSize(); render(); });
+const TOP = 16, BOTTOM = 40;
 const SEASON_GAMES = 38;
 // La curva del mínimo no se dibuja antes de este partido: hasta entonces la fijan demasiados equipos a cero puntos.
 const FIRST_POSITION_SHOWN = 5;
@@ -489,12 +499,13 @@ function drawZoneChart(options) {
   const lowerBound = game => game >= FIRST_POSITION_SHOWN ? line[game - 1][0] : 0;
   const color = teamColor(team);
 
+  svg.setAttribute("viewBox", "0 0 " + WIDTH + " " + HEIGHT);
   svg.textContent = "";
   for (let points = 0; points <= yMax; points += 5) {
     svgElement("line", { x1:LEFT, x2:WIDTH - RIGHT, y1:yOf(points), y2:yOf(points), stroke:points ? "var(--grid)" : "var(--axis)" });
     svgElement("text", { x:LEFT - 8, y:yOf(points) + 4, "text-anchor":"end" }, points);
   }
-  for (let game = 1; game <= SEASON_GAMES; game++) svgElement("text", { x:xOf(game), y:HEIGHT - BOTTOM + 18, "text-anchor":"middle" }, game);
+  for (let game = 1; game <= SEASON_GAMES; game++) if (showTick(game, SEASON_GAMES)) svgElement("text", { x:xOf(game), y:HEIGHT - BOTTOM + 18, "text-anchor":"middle" }, game);
   svgElement("text", { x:(LEFT + WIDTH - RIGHT) / 2, y:HEIGHT - 4, "text-anchor":"middle" }, t("match"));
 
   // Zonas: segura (por encima del máximo de los descendidos), de peligro y «nadie se ha salvado».
@@ -567,7 +578,7 @@ function drawZoneChart(options) {
     panel.innerHTML = html;
     panel.style.display = "block";
     const left = xOf(game) * scale;
-    panel.style.left = (left > box.width / 2 ? left - panel.offsetWidth - 12 : left + 12) + "px";
+    panel.style.left = Math.max(0, Math.min(box.width - panel.offsetWidth, left > box.width / 2 ? left - panel.offsetWidth - 12 : left + 12)) + "px";
     panel.style.top = "12px";
   };
   const hide = panel => { panel.style.display = "none"; crosshair.setAttribute("visibility", "hidden"); };

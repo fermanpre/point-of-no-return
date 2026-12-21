@@ -99,7 +99,17 @@ const FIRST_POSITION_SHOWN = 5;
 // Color representativo de cada equipo (tono medio, legible sobre fondo claro y oscuro).
 const TEAM_COLORS = {"Alavés": "#2a66c3", "Albacete": "#a8892b", "Almería": "#d0312d", "Athletic Club": "#d62828", "Atlético de Madrid": "#c9242f", "Celta de Vigo": "#3297db", "Compostela": "#3662cc", "Cádiz": "#ad8b00", "Córdoba": "#2e8b57", "Deportivo de La Coruña": "#3662cd", "Eibar": "#c32859", "Elche": "#2f9e44", "Espanyol": "#2a6fc4", "Extremadura": "#3e65bc", "FC Barcelona": "#ce0055", "Getafe": "#3b65bc", "Gimnàstic de Tarragona": "#c6244a", "Girona": "#d9382f", "Granada": "#c8333a", "Huesca": "#3367b6", "Hércules": "#3569b8", "Las Palmas": "#ad8b00", "Leganés": "#3b6fb6", "Levante": "#bf2f60", "Mallorca": "#ca2030", "Málaga": "#2c7fd1", "Mérida": "#8c49b7", "Numancia": "#cf3333", "Osasuna": "#c8272f", "Racing de Santander": "#2e9150", "Rayo Vallecano": "#d63a3a", "Real Betis": "#2f9b4f", "Real Madrid": "#3860d4", "Real Murcia": "#c42952", "Real Oviedo": "#3167ba", "Real Sociedad": "#2a6fc9", "Real Valladolid": "#8251ba", "Real Zaragoza": "#2c67be", "Recreativo de Huelva": "#3a6cc0", "Sevilla": "#d8372f", "Sporting de Gijón": "#d03a3a", "Tenerife": "#3366bb", "UD Salamanca": "#4a63b5", "Valencia": "#e16f0c", "Villarreal": "#ae8b00", "Xerez": "#3f67b5"};
 const teamColor = key => TEAM_COLORS[key.slice(0, -8)] || "var(--compare)";
-const WIDTH = 1100, HEIGHT = 520, LEFT = 36, RIGHT = 40, TOP = 16, BOTTOM = 40;
+// En el móvil el dibujo se hace casi a tamaño real (340 unidades de ancho), para que se lea.
+const narrowScreen = window.matchMedia("(max-width:600px)");
+let WIDTH, HEIGHT, LEFT, RIGHT;
+function setChartSize() {
+  [WIDTH, HEIGHT, LEFT, RIGHT] = narrowScreen.matches ? [340, 420, 26, 14] : [1100, 520, 36, 40];
+}
+setChartSize();
+// En pantalla estrecha solo se rotulan algunas marcas del eje horizontal.
+const showTick = (number, total) => !narrowScreen.matches || number === 1 || number === total || (number % 5 === 0 && total - number >= 3);
+narrowScreen.addEventListener("change", () => { setChartSize(); draw(); });
+const TOP = 16, BOTTOM = 40;
 const TEXT = {
   es: {
     doc_title: "La línea de no retorno · Primera División",
@@ -236,12 +246,13 @@ function draw() {
   const x = position => LEFT + (position - 1) * (WIDTH - LEFT - RIGHT) / (line.length - 1);
   const y = points => HEIGHT - BOTTOM - points * (HEIGHT - TOP - BOTTOM) / yMax;
 
+  svg.setAttribute("viewBox", "0 0 " + WIDTH + " " + HEIGHT);
   svg.textContent = "";
   for (let points = 0; points <= yMax; points += 5) {
     element("line", { x1:LEFT, x2:WIDTH - RIGHT, y1:y(points), y2:y(points), stroke:points ? "var(--grid)" : "var(--axis)" });
     element("text", { x:LEFT - 8, y:y(points) + 4, "text-anchor":"end" }, points);
   }
-  line.forEach((item, index) => element("text", { x:x(index + 1), y:HEIGHT - BOTTOM + 18, "text-anchor":"middle" }, index + 1));
+  line.forEach((item, index) => showTick(index + 1, line.length) && element("text", { x:x(index + 1), y:HEIGHT - BOTTOM + 18, "text-anchor":"middle" }, index + 1));
   element("text", { x:(LEFT + WIDTH - RIGHT) / 2, y:HEIGHT - 4, "text-anchor":"middle" }, unit);
 
   const series = [
@@ -277,7 +288,7 @@ function draw() {
         const previous = line[start][holdersName];
         const current = index < line.length ? line[index][holdersName] : [];
         if (previous.length === 1 && current.length === 1 && current[0] === previous[0]) continue;
-        if (previous.length === 1 && index - start >= 3 && (value === "maximum" || start + 1 >= FIRST_POSITION_SHOWN)) {
+        if (!narrowScreen.matches && previous.length === 1 && index - start >= 3 && (value === "maximum" || start + 1 >= FIRST_POSITION_SHOWN)) {
           const middle = Math.floor((start + index - 1) / 2);
           element("text", { x:(x(start + 1) + x(index)) / 2, y:y(line[middle][value]) + offset > HEIGHT - BOTTOM - 4 ? y(line[middle][value]) - 16 : y(line[middle][value]) + offset, "text-anchor":"middle", class:"label" }, flagged(previous[0]));
         }
@@ -310,7 +321,7 @@ function draw() {
     tooltip.innerHTML = withTipNote(html);
     tooltip.style.display = "block";
     const left = x(index + 1) * scale;
-    tooltip.style.left = (left > box.width / 2 ? left - tooltip.offsetWidth - 12 : left + 12) + "px";
+    tooltip.style.left = Math.max(0, Math.min(box.width - tooltip.offsetWidth, left > box.width / 2 ? left - tooltip.offsetWidth - 12 : left + 12)) + "px";
     tooltip.style.top = "12px";
   };
   wireTooltip(hitArea, tooltip, showTooltip);
