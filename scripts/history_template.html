@@ -196,8 +196,8 @@ function drawRecords() {
 function drawTable() {
   const header = "<tr><th>" + [t("col_season"), t("col_stayed"), t("col_points"), t("col_down"), t("col_points"), t("col_gap"), t("col_relegated")].join("</th><th>") + "</th></tr>";
   const rows = summaries.slice().reverse().map(summary =>
-    '<tr class="' + (summary.gap === 0 ? "igualada" : "") + '"><td>' + summary.season + "</td><td>" + crest(summary.stayed[0]) + flagged(summary.stayed[0], summary.season) + "</td><td>" + summary.stayed[1] +
-    "</td><td>" + crest(summary.down[0]) + flagged(summary.down[0], summary.season) + "</td><td>" + summary.down[1] + "</td><td>" + summary.gap + "</td><td>" + summary.relegated.map(entry => '<span style="white-space:nowrap">' + crest(entry[0]) + entry[0] + "</span>").join(", ") + "</td></tr>");
+    '<tr class="' + (summary.gap === 0 ? "igualada" : "") + '"><td>' + summary.season + "</td><td>" + crest(summary.stayed[0]) + flagged(teamName(summary.stayed[0]), summary.season) + "</td><td>" + summary.stayed[1] +
+    "</td><td>" + crest(summary.down[0]) + flagged(teamName(summary.down[0]), summary.season) + "</td><td>" + summary.down[1] + "</td><td>" + summary.gap + "</td><td>" + summary.relegated.map(entry => '<span style="white-space:nowrap">' + crest(entry[0]) + teamName(entry[0]) + "</span>").join(", ") + "</td></tr>");
   document.getElementById("table").innerHTML = header + rows.join("");
   document.getElementById("promotionNote").hidden = false;
 }

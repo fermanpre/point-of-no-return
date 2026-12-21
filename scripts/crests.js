@@ -7,7 +7,7 @@ document.head.insertAdjacentHTML("beforeend", "<style>" +
   ".escudo.del-selector { width:32px; height:32px; vertical-align:middle; }" +
   // Clasificaciones en el móvil: nombre corto, en una línea, y columnas más juntas.
   ".solo-estrecho { display:none; }" +
-  "td.equipo { white-space:nowrap; }" +
+  "td.equipo, .boton-equipo { white-space:nowrap; }" +
   "@media (max-width:600px) {" +
   " .solo-ancho { display:none; }" +
   " .solo-estrecho { display:inline; }" +

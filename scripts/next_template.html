@@ -13,6 +13,13 @@ __TEAM_CSS__
   .frente td.etiqueta { color:var(--muted); font-size:12px; }
   .frente .valor { font-size:18px; font-weight:700; font-variant-numeric:tabular-nums; }
   .frente .valor.alerta { color:var(--minimum-line); }
+  /* En el móvil, la comparación tiene que caber entera: menos relleno y marcas más pequeñas. */
+  @media (max-width:600px) {
+    .frente th, .frente td { padding:6px 6px 6px 0; }
+    .frente td.etiqueta { font-size:11px; max-width:76px; }
+    .frente .chips { display:flex; flex-wrap:nowrap; gap:2px; }
+    .frente .chips .chip { min-width:0; width:19px; padding:2px 0; margin:0; font-size:11px; text-align:center; }
+  }
   .resultado-g { color:var(--maximum-line); font-weight:700; }
   .resultado-p { color:var(--minimum-line); font-weight:700; }
 </style>
@@ -130,7 +137,7 @@ function drawFixture(team, fixture) {
   const rival = home === team ? away : home;
   const dateLine = exact ? t("date_exact", longDateText(date), time) : t("date_provisional", longDateText(date));
   container.innerHTML = '<div class="partido"><div class="jornada">' + t("matchday_label", matchday) + " · " + t(home === team ? "at_home" : "away_from_home") + "</div>" +
-    '<div class="enfrentamiento"><span class="bando">' + crest(home, "grande") + home + '</span><span class="contra">' + t("versus_word") + '</span><span class="bando">' + crest(away, "grande") + away + "</span></div>" +
+    '<div class="enfrentamiento"><span class="bando">' + crest(home, "grande") + teamName(home) + '</span><span class="contra">' + t("versus_word") + '</span><span class="bando">' + crest(away, "grande") + teamName(away) + "</span></div>" +
     '<div class="fecha">' + dateLine + "</div>" + (exact ? "" : '<div class="aviso">' + t("date_note") + "</div>") + "</div>";
 }
 
@@ -138,7 +145,7 @@ function drawVersus(team, rival) {
   const rows = [summaryOf(team), summaryOf(rival)];
   const cell = (rowSummary, content) => "<td>" + content + "</td>";
   const relegatedText = rowSummary => rowSummary.exact.total ? percentOf(rowSummary.exact.relegated, rowSummary.exact.total) + "% <small>" + t("of_total", rowSummary.exact.relegated, rowSummary.exact.total) + "</small>" : t("none");
-  const header = rows.map(rowSummary => '<th><button type="button" class="boton-equipo" data-team="' + rowSummary.team + '">' + crest(rowSummary.team) + rowSummary.team + "</button></th>").join("");
+  const header = rows.map(rowSummary => '<th><button type="button" class="boton-equipo" data-team="' + rowSummary.team + '">' + crest(rowSummary.team) + teamName(rowSummary.team) + "</button></th>").join("");
   const line = (label, valueFor) => '<tr><td class="etiqueta">' + label + "</td>" + rows.map(rowSummary => cell(rowSummary, valueFor(rowSummary))).join("") + "</tr>";
   document.getElementById("versus").innerHTML = '<div class="tabla-ancha"><table class="frente"><tr><td></td>' + header + "</tr>" +
     line(t("stat_position"), rowSummary => '<span class="valor' + (rowSummary.position >= 18 ? " alerta" : "") + '">' + ordinal(rowSummary.position) + "</span>") +
@@ -214,10 +221,10 @@ function drawHeadToHead(team, rival) {
     const teamGoals = home === team ? homeGoals : awayGoals;
     const rivalGoals = home === team ? awayGoals : homeGoals;
     const result = resultOf(teamGoals, rivalGoals);
-    return "<tr><td>" + dateText(date) + "</td><td>" + season + "</td><td>" + home + " " + homeGoals + "-" + awayGoals + " " + away + '</td><td><span class="chip ' + result + '">' + t("result_" + result) + "</span></td></tr>";
+    return "<tr><td>" + dateText(date) + "</td><td>" + season + '</td><td class="equipo">' + teamName(home) + " " + homeGoals + "-" + awayGoals + " " + teamName(away) + '</td><td><span class="chip ' + result + '">' + t("result_" + result) + "</span></td></tr>";
   });
   container.innerHTML = "<h2>" + t("h2h_title") + "</h2><p>" + t("h2h_record", team, wins + draws + losses, wins, draws, losses) + "</p>" +
-    (rows.length ? "<h3>" + t("h2h_last") + '</h3><div class="tabla-ancha"><table><tr><th>' + [t("col_date"), t("col_season"), t("col_match"), t("col_outcome") + " " + team].join("</th><th>") + "</th></tr>" + rows.join("") + "</table></div>" : "");
+    (rows.length ? "<h3>" + t("h2h_last") + '</h3><div class="tabla-ancha"><table><tr><th>' + [t("col_date"), t("col_season"), t("col_match"), t("col_outcome") + " " + teamName(team)].join("</th><th>") + "</th></tr>" + rows.join("") + "</table></div>" : "");
 }
 
 function drawLeague(highlighted) {

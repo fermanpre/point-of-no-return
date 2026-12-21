@@ -158,7 +158,7 @@ function drawOutlook(team, info, shownGame) {
   if (orderedRows.length) {
     html += "<details><summary>" + t("comparable_title", orderedRows.length) + '</summary><div class="tabla-ancha"><table><tr><th>' +
       [t("col_season"), t("col_team"), t("col_final_points"), t("col_final_position"), t("col_result")].join("</th><th>") + "</th></tr>" +
-      orderedRows.map(row => "<tr><td>" + row[0] + "</td><td>" + flagged(row[1], row[0]) + "</td><td>" + row[4][SEASON_GAMES - 1] + "</td><td>" + ordinal(row[3]) + "</td><td>" + outcomeLabel(row[2]) + "</td></tr>").join("") +
+      orderedRows.map(row => "<tr><td>" + row[0] + '</td><td class="equipo">' + flagged(teamName(row[1]), row[0]) + "</td><td>" + row[4][SEASON_GAMES - 1] + "</td><td>" + ordinal(row[3]) + "</td><td>" + outcomeLabel(row[2]) + "</td></tr>").join("") +
       "</table></div></details>";
   }
   document.getElementById("outlook").innerHTML = html;
@@ -176,7 +176,7 @@ function drawLeague(team) {
 function drawMatches(info) {
   const rows = info.matches.map((match, index) => {
     const gained = matchPoints(match[4], match[5]);
-    return "<tr><td>" + [match[1], dateText(match[0]), match[2], t(match[3] ? "home" : "away"), match[4] + "-" + match[5], gained, info.cumulative[index]].join("</td><td>") + "</td></tr>";
+    return "<tr><td>" + [match[1], dateText(match[0]), teamName(match[2]), t(match[3] ? "home" : "away"), match[4] + "-" + match[5], gained, info.cumulative[index]].join("</td><td>") + "</td></tr>";
   }).reverse();
   document.getElementById("matches").innerHTML =
     "<details><summary><b>" + t("matches_title") + " (" + info.matches.length + ")</b></summary><div class=\"tabla-ancha\"><table><tr><th>" +
