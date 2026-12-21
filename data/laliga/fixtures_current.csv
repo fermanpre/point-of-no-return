@@ -1,25 +1,25 @@
 matchday,date,time,home_team,away_team,exact
 17,2026-12-21,21:00,Athletic Club,Real Betis,1
-18,2027-01-03,,Celta de Vigo,Deportivo de La Coruña,0
-18,2027-01-03,,Espanyol,FC Barcelona,0
-18,2027-01-03,,Levante,Valencia,0
-18,2027-01-03,,Málaga,Elche,0
-18,2027-01-03,,Racing de Santander,Athletic Club,0
-18,2027-01-03,,Rayo Vallecano,Atlético de Madrid,0
-18,2027-01-03,,Real Betis,Alavés,0
-18,2027-01-03,,Real Madrid,Getafe,0
-18,2027-01-03,,Real Sociedad,Osasuna,0
-18,2027-01-03,,Villarreal,Sevilla,0
-19,2027-01-10,,Alavés,Real Sociedad,0
-19,2027-01-10,,Athletic Club,Villarreal,0
-19,2027-01-10,,Atlético de Madrid,Racing de Santander,0
-19,2027-01-10,,Deportivo de La Coruña,Rayo Vallecano,0
-19,2027-01-10,,Elche,Getafe,0
-19,2027-01-10,,Espanyol,Real Betis,0
-19,2027-01-10,,Osasuna,FC Barcelona,0
-19,2027-01-10,,Real Madrid,Levante,0
-19,2027-01-10,,Sevilla,Celta de Vigo,0
-19,2027-01-10,,Valencia,Málaga,0
+18,2027-01-02,14:00,Rayo Vallecano,Atlético de Madrid,1
+18,2027-01-02,16:15,Levante,Valencia,1
+18,2027-01-02,18:30,Real Sociedad,Osasuna,1
+18,2027-01-02,21:00,Espanyol,FC Barcelona,1
+18,2027-01-03,14:00,Villarreal,Sevilla,1
+18,2027-01-03,16:15,Real Madrid,Getafe,1
+18,2027-01-03,18:30,Málaga,Elche,1
+18,2027-01-03,18:30,Racing de Santander,Athletic Club,1
+18,2027-01-03,21:00,Celta de Vigo,Deportivo de La Coruña,1
+18,2027-01-04,21:00,Real Betis,Alavés,1
+19,2027-01-08,21:00,Elche,Getafe,1
+19,2027-01-09,14:00,Atlético de Madrid,Racing de Santander,1
+19,2027-01-09,16:15,Deportivo de La Coruña,Rayo Vallecano,1
+19,2027-01-09,18:30,Valencia,Málaga,1
+19,2027-01-09,21:00,Real Madrid,Levante,1
+19,2027-01-10,14:00,Alavés,Real Sociedad,1
+19,2027-01-10,16:15,Espanyol,Real Betis,1
+19,2027-01-10,18:30,Athletic Club,Villarreal,1
+19,2027-01-10,21:00,Osasuna,FC Barcelona,1
+19,2027-01-11,21:00,Sevilla,Celta de Vigo,1
 20,2027-01-17,,Atlético de Madrid,Real Sociedad,0
 20,2027-01-17,,Celta de Vigo,Valencia,0
 20,2027-01-17,,FC Barcelona,Elche,0
