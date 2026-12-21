@@ -47,7 +47,7 @@ const TEXT = {
     versus_word: "contra",
     date_exact: (date, time) => date + " · " + time + " (hora peninsular)",
     date_provisional: date => "Fecha orientativa: " + date + ". La hora aún no está fijada.",
-    date_note: "La fecha y la hora de la próxima jornada salen de football-data.co.uk; las de las jornadas más lejanas son orientativas.",
+    date_note: "Las fechas y horas anunciadas salen de football-data.co.uk y de Wikipedia; mientras no se anuncian, la fecha es orientativa.",
     no_fixture: "A este equipo no le quedan partidos por jugar.",
     stat_points: "Puntos", stat_played: "Jugados", stat_per_game: "Puntos por partido", stat_position: "Puesto", stat_last: "Últimos cinco", stat_relegated: "Históricamente descendieron",
     of_total: (count, total) => count + " de " + total,
@@ -81,7 +81,7 @@ const TEXT = {
     versus_word: "against",
     date_exact: (date, time) => date + " · " + time + " (Spanish mainland time)",
     date_provisional: date => "Approximate date: " + date + ". The time is not set yet.",
-    date_note: "The date and time of the next round come from football-data.co.uk; those of later rounds are approximate.",
+    date_note: "Announced dates and times come from football-data.co.uk and Wikipedia; until they are announced, the date is approximate.",
     no_fixture: "This team has no matches left to play.",
     stat_points: "Points", stat_played: "Played", stat_per_game: "Points per game", stat_position: "Position", stat_last: "Last five", stat_relegated: "Historically relegated",
     of_total: (count, total) => count + " of " + total,
@@ -244,7 +244,8 @@ function render() {
   const rival = fixture ? (fixture[3] === team ? fixture[4] : fixture[3]) : null;
   drawFixture(team, fixture);
   document.getElementById("versus").innerHTML = "";
-  if (rival) drawVersus(team, rival);
+  // En la comparación, el local va primero, como en el encabezado.
+  if (rival) drawVersus(fixture[3], fixture[4]);
   drawChart(team, info);
   drawResults(team, info);
   document.getElementById("headToHead").innerHTML = "";

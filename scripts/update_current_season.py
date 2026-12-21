@@ -125,19 +125,19 @@ def load_results(text, fixtures, aliases):
     return matches
 
 
-def add_wikipedia_results(matches, fixtures, previous, calendar, previous_fixtures, aliases):
+def add_wikipedia_results(wikitext, matches, fixtures, previous, calendar, previous_fixtures, schedule, aliases):
     """Añade los partidos ya jugados que football-data todavía no ha publicado."""
     published = {(match["home_team"], match["away_team"]): match for match in matches}
     previous_by_pair = {(row["home_team"], row["away_team"]): row for row in previous}
     try:
-        text = download(wikipedia_results.page_url(CURRENT_SEASON)).decode("utf-8")
-        results, conflicts = wikipedia_results.parse_results(text, aliases)
+        results, conflicts = wikipedia_results.parse_results(wikitext, aliases)
     except Exception as error:
         log(f"AVISO: no se pudo leer Wikipedia ({type(error).__name__}: {error}); se conserva lo que ya había")
         return matches + [row for pair, row in previous_by_pair.items() if pair not in published]
 
     known_dates = {(row["home_team"], row["away_team"]): row["date"] for row in calendar}
     known_dates.update({(row["home_team"], row["away_team"]): row["date"] for row in previous_fixtures})
+    known_dates.update({pair: scheduled[0] for pair, scheduled in schedule.items()})
     known_dates.update({pair: row["date"] for pair, row in previous_by_pair.items()})
 
     for home_team, away_team in conflicts:
@@ -214,7 +214,13 @@ def update():
     previous = read_previous()
     calendar = current_fixtures.parse_calendar(calendar_text, aliases, CURRENT_SEASON)
     previous_fixtures = current_fixtures.read_fixtures()
-    matches = add_wikipedia_results(matches, fixtures, previous, calendar, previous_fixtures, aliases)
+    try:
+        wikitext = download(wikipedia_results.page_url(CURRENT_SEASON)).decode("utf-8")
+    except Exception as error:
+        log(f"AVISO: no se pudo descargar la página de Wikipedia ({type(error).__name__}: {error})")
+        wikitext = ""
+    schedule = wikipedia_results.parse_schedule(wikitext, aliases, CURRENT_START_YEAR)
+    matches = add_wikipedia_results(wikitext, matches, fixtures, previous, calendar, previous_fixtures, schedule, aliases)
     matches.sort(key=lambda match: (int(match["matchday"]), match["date"], match["home_team"]))
     if len(matches) < len(previous):
         raise ValueError(f"La fuente trae {len(matches)} partidos y ya había {len(previous)}: no se toca nada")
@@ -228,6 +234,8 @@ def update():
         log(f"AVISO: no se pudo leer fixtures.csv de football-data ({type(error).__name__}: {error}); se conservan las horas ya conocidas")
         exact_by_pair = {}
     played_pairs = {(match["home_team"], match["away_team"]) for match in matches}
+    # Si las dos fuentes anuncian el partido, vale la de football-data.
+    exact_by_pair = {**schedule, **exact_by_pair}
     remaining = current_fixtures.remaining_fixtures(calendar, played_pairs, exact_by_pair, previous_fixtures)
     fixtures_changed = current_fixtures.to_text_rows(remaining) != previous_fixtures
 
