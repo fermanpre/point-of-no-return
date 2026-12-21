@@ -1,0 +1,219 @@
+matchday,date,time,home_team,away_team,exact
+17,2026-12-19,14:00,Sevilla,Racing de Santander,1
+17,2026-12-19,16:15,Valencia,Espanyol,1
+17,2026-12-19,18:30,Osasuna,Villarreal,1
+17,2026-12-19,21:00,FC Barcelona,Real Sociedad,1
+17,2026-12-20,14:00,Rayo Vallecano,Málaga,1
+17,2026-12-20,16:15,Celta de Vigo,Atlético de Madrid,1
+17,2026-12-20,18:30,Alavés,Elche,1
+17,2026-12-20,18:30,Getafe,Levante,1
+17,2026-12-20,21:00,Deportivo de La Coruña,Real Madrid,1
+17,2026-12-21,21:00,Athletic Club,Real Betis,1
+18,2027-01-03,,Celta de Vigo,Deportivo de La Coruña,0
+18,2027-01-03,,Espanyol,FC Barcelona,0
+18,2027-01-03,,Levante,Valencia,0
+18,2027-01-03,,Málaga,Elche,0
+18,2027-01-03,,Racing de Santander,Athletic Club,0
+18,2027-01-03,,Rayo Vallecano,Atlético de Madrid,0
+18,2027-01-03,,Real Betis,Alavés,0
+18,2027-01-03,,Real Madrid,Getafe,0
+18,2027-01-03,,Real Sociedad,Osasuna,0
+18,2027-01-03,,Villarreal,Sevilla,0
+19,2027-01-10,,Alavés,Real Sociedad,0
+19,2027-01-10,,Athletic Club,Villarreal,0
+19,2027-01-10,,Atlético de Madrid,Racing de Santander,0
+19,2027-01-10,,Deportivo de La Coruña,Rayo Vallecano,0
+19,2027-01-10,,Elche,Getafe,0
+19,2027-01-10,,Espanyol,Real Betis,0
+19,2027-01-10,,Osasuna,FC Barcelona,0
+19,2027-01-10,,Real Madrid,Levante,0
+19,2027-01-10,,Sevilla,Celta de Vigo,0
+19,2027-01-10,,Valencia,Málaga,0
+20,2027-01-17,,Atlético de Madrid,Real Sociedad,0
+20,2027-01-17,,Celta de Vigo,Valencia,0
+20,2027-01-17,,FC Barcelona,Elche,0
+20,2027-01-17,,Getafe,Athletic Club,0
+20,2027-01-17,,Levante,Espanyol,0
+20,2027-01-17,,Málaga,Real Madrid,0
+20,2027-01-17,,Racing de Santander,Osasuna,0
+20,2027-01-17,,Rayo Vallecano,Sevilla,0
+20,2027-01-17,,Real Betis,Deportivo de La Coruña,0
+20,2027-01-17,,Villarreal,Alavés,0
+21,2027-01-24,,Alavés,FC Barcelona,0
+21,2027-01-24,,Athletic Club,Levante,0
+21,2027-01-24,,Deportivo de La Coruña,Atlético de Madrid,0
+21,2027-01-24,,Elche,Rayo Vallecano,0
+21,2027-01-24,,Espanyol,Villarreal,0
+21,2027-01-24,,Getafe,Osasuna,0
+21,2027-01-24,,Racing de Santander,Celta de Vigo,0
+21,2027-01-24,,Real Madrid,Real Betis,0
+21,2027-01-24,,Real Sociedad,Málaga,0
+21,2027-01-24,,Valencia,Sevilla,0
+22,2027-01-31,,Atlético de Madrid,Espanyol,0
+22,2027-01-31,,Celta de Vigo,Getafe,0
+22,2027-01-31,,FC Barcelona,Valencia,0
+22,2027-01-31,,Levante,Real Sociedad,0
+22,2027-01-31,,Málaga,Alavés,0
+22,2027-01-31,,Osasuna,Deportivo de La Coruña,0
+22,2027-01-31,,Rayo Vallecano,Real Madrid,0
+22,2027-01-31,,Real Betis,Elche,0
+22,2027-01-31,,Sevilla,Athletic Club,0
+22,2027-01-31,,Villarreal,Racing de Santander,0
+23,2027-02-07,,Alavés,Celta de Vigo,0
+23,2027-02-07,,Athletic Club,Osasuna,0
+23,2027-02-07,,Deportivo de La Coruña,Málaga,0
+23,2027-02-07,,Elche,Levante,0
+23,2027-02-07,,Espanyol,Rayo Vallecano,0
+23,2027-02-07,,Getafe,Villarreal,0
+23,2027-02-07,,Real Betis,Sevilla,0
+23,2027-02-07,,Valencia,Racing de Santander,0
+24,2027-02-14,,Celta de Vigo,Rayo Vallecano,0
+24,2027-02-14,,Elche,Deportivo de La Coruña,0
+24,2027-02-14,,Levante,Málaga,0
+24,2027-02-14,,Osasuna,Atlético de Madrid,0
+24,2027-02-14,,Racing de Santander,Getafe,0
+24,2027-02-14,,Real Madrid,Athletic Club,0
+24,2027-02-14,,Real Sociedad,Real Betis,0
+24,2027-02-14,,Sevilla,Espanyol,0
+24,2027-02-14,,Valencia,Alavés,0
+24,2027-02-14,,Villarreal,FC Barcelona,0
+25,2027-02-21,,Alavés,Racing de Santander,0
+25,2027-02-21,,Athletic Club,Celta de Vigo,0
+25,2027-02-21,,Atlético de Madrid,Elche,0
+25,2027-02-21,,Deportivo de La Coruña,Real Sociedad,0
+25,2027-02-21,,Espanyol,Osasuna,0
+25,2027-02-21,,FC Barcelona,Levante,0
+25,2027-02-21,,Málaga,Real Betis,0
+25,2027-02-21,,Rayo Vallecano,Getafe,0
+25,2027-02-21,,Sevilla,Real Madrid,0
+25,2027-02-21,,Villarreal,Valencia,0
+26,2027-02-28,,Athletic Club,FC Barcelona,0
+26,2027-02-28,,Celta de Vigo,Espanyol,0
+26,2027-02-28,,Getafe,Alavés,0
+26,2027-02-28,,Levante,Deportivo de La Coruña,0
+26,2027-02-28,,Málaga,Atlético de Madrid,0
+26,2027-02-28,,Osasuna,Sevilla,0
+26,2027-02-28,,Racing de Santander,Rayo Vallecano,0
+26,2027-02-28,,Real Betis,Villarreal,0
+26,2027-02-28,,Real Madrid,Valencia,0
+26,2027-02-28,,Real Sociedad,Elche,0
+27,2027-03-07,,Alavés,Athletic Club,0
+27,2027-03-07,,Atlético de Madrid,Celta de Vigo,0
+27,2027-03-07,,Deportivo de La Coruña,Getafe,0
+27,2027-03-07,,Elche,Málaga,0
+27,2027-03-07,,Espanyol,Racing de Santander,0
+27,2027-03-07,,FC Barcelona,Real Betis,0
+27,2027-03-07,,Rayo Vallecano,Osasuna,0
+27,2027-03-07,,Sevilla,Real Sociedad,0
+27,2027-03-07,,Valencia,Levante,0
+27,2027-03-07,,Villarreal,Real Madrid,0
+28,2027-03-14,,Alavés,Sevilla,0
+28,2027-03-14,,Athletic Club,Valencia,0
+28,2027-03-14,,Elche,Villarreal,0
+28,2027-03-14,,FC Barcelona,Deportivo de La Coruña,0
+28,2027-03-14,,Getafe,Real Sociedad,0
+28,2027-03-14,,Málaga,Rayo Vallecano,0
+28,2027-03-14,,Osasuna,Celta de Vigo,0
+28,2027-03-14,,Racing de Santander,Atlético de Madrid,0
+28,2027-03-14,,Real Betis,Levante,0
+28,2027-03-14,,Real Madrid,Espanyol,0
+29,2027-03-21,,Atlético de Madrid,Getafe,0
+29,2027-03-21,,Celta de Vigo,Real Madrid,0
+29,2027-03-21,,Espanyol,Athletic Club,0
+29,2027-03-21,,Levante,Osasuna,0
+29,2027-03-21,,Racing de Santander,Real Betis,0
+29,2027-03-21,,Rayo Vallecano,FC Barcelona,0
+29,2027-03-21,,Real Sociedad,Alavés,0
+29,2027-03-21,,Sevilla,Elche,0
+29,2027-03-21,,Valencia,Deportivo de La Coruña,0
+29,2027-03-21,,Villarreal,Málaga,0
+30,2027-04-04,,Athletic Club,Racing de Santander,0
+30,2027-04-04,,Deportivo de La Coruña,Villarreal,0
+30,2027-04-04,,Elche,Alavés,0
+30,2027-04-04,,FC Barcelona,Sevilla,0
+30,2027-04-04,,Getafe,Espanyol,0
+30,2027-04-04,,Levante,Rayo Vallecano,0
+30,2027-04-04,,Málaga,Osasuna,0
+30,2027-04-04,,Real Betis,Celta de Vigo,0
+30,2027-04-04,,Real Madrid,Atlético de Madrid,0
+30,2027-04-04,,Real Sociedad,Valencia,0
+31,2027-04-11,,Alavés,Real Betis,0
+31,2027-04-11,,Atlético de Madrid,Levante,0
+31,2027-04-11,,Celta de Vigo,Elche,0
+31,2027-04-11,,Espanyol,Málaga,0
+31,2027-04-11,,Osasuna,Real Madrid,0
+31,2027-04-11,,Racing de Santander,FC Barcelona,0
+31,2027-04-11,,Rayo Vallecano,Real Sociedad,0
+31,2027-04-11,,Sevilla,Deportivo de La Coruña,0
+31,2027-04-11,,Valencia,Getafe,0
+31,2027-04-11,,Villarreal,Athletic Club,0
+32,2027-04-18,,Alavés,Rayo Vallecano,0
+32,2027-04-18,,Atlético de Madrid,Sevilla,0
+32,2027-04-18,,Deportivo de La Coruña,Celta de Vigo,0
+32,2027-04-18,,Elche,Osasuna,0
+32,2027-04-18,,FC Barcelona,Espanyol,0
+32,2027-04-18,,Getafe,Real Madrid,0
+32,2027-04-18,,Levante,Villarreal,0
+32,2027-04-18,,Málaga,Valencia,0
+32,2027-04-18,,Real Betis,Athletic Club,0
+32,2027-04-18,,Real Sociedad,Racing de Santander,0
+33,2027-04-21,,Athletic Club,Deportivo de La Coruña,0
+33,2027-04-21,,Celta de Vigo,FC Barcelona,0
+33,2027-04-21,,Espanyol,Real Sociedad,0
+33,2027-04-21,,Getafe,Real Betis,0
+33,2027-04-21,,Osasuna,Alavés,0
+33,2027-04-21,,Racing de Santander,Málaga,0
+33,2027-04-21,,Real Madrid,Elche,0
+33,2027-04-21,,Sevilla,Levante,0
+33,2027-04-21,,Valencia,Rayo Vallecano,0
+33,2027-04-21,,Villarreal,Atlético de Madrid,0
+34,2027-05-02,,Atlético de Madrid,Alavés,0
+34,2027-05-02,,Celta de Vigo,Sevilla,0
+34,2027-05-02,,Deportivo de La Coruña,Racing de Santander,0
+34,2027-05-02,,Elche,Espanyol,0
+34,2027-05-02,,FC Barcelona,Osasuna,0
+34,2027-05-02,,Levante,Real Madrid,0
+34,2027-05-02,,Málaga,Getafe,0
+34,2027-05-02,,Rayo Vallecano,Villarreal,0
+34,2027-05-02,,Real Betis,Valencia,0
+34,2027-05-02,,Real Sociedad,Athletic Club,0
+35,2027-05-09,,Alavés,Levante,0
+35,2027-05-09,,Athletic Club,Málaga,0
+35,2027-05-09,,Getafe,Elche,0
+35,2027-05-09,,Osasuna,Real Sociedad,0
+35,2027-05-09,,Racing de Santander,Sevilla,0
+35,2027-05-09,,Rayo Vallecano,Deportivo de La Coruña,0
+35,2027-05-09,,Real Betis,Espanyol,0
+35,2027-05-09,,Real Madrid,FC Barcelona,0
+35,2027-05-09,,Valencia,Atlético de Madrid,0
+35,2027-05-09,,Villarreal,Celta de Vigo,0
+36,2027-05-16,,Atlético de Madrid,Rayo Vallecano,0
+36,2027-05-16,,Deportivo de La Coruña,Alavés,0
+36,2027-05-16,,Elche,Athletic Club,0
+36,2027-05-16,,Espanyol,Valencia,0
+36,2027-05-16,,Levante,Getafe,0
+36,2027-05-16,,Málaga,Celta de Vigo,0
+36,2027-05-16,,Osasuna,Real Betis,0
+36,2027-05-16,,Real Madrid,Racing de Santander,0
+36,2027-05-16,,Real Sociedad,FC Barcelona,0
+36,2027-05-16,,Sevilla,Villarreal,0
+37,2027-05-23,,Alavés,Real Madrid,0
+37,2027-05-23,,Atlético de Madrid,Athletic Club,0
+37,2027-05-23,,Celta de Vigo,Real Sociedad,0
+37,2027-05-23,,Deportivo de La Coruña,Espanyol,0
+37,2027-05-23,,FC Barcelona,Málaga,0
+37,2027-05-23,,Racing de Santander,Levante,0
+37,2027-05-23,,Rayo Vallecano,Real Betis,0
+37,2027-05-23,,Sevilla,Getafe,0
+37,2027-05-23,,Valencia,Elche,0
+37,2027-05-23,,Villarreal,Osasuna,0
+38,2027-05-30,,Athletic Club,Rayo Vallecano,0
+38,2027-05-30,,Elche,Racing de Santander,0
+38,2027-05-30,,Espanyol,Alavés,0
+38,2027-05-30,,Getafe,FC Barcelona,0
+38,2027-05-30,,Levante,Celta de Vigo,0
+38,2027-05-30,,Málaga,Sevilla,0
+38,2027-05-30,,Osasuna,Valencia,0
+38,2027-05-30,,Real Betis,Atlético de Madrid,0
+38,2027-05-30,,Real Madrid,Deportivo de La Coruña,0
+38,2027-05-30,,Real Sociedad,Villarreal,0

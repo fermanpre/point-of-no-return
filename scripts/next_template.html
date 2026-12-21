@@ -1,0 +1,266 @@
+<style>
+__TEAM_CSS__
+  .partido { border:1px solid var(--axis); border-radius:10px; padding:14px 16px; margin:12px 0; background:var(--surface); }
+  .partido .jornada { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  .partido .enfrentamiento { font-size:24px; font-weight:700; color:var(--ink); margin:4px 0; }
+  .partido .enfrentamiento .contra { font-weight:400; color:var(--muted); font-size:16px; padding:0 8px; }
+  .partido .fecha { color:var(--ink-2); font-size:15px; }
+  .partido .aviso { color:var(--muted); font-size:12px; margin-top:4px; }
+  .frente { border-collapse:collapse; }
+  .frente th, .frente td { padding:6px 18px 6px 0; }
+  .frente td.etiqueta { color:var(--muted); font-size:12px; }
+  .frente .valor { font-size:18px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .frente .valor.alerta { color:var(--minimum-line); }
+  .resultado-g { color:var(--maximum-line); font-weight:700; }
+  .resultado-p { color:var(--minimum-line); font-weight:700; }
+</style>
+<main>
+  <h1 data-i18n="title_next"></h1>
+  <p data-i18n="intro_next"></p>
+  <div class="filters">
+    <label><span data-i18n="team_label"></span> <select id="team"></select></label>
+    <label><span data-i18n="criterion_label"></span> <select id="criterion"><option value="deportivo" data-i18n="criterion_pitch"></option><option value="real" data-i18n="criterion_actual"></option></select></label>
+  </div>
+  <div id="empty" hidden data-i18n="no_current"></div>
+  <div id="content">
+    <section id="fixture"></section>
+    <section id="versus"></section>
+    <h2 data-i18n="chart_title"></h2>
+    <div class="legend" id="legend"></div>
+    <div id="chart" class="chart"><svg id="svg" viewBox="0 0 1100 520" role="img" data-i18n-aria="chart_aria"></svg><div id="tooltip" class="tooltip"></div></div>
+    <section id="results"></section>
+    <section id="headToHead"></section>
+    <section id="league"></section>
+    <p class="footnote" id="promotionNote" hidden data-i18n="promotion_note"></p>
+  </div>
+</main>
+<script>
+const DATA = __DATA__;
+const TEAM_COLORS = __TEAM_COLORS__;
+const TEXT = {
+  es: {
+    doc_title: "Próximo partido · Primera División",
+    title_next: "Próximo partido",
+    intro_next: "El siguiente partido de cada equipo de la temporada en curso, su historial contra el rival y qué supondría cada resultado: con los puntos que tendría, cuántos equipos con exactamente ese total tras el mismo número de partidos acabaron descendiendo. Es un análisis histórico, no una predicción.",
+    matchday_label: matchday => "Jornada " + matchday,
+    at_home: "en casa", away_from_home: "fuera",
+    versus_word: "contra",
+    date_exact: (date, time) => date + " · " + time + " (hora peninsular)",
+    date_provisional: date => "Fecha orientativa: " + date + ". La hora aún no está fijada.",
+    date_note: "La fecha y la hora de la próxima jornada salen de football-data.co.uk; las de las jornadas más lejanas son orientativas.",
+    no_fixture: "A este equipo no le quedan partidos por jugar.",
+    stat_points: "Puntos", stat_played: "Jugados", stat_per_game: "Puntos por partido", stat_position: "Puesto", stat_last: "Últimos cinco", stat_relegated: "Históricamente descendieron",
+    of_total: (count, total) => count + " de " + total,
+    chart_title: "Puntos acumulados y los tres posibles resultados",
+    chart_aria: "Puntos acumulados del equipo frente a las zonas históricas, con los puntos que tendría tras ganar, empatar o perder el próximo partido",
+    tip_match: (game, opponent, isHome, goalsFor, goalsAgainst) => "Partido " + game + " · " + (isHome ? "vs " : "en ") + opponent + " " + goalsFor + "-" + goalsAgainst,
+    tip_future: game => "Partido " + game,
+    tip_team: points => "<b>" + points + "</b> acumulados",
+    tip_max: points => "máximo de un descendido: " + points,
+    tip_min: points => "mínimo de un salvado: " + points,
+    results_title: "¿Qué supondría cada resultado?",
+    results_intro: (team, points, game) => team + " tiene " + points + " tras " + (game - 1) + " partidos. Con cada resultado del próximo partido tendría, tras " + game + " partidos:",
+    result_win: "Victoria", result_draw: "Empate", result_loss: "Derrota",
+    col_result: "Resultado", col_points_after: "Puntos", col_zone: "Zona", col_comparable: "Equipos con esos puntos", col_relegated_count: "Descendieron", col_percent: "% descenso",
+    col_band: "Con ±1 punto",
+    comparable_text: (total, saved) => total === 0 ? "ninguno" : total + " (" + saved + (saved === 1 ? " se salvó" : " se salvaron") + ")",
+    band_text: (total, relegated, percent) => total === 0 ? "ninguno" : relegated + " de " + total + " (" + percent + "%)",
+    h2h_title: "Historial entre ambos",
+    h2h_record: (team, total, wins, draws, losses) => total === 0 ? "No se han enfrentado en Primera División desde 1997-98."
+      : "Desde 1997-98, " + total + " partidos de Primera División: " + wins + (wins === 1 ? " victoria" : " victorias") + " de " + team + ", " + draws + (draws === 1 ? " empate" : " empates") + " y " + losses + (losses === 1 ? " derrota" : " derrotas") + ".",
+    h2h_last: "Últimos enfrentamientos",
+    col_date: "Fecha", col_season: "Temporada", col_match: "Partido", col_outcome: "Para",
+    played_label: "ya jugado"
+  },
+  en: {
+    doc_title: "Next match · Primera División",
+    title_next: "Next match",
+    intro_next: "The next match of each team of the current season, its record against the opponent and what each result would mean: with the points it would have, how many teams on exactly that total after the same number of matches went on to be relegated. This is a historical analysis, not a forecast.",
+    matchday_label: matchday => "Matchday " + matchday,
+    at_home: "at home", away_from_home: "away",
+    versus_word: "against",
+    date_exact: (date, time) => date + " · " + time + " (Spanish mainland time)",
+    date_provisional: date => "Approximate date: " + date + ". The time is not set yet.",
+    date_note: "The date and time of the next round come from football-data.co.uk; those of later rounds are approximate.",
+    no_fixture: "This team has no matches left to play.",
+    stat_points: "Points", stat_played: "Played", stat_per_game: "Points per game", stat_position: "Position", stat_last: "Last five", stat_relegated: "Historically relegated",
+    of_total: (count, total) => count + " of " + total,
+    chart_title: "Cumulative points and the three possible results",
+    chart_aria: "Cumulative points of the team against the historical zones, with the points it would have after winning, drawing or losing the next match",
+    tip_match: (game, opponent, isHome, goalsFor, goalsAgainst) => "Match " + game + " · " + (isHome ? "vs " : "at ") + opponent + " " + goalsFor + "-" + goalsAgainst,
+    tip_future: game => "Match " + game,
+    tip_team: points => "<b>" + points + "</b> accumulated",
+    tip_max: points => "maximum of a relegated team: " + points,
+    tip_min: points => "minimum of a surviving team: " + points,
+    results_title: "What would each result mean?",
+    results_intro: (team, points, game) => team + " has " + points + " after " + (game - 1) + " matches. With each result of the next match it would have, after " + game + " matches:",
+    result_win: "Win", result_draw: "Draw", result_loss: "Loss",
+    col_result: "Result", col_points_after: "Points", col_zone: "Zone", col_comparable: "Teams on those points", col_relegated_count: "Relegated", col_percent: "% relegated",
+    col_band: "Within ±1 point",
+    comparable_text: (total, saved) => total === 0 ? "none" : total + " (" + saved + " stayed up)",
+    band_text: (total, relegated, percent) => total === 0 ? "none" : relegated + " of " + total + " (" + percent + "%)",
+    h2h_title: "Head to head",
+    h2h_record: (team, total, wins, draws, losses) => total === 0 ? "They have not met in the Primera División since 1997-98."
+      : "Since 1997-98, " + total + " Primera División matches: " + wins + (wins === 1 ? " win" : " wins") + " for " + team + ", " + draws + (draws === 1 ? " draw" : " draws") + " and " + losses + (losses === 1 ? " loss" : " losses") + ".",
+    h2h_last: "Last meetings",
+    col_date: "Date", col_season: "Season", col_match: "Match", col_outcome: "For",
+    played_label: "already played"
+  }
+};
+__COMMON__
+__TEAM_COMMON__
+
+const tooltip = document.getElementById("tooltip");
+
+// Estadísticas de un equipo para la tabla «frente a frente».
+function summaryOf(team) {
+  const info = teamData(team);
+  const played = info.matches.length;
+  const points = info.cumulative[played - 1];
+  const exact = summarize(comparableTeams(played, points, points));
+  return { team, info, played, points, position: positionOf(team), exact };
+}
+
+function drawFixture(team, fixture) {
+  const container = document.getElementById("fixture");
+  if (!fixture) { container.innerHTML = '<div class="partido">' + t("no_fixture") + "</div>"; return; }
+  const [matchday, date, time, home, away, exact] = fixture;
+  const rival = home === team ? away : home;
+  const dateLine = exact ? t("date_exact", longDateText(date), time) : t("date_provisional", longDateText(date));
+  container.innerHTML = '<div class="partido"><div class="jornada">' + t("matchday_label", matchday) + " · " + t(home === team ? "at_home" : "away_from_home") + "</div>" +
+    '<div class="enfrentamiento">' + home + '<span class="contra">' + t("versus_word") + "</span>" + away + "</div>" +
+    '<div class="fecha">' + dateLine + "</div>" + (exact ? "" : '<div class="aviso">' + t("date_note") + "</div>") + "</div>";
+}
+
+function drawVersus(team, rival) {
+  const rows = [summaryOf(team), summaryOf(rival)];
+  const cell = (rowSummary, content) => "<td>" + content + "</td>";
+  const relegatedText = rowSummary => rowSummary.exact.total ? percentOf(rowSummary.exact.relegated, rowSummary.exact.total) + "% <small>" + t("of_total", rowSummary.exact.relegated, rowSummary.exact.total) + "</small>" : t("none");
+  const header = rows.map(rowSummary => '<th><button type="button" class="boton-equipo" data-team="' + rowSummary.team + '">' + rowSummary.team + "</button></th>").join("");
+  const line = (label, valueFor) => '<tr><td class="etiqueta">' + label + "</td>" + rows.map(rowSummary => cell(rowSummary, valueFor(rowSummary))).join("") + "</tr>";
+  document.getElementById("versus").innerHTML = '<div class="tabla-ancha"><table class="frente"><tr><td></td>' + header + "</tr>" +
+    line(t("stat_position"), rowSummary => '<span class="valor' + (rowSummary.position >= 18 ? " alerta" : "") + '">' + ordinal(rowSummary.position) + "</span>") +
+    line(t("stat_points"), rowSummary => '<span class="valor">' + rowSummary.points + "</span>") +
+    line(t("stat_played"), rowSummary => '<span class="valor">' + rowSummary.played + "</span>") +
+    line(t("stat_per_game"), rowSummary => '<span class="valor">' + decimalText(rowSummary.points / rowSummary.played, 2) + "</span>") +
+    line(t("stat_last"), rowSummary => '<span class="chips">' + recentChips(rowSummary.info.matches) + "</span>") +
+    line(t("stat_relegated"), rowSummary => '<span class="valor">' + relegatedText(rowSummary) + "</span>") + "</table></div>";
+}
+
+function drawChart(team, info) {
+  const played = info.matches.length;
+  const points = info.cumulative[played - 1];
+  const branches = played < SEASON_GAMES ? [
+    { points: points + 3, label: t("result_won") + " " + (points + 3) },
+    { points: points + 1, label: t("result_drawn") + " " + (points + 1) },
+    { points: points, label: t("result_lost") + " " + points }
+  ] : [];
+  const chart = drawZoneChart({ team, cumulative: info.cumulative, shownGame: played, branches });
+  const showTooltip = event => {
+    const game = chart.gameAt(event);
+    const { minimum, maximum } = lineAt(game);
+    let html = "";
+    if (game <= played) {
+      const match = info.matches[game - 1];
+      html += t("tip_match", game, match[2], match[3], match[4], match[5]) + "<br>" + t("tip_team", t("pointsText", info.cumulative[game - 1])) + "<br><br>";
+    } else {
+      html += t("tip_future", game) + "<br><br>";
+    }
+    html += t("tip_max", t("pointsText", maximum));
+    if (game >= FIRST_POSITION_SHOWN) html += "<br>" + t("tip_min", t("pointsText", minimum));
+    chart.placeTooltip(tooltip, game, html);
+  };
+  chart.hitArea.addEventListener("pointermove", showTooltip);
+  chart.hitArea.addEventListener("pointerdown", showTooltip);
+  chart.hitArea.addEventListener("pointerleave", () => chart.hide(tooltip));
+  document.getElementById("legend").innerHTML = zoneLegendHtml(team);
+}
+
+// Qué supondría ganar, empatar o perder: puntos, zona y cuántos equipos con ese total acabaron descendiendo.
+function drawResults(team, info) {
+  const played = info.matches.length;
+  const container = document.getElementById("results");
+  if (played >= SEASON_GAMES) { container.innerHTML = ""; return; }
+  const points = info.cumulative[played - 1];
+  const game = played + 1;
+  const options = [["result_win", 3, "resultado-g"], ["result_draw", 1, ""], ["result_loss", 0, "resultado-p"]];
+  const rows = options.map(([nameKey, gained, className]) => {
+    const total = points + gained;
+    const exact = summarize(comparableTeams(game, total, total));
+    const band = summarize(comparableTeams(game, Math.max(0, total - BAND_MARGIN), total + BAND_MARGIN));
+    return "<tr><td class=\"" + className + "\">" + t(nameKey) + "</td><td>" + total + "</td><td>" + t("zone_name_" + zoneOf(game, total)) + "</td><td>" +
+      t("comparable_text", exact.total, exact.saved) + "</td><td>" + (exact.total ? exact.relegated : t("none")) + "</td><td>" +
+      (exact.total ? percentOf(exact.relegated, exact.total) + "%" : t("none")) + "</td><td>" +
+      t("band_text", band.total, band.relegated, band.total ? percentOf(band.relegated, band.total) : 0) + "</td></tr>";
+  });
+  container.innerHTML = "<h2>" + t("results_title") + "</h2><p>" + t("results_intro", team, t("pointsText", points), game) + "</p>" +
+    '<div class="tabla-ancha"><table><tr><th>' + [t("col_result"), t("col_points_after"), t("col_zone"), t("col_comparable"), t("col_relegated_count"), t("col_percent"), t("col_band")].join("</th><th>") +
+    "</th></tr>" + rows.join("") + "</table></div>";
+}
+
+function drawHeadToHead(team, rival) {
+  const container = document.getElementById("headToHead");
+  const pair = [team, rival].sort().join("|");
+  const data = DATA.headToHead[pair];
+  if (!data) { container.innerHTML = ""; return; }
+  const teamIsFirst = pair.split("|")[0] === team;
+  const wins = teamIsFirst ? data.record[0] : data.record[2];
+  const losses = teamIsFirst ? data.record[2] : data.record[0];
+  const draws = data.record[1];
+  const rows = data.last.map(meeting => {
+    const [date, season, home, away, homeGoals, awayGoals] = meeting;
+    const teamGoals = home === team ? homeGoals : awayGoals;
+    const rivalGoals = home === team ? awayGoals : homeGoals;
+    const result = resultOf(teamGoals, rivalGoals);
+    return "<tr><td>" + dateText(date) + "</td><td>" + season + "</td><td>" + home + " " + homeGoals + "-" + awayGoals + " " + away + '</td><td><span class="chip ' + result + '">' + t("result_" + result) + "</span></td></tr>";
+  });
+  container.innerHTML = "<h2>" + t("h2h_title") + "</h2><p>" + t("h2h_record", team, wins + draws + losses, wins, draws, losses) + "</p>" +
+    (rows.length ? "<h3>" + t("h2h_last") + '</h3><div class="tabla-ancha"><table><tr><th>' + [t("col_date"), t("col_season"), t("col_match"), t("col_outcome") + " " + team].join("</th><th>") + "</th></tr>" + rows.join("") + "</table></div>" : "");
+}
+
+function drawLeague(highlighted) {
+  const container = document.getElementById("league");
+  container.innerHTML = leagueHtml(highlighted);
+  container.querySelectorAll(".boton-equipo").forEach(button => {
+    button.addEventListener("click", () => chooseTeam(button.getAttribute("data-team")));
+  });
+}
+
+function chooseTeam(team) {
+  teamSelect.value = team;
+  history.replaceState(null, "", "#equipo=" + encodeURIComponent(team));
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function render() {
+  const hasData = Boolean(DATA.current);
+  document.getElementById("empty").hidden = hasData;
+  document.getElementById("content").hidden = !hasData;
+  if (!hasData) return;
+  const team = teamSelect.value;
+  const info = teamData(team);
+  const fixture = nextFixtureOf(team);
+  const rival = fixture ? (fixture[3] === team ? fixture[4] : fixture[3]) : null;
+  drawFixture(team, fixture);
+  document.getElementById("versus").innerHTML = "";
+  if (rival) drawVersus(team, rival);
+  drawChart(team, info);
+  drawResults(team, info);
+  document.getElementById("headToHead").innerHTML = "";
+  if (rival) drawHeadToHead(team, rival);
+  drawLeague(rival ? [team, rival] : [team]);
+  document.querySelectorAll("#versus .boton-equipo").forEach(button => {
+    button.addEventListener("click", () => chooseTeam(button.getAttribute("data-team")));
+  });
+  document.getElementById("promotionNote").hidden = true;
+}
+
+fillTeamSelect();
+teamSelect.addEventListener("change", () => { history.replaceState(null, "", "#equipo=" + encodeURIComponent(teamSelect.value)); render(); });
+criterionSelect.addEventListener("change", render);
+document.addEventListener("pointerdown", event => {
+  if (!event.target.closest("#chart")) tooltip.style.display = "none";
+});
+initPage();
+</script>

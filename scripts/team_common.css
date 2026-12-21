@@ -1,0 +1,24 @@
+  .stats { display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px 32px; margin:12px 0 8px; }
+  .stat .rotulo { color:var(--muted); font-size:12px; }
+  .stat .valor { font-size:26px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; line-height:1.2; }
+  .stat .valor small { font-size:14px; font-weight:400; color:var(--muted); }
+  .stat .valor.alerta { color:var(--minimum-line); }
+  .chips { display:inline-flex; gap:4px; padding-top:6px; }
+  .chip { display:inline-block; min-width:24px; padding:2px 4px; text-align:center; border-radius:4px; border:1px solid var(--axis); font-size:12px; font-weight:700; color:var(--ink); }
+  .chip.won { background:color-mix(in srgb, var(--maximum-line) 22%, var(--surface)); }
+  .chip.drawn { background:var(--grid); }
+  .chip.lost { background:color-mix(in srgb, var(--minimum-line) 22%, var(--surface)); }
+  .resumen { font-size:16px; color:var(--ink); margin:10px 0 14px; max-width:900px; }
+  .legend { flex-wrap:wrap; }
+  .key.dashed { height:0; background:none !important; border-top:2px dashed; }
+  .paso { display:flex; align-items:center; justify-content:center; gap:12px; margin:6px 0 14px; color:var(--ink-2); }
+  .paso button, .boton-equipo { font:inherit; color:var(--ink); background:var(--surface); border:1px solid var(--axis); border-radius:6px; cursor:pointer; }
+  .paso button { min-width:44px; min-height:40px; font-size:18px; }
+  .paso button:hover { border-color:var(--muted); }
+  .paso button:disabled { opacity:.4; cursor:default; }
+  .boton-equipo { border:none; padding:0; color:var(--line); text-decoration:underline; background:none; text-align:left; }
+  tr.propio td { font-weight:700; background:color-mix(in srgb, var(--line) 10%, transparent); }
+  tr.descenso td { background:color-mix(in srgb, var(--minimum-line) 9%, transparent); }
+  tr.propio.descenso td { background:color-mix(in srgb, var(--minimum-line) 16%, transparent); }
+  .aviso-muestra { color:var(--muted); font-size:13px; }
+  .tabla-ancha { overflow-x:auto; }

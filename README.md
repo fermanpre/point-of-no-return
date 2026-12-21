@@ -89,15 +89,23 @@ python scripts\validate.py               # sale con 1 si algo falla
 |---|---|
 | Principal | La línea general (mínimo de un salvado y máximo de un descendido), la comparación con un equipo y la temporada en curso |
 | Seguimiento | Un equipo de la temporada en curso frente a la historia: sus puntos por partido jugado sobre las zonas segura, de peligro y «nadie se ha salvado», con la perspectiva histórica («de N equipos con esos puntos, k descendieron») y la clasificación actual |
+| Próximo partido | El siguiente partido de un equipo (jornada, fecha y hora), el frente a frente con el rival, el historial entre ambos, y qué supondría ganar, empatar o perder: puntos, zona y cuántos equipos con ese total acabaron descendiendo |
+| Predictor | Elegir un resultado para cada partido que le queda a un equipo, ver los puntos proyectados y qué les pasó a los equipos con esos puntos; y qué haría falta para llegar a una cifra de puntos |
 | Historial | Los puntos del 17.º y del 18.º de cada temporada, la diferencia entre ambos y los récords |
 | Punto de no retorno | La línea con su versión «verdadera», «Se salvaron estando hundidos», «Recuperaron mucho y no salieron» y «Sacaron la cabeza y descendieron» |
 | Punto de máximo retorno | La línea con su versión «verdadera», «Descendieron teniendo colchón», «Perdieron mucho y no entraron» y «Cayeron con colchón y se salvaron» |
 
 Las dos páginas de las líneas llevan el selector «Salvarse» (deportivo o real) y la comparación con un equipo. Cada una abre con un índice con enlaces a sus gráficos.
 
+### Calendario (próximo partido y predictor)
+
+`data/laliga/fixtures_current.csv` guarda los partidos que faltan de la temporada en curso. Lo regenera la tarea diaria (`scripts/current_fixtures.py`): el calendario de openfootball/espana trae la jornada de los 380 partidos, pero una sola fecha orientativa por jornada y, en las jornadas lejanas, sin hora; la fecha y la hora reales de la próxima jornada salen de `fixtures.csv` de football-data.co.uk, que da la hora del Reino Unido, y se pasa a la hora peninsular sumando una hora (los dos países cambian de hora el mismo día). La columna `exact` vale 1 cuando fecha y hora vienen de football-data. Si esa descarga falla, se conservan las horas ya conocidas. Los enfrentamientos directos salen de `matches.csv` y de la temporada en curso, para los equipos de la 2026-27.
+
+El predictor no es un modelo: suma los puntos de los resultados que elige el usuario y cuenta a los equipos históricos con exactamente esos puntos. El estado de sus elecciones va en la dirección (`#equipo=Getafe&p=WD-L`, con `-` para un partido sin elegir) para poder compartirlo.
+
 ### Seguimiento e Historial
 
-Se generan con `scripts/tracker_pages.py` desde `tracker_template.html` y `history_template.html`; el código común de idioma y tema está en `page_common.js`. En el seguimiento, la perspectiva histórica cuenta los equipos de las 29 temporadas con exactamente los mismos puntos tras los mismos partidos jugados, y cada equipo cuenta una vez por temporada. Se muestra siempre el recuento y también el intervalo de ±1 punto, porque con puntos exactos la muestra suele ser pequeña. El resultado final de cada equipo depende del selector «Salvarse». La clasificación actual usa el desempate provisional de siempre. El historial usa la clasificación final en el campo, sin las vías administrativas.
+Se generan con `scripts/tracker_pages.py` desde `tracker_template.html`, `next_template.html`, `predictor_template.html` y `history_template.html`; el código común de idioma y tema está en `page_common.js` y el de las tres páginas por equipo (zonas, comparables, clasificación) en `team_common.js` y `team_common.css`. En el seguimiento, la perspectiva histórica cuenta los equipos de las 29 temporadas con exactamente los mismos puntos tras los mismos partidos jugados, y cada equipo cuenta una vez por temporada. Se muestra siempre el recuento y también el intervalo de ±1 punto, porque con puntos exactos la muestra suele ser pequeña. El resultado final de cada equipo depende del selector «Salvarse». La clasificación actual usa el desempate provisional de siempre. El historial usa la clasificación final en el campo, sin las vías administrativas.
 
 ## Pie y páginas informativas
 

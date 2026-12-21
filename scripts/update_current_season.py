@@ -23,6 +23,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import current_fixtures
 import fetch_sources
 import laliga_sources as sources
 import plot_line
@@ -37,16 +38,21 @@ COLUMNS = ["season", "matchday", "date", "home_team", "away_team", "home_goals",
 
 PUBLISHED_FILES = [
     "data/laliga/current_season.csv",
+    "data/laliga/fixtures_current.csv",
     "output/laliga/line_of_no_return.html",
     "output/laliga/no_return.html",
     "output/laliga/max_return.html",
     "output/laliga/seguimiento.html",
     "output/laliga/historial.html",
+    "output/laliga/proximo.html",
+    "output/laliga/predictor.html",
     "docs/index.html",
     "docs/no_return.html",
     "docs/max_return.html",
     "docs/seguimiento.html",
     "docs/historial.html",
+    "docs/proximo.html",
+    "docs/predictor.html",
     "docs/acerca.html",
     "docs/autor.html",
     "docs/cerveza.html",
@@ -166,7 +172,21 @@ def update():
     if len(matches) < len(previous):
         raise ValueError(f"La fuente trae {len(matches)} partidos y ya había {len(previous)}: no se toca nada")
     current = [{column: str(match[column]) for column in COLUMNS} for match in matches]
-    if current == previous:
+
+    # Partidos que faltan: calendario de openfootball con la fecha y la hora reales de la próxima jornada.
+    calendar = current_fixtures.parse_calendar(calendar_text, aliases, CURRENT_SEASON)
+    try:
+        fixtures_text = download(fetch_sources.FOOTBALL_DATA_FIXTURES_URL).decode("utf-8-sig", errors="replace")
+        exact_by_pair = current_fixtures.parse_football_data_fixtures(fixtures_text, aliases)
+    except Exception as error:
+        log(f"AVISO: no se pudo leer fixtures.csv de football-data ({type(error).__name__}: {error}); se conservan las horas ya conocidas")
+        exact_by_pair = {}
+    played_pairs = {(match["home_team"], match["away_team"]) for match in matches}
+    previous_fixtures = current_fixtures.read_fixtures()
+    remaining = current_fixtures.remaining_fixtures(calendar, played_pairs, exact_by_pair, previous_fixtures)
+    fixtures_changed = current_fixtures.to_text_rows(remaining) != previous_fixtures
+
+    if current == previous and not fixtures_changed:
         log(f"Sin novedades ({len(matches)} partidos)")
         return
 
@@ -174,8 +194,9 @@ def update():
         writer = csv.DictWriter(handle, fieldnames=COLUMNS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(current)
+    current_fixtures.write_fixtures(remaining)
     plot_line.main()
-    log(f"Actualizado: {len(previous)} -> {len(matches)} partidos")
+    log(f"Actualizado: {len(previous)} -> {len(matches)} partidos; faltan {len(remaining)}")
 
     result = subprocess.run(
         [sys.executable, str(SYNC_TOOL_PATH), "volcar", "point-of-no-return"],

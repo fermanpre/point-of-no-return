@@ -25,6 +25,8 @@ FOOTBALLCSV_URL = (
 )
 OPENFOOTBALL_URL = "https://raw.githubusercontent.com/openfootball/espana/master/{season}/1-liga.txt"
 FOOTBALL_DATA_URL = "https://www.football-data.co.uk/mmz4281/{code}/SP1.csv"
+# Próxima jornada de todas las ligas, con fecha y hora (del Reino Unido).
+FOOTBALL_DATA_FIXTURES_URL = "https://www.football-data.co.uk/fixtures.csv"
 
 FIRST_START_YEAR = 1997
 LAST_START_YEAR = 2025

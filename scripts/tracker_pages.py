@@ -12,10 +12,14 @@ from pathlib import Path
 
 SCRIPTS_DIRECTORY = Path(__file__).resolve().parent
 COMMON_SCRIPT_PATH = SCRIPTS_DIRECTORY / "page_common.js"
+TEAM_SCRIPT_PATH = SCRIPTS_DIRECTORY / "team_common.js"
+TEAM_CSS_PATH = SCRIPTS_DIRECTORY / "team_common.css"
 
 # Nombre de archivo, plantilla y clave de navegación de cada página.
 PAGES = (
     ("seguimiento.html", "tracker_template.html", "nav_track", "Seguimiento"),
+    ("proximo.html", "next_template.html", "nav_next", "Próximo partido"),
+    ("predictor.html", "predictor_template.html", "nav_pred", "Predictor"),
     ("historial.html", "history_template.html", "nav_hist", "Historial"),
 )
 
@@ -47,7 +51,9 @@ def build_page(main_template, footer_html, main_href, page_template, navigation_
     body = (page_template
             .replace("__DATA__", serialized_data)
             .replace("__TEAM_COLORS__", extract_team_colors(main_template))
-            .replace("__COMMON__", COMMON_SCRIPT_PATH.read_text(encoding="utf-8")))
+            .replace("__TEAM_CSS__", TEAM_CSS_PATH.read_text(encoding="utf-8"))
+            .replace("__COMMON__", COMMON_SCRIPT_PATH.read_text(encoding="utf-8"))
+            .replace("__TEAM_COMMON__", TEAM_SCRIPT_PATH.read_text(encoding="utf-8")))
     # El pie se coloca entre el contenido y el script, igual que en el resto de páginas.
     script_start = body.index("<script>")
     return (head_and_header + "\n" + body[:script_start] + footer_html + "\n" + body[script_start:]
@@ -56,7 +62,15 @@ def build_page(main_template, footer_html, main_href, page_template, navigation_
 
 def write_pages(directory, main_template, footer_html, main_href, tracker_data, history_data):
     """Escribe seguimiento.html e historial.html en el directorio indicado."""
-    data_by_page = {"seguimiento.html": tracker_data, "historial.html": history_data}
+    # Cada página lleva solo los datos que usa: el seguimiento no necesita el calendario ni los
+    # enfrentamientos directos, y el predictor no necesita estos últimos.
+    def without(data, *names):
+        return {key: value for key, value in data.items() if key not in names}
+
+    data_by_page = {"seguimiento.html": without(tracker_data, "fixtures", "headToHead"),
+                    "proximo.html": tracker_data,
+                    "predictor.html": without(tracker_data, "headToHead"),
+                    "historial.html": history_data}
     for file_name, template_name, navigation_key, page_title in PAGES:
         page_template = (SCRIPTS_DIRECTORY / template_name).read_text(encoding="utf-8")
         serialized = json.dumps(data_by_page[file_name], ensure_ascii=False, separators=(",", ":"))

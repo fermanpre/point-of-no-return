@@ -254,6 +254,19 @@ def validate_tracker_data():
                 fail(f"seguimiento: {entry['team']}: G + E + P no suma los partidos jugados")
             if entry["points"] != 3 * entry["won"] + entry["drawn"]:
                 fail(f"seguimiento: {entry['team']}: los puntos no cuadran con G y E")
+        # Calendario: los partidos jugados y los pendientes suman los 380 de la temporada, y a cada
+        # equipo le salen 38 entre unos y otros.
+        fixtures = plot_line.load_remaining_fixtures()
+        played_total = sum(entry["played"] for entry in current["table"]) // 2
+        if played_total + len(fixtures) != sources.MATCHES_PER_SEASON:
+            fail(f"calendario: {played_total} jugados y {len(fixtures)} pendientes no suman {sources.MATCHES_PER_SEASON}")
+        pairs = [(fixture[3], fixture[4]) for fixture in fixtures]
+        if len(set(pairs)) != len(pairs):
+            fail("calendario: hay partidos pendientes repetidos")
+        for entry in current["table"]:
+            pending = sum(1 for fixture in fixtures if entry["team"] in (fixture[3], fixture[4]))
+            if entry["played"] + pending != MATCHDAYS_PER_SEASON:
+                fail(f"calendario: {entry['team']}: {entry['played']} jugados y {pending} pendientes no suman {MATCHDAYS_PER_SEASON}")
 
 
 def main():

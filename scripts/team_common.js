@@ -1,0 +1,286 @@
+// Código común de las páginas por equipo (Seguimiento, Próximo partido y Predictor): datos de la
+// temporada en curso, comparación con la historia, gráfico de zonas y clasificación.
+// Cada página define antes DATA, TEAM_COLORS y TEXT, y tiene en el HTML los elementos «svg»,
+// «tooltip» (opcional), «team» y «criterion»; este código va después de page_common.js.
+const TEAM_TEXT = {
+  es: {
+    team_label: "Equipo",
+    criterion_label: "Salvarse", criterion_pitch: "Deportivo (en el campo)", criterion_actual: "Real (no bajar de categoría)",
+    pointsText: count => count + (count === 1 ? " punto" : " puntos"),
+    match: "Partido",
+    result_won: "G", result_drawn: "E", result_lost: "P",
+    home: "L", away: "V",
+    none: "—",
+    zone_safe: range => "Con esos puntos está en la zona segura: nadie ha descendido con más de " + range + ".",
+    zone_danger: (minimum, maximum) => "Está en la zona de peligro histórica, que iba de " + minimum + " a " + maximum + ".",
+    zone_danger_early: maximum => "Está en la zona de peligro histórica: algún equipo ha descendido con hasta " + maximum + ".",
+    zone_down: minimum => "Está por debajo de la zona de peligro: nadie se ha salvado con menos de " + minimum + ".",
+    zone_name_safe: "Zona segura", zone_name_danger: "Zona de peligro", zone_name_down: "Nadie se ha salvado",
+    legend_max: "Máximo con el que alguien ha descendido", legend_min: "Mínimo con el que alguien se ha salvado",
+    outcome_salvado: "salvado", outcome_campo: "descendido", outcome_administrativo: "descendido administrativamente",
+    outcome_salvado_administrativo: "salvado por vía administrativa", "outcome_play-off": "descendido en la promoción",
+    league_title: "Clasificación de la temporada en curso",
+    league_note: date => "Con todos los partidos jugados hasta el " + date + ". Desempate provisional: enfrentamientos directos solo si todos los empatados han jugado ida y vuelta; si no, diferencia de goles. En rojo, los tres últimos.",
+    col_position: "Puesto", col_team: "Equipo", col_played: "PJ", col_won: "G", col_drawn: "E", col_lost: "P",
+    col_goals_for: "GF", col_goals_against: "GC", col_goal_difference: "DG", col_points_total: "Pts",
+    promotion_note: "† En 1997-98 y 1998-99 el 17.º clasificado también jugaba una promoción de descenso y podía bajar (y el 18.º podía salvarse), pero no lo hemos tenido en cuenta: contamos como descendidos solo a los tres últimos.",
+    small_sample: "Muestra pequeña: conviene mirar también el intervalo.",
+    no_current: "No hay datos de la temporada en curso."
+  },
+  en: {
+    team_label: "Team",
+    criterion_label: "Avoiding relegation", criterion_pitch: "On the pitch", criterion_actual: "Actual (not dropping a division)",
+    pointsText: count => count + (count === 1 ? " point" : " points"),
+    match: "Match",
+    result_won: "W", result_drawn: "D", result_lost: "L",
+    home: "H", away: "A",
+    none: "—",
+    zone_safe: range => "With those points it is in the safe zone: no team has been relegated with more than " + range + ".",
+    zone_danger: (minimum, maximum) => "It is in the historical danger zone, which ran from " + minimum + " to " + maximum + ".",
+    zone_danger_early: maximum => "It is in the historical danger zone: some team has been relegated with up to " + maximum + ".",
+    zone_down: minimum => "It is below the danger zone: no team has survived with fewer than " + minimum + ".",
+    zone_name_safe: "Safe zone", zone_name_danger: "Danger zone", zone_name_down: "No one has survived",
+    legend_max: "Maximum with which anyone has been relegated", legend_min: "Minimum with which anyone has survived",
+    outcome_salvado: "survived", outcome_campo: "relegated", outcome_administrativo: "relegated administratively",
+    outcome_salvado_administrativo: "saved administratively", "outcome_play-off": "relegated in the play-off",
+    league_title: "Current season standings",
+    league_note: date => "With all matches played up to " + date + ". Provisional tie-break: head-to-head only if all tied teams have played home and away; otherwise goal difference. The bottom three are in red.",
+    col_position: "Pos", col_team: "Team", col_played: "MP", col_won: "W", col_drawn: "D", col_lost: "L",
+    col_goals_for: "GF", col_goals_against: "GA", col_goal_difference: "GD", col_points_total: "Pts",
+    promotion_note: "† In 1997-98 and 1998-99 the team finishing 17th also played a relegation play-off and could go down (and the 18th could survive), but we have not taken that into account: we count only the bottom three as relegated.",
+    small_sample: "Small sample: it is worth looking at the range as well.",
+    no_current: "There is no data for the current season."
+  }
+};
+Object.keys(TEAM_TEXT).forEach(code => Object.assign(TEXT[code], TEAM_TEXT[code]));
+
+const WIDTH = 1100, HEIGHT = 520, LEFT = 36, RIGHT = 40, TOP = 16, BOTTOM = 40;
+const SEASON_GAMES = 38;
+// La curva del mínimo no se dibuja antes de este partido: hasta entonces la fijan demasiados equipos a cero puntos.
+const FIRST_POSITION_SHOWN = 5;
+const RECENT_MATCHES = 5;
+// Por debajo de este número de equipos comparables, la muestra es pequeña.
+const SMALL_SAMPLE = 8;
+const BAND_MARGIN = 1;
+const PROMOTION_SEASONS = ["1997-98", "1998-99"];
+
+const teamColor = team => TEAM_COLORS[team] || "var(--compare)";
+const criterionSelect = document.getElementById("criterion");
+const teamSelect = document.getElementById("team");
+const criterion = () => criterionSelect.value;
+const matchPoints = (goalsFor, goalsAgainst) => goalsFor > goalsAgainst ? 3 : (goalsFor === goalsAgainst ? 1 : 0);
+const isRelegated = outcome => DATA.relegatedKinds[criterion()].includes(outcome);
+const flagged = (text, season) => text + (PROMOTION_SEASONS.includes(season) ? " †" : "");
+const outcomeLabel = outcome => TEXT[language]["outcome_" + outcome] || outcome.replaceAll("_", " ");
+const percentOf = (count, total) => Math.round(100 * count / total);
+
+// Mínimo de los salvados y máximo de los descendidos tras «game» partidos.
+function lineAt(game) {
+  const [minimum, maximum] = DATA.line[criterion()][game - 1];
+  return { minimum, maximum };
+}
+
+// Zona de unos puntos tras «game» partidos: "safe", "danger" o "down".
+function zoneOf(game, points) {
+  const { minimum, maximum } = lineAt(game);
+  if (points > maximum) return "safe";
+  if (game >= FIRST_POSITION_SHOWN && points < minimum) return "down";
+  return "danger";
+}
+
+function zoneSentence(game, points) {
+  const { minimum, maximum } = lineAt(game);
+  const zone = zoneOf(game, points);
+  if (zone === "safe") return t("zone_safe", t("pointsText", maximum));
+  if (zone === "down") return t("zone_down", t("pointsText", minimum));
+  if (game >= FIRST_POSITION_SHOWN) return t("zone_danger", minimum, t("pointsText", maximum));
+  return t("zone_danger_early", t("pointsText", maximum));
+}
+
+// Partidos jugados de un equipo en orden y sus puntos acumulados.
+function teamData(team) {
+  const matches = DATA.current.teams[team];
+  let runningTotal = 0;
+  const cumulative = matches.map(match => { runningTotal += matchPoints(match[4], match[5]); return runningTotal; });
+  return { matches, cumulative };
+}
+
+// Equipos históricos con una cantidad de puntos entre «low» y «high» tras «game» partidos.
+function comparableTeams(game, low, high) {
+  return DATA.teamSeasons.filter(row => row[4][game - 1] >= low && row[4][game - 1] <= high);
+}
+
+function summarize(rows) {
+  const relegated = rows.filter(row => isRelegated(row[2])).length;
+  return { total: rows.length, relegated, saved: rows.length - relegated };
+}
+
+// Resultado de un partido jugado visto por un equipo: "won", "drawn" o "lost".
+const resultOf = (goalsFor, goalsAgainst) => goalsFor > goalsAgainst ? "won" : (goalsFor === goalsAgainst ? "drawn" : "lost");
+
+// Los últimos partidos como fichas G/E/P.
+function recentChips(matches) {
+  return matches.slice(-RECENT_MATCHES).map(match => {
+    const result = resultOf(match[4], match[5]);
+    return '<span class="chip ' + result + '">' + t("result_" + result) + "</span>";
+  }).join("");
+}
+
+function positionOf(team) {
+  return DATA.current.table.findIndex(entry => entry.team === team) + 1;
+}
+
+function svgElement(name, attributes, text) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const [attribute, value] of Object.entries(attributes)) node.setAttribute(attribute, value);
+  if (text !== undefined) node.textContent = text;
+  document.getElementById("svg").appendChild(node);
+  return node;
+}
+
+// Dibuja el gráfico de zonas con la línea de un equipo. Opciones:
+//   team, cumulative (puntos tras cada partido jugado), shownGame (partido destacado),
+//   projection (puntos tras los partidos siguientes, en trazo discontinuo; opcional),
+//   branches (alternativas para el partido siguiente: [{points, label}]; opcional).
+// Devuelve funciones para convertir un evento del puntero en un partido y las zonas sensibles.
+function drawZoneChart(options) {
+  const svg = document.getElementById("svg");
+  const { team, cumulative, shownGame } = options;
+  const projection = options.projection || [];
+  const branches = options.branches || [];
+  const line = DATA.line[criterion()];
+  const played = cumulative.length;
+  const highest = Math.max(...line.map(item => item[1]), ...cumulative, ...projection, ...branches.map(branch => branch.points));
+  const yMax = Math.ceil((highest + 2) / 10) * 10;
+  const xOf = game => LEFT + (game - 1) * (WIDTH - LEFT - RIGHT) / (SEASON_GAMES - 1);
+  const yOf = points => HEIGHT - BOTTOM - points * (HEIGHT - TOP - BOTTOM) / yMax;
+  const lowerBound = game => game >= FIRST_POSITION_SHOWN ? line[game - 1][0] : 0;
+  const color = teamColor(team);
+
+  svg.textContent = "";
+  for (let points = 0; points <= yMax; points += 5) {
+    svgElement("line", { x1:LEFT, x2:WIDTH - RIGHT, y1:yOf(points), y2:yOf(points), stroke:points ? "var(--grid)" : "var(--axis)" });
+    svgElement("text", { x:LEFT - 8, y:yOf(points) + 4, "text-anchor":"end" }, points);
+  }
+  for (let game = 1; game <= SEASON_GAMES; game++) svgElement("text", { x:xOf(game), y:HEIGHT - BOTTOM + 18, "text-anchor":"middle" }, game);
+  svgElement("text", { x:(LEFT + WIDTH - RIGHT) / 2, y:HEIGHT - 4, "text-anchor":"middle" }, t("match"));
+
+  // Zonas: segura (por encima del máximo de los descendidos), de peligro y «nadie se ha salvado».
+  const games = Array.from({ length: SEASON_GAMES }, (unused, index) => index + 1);
+  const topEdge = games.map(game => xOf(game) + " " + yOf(line[game - 1][1]));
+  const bottomEdgeReversed = games.slice().reverse().map(game => xOf(game) + " " + yOf(lowerBound(game)));
+  svgElement("path", { d:"M" + topEdge.join("L") + "L" + xOf(SEASON_GAMES) + " " + yOf(yMax) + "L" + xOf(1) + " " + yOf(yMax) + "Z",
+                       fill:"color-mix(in srgb, var(--maximum-line) 13%, transparent)" });
+  svgElement("path", { d:"M" + topEdge.join("L") + "L" + bottomEdgeReversed.join("L") + "Z",
+                       fill:"color-mix(in srgb, var(--maximum) 16%, transparent)" });
+  const downGames = games.filter(game => game >= FIRST_POSITION_SHOWN);
+  svgElement("path", { d:"M" + downGames.map(game => xOf(game) + " " + yOf(line[game - 1][0])).join("L") + "L" + xOf(SEASON_GAMES) + " " + yOf(0) + "L" + xOf(FIRST_POSITION_SHOWN) + " " + yOf(0) + "Z",
+                       fill:"color-mix(in srgb, var(--minimum-line) 12%, transparent)" });
+  svgElement("path", { d:"M" + games.map(game => xOf(game) + " " + yOf(line[game - 1][1])).join("L"), fill:"none", stroke:"var(--maximum-line)", "stroke-width":2 });
+  svgElement("path", { d:"M" + downGames.map(game => xOf(game) + " " + yOf(line[game - 1][0])).join("L"), fill:"none", stroke:"var(--minimum-line)", "stroke-width":2, "stroke-dasharray":"7 5" });
+
+  svgElement("text", { x:xOf(33), y:Math.max(TOP + 14, yOf(line[32][1]) - 22), "text-anchor":"middle", class:"label" }, t("zone_name_safe"));
+  svgElement("text", { x:xOf(25), y:yOf((line[24][1] + lowerBound(25)) / 2) + 4, "text-anchor":"middle", class:"label" }, t("zone_name_danger"));
+  if (line[29][0] >= 6) svgElement("text", { x:xOf(30), y:yOf(line[29][0] / 2) + 4, "text-anchor":"middle", class:"label" }, t("zone_name_down"));
+
+  // Línea del equipo, con un borde del color del fondo para separarla de las curvas.
+  const teamPath = "M" + cumulative.map((points, index) => xOf(index + 1) + " " + yOf(points)).join("L");
+  svgElement("path", { d:teamPath, fill:"none", stroke:"var(--surface)", "stroke-width":7, "stroke-linejoin":"round" });
+  svgElement("path", { d:teamPath, fill:"none", stroke:color, "stroke-width":3, "stroke-linejoin":"round" });
+  cumulative.forEach((points, index) => svgElement("circle", { cx:xOf(index + 1), cy:yOf(points), r:3.5, fill:color, stroke:"var(--surface)", "stroke-width":2 }));
+
+  // Proyección: trazo discontinuo desde el último partido jugado, con aros en lugar de puntos.
+  if (projection.length) {
+    const projectedPath = "M" + [cumulative[played - 1], ...projection].map((points, index) => xOf(played + index) + " " + yOf(points)).join("L");
+    svgElement("path", { d:projectedPath, fill:"none", stroke:"var(--surface)", "stroke-width":6, "stroke-linejoin":"round" });
+    svgElement("path", { d:projectedPath, fill:"none", stroke:color, "stroke-width":2.5, "stroke-dasharray":"6 5", "stroke-linejoin":"round" });
+    projection.forEach((points, index) => svgElement("circle", { cx:xOf(played + index + 1), cy:yOf(points), r:3.5, fill:"var(--surface)", stroke:color, "stroke-width":2 }));
+  }
+  // Alternativas para el partido siguiente (ganar, empatar o perder).
+  // Los rótulos se separan al menos «LABEL_GAP» píxeles para que no se pisen cuando los puntos están juntos.
+  const LABEL_GAP = 14;
+  let previousLabelY = -Infinity;
+  branches.slice().sort((first, second) => second.points - first.points).forEach(branch => {
+    svgElement("line", { x1:xOf(played), y1:yOf(cumulative[played - 1]), x2:xOf(played + 1), y2:yOf(branch.points), stroke:color, "stroke-width":1.5, "stroke-dasharray":"3 4" });
+    svgElement("circle", { cx:xOf(played + 1), cy:yOf(branch.points), r:6, fill:"var(--surface)", stroke:color, "stroke-width":2 });
+    const labelY = Math.max(yOf(branch.points) + 4, previousLabelY + LABEL_GAP);
+    previousLabelY = labelY;
+    svgElement("text", { x:xOf(played + 1) + 12, y:labelY, class:"label" }, branch.label);
+  });
+
+  // Partido destacado: línea vertical punteada y punto grande.
+  const shownPoints = options.shownPoints !== undefined ? options.shownPoints : cumulative[shownGame - 1];
+  svgElement("line", { x1:xOf(shownGame), x2:xOf(shownGame), y1:TOP, y2:HEIGHT - BOTTOM, stroke:"var(--muted)", "stroke-dasharray":"2 4" });
+  svgElement("circle", { cx:xOf(shownGame), cy:yOf(shownPoints), r:8, fill:color, stroke:"var(--surface)", "stroke-width":3 });
+  const labelX = xOf(shownGame);
+  // Con alternativas a la derecha, el nombre va a la izquierda del punto para no pisarlas.
+  const labelAnchor = branches.length ? "end" : (labelX < 120 ? "start" : (labelX > WIDTH - 150 ? "end" : "middle"));
+  svgElement("text", { x:branches.length ? labelX - 12 : labelX, y:yOf(shownPoints) - (branches.length ? 8 : 16), "text-anchor":labelAnchor, class:"label", style:"font-weight:700" }, team + " " + shownPoints);
+
+  const crosshair = svgElement("line", { y1:TOP, y2:HEIGHT - BOTTOM, stroke:"var(--axis)", visibility:"hidden" });
+  const hitArea = svgElement("rect", { x:LEFT - 10, y:TOP, width:WIDTH - LEFT - RIGHT + 20, height:HEIGHT - TOP - BOTTOM, fill:"transparent", style:"touch-action:pan-y" });
+  const gameAt = event => {
+    const box = svg.getBoundingClientRect();
+    const scale = box.width / WIDTH;
+    const step = (WIDTH - LEFT - RIGHT) / (SEASON_GAMES - 1);
+    return Math.max(1, Math.min(SEASON_GAMES, Math.round(((event.clientX - box.left) / scale - LEFT) / step + 1)));
+  };
+  // Coloca el recuadro de datos junto al partido «game».
+  const placeTooltip = (panel, game, html) => {
+    const box = svg.getBoundingClientRect();
+    const scale = box.width / WIDTH;
+    crosshair.setAttribute("x1", xOf(game));
+    crosshair.setAttribute("x2", xOf(game));
+    crosshair.setAttribute("visibility", "visible");
+    panel.innerHTML = html;
+    panel.style.display = "block";
+    const left = xOf(game) * scale;
+    panel.style.left = (left > box.width / 2 ? left - panel.offsetWidth - 12 : left + 12) + "px";
+    panel.style.top = "12px";
+  };
+  const hide = panel => { panel.style.display = "none"; crosshair.setAttribute("visibility", "hidden"); };
+  return { hitArea, gameAt, placeTooltip, hide };
+}
+
+// Leyenda del gráfico de zonas (línea del máximo, línea del mínimo y equipo).
+function zoneLegendHtml(team, extra) {
+  return '<span><span class="key" style="background:var(--maximum-line)"></span>' + t("legend_max") + "</span>" +
+    '<span><span class="key dashed" style="border-top-color:var(--minimum-line)"></span>' + t("legend_min") + "</span>" +
+    '<span><span class="key" style="background:' + teamColor(team) + ';height:3px"></span>' + team + "</span>" + (extra || "");
+}
+
+// Clasificación de la temporada en curso con los equipos «highlighted» resaltados. Los nombres son botones.
+function leagueHtml(highlighted) {
+  const table = DATA.current.table;
+  const header = [t("col_position"), t("col_team"), t("col_played"), t("col_won"), t("col_drawn"), t("col_lost"),
+                  t("col_goals_for"), t("col_goals_against"), t("col_goal_difference"), t("col_points_total")];
+  return "<h2>" + t("league_title") + '</h2><p class="footnote">' + t("league_note", dateText(DATA.current.lastDate)) + "</p>" +
+    '<div class="tabla-ancha"><table><tr><th>' + header.join("</th><th>") + "</th></tr>" +
+    table.map((entry, index) => {
+      const classes = (highlighted.includes(entry.team) ? "propio " : "") + (index >= table.length - 3 ? "descenso" : "");
+      const difference = entry.goalsFor - entry.goalsAgainst;
+      return '<tr class="' + classes.trim() + '"><td>' + (index + 1) + '</td><td><button type="button" class="boton-equipo" data-team="' + entry.team + '">' + entry.team + "</button></td><td>" +
+        [entry.played, entry.won, entry.drawn, entry.lost, entry.goalsFor, entry.goalsAgainst, (difference > 0 ? "+" : "") + difference, entry.points].join("</td><td>") + "</td></tr>";
+    }).join("") + "</table></div>";
+}
+
+// Rellena el desplegable de equipos con los de la temporada en curso y elige el del enlace (#equipo=...).
+function fillTeamSelect() {
+  if (!DATA.current) return;
+  Object.keys(DATA.current.teams).sort((first, second) => first.localeCompare(second, "es"))
+    .forEach(team => teamSelect.add(new Option(team, team)));
+  const requested = new URLSearchParams(location.hash.slice(1)).get("equipo");
+  if (requested && DATA.current.teams[requested]) teamSelect.value = requested;
+}
+
+// Fecha larga («sábado, 19 de diciembre de 2026») de una fecha ISO, sin depender de la zona horaria.
+function longDateText(isoDate) {
+  const [year, month, day] = isoDate.split("-").map(Number);
+  return new Intl.DateTimeFormat(language, { timeZone: "UTC", weekday: "long", day: "numeric", month: "long", year: "numeric" })
+    .format(new Date(Date.UTC(year, month - 1, day)));
+}
+
+// Primer partido pendiente de un equipo: [jornada, fecha, hora, local, visitante, exacto] o null.
+function nextFixtureOf(team) {
+  return DATA.fixtures.find(fixture => fixture[3] === team || fixture[4] === team) || null;
+}

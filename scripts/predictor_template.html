@@ -1,0 +1,365 @@
+<style>
+__TEAM_CSS__
+  .barra-pronostico { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 12px; align-items:center; }
+  .barra-pronostico button, .opcion-resultado { font:inherit; color:var(--ink); background:var(--surface); border:1px solid var(--axis); border-radius:6px; cursor:pointer; min-height:36px; padding:4px 12px; }
+  .barra-pronostico button:hover, .opcion-resultado:hover { border-color:var(--muted); }
+  .pronostico { display:grid; grid-template-columns:repeat(auto-fill, minmax(330px, 1fr)); gap:6px 18px; margin:8px 0 12px; }
+  .fila-pronostico { display:flex; align-items:center; justify-content:space-between; gap:10px; border-bottom:1px solid var(--grid); padding:4px 0; }
+  .fila-pronostico .descripcion { color:var(--ink-2); font-size:13px; }
+  .fila-pronostico .descripcion b { color:var(--ink); }
+  .opciones { display:inline-flex; gap:4px; flex:none; }
+  .opcion-resultado { min-width:40px; font-weight:700; padding:4px 8px; }
+  .opcion-resultado[aria-pressed="true"].g { background:color-mix(in srgb, var(--maximum-line) 28%, var(--surface)); border-color:var(--maximum-line); }
+  .opcion-resultado[aria-pressed="true"].e { background:var(--grid); border-color:var(--muted); }
+  .opcion-resultado[aria-pressed="true"].p { background:color-mix(in srgb, var(--minimum-line) 28%, var(--surface)); border-color:var(--minimum-line); }
+  .objetivo { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:8px 0; }
+  .objetivo input { font:inherit; width:90px; color:var(--ink); background:var(--surface); border:1px solid var(--axis); border-radius:6px; padding:4px 8px; }
+  .mensaje { color:var(--ink-2); font-size:13px; min-height:18px; }
+</style>
+<main>
+  <h1 data-i18n="title_pred"></h1>
+  <p data-i18n="intro_pred"></p>
+  <div class="filters">
+    <label><span data-i18n="team_label"></span> <select id="team"></select></label>
+    <label><span data-i18n="criterion_label"></span> <select id="criterion"><option value="deportivo" data-i18n="criterion_pitch"></option><option value="real" data-i18n="criterion_actual"></option></select></label>
+  </div>
+  <div id="empty" hidden data-i18n="no_current"></div>
+  <div id="content">
+    <section class="stats" id="stats"></section>
+    <h2 data-i18n="picks_title"></h2>
+    <p data-i18n="picks_help"></p>
+    <div class="barra-pronostico">
+      <button type="button" id="allWon" data-i18n="all_won"></button>
+      <button type="button" id="allDrawn" data-i18n="all_drawn"></button>
+      <button type="button" id="allLost" data-i18n="all_lost"></button>
+      <button type="button" id="reset" data-i18n="reset"></button>
+      <button type="button" id="share" data-i18n="share"></button>
+      <span class="mensaje" id="message" role="status"></span>
+    </div>
+    <div class="pronostico" id="picker"></div>
+    <p class="resumen" id="projection"></p>
+    <div class="legend" id="legend"></div>
+    <div id="chart" class="chart"><svg id="svg" viewBox="0 0 1100 520" role="img" data-i18n-aria="chart_aria"></svg><div id="tooltip" class="tooltip"></div></div>
+    <section id="outlook"></section>
+    <h2 data-i18n="target_title"></h2>
+    <div class="objetivo"><label><span data-i18n="target_label"></span> <input type="number" id="target" min="0" max="114" step="1" value="40"></label></div>
+    <section id="targetResult"></section>
+    <details><summary data-i18n="totals_title"></summary><div class="tabla-ancha"><table id="totalsTable"></table></div></details>
+    <p class="footnote" id="promotionNote" hidden data-i18n="promotion_note"></p>
+  </div>
+</main>
+<script>
+const DATA = __DATA__;
+const TEAM_COLORS = __TEAM_COLORS__;
+const TEXT = {
+  es: {
+    doc_title: "Predictor del descenso · Primera División",
+    title_pred: "Predictor del descenso",
+    intro_pred: "Elige un resultado para cada partido que le queda a un equipo y mira con cuántos puntos acabaría y qué le pasó, en las 29 temporadas de 1997-98 a 2025-26, a los equipos con esos mismos puntos. No es un modelo de pronóstico: es una calculadora de escenarios sobre datos históricos.",
+    stat_points: "Puntos", stat_played: "Jugados", stat_left: "Por jugar", stat_position: "Puesto",
+    picks_title: "Tu pronóstico",
+    picks_help: "Pulsa G (ganar), E (empatar) o P (perder) en cada partido; vuelve a pulsar para quitarlo. La proyección avanza partido a partido y se detiene en el primero que no hayas elegido. Solo la próxima jornada tiene fecha real; de las demás se indica solo la jornada.",
+    all_won: "Ganar todos", all_drawn: "Empatar todos", all_lost: "Perder todos", reset: "Reiniciar", share: "Copiar enlace",
+    link_copied: "Enlace copiado.", link_failed: "No se pudo copiar: copia la dirección del navegador.",
+    fixture_line: (matchday, dateLabel, opponent, isHome) => "<b>J" + matchday + "</b> " + dateLabel + "· " + (isHome ? "vs " : "en ") + opponent,
+    no_fixtures: "A este equipo no le quedan partidos por jugar.",
+    projection_none: (team, points, played) => team + " lleva " + points + " puntos tras " + played + " partidos. Elige resultados para ver la proyección.",
+    projection: (team, points, game, picked, total) => team + " tendría " + points + " puntos tras " + game + " partidos (" + picked + " de " + total + " resultados elegidos).",
+    projection_gap: "Hay resultados elegidos después de un partido sin elegir: no se tienen en cuenta.",
+    chart_aria: "Puntos acumulados del equipo y su proyección frente a las zonas históricas, por partidos jugados",
+    tip_match: (game, opponent, isHome, goalsFor, goalsAgainst) => "Partido " + game + " · " + (isHome ? "vs " : "en ") + opponent + " " + goalsFor + "-" + goalsAgainst,
+    tip_projected: (game, points) => "Partido " + game + " (proyección): " + points,
+    tip_future: game => "Partido " + game,
+    tip_team: points => "<b>" + points + "</b> acumulados",
+    tip_max: points => "máximo de un descendido: " + points,
+    tip_min: points => "mínimo de un salvado: " + points,
+    legend_projection: "Proyección",
+    outlook_title: "Qué pasó con equipos como este",
+    outlook_exact: (total, points, game, saved, relegated) => total === 0
+      ? "Ningún equipo de las 29 temporadas tenía exactamente " + points + " tras " + game + " partidos."
+      : total + (total === 1 ? " equipo tenía" : " equipos tenían") + " exactamente " + points + " tras " + game + " partidos: " + saved + (saved === 1 ? " se salvó" : " se salvaron") + " y " + relegated + (relegated === 1 ? " descendió" : " descendieron") + ".",
+    outlook_final: (total, points, saved, relegated) => total === 0
+      ? "Ningún equipo acabó una temporada con exactamente " + points + "."
+      : total + (total === 1 ? " equipo acabó" : " equipos acabaron") + " con exactamente " + points + ": " + saved + (saved === 1 ? " se salvó" : " se salvaron") + " y " + relegated + (relegated === 1 ? " descendió" : " descendieron") + ".",
+    outlook_band: (low, high, total, relegated, percent) => total === 0
+      ? "Entre " + low + " y " + high + " puntos: ningún equipo."
+      : "Entre " + low + " y " + high + " puntos: " + total + (total === 1 ? " equipo" : " equipos") + ", " + relegated + (relegated === 1 ? " descendió" : " descendieron") + " (" + percent + "%).",
+    relegated_list: names => "Descendieron: " + names,
+    target_title: "¿Qué haría falta para llegar a una cifra de puntos?",
+    target_label: "Puntos al final de la temporada",
+    target_done: (team, points) => team + " ya tiene " + points + " puntos.",
+    target_impossible: (team, target, maximum, left) => team + " no puede llegar a " + target + ": ganando los " + left + " partidos que le quedan acabaría con " + maximum + ".",
+    target_needs: (team, needed, left, average, wins, draws) => team + " necesita " + needed + (needed === 1 ? " punto" : " puntos") + " más en " + left + (left === 1 ? " partido" : " partidos") + " (" + average + " por partido). Por ejemplo, " + wins + (wins === 1 ? " victoria" : " victorias") + " y " + draws + (draws === 1 ? " empate" : " empates") + ".",
+    target_history: (total, target, saved, relegated) => total === 0
+      ? "Ningún equipo acabó una temporada con exactamente " + target + " puntos."
+      : total === 1 ? "Un solo equipo acabó una temporada con exactamente " + target + " puntos, y " + (saved ? "se salvó" : "descendió") + "."
+      : "De los " + total + " equipos que acabaron con exactamente " + target + " puntos, " + saved + (saved === 1 ? " se salvó" : " se salvaron") + " y " + relegated + (relegated === 1 ? " descendió" : " descendieron") + ".",
+    totals_title: "Comparar otros totales de puntos",
+    col_points: "Puntos finales", col_teams: "Equipos", col_relegated: "Descendieron", col_percent: "% descenso"
+  },
+  en: {
+    doc_title: "Relegation predictor · Primera División",
+    title_pred: "Relegation predictor",
+    intro_pred: "Pick a result for each match a team has left and see how many points it would finish with and what happened, in the 29 seasons from 1997-98 to 2025-26, to the teams on those same points. It is not a forecasting model: it is a scenario calculator on historical data.",
+    stat_points: "Points", stat_played: "Played", stat_left: "Left to play", stat_position: "Position",
+    picks_title: "Your picks",
+    picks_help: "Press W (win), D (draw) or L (loss) for each match; press again to clear it. The projection advances match by match and stops at the first one you have not picked. Only the next round has a real date; for the others only the matchday is shown.",
+    all_won: "Win all", all_drawn: "Draw all", all_lost: "Lose all", reset: "Reset", share: "Copy link",
+    link_copied: "Link copied.", link_failed: "Could not copy: copy the browser address instead.",
+    fixture_line: (matchday, dateLabel, opponent, isHome) => "<b>MD" + matchday + "</b> " + dateLabel + "· " + (isHome ? "vs " : "at ") + opponent,
+    no_fixtures: "This team has no matches left to play.",
+    projection_none: (team, points, played) => team + " has " + points + " points after " + played + " matches. Pick results to see the projection.",
+    projection: (team, points, game, picked, total) => team + " would have " + points + " points after " + game + " matches (" + picked + " of " + total + " results picked).",
+    projection_gap: "Some results are picked after a match that has not been picked: they are not counted.",
+    chart_aria: "Cumulative points of the team and its projection against the historical zones, by matches played",
+    tip_match: (game, opponent, isHome, goalsFor, goalsAgainst) => "Match " + game + " · " + (isHome ? "vs " : "at ") + opponent + " " + goalsFor + "-" + goalsAgainst,
+    tip_projected: (game, points) => "Match " + game + " (projection): " + points,
+    tip_future: game => "Match " + game,
+    tip_team: points => "<b>" + points + "</b> accumulated",
+    tip_max: points => "maximum of a relegated team: " + points,
+    tip_min: points => "minimum of a surviving team: " + points,
+    legend_projection: "Projection",
+    outlook_title: "What happened to teams like this",
+    outlook_exact: (total, points, game, saved, relegated) => total === 0
+      ? "No team in the 29 seasons had exactly " + points + " after " + game + " matches."
+      : total + (total === 1 ? " team had" : " teams had") + " exactly " + points + " after " + game + " matches: " + saved + " stayed up and " + relegated + " went down.",
+    outlook_final: (total, points, saved, relegated) => total === 0
+      ? "No team finished a season on exactly " + points + "."
+      : total + (total === 1 ? " team finished" : " teams finished") + " on exactly " + points + ": " + saved + " stayed up and " + relegated + " went down.",
+    outlook_band: (low, high, total, relegated, percent) => total === 0
+      ? "Between " + low + " and " + high + " points: no team."
+      : "Between " + low + " and " + high + " points: " + total + (total === 1 ? " team" : " teams") + ", " + relegated + " went down (" + percent + "%).",
+    relegated_list: names => "Relegated: " + names,
+    target_title: "What would it take to reach a points total?",
+    target_label: "Points at the end of the season",
+    target_done: (team, points) => team + " already has " + points + " points.",
+    target_impossible: (team, target, maximum, left) => team + " cannot reach " + target + ": winning the " + left + " matches it has left it would finish on " + maximum + ".",
+    target_needs: (team, needed, left, average, wins, draws) => team + " needs " + needed + (needed === 1 ? " more point" : " more points") + " in " + left + (left === 1 ? " match" : " matches") + " (" + average + " per match). For example, " + wins + (wins === 1 ? " win" : " wins") + " and " + draws + (draws === 1 ? " draw" : " draws") + ".",
+    target_history: (total, target, saved, relegated) => total === 0
+      ? "No team finished a season on exactly " + target + " points."
+      : total === 1 ? "Only one team finished a season on exactly " + target + " points, and it " + (saved ? "stayed up" : "went down") + "."
+      : "Of the " + total + " teams that finished on exactly " + target + " points, " + saved + " stayed up and " + relegated + " went down.",
+    totals_title: "Compare other points totals",
+    col_points: "Final points", col_teams: "Teams", col_relegated: "Relegated", col_percent: "% relegated"
+  }
+};
+__COMMON__
+__TEAM_COMMON__
+
+const tooltip = document.getElementById("tooltip");
+const targetInput = document.getElementById("target");
+const POINTS_OF_PICK = { W: 3, D: 1, L: 0 };
+const PICK_CLASS = { W: "g", D: "e", L: "p" };
+const MAXIMUM_POINTS = 3 * SEASON_GAMES;
+// Una entrada por partido que le queda al equipo elegido: "W", "D", "L" o "" (sin elegir).
+let picks = [];
+let pendingFixtures = [];
+let loadedTeam = null;
+
+const pendingFixturesOf = team => DATA.fixtures.filter(fixture => fixture[3] === team || fixture[4] === team);
+
+// Estado de los resultados elegidos en la dirección: #equipo=Getafe&p=WD-L
+function writeHash() {
+  const encoded = picks.map(pick => pick || "-").join("");
+  const hasPicks = picks.some(pick => pick);
+  history.replaceState(null, "", "#equipo=" + encodeURIComponent(teamSelect.value) + (hasPicks ? "&p=" + encoded : ""));
+}
+
+function loadPicksFor(team, fromHash) {
+  pendingFixtures = pendingFixturesOf(team);
+  picks = pendingFixtures.map(() => "");
+  loadedTeam = team;
+  if (!fromHash) return;
+  const encoded = new URLSearchParams(location.hash.slice(1)).get("p");
+  if (encoded && encoded.length === pendingFixtures.length && /^[WDL-]+$/.test(encoded)) {
+    picks = encoded.split("").map(character => character === "-" ? "" : character);
+  }
+}
+
+// Puntos tras cada resultado elegido, en orden, hasta el primer partido sin elegir.
+function projectionOf(currentPoints) {
+  const projected = [];
+  let total = currentPoints;
+  for (const pick of picks) {
+    if (!pick) break;
+    total += POINTS_OF_PICK[pick];
+    projected.push(total);
+  }
+  return projected;
+}
+
+function drawStats(team, info) {
+  const played = info.matches.length;
+  const position = positionOf(team);
+  document.getElementById("stats").innerHTML =
+    '<div class="stat"><div class="rotulo">' + t("stat_points") + '</div><div class="valor">' + info.cumulative[played - 1] + "</div></div>" +
+    '<div class="stat"><div class="rotulo">' + t("stat_played") + '</div><div class="valor">' + played + " <small>/ " + SEASON_GAMES + "</small></div></div>" +
+    '<div class="stat"><div class="rotulo">' + t("stat_left") + '</div><div class="valor">' + pendingFixtures.length + "</div></div>" +
+    '<div class="stat"><div class="rotulo">' + t("stat_position") + '</div><div class="valor' + (position >= 18 ? " alerta" : "") + '">' + ordinal(position) + "</div></div>";
+}
+
+function drawPicker(team) {
+  const container = document.getElementById("picker");
+  if (!pendingFixtures.length) { container.innerHTML = "<p>" + t("no_fixtures") + "</p>"; return; }
+  container.innerHTML = pendingFixtures.map((fixture, index) => {
+    const [matchday, date, time, home, away, exact] = fixture;
+    const opponent = home === team ? away : home;
+    const dateLabel = exact ? dateText(date) + " " : "";
+    const buttons = ["W", "D", "L"].map(pick =>
+      '<button type="button" class="opcion-resultado ' + PICK_CLASS[pick] + '" data-index="' + index + '" data-pick="' + pick + '" aria-pressed="' + (picks[index] === pick) + '">' +
+      t({ W: "result_won", D: "result_drawn", L: "result_lost" }[pick]) + "</button>").join("");
+    return '<div class="fila-pronostico"><span class="descripcion">' + t("fixture_line", matchday, dateLabel, opponent, home === team) + '</span><span class="opciones">' + buttons + "</span></div>";
+  }).join("");
+  container.querySelectorAll(".opcion-resultado").forEach(button => {
+    button.addEventListener("click", () => {
+      const index = Number(button.getAttribute("data-index"));
+      const pick = button.getAttribute("data-pick");
+      picks[index] = picks[index] === pick ? "" : pick;
+      writeHash();
+      render();
+    });
+  });
+}
+
+function drawChart(team, info, projected) {
+  const played = info.matches.length;
+  const shownGame = played + projected.length;
+  const shownPoints = projected.length ? projected[projected.length - 1] : info.cumulative[played - 1];
+  const chart = drawZoneChart({ team, cumulative: info.cumulative, shownGame, shownPoints, projection: projected });
+  const showTooltip = event => {
+    const game = chart.gameAt(event);
+    const { minimum, maximum } = lineAt(game);
+    let html;
+    if (game <= played) {
+      const match = info.matches[game - 1];
+      html = t("tip_match", game, match[2], match[3], match[4], match[5]) + "<br>" + t("tip_team", t("pointsText", info.cumulative[game - 1])) + "<br><br>";
+    } else if (game <= played + projected.length) {
+      html = t("tip_projected", game, projected[game - played - 1]) + "<br><br>";
+    } else {
+      html = t("tip_future", game) + "<br><br>";
+    }
+    html += t("tip_max", t("pointsText", maximum));
+    if (game >= FIRST_POSITION_SHOWN) html += "<br>" + t("tip_min", t("pointsText", minimum));
+    chart.placeTooltip(tooltip, game, html);
+  };
+  chart.hitArea.addEventListener("pointermove", showTooltip);
+  chart.hitArea.addEventListener("pointerdown", showTooltip);
+  chart.hitArea.addEventListener("pointerleave", () => chart.hide(tooltip));
+  document.getElementById("legend").innerHTML = zoneLegendHtml(team,
+    '<span><span class="key dashed" style="border-top-color:' + teamColor(team) + '"></span>' + t("legend_projection") + "</span>");
+}
+
+function namesOfRelegated(rows) {
+  return rows.filter(row => isRelegated(row[2])).map(row => flagged(row[1] + " " + row[0], row[0])).join(" · ");
+}
+
+function drawOutlook(team, info, projected) {
+  const played = info.matches.length;
+  const game = played + projected.length;
+  const points = projected.length ? projected[projected.length - 1] : info.cumulative[played - 1];
+  const exactRows = comparableTeams(game, points, points);
+  const bandLow = Math.max(0, points - BAND_MARGIN);
+  const bandHigh = points + BAND_MARGIN;
+  const exact = summarize(exactRows);
+  const band = summarize(comparableTeams(game, bandLow, bandHigh));
+  const finished = game === SEASON_GAMES;
+  let html = "<h2>" + t("outlook_title") + "</h2><p>" +
+    (finished ? t("outlook_final", exact.total, t("pointsText", points), exact.saved, exact.relegated)
+              : t("outlook_exact", exact.total, t("pointsText", points), game, exact.saved, exact.relegated)) + "</p>" +
+    "<p>" + t("outlook_band", bandLow, bandHigh, band.total, band.relegated, band.total ? percentOf(band.relegated, band.total) : 0) +
+    (exact.total < SMALL_SAMPLE ? ' <span class="aviso-muestra">' + t("small_sample") + "</span>" : "") + "</p>";
+  if (exact.relegated) html += "<p>" + t("relegated_list", namesOfRelegated(exactRows)) + "</p>";
+  document.getElementById("outlook").innerHTML = html;
+  document.getElementById("promotionNote").hidden = !html.includes("†");
+}
+
+// Equipos históricos que acabaron con exactamente «total» puntos.
+const finalRowsWith = total => DATA.teamSeasons.filter(row => row[4][SEASON_GAMES - 1] === total);
+
+function drawTarget(team, info) {
+  const played = info.matches.length;
+  const points = info.cumulative[played - 1];
+  const left = SEASON_GAMES - played;
+  const target = Math.max(0, Math.min(MAXIMUM_POINTS, Math.round(Number(targetInput.value) || 0)));
+  const needed = target - points;
+  let html;
+  if (needed <= 0) {
+    html = "<p>" + t("target_done", team, points) + "</p>";
+  } else if (needed > 3 * left) {
+    html = "<p>" + t("target_impossible", team, target, points + 3 * left, left) + "</p>";
+  } else {
+    const wins = Math.floor(needed / 3);
+    const draws = needed - 3 * wins;
+    html = "<p>" + t("target_needs", team, needed, left, decimalText(needed / left, 2), wins, draws) + "</p>";
+  }
+  const rows = finalRowsWith(target);
+  const summary = summarize(rows);
+  html += "<p>" + t("target_history", summary.total, target, summary.saved, summary.relegated) + "</p>";
+  if (summary.relegated) html += "<p>" + t("relegated_list", namesOfRelegated(rows)) + "</p>";
+  document.getElementById("targetResult").innerHTML = html;
+  document.getElementById("promotionNote").hidden = document.getElementById("promotionNote").hidden && !html.includes("†");
+}
+
+function drawTotals() {
+  const finals = DATA.teamSeasons.map(row => row[4][SEASON_GAMES - 1]);
+  const lowest = Math.min(...finals);
+  const highest = Math.max(...finals);
+  let rows = "";
+  for (let total = lowest; total <= highest; total++) {
+    const summary = summarize(finalRowsWith(total));
+    if (!summary.total) continue;
+    rows += "<tr><td>" + total + "</td><td>" + summary.total + "</td><td>" + summary.relegated + "</td><td>" + percentOf(summary.relegated, summary.total) + "%</td></tr>";
+  }
+  document.getElementById("totalsTable").innerHTML =
+    "<tr><th>" + [t("col_points"), t("col_teams"), t("col_relegated"), t("col_percent")].join("</th><th>") + "</th></tr>" + rows;
+}
+
+function render() {
+  const hasData = Boolean(DATA.current);
+  document.getElementById("empty").hidden = hasData;
+  document.getElementById("content").hidden = !hasData;
+  if (!hasData) return;
+  const team = teamSelect.value;
+  if (loadedTeam !== team) loadPicksFor(team, false);
+  const info = teamData(team);
+  const played = info.matches.length;
+  const currentPoints = info.cumulative[played - 1];
+  const projected = projectionOf(currentPoints);
+  const pickedCount = picks.filter(pick => pick).length;
+  drawStats(team, info);
+  drawPicker(team);
+  const projectionText = projected.length
+    ? t("projection", team, projected[projected.length - 1], played + projected.length, pickedCount, picks.length)
+    : t("projection_none", team, currentPoints, played);
+  document.getElementById("projection").textContent = projectionText + (pickedCount > projected.length ? " " + t("projection_gap") : "");
+  drawChart(team, info, projected);
+  drawOutlook(team, info, projected);
+  drawTarget(team, info);
+  drawTotals();
+}
+
+function setAllPicks(pick) {
+  picks = pendingFixtures.map(() => pick);
+  writeHash();
+  render();
+}
+
+fillTeamSelect();
+if (DATA.current) loadPicksFor(teamSelect.value, true);
+teamSelect.addEventListener("change", () => { loadPicksFor(teamSelect.value, false); writeHash(); render(); });
+criterionSelect.addEventListener("change", render);
+targetInput.addEventListener("input", render);
+document.getElementById("allWon").addEventListener("click", () => setAllPicks("W"));
+document.getElementById("allDrawn").addEventListener("click", () => setAllPicks("D"));
+document.getElementById("allLost").addEventListener("click", () => setAllPicks("L"));
+document.getElementById("reset").addEventListener("click", () => setAllPicks(""));
+document.getElementById("share").addEventListener("click", () => {
+  const message = document.getElementById("message");
+  const copy = navigator.clipboard ? navigator.clipboard.writeText(location.href) : Promise.reject(new Error("sin portapapeles"));
+  copy.then(() => { message.textContent = t("link_copied"); }, () => { message.textContent = t("link_failed"); });
+});
+document.addEventListener("pointerdown", event => {
+  if (!event.target.closest("#chart")) tooltip.style.display = "none";
+});
+initPage();
+</script>

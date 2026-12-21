@@ -15,6 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_tables
+import current_fixtures
 import info_pages
 import standings
 import tracker_pages
@@ -228,6 +229,58 @@ def load_current_tracker():
     }
 
 
+def load_remaining_fixtures():
+    """Partidos que faltan: [jornada, fecha, hora, local, visitante, exacto], con exacto = 1 si la fecha y la hora son las reales."""
+    fixtures = []
+    for row in current_fixtures.read_fixtures():
+        fixtures.append([int(row["matchday"]), row["date"], row["time"],
+                         row["home_team"], row["away_team"], int(row["exact"])])
+    return fixtures
+
+
+def build_head_to_head(current_teams):
+    """Enfrentamientos directos entre los equipos de la temporada en curso desde 1997-98.
+
+    Devuelve {"A|B": {"record": [victorias de A, empates, victorias de B], "last": [...]}}, con A y B por
+    orden alfabético; «last» son los cinco últimos partidos, del más reciente al más antiguo, como
+    [fecha, temporada, local, visitante, goles del local, goles del visitante].
+    """
+    all_matches = []
+    for season_matches in standings.load_matches_by_season().values():
+        all_matches.extend(season_matches)
+    current_path = REPOSITORY_ROOT / "data" / "laliga" / "current_season.csv"
+    if current_path.exists():
+        with open(current_path, encoding="utf-8", newline="") as handle:
+            for row in csv.DictReader(handle):
+                row["home_goals"] = int(row["home_goals"])
+                row["away_goals"] = int(row["away_goals"])
+                all_matches.append(row)
+    meetings_by_pair = {}
+    for match in all_matches:
+        if match["home_team"] not in current_teams or match["away_team"] not in current_teams:
+            continue
+        pair = "|".join(sorted([match["home_team"], match["away_team"]]))
+        meetings_by_pair.setdefault(pair, []).append(match)
+    head_to_head = {}
+    for pair, meetings in meetings_by_pair.items():
+        first_team = pair.split("|")[0]
+        wins_of_first = draws = wins_of_second = 0
+        for meeting in meetings:
+            goals_of_first = meeting["home_goals"] if meeting["home_team"] == first_team else meeting["away_goals"]
+            goals_of_second = meeting["away_goals"] if meeting["home_team"] == first_team else meeting["home_goals"]
+            if goals_of_first > goals_of_second:
+                wins_of_first += 1
+            elif goals_of_first == goals_of_second:
+                draws += 1
+            else:
+                wins_of_second += 1
+        meetings.sort(key=lambda meeting: meeting["date"], reverse=True)
+        last = [[meeting["date"], meeting["season"], meeting["home_team"], meeting["away_team"],
+                 meeting["home_goals"], meeting["away_goals"]] for meeting in meetings[:5]]
+        head_to_head[pair] = {"record": [wins_of_first, draws, wins_of_second], "last": last}
+    return head_to_head
+
+
 def with_footer(template):
     """Inserta el pie común (licencia, privacidad, acerca de, autor, enlaces, cerveza y GitHub)."""
     return template.replace("__FOOTER__", FOOTER_PATH.read_text(encoding="utf-8"))
@@ -339,6 +392,8 @@ def write_tracker_pages(main_template, data, team_seasons, finals):
         "relegatedKinds": {"deportivo": sorted(build_tables.KINDS_RELEGATED_ON_THE_PITCH),
                            "real": sorted(build_tables.KINDS_RELEGATED_IN_REALITY)},
         "current": current,
+        "fixtures": load_remaining_fixtures(),
+        "headToHead": build_head_to_head(set(current["teams"])) if current else {},
     }
     history_data = {"finals": finals}
     footer_html = FOOTER_PATH.read_text(encoding="utf-8")

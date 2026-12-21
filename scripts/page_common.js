@@ -5,14 +5,14 @@ const HEADER_TEXT = {
   es: {
     title: "La línea de no retorno",
     breadcrumb: "Primera División, de 1997-98 a hoy",
-    nav_main: "Principal", nav_track: "Seguimiento", nav_hist: "Historial",
+    nav_main: "Principal", nav_track: "Seguimiento", nav_next: "Próximo partido", nav_pred: "Predictor", nav_hist: "Historial",
     nav_min: "Punto de no retorno", nav_max: "Punto de máximo retorno",
     theme_button: "Claro / oscuro"
   },
   en: {
     title: "The point of no return",
     breadcrumb: "Primera División, from 1997-98 to date",
-    nav_main: "Main", nav_track: "Tracker", nav_hist: "History",
+    nav_main: "Main", nav_track: "Tracker", nav_next: "Next match", nav_pred: "Predictor", nav_hist: "History",
     nav_min: "Point of no return", nav_max: "Point of maximum return",
     theme_button: "Light / Dark"
   }
