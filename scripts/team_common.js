@@ -252,14 +252,14 @@ function zoneLegendHtml(team, extra) {
 // Clasificación de la temporada en curso con los equipos «highlighted» resaltados. Los nombres son botones.
 function leagueHtml(highlighted) {
   const table = DATA.current.table;
-  const header = [t("col_position"), t("col_team"), t("col_played"), t("col_won"), t("col_drawn"), t("col_lost"),
+  const header = [responsive(t("col_position"), "#"), t("col_team"), t("col_played"), t("col_won"), t("col_drawn"), t("col_lost"),
                   t("col_goals_for"), t("col_goals_against"), t("col_goal_difference"), t("col_points_total")];
   return "<h2>" + t("league_title") + '</h2><p class="footnote">' + t("league_note", dateText(DATA.current.lastDate)) + "</p>" +
-    '<div class="tabla-ancha"><table><tr><th>' + header.join("</th><th>") + "</th></tr>" +
+    '<div class="tabla-ancha"><table class="clasificacion"><tr><th>' + header.join("</th><th>") + "</th></tr>" +
     table.map((entry, index) => {
       const classes = (highlighted.includes(entry.team) ? "propio " : "") + (index >= table.length - 3 ? "descenso" : "");
       const difference = entry.goalsFor - entry.goalsAgainst;
-      return '<tr class="' + classes.trim() + '"><td>' + (index + 1) + '</td><td><button type="button" class="boton-equipo" data-team="' + entry.team + '">' + crest(entry.team) + entry.team + "</button></td><td>" +
+      return '<tr class="' + classes.trim() + '"><td>' + (index + 1) + '</td><td class="equipo"><button type="button" class="boton-equipo" data-team="' + entry.team + '">' + crest(entry.team) + teamName(entry.team) + "</button></td><td>" +
         [entry.played, entry.won, entry.drawn, entry.lost, entry.goalsFor, entry.goalsAgainst, (difference > 0 ? "+" : "") + difference, entry.points].join("</td><td>") + "</td></tr>";
     }).join("") + "</table></div>";
 }

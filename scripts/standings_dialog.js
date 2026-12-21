@@ -97,7 +97,7 @@ function renderStandings() {
     const goalsAgainst = data.goalsAgainst[teamIndex][matchday - 1];
     const difference = goalsFor - goalsAgainst;
     const classes = (name === team ? "selected " : "") + (index + 1 >= 18 ? "relegation " : "") + (index + 1 === 18 ? "cut" : "");
-    return '<tr class="' + classes + '"><td>' + (index + 1) + "</td><td>" + crest(name) + name + "</td><td>" + data.played[teamIndex][matchday - 1] +
+    return '<tr class="' + classes + '"><td>' + (index + 1) + '</td><td class="equipo">' + crest(name) + teamName(name) + "</td><td>" + data.played[teamIndex][matchday - 1] +
       "</td><td><b>" + pointsOf(teamIndex) + "</b></td><td>" + goalsFor + "</td><td>" + goalsAgainst + "</td><td>" +
       (difference > 0 ? "+" : "") + difference + "</td></tr>";
   });
@@ -110,7 +110,7 @@ function renderStandings() {
     '<button type="button" data-step="-1" aria-label="' + standingsText("previous") + '"' + (matchday === 1 ? " disabled" : "") + ">‹</button>" +
     '<button type="button" data-step="1" aria-label="' + standingsText("next") + '"' + (matchday === 38 ? " disabled" : "") + ">›</button>" +
     '<button type="button" data-step="0" aria-label="' + standingsText("close") + '">✕</button></span></div>' +
-    "<table><tr><th>" + [standingsText("position"), standingsText("team"), standingsText("played"), standingsText("points"),
+    '<table class="clasificacion"><tr><th>' + [standingsText("position"), standingsText("team"), standingsText("played"), standingsText("points"),
       standingsText("goals_for"), standingsText("goals_against"), standingsText("difference")].join("</th><th>") + "</th></tr>" +
     rows.join("") + "</table>" +
     '<p class="footnote">' + standingsText("cut", seventeenth, eighteenth) + " " + standingsText(matchday === 38 ? "final" : "provisional") + "</p>" + promotion;

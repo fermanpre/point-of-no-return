@@ -126,6 +126,7 @@ const TEXT = {
     season_intro: date => "Resultados hasta el " + date + ". Cada equipo se compara con las curvas tras el mismo número de partidos jugados.",
     col_team: "Equipo", col_played: "PJ", col_points: "Puntos", col_zone: "Situación",
     zone_above: "Por encima: nadie ha descendido así", zone_below: "Por debajo: nadie se ha salvado así", zone_middle: "Zona intermedia",
+    short_min: "Mín.", short_max: "Máx.", short_above: "Segura", short_below: "Crítica", short_middle: "Intermedia",
     promotion_tip: "† 1997-98 y 1998-99: el 17.º podía descender por promoción y el 18.º salvarse; no lo hemos tenido en cuenta (descendidos = los tres últimos).",
     promotion_note: "† En 1997-98 y 1998-99 el 17.º clasificado también jugaba una promoción de descenso y podía bajar (y el 18.º podía salvarse), pero no lo hemos tenido en cuenta: contamos como descendidos solo a los tres últimos (del 18.º al 20.º) y como salvados a todos los demás."
   },
@@ -154,6 +155,7 @@ const TEXT = {
     season_intro: date => "Results up to " + date + ". Each team is compared with the curves after the same number of matches played.",
     col_team: "Team", col_played: "MP", col_points: "Points", col_zone: "Status",
     zone_above: "Above: no one has been relegated like this", zone_below: "Below: no one has survived like this", zone_middle: "Middle zone",
+    short_min: "Min", short_max: "Max", short_above: "Safe", short_below: "Critical", short_middle: "Middle",
     promotion_tip: "† 1997-98 and 1998-99: the 17th could go down via play-off and the 18th survive; we have not taken that into account (relegated = the bottom three).",
     promotion_note: "† In 1997-98 and 1998-99 the team finishing 17th also played a relegation play-off and could go down (and the 18th could survive), but we have not taken that into account: we count only the bottom three (18th to 20th) as relegated and everyone else as survivors."
   }
@@ -334,17 +336,16 @@ function drawCurrent() {
       const played = trajectory.points.length;
       const points = trajectory.points[played - 1];
       const reference = line[played - 1];
-      const zone = points > reference.maximum ? t("zone_above")
-        : points < reference.points ? t("zone_below")
-        : t("zone_middle");
+      const zoneKey = points > reference.maximum ? "above" : points < reference.points ? "below" : "middle";
+      const zone = responsive(t("zone_" + zoneKey), t("short_" + zoneKey));
       return { team:key.slice(0, -8), played, points, minimum:reference.points, maximum:reference.maximum, zone };
     })
     .sort((first, second) => first.points - second.points || second.played - first.played || first.team.localeCompare(second.team, "es"));
   const lastDate = DATA.current.lastDate.split("-").reverse().join("/");
   document.getElementById("current").innerHTML =
     "<h2>" + t("season_title", season) + "</h2><p>" + t("season_intro", lastDate) + "</p>" +
-    "<table><tr><th>" + t("col_team") + "</th><th>" + t("col_played") + "</th><th>" + t("col_points") + "</th><th>" + t("col_min") + "</th><th>" + t("col_max") + "</th><th>" + t("col_zone") + "</th></tr>" +
-    teams.map(item => "<tr><td>" + [crest(item.team) + item.team, item.played, item.points, item.minimum, item.maximum, item.zone].join("</td><td>") + "</td></tr>").join("") + "</table>";
+    '<table class="clasificacion"><tr><th>' + t("col_team") + "</th><th>" + t("col_played") + "</th><th>" + responsive(t("col_points"), "Pts") + "</th><th>" + responsive(t("col_min"), t("short_min")) + "</th><th>" + responsive(t("col_max"), t("short_max")) + "</th><th>" + t("col_zone") + "</th></tr>" +
+    teams.map(item => '<tr><td class="equipo">' + [crest(item.team) + teamName(item.team), item.played, item.points, item.minimum, item.maximum, item.zone].join("</td><td>") + "</td></tr>").join("") + "</table>";
 }
 
 selectors.criterion.addEventListener("change", drawCurrent);
