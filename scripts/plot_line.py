@@ -14,8 +14,10 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_tables
 import info_pages
 import standings
+import tracker_pages
 
 REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_DIRECTORY = REPOSITORY_ROOT / "output" / "laliga"
@@ -134,6 +136,98 @@ def load_standings():
     return standings_by_season
 
 
+def load_final_standings():
+    """Clasificación final de cada temporada histórica: {temporada: [[equipo, puntos], ...]}, del 1.º al 20.º."""
+    path = REPOSITORY_ROOT / "data" / "laliga" / "standings_final.csv"
+    entries_by_season = {}
+    with open(path, encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            entries_by_season.setdefault(row["season"], []).append(
+                (int(row["position"]), row["team"], int(row["points"])))
+    finals = {}
+    for season, entries in entries_by_season.items():
+        entries.sort()
+        finals[season] = [[team, points] for position, team, points in entries]
+    return finals
+
+
+def correct_final_points(finals, trajectories_by_games):
+    """Sustituye los puntos finales por los calculados a partir de los partidos.
+
+    Coinciden con los de la clasificación de Wikipedia salvo en un error de esa fuente ya
+    comprobado (Espanyol 2000-01, que figura con 52 y tiene 50), que se corrige aquí.
+    """
+    for season, table in finals.items():
+        for entry in table:
+            entry[1] = trajectories_by_games[entry[0] + " " + season]["points"][-1]
+
+
+def build_team_seasons(trajectories_by_games, finals):
+    """Una fila por equipo y temporada histórica: [temporada, equipo, resultado, puesto final, puntos por partido]."""
+    team_seasons = []
+    for key, trajectory in trajectories_by_games.items():
+        season = key[-7:]
+        team = key[:-8]
+        final_teams = [entry[0] for entry in finals[season]]
+        team_seasons.append([season, team, trajectory["outcome"],
+                             final_teams.index(team) + 1, trajectory["points"]])
+    team_seasons.sort(key=lambda row: (row[0], row[3]))
+    return team_seasons
+
+
+def compact_line_by_games(line_by_games):
+    """Mínimo de los salvados y máximo de los descendidos tras cada partido, por criterio."""
+    compact = {}
+    for criterion in ("deportivo", "real"):
+        compact[criterion] = []
+        for item in line_by_games[criterion]:
+            compact[criterion].append([item["points"], item["maximum"]])
+    return compact
+
+
+def load_current_tracker():
+    """Datos de la temporada en curso para el seguimiento: partidos de cada equipo y clasificación actual."""
+    path = REPOSITORY_ROOT / "data" / "laliga" / "current_season.csv"
+    if not path.exists():
+        return None
+    with open(path, encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    if not rows:
+        return None
+    played_matches = []
+    team_matches = {}
+    table = {}
+    for row in sorted(rows, key=lambda row: (row["date"], int(row["matchday"]))):
+        match = {"home_team": row["home_team"], "away_team": row["away_team"],
+                 "home_goals": int(row["home_goals"]), "away_goals": int(row["away_goals"])}
+        played_matches.append(match)
+        sides = ((match["home_team"], match["away_team"], match["home_goals"], match["away_goals"], 1),
+                 (match["away_team"], match["home_team"], match["away_goals"], match["home_goals"], 0))
+        for team, opponent, goals_for, goals_against, is_home in sides:
+            team_matches.setdefault(team, []).append(
+                [row["date"], int(row["matchday"]), opponent, is_home, goals_for, goals_against])
+            entry = table.setdefault(team, {"team": team, "played": 0, "won": 0, "drawn": 0, "lost": 0,
+                                            "goalsFor": 0, "goalsAgainst": 0, "points": 0})
+            entry["played"] += 1
+            entry["goalsFor"] += goals_for
+            entry["goalsAgainst"] += goals_against
+            points = standings.match_points(goals_for, goals_against)
+            entry["points"] += points
+            if points == standings.POINTS_FOR_WIN:
+                entry["won"] += 1
+            elif points == standings.POINTS_FOR_DRAW:
+                entry["drawn"] += 1
+            else:
+                entry["lost"] += 1
+    ranking = build_tables.provisional_ranking(played_matches)
+    return {
+        "season": rows[0]["season"],
+        "lastDate": max(row["date"] for row in rows),
+        "teams": team_matches,
+        "table": [table[team] for team in ranking],
+    }
+
+
 def with_footer(template):
     """Inserta el pie común (licencia, privacidad, acerca de, autor, enlaces, cerveza y GitHub)."""
     return template.replace("__FOOTER__", FOOTER_PATH.read_text(encoding="utf-8"))
@@ -236,6 +330,23 @@ def write_threshold_pages(data):
             (directory / file_name).write_text(html, encoding="utf-8")
 
 
+def write_tracker_pages(main_template, data, team_seasons, finals):
+    """Escribe las páginas «Seguimiento» (equipos de la temporada en curso) e «Historial» (17.º frente a 18.º)."""
+    current = load_current_tracker()
+    tracker_data = {
+        "line": compact_line_by_games(data["line"]["partidos"]),
+        "teamSeasons": team_seasons,
+        "relegatedKinds": {"deportivo": sorted(build_tables.KINDS_RELEGATED_ON_THE_PITCH),
+                           "real": sorted(build_tables.KINDS_RELEGATED_IN_REALITY)},
+        "current": current,
+    }
+    history_data = {"finals": finals}
+    footer_html = FOOTER_PATH.read_text(encoding="utf-8")
+    for directory, main_href in ((OUTPUT_DIRECTORY, "line_of_no_return.html"), (SITE_PATH.parent, "index.html")):
+        directory.mkdir(exist_ok=True)
+        tracker_pages.write_pages(directory, main_template, footer_html, main_href, tracker_data, history_data)
+
+
 def main():
     matchday_columns = read_rows("points_by_games_played.csv")[0].keys()
     games_column = next(
@@ -253,6 +364,9 @@ def main():
             "partidos": load_trajectories("points_by_games_played.csv", games_column),
         },
     }
+    finals = load_final_standings()
+    correct_final_points(finals, data["trajectories"]["partidos"])
+    team_seasons = build_team_seasons(data["trajectories"]["partidos"], finals)
     data["current"] = add_current_season(data["trajectories"])
     main_template_text = TEMPLATE_PATH.read_text(encoding="utf-8")
     template = with_footer(with_standings_dialog(main_template_text))
@@ -262,6 +376,7 @@ def main():
     CHART_PATH.write_text(page, encoding="utf-8")
     write_threshold_pages(data)
     write_info_pages(main_template_text)
+    write_tracker_pages(main_template_text, data, team_seasons, finals)
     SITE_PATH.parent.mkdir(exist_ok=True)
     SITE_PATH.write_text(page, encoding="utf-8")
     if sys.stdout is not None:

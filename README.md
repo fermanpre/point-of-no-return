@@ -88,10 +88,16 @@ python scripts\validate.py               # sale con 1 si algo falla
 | Página | Gráficos |
 |---|---|
 | Principal | La línea general (mínimo de un salvado y máximo de un descendido), la comparación con un equipo y la temporada en curso |
+| Seguimiento | Un equipo de la temporada en curso frente a la historia: sus puntos por partido jugado sobre las zonas segura, de peligro y «nadie se ha salvado», con la perspectiva histórica («de N equipos con esos puntos, k descendieron») y la clasificación actual |
+| Historial | Los puntos del 17.º y del 18.º de cada temporada, la diferencia entre ambos y los récords |
 | Punto de no retorno | La línea con su versión «verdadera», «Se salvaron estando hundidos», «Recuperaron mucho y no salieron» y «Sacaron la cabeza y descendieron» |
 | Punto de máximo retorno | La línea con su versión «verdadera», «Descendieron teniendo colchón», «Perdieron mucho y no entraron» y «Cayeron con colchón y se salvaron» |
 
-Las dos páginas llevan el selector «Salvarse» (deportivo o real) y la comparación con un equipo. Cada una abre con un índice con enlaces a sus gráficos.
+Las dos páginas de las líneas llevan el selector «Salvarse» (deportivo o real) y la comparación con un equipo. Cada una abre con un índice con enlaces a sus gráficos.
+
+### Seguimiento e Historial
+
+Se generan con `scripts/tracker_pages.py` desde `tracker_template.html` y `history_template.html`; el código común de idioma y tema está en `page_common.js`. En el seguimiento, la perspectiva histórica cuenta los equipos de las 29 temporadas con exactamente los mismos puntos tras los mismos partidos jugados, y cada equipo cuenta una vez por temporada. Se muestra siempre el recuento y también el intervalo de ±1 punto, porque con puntos exactos la muestra suele ser pequeña. El resultado final de cada equipo depende del selector «Salvarse». La clasificación actual usa el desempate provisional de siempre. El historial usa la clasificación final en el campo, sin las vías administrativas.
 
 ## Pie y páginas informativas
 

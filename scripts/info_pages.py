@@ -34,6 +34,10 @@ def page_about():
               "<b>Main</b>: the two lines, with four charts of distance to safety."),
         block("li", "<b>Punto de no retorno</b> y <b>punto de máximo retorno</b>: lo mismo por separado, con su versión «verdadera» (quién llegó a salir o a entrar en los tres últimos) y la recuperación máxima sin cruzar.",
               "<b>Point of no return</b> and <b>point of maximum return</b>: the same, separately, with their \"true\" version (who actually left or entered the bottom three) and the maximum recovery without crossing."),
+        block("li", "<b>Seguimiento</b>: un equipo de la temporada en curso frente a la historia, con cuántos equipos con sus mismos puntos acabaron descendiendo.",
+              "<b>Tracker</b>: a team of the current season against history, with how many teams on the same points went on to be relegated."),
+        block("li", "<b>Historial</b>: los puntos del 17.º y del 18.º de cada temporada y sus récords.",
+              "<b>History</b>: the points of the 17th and the 18th of each season, and their records."),
         block("li", "Al pulsar un equipo en el recuadro de datos se abre la clasificación completa de esa temporada tras esa jornada.",
               "Clicking a team in the data box opens the full standings of that season after that matchday."),
         "</ul>",
@@ -187,8 +191,8 @@ EXTRA_CSS = """
 PAGE_SCRIPT = """
 <script>
 const SITE_TEXT = {
-  es: { title: "La línea de no retorno", breadcrumb: "Primera División, de 1997-98 a hoy", nav_main: "Principal", nav_min: "Punto de no retorno", nav_max: "Punto de máximo retorno", theme_button: "Claro / oscuro" },
-  en: { title: "The point of no return", breadcrumb: "Primera División, from 1997-98 to date", nav_main: "Main", nav_min: "Point of no return", nav_max: "Point of maximum return", theme_button: "Light / Dark" }
+  es: { title: "La línea de no retorno", breadcrumb: "Primera División, de 1997-98 a hoy", nav_main: "Principal", nav_track: "Seguimiento", nav_hist: "Historial", nav_min: "Punto de no retorno", nav_max: "Punto de máximo retorno", theme_button: "Claro / oscuro" },
+  en: { title: "The point of no return", breadcrumb: "Primera División, from 1997-98 to date", nav_main: "Main", nav_track: "Tracker", nav_hist: "History", nav_min: "Point of no return", nav_max: "Point of maximum return", theme_button: "Light / Dark" }
 };
 function applyLanguage(language) {
   document.documentElement.setAttribute("lang", language);

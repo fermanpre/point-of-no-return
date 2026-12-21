@@ -1,0 +1,204 @@
+<style>
+  .registros { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; margin:12px 0 8px; padding:0; list-style:none; }
+  .registros li { border:1px solid var(--axis); border-radius:8px; padding:10px 12px; background:var(--surface); }
+  .registros .rotulo { color:var(--muted); font-size:12px; }
+  .registros .valor { font-size:22px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .registros .detalle { color:var(--ink-2); font-size:13px; margin-top:2px; }
+  .legend { flex-wrap:wrap; }
+  .tabla-ancha { overflow-x:auto; }
+  tr.igualada td { background:color-mix(in srgb, var(--maximum) 10%, transparent); }
+</style>
+<main>
+  <h1 data-i18n="title_hist"></h1>
+  <p data-i18n="intro_hist"></p>
+  <div class="legend" id="legend"></div>
+  <div id="chart" class="chart"><svg id="svg" viewBox="0 0 1100 480" role="img" data-i18n-aria="chart_aria"></svg><div id="tooltip" class="tooltip"></div></div>
+  <h2 data-i18n="records_title"></h2>
+  <ul class="registros" id="records"></ul>
+  <h2 data-i18n="table_title"></h2>
+  <p class="footnote" data-i18n="table_note"></p>
+  <div class="tabla-ancha"><table id="table"></table></div>
+  <p class="footnote" id="promotionNote" hidden data-i18n="promotion_note"></p>
+</main>
+<script>
+const DATA = __DATA__;
+const WIDTH = 1100, HEIGHT = 480, LEFT = 40, RIGHT = 30, TOP = 16, BOTTOM = 44;
+// Posiciones (empezando en 0): el 17.º es el último que se salva y el 18.º el primero que desciende.
+const LAST_SAFE_INDEX = 16;
+const FIRST_RELEGATED_INDEX = 17;
+const RELEGATED_COUNT = 3;
+const PROMOTION_SEASONS = ["1997-98", "1998-99"];
+const TEXT = {
+  es: {
+    doc_title: "Historial del 17.º y el 18.º · Primera División",
+    title_hist: "Historial: el 17.º frente al 18.º",
+    intro_hist: "Cada temporada, los puntos del último equipo que se salvó (el 17.º) y del primero que descendió (el 18.º). La diferencia entre ambos es el margen entre salvarse y no. Primera División, 29 temporadas de 1997-98 a 2025-26, con la clasificación final en el campo.",
+    chart_aria: "Puntos finales del 17.º y del 18.º en cada temporada",
+    legend_stayed: "17.º: último que se salvó", legend_down: "18.º: primero que descendió",
+    pointsText: count => count + (count === 1 ? " punto" : " puntos"),
+    tip_stayed: "17.º (se salvó)", tip_down: "18.º (descendió)", tip_gap: "diferencia", tip_all_down: "Descendidos",
+    tip_level: "Igualados a puntos: decidió el desempate",
+    records_title: "Récords",
+    record_most_down: "Más puntos de un descendido", record_fewest_up: "Menos puntos de un salvado",
+    record_largest_gap: "Mayor diferencia entre el 17.º y el 18.º", record_level: "Temporadas con el 17.º y el 18.º igualados a puntos",
+    record_average: "Puntos medios del 17.º",
+    average_detail: down => "Puntos medios del 18.º: " + down,
+    seasons_count: count => count + (count === 1 ? " temporada" : " temporadas"),
+    table_title: "Temporada a temporada",
+    table_note: "Clasificación final en el campo. En las temporadas con igualdad a puntos entre el 17.º y el 18.º (sombreadas) decidió el desempate.",
+    col_season: "Temporada", col_stayed: "17.º (se salvó)", col_down: "18.º (descendió)", col_gap: "Diferencia", col_relegated: "Descendidos", col_points: "Pts",
+    promotion_note: "† En 1997-98 y 1998-99 el 17.º clasificado también jugaba una promoción de descenso y podía bajar (y el 18.º podía salvarse), pero no lo hemos tenido en cuenta: contamos como descendidos solo a los tres últimos."
+  },
+  en: {
+    doc_title: "History of the 17th and 18th places · Primera División",
+    title_hist: "History: the 17th against the 18th",
+    intro_hist: "Each season, the points of the last team that stayed up (the 17th) and of the first team that went down (the 18th). The difference between the two is the margin between staying up and going down. Spain's Primera División, 29 seasons from 1997-98 to 2025-26, with the final table on the pitch.",
+    chart_aria: "Final points of the 17th and the 18th in each season",
+    legend_stayed: "17th: last team to stay up", legend_down: "18th: first team to go down",
+    pointsText: count => count + (count === 1 ? " point" : " points"),
+    tip_stayed: "17th (stayed up)", tip_down: "18th (went down)", tip_gap: "gap", tip_all_down: "Relegated",
+    tip_level: "Level on points: decided on tie-break",
+    records_title: "Records",
+    record_most_down: "Most points by a relegated team", record_fewest_up: "Fewest points by a surviving team",
+    record_largest_gap: "Largest gap between the 17th and the 18th", record_level: "Seasons with the 17th and the 18th level on points",
+    record_average: "Average points of the 17th",
+    average_detail: down => "Average points of the 18th: " + down,
+    seasons_count: count => count + (count === 1 ? " season" : " seasons"),
+    table_title: "Season by season",
+    table_note: "Final table on the pitch. In the seasons where the 17th and the 18th finished level on points (shaded), the tie-break decided.",
+    col_season: "Season", col_stayed: "17th (stayed up)", col_down: "18th (went down)", col_gap: "Gap", col_relegated: "Relegated", col_points: "Pts",
+    promotion_note: "† In 1997-98 and 1998-99 the team finishing 17th also played a relegation play-off and could go down (and the 18th could survive), but we have not taken that into account: we count only the bottom three as relegated."
+  }
+};
+__COMMON__
+
+const svg = document.getElementById("svg");
+const tooltip = document.getElementById("tooltip");
+const seasons = Object.keys(DATA.finals).sort();
+const flagged = (text, season) => text + (PROMOTION_SEASONS.includes(season) ? " †" : "");
+
+// Resumen de cada temporada: el 17.º, el 18.º, su diferencia y los tres descendidos.
+const summaries = seasons.map(season => {
+  const table = DATA.finals[season];
+  const stayed = table[LAST_SAFE_INDEX];
+  const down = table[FIRST_RELEGATED_INDEX];
+  return { season, stayed, down, gap: stayed[1] - down[1], relegated: table.slice(FIRST_RELEGATED_INDEX, FIRST_RELEGATED_INDEX + RELEGATED_COUNT) };
+});
+
+function element(name, attributes, text) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const [attribute, value] of Object.entries(attributes)) node.setAttribute(attribute, value);
+  if (text !== undefined) node.textContent = text;
+  svg.appendChild(node);
+  return node;
+}
+
+// Temporadas (y equipos) que tienen el valor más alto o más bajo de una lista de candidatos.
+function holders(candidates, pick) {
+  const best = pick(...candidates.map(candidate => candidate.value));
+  return { value: best, items: candidates.filter(candidate => candidate.value === best) };
+}
+const holderText = items => items.map(item => flagged(item.team, item.season) + " " + item.season).join(" · ");
+
+function drawChart() {
+  const allPoints = summaries.flatMap(summary => [summary.stayed[1], summary.down[1]]);
+  const yMin = Math.floor((Math.min(...allPoints) - 2) / 5) * 5;
+  const yMax = Math.ceil((Math.max(...allPoints) + 2) / 5) * 5;
+  const xOf = index => LEFT + index * (WIDTH - LEFT - RIGHT) / (seasons.length - 1);
+  const yOf = points => HEIGHT - BOTTOM - (points - yMin) * (HEIGHT - TOP - BOTTOM) / (yMax - yMin);
+  svg.textContent = "";
+  for (let points = yMin; points <= yMax; points += 5) {
+    element("line", { x1:LEFT, x2:WIDTH - RIGHT, y1:yOf(points), y2:yOf(points), stroke:"var(--grid)" });
+    element("text", { x:LEFT - 8, y:yOf(points) + 4, "text-anchor":"end" }, points);
+  }
+  summaries.forEach((summary, index) => {
+    element("text", { x:xOf(index), y:HEIGHT - BOTTOM + 16, "text-anchor":"end", transform:"rotate(-55 " + xOf(index) + " " + (HEIGHT - BOTTOM + 16) + ")" }, summary.season);
+    // El tramo entre el 17.º y el 18.º representa la diferencia de esa temporada.
+    element("line", { x1:xOf(index), x2:xOf(index), y1:yOf(summary.stayed[1]), y2:yOf(summary.down[1]), stroke:"var(--axis)", "stroke-width":2 });
+  });
+  [["stayed", "var(--line)", false], ["down", "var(--maximum)", true]].forEach(([name, color, square]) => {
+    const path = "M" + summaries.map((summary, index) => xOf(index) + " " + yOf(summary[name][1])).join("L");
+    element("path", { d:path, fill:"none", stroke:color, "stroke-width":2, "stroke-linejoin":"round" });
+    summaries.forEach((summary, index) => {
+      if (square) element("rect", { x:xOf(index) - 4, y:yOf(summary[name][1]) - 4, width:8, height:8, fill:color, stroke:"var(--surface)", "stroke-width":2 });
+      else element("circle", { cx:xOf(index), cy:yOf(summary[name][1]), r:4.5, fill:color, stroke:"var(--surface)", "stroke-width":2 });
+    });
+  });
+  // Temporadas con el 17.º y el 18.º igualados a puntos: un aro alrededor del punto.
+  summaries.forEach((summary, index) => {
+    if (summary.gap === 0) element("circle", { cx:xOf(index), cy:yOf(summary.stayed[1]), r:9, fill:"none", stroke:"var(--ink-2)", "stroke-width":1.5 });
+  });
+
+  const crosshair = element("line", { y1:TOP, y2:HEIGHT - BOTTOM, stroke:"var(--axis)", visibility:"hidden" });
+  const hitArea = element("rect", { x:LEFT - 10, y:TOP, width:WIDTH - LEFT - RIGHT + 20, height:HEIGHT - TOP - BOTTOM, fill:"transparent", style:"touch-action:pan-y" });
+  const showTooltip = event => {
+    const box = svg.getBoundingClientRect();
+    const scale = box.width / WIDTH;
+    const step = (WIDTH - LEFT - RIGHT) / (seasons.length - 1);
+    const index = Math.max(0, Math.min(seasons.length - 1, Math.round(((event.clientX - box.left) / scale - LEFT) / step)));
+    const summary = summaries[index];
+    crosshair.setAttribute("x1", xOf(index));
+    crosshair.setAttribute("x2", xOf(index));
+    crosshair.setAttribute("visibility", "visible");
+    tooltip.innerHTML = "<b>" + summary.season + "</b><br><br>" +
+      t("tip_stayed") + ": " + flagged(summary.stayed[0], summary.season) + " · " + t("pointsText", summary.stayed[1]) + "<br>" +
+      t("tip_down") + ": " + flagged(summary.down[0], summary.season) + " · " + t("pointsText", summary.down[1]) + "<br>" +
+      t("tip_gap") + ": " + t("pointsText", summary.gap) + (summary.gap === 0 ? "<br>" + t("tip_level") : "") + "<br><br>" +
+      t("tip_all_down") + ": " + summary.relegated.map(entry => entry[0]).join(", ");
+    tooltip.style.display = "block";
+    const left = xOf(index) * scale;
+    tooltip.style.left = (left > box.width / 2 ? left - tooltip.offsetWidth - 12 : left + 12) + "px";
+    tooltip.style.top = "12px";
+  };
+  hitArea.addEventListener("pointermove", showTooltip);
+  hitArea.addEventListener("pointerdown", showTooltip);
+  hitArea.addEventListener("pointerleave", () => { tooltip.style.display = "none"; crosshair.setAttribute("visibility", "hidden"); });
+  document.getElementById("legend").innerHTML =
+    '<span><span class="key" style="background:var(--line)"></span>' + t("legend_stayed") + "</span>" +
+    '<span><span class="key" style="background:var(--maximum)"></span>' + t("legend_down") + "</span>";
+}
+
+function drawRecords() {
+  const downPoints = [];
+  const stayedPoints = [];
+  seasons.forEach(season => {
+    DATA.finals[season].forEach((entry, index) => {
+      const candidate = { value: entry[1], team: entry[0], season };
+      if (index >= FIRST_RELEGATED_INDEX) downPoints.push(candidate); else stayedPoints.push(candidate);
+    });
+  });
+  const mostDown = holders(downPoints, Math.max);
+  const fewestUp = holders(stayedPoints, Math.min);
+  const largestGap = holders(summaries.map(summary => ({ value: summary.gap, team: summary.stayed[0] + " / " + summary.down[0], season: summary.season })), Math.max);
+  const levelSeasons = summaries.filter(summary => summary.gap === 0).map(summary => summary.season);
+  const averageStayed = summaries.reduce((total, summary) => total + summary.stayed[1], 0) / summaries.length;
+  const averageDown = summaries.reduce((total, summary) => total + summary.down[1], 0) / summaries.length;
+  const card = (label, value, detail) => '<li><div class="rotulo">' + label + '</div><div class="valor">' + value + '</div><div class="detalle">' + detail + "</div></li>";
+  document.getElementById("records").innerHTML =
+    card(t("record_most_down"), t("pointsText", mostDown.value), holderText(mostDown.items)) +
+    card(t("record_fewest_up"), t("pointsText", fewestUp.value), holderText(fewestUp.items)) +
+    card(t("record_largest_gap"), t("pointsText", largestGap.value), largestGap.items.map(item => item.season + " (" + item.team + ")").join(" · ")) +
+    card(t("record_level"), t("seasons_count", levelSeasons.length), levelSeasons.join(" · ")) +
+    card(t("record_average"), decimalText(averageStayed, 1), t("average_detail", decimalText(averageDown, 1)));
+}
+
+function drawTable() {
+  const header = "<tr><th>" + [t("col_season"), t("col_stayed"), t("col_points"), t("col_down"), t("col_points"), t("col_gap"), t("col_relegated")].join("</th><th>") + "</th></tr>";
+  const rows = summaries.slice().reverse().map(summary =>
+    '<tr class="' + (summary.gap === 0 ? "igualada" : "") + '"><td>' + summary.season + "</td><td>" + flagged(summary.stayed[0], summary.season) + "</td><td>" + summary.stayed[1] +
+    "</td><td>" + flagged(summary.down[0], summary.season) + "</td><td>" + summary.down[1] + "</td><td>" + summary.gap + "</td><td>" + summary.relegated.map(entry => entry[0]).join(", ") + "</td></tr>");
+  document.getElementById("table").innerHTML = header + rows.join("");
+  document.getElementById("promotionNote").hidden = false;
+}
+
+function render() {
+  drawChart();
+  drawRecords();
+  drawTable();
+}
+
+document.addEventListener("pointerdown", event => {
+  if (!event.target.closest("#chart")) tooltip.style.display = "none";
+});
+initPage();
+</script>

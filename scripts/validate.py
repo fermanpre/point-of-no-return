@@ -25,6 +25,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_tables
 import laliga_sources as sources
+import plot_line
 import standings
 
 DATA_DIRECTORY = sources.REPOSITORY_ROOT / "data" / "laliga"
@@ -221,6 +222,40 @@ def validate_standings_by_matchday():
             previous_points = points
 
 
+def validate_tracker_data():
+    """Datos de las páginas «Seguimiento» e «Historial»: 580 trayectorias de 38 partidos, 20 puestos por
+    temporada, puntos y orden coherentes, y la clasificación actual ordenada por puntos."""
+    finals = plot_line.load_final_standings()
+    for season, table in finals.items():
+        if len(table) != 20:
+            fail(f"standings_final.csv: {season}: {len(table)} equipos")
+        points = [entry[1] for entry in table]
+        if points != sorted(points, reverse=True):
+            fail(f"standings_final.csv: {season}: la clasificación final no está ordenada por puntos")
+    trajectories = plot_line.load_trajectories("points_by_games_played.csv", "games_played")
+    team_seasons = plot_line.build_team_seasons(trajectories, finals)
+    if len(team_seasons) != 29 * 20:
+        fail(f"seguimiento: {len(team_seasons)} equipos y temporadas, deberían ser {29 * 20}")
+    for season, team, outcome, position, points in team_seasons:
+        if len(points) != MATCHDAYS_PER_SEASON:
+            fail(f"seguimiento: {season} {team}: {len(points)} partidos")
+        final_points = dict((entry[0], entry[1]) for entry in finals[season])[team]
+        if points[-1] != final_points and (season, team) not in KNOWN_ERRORS_IN_OFFICIAL_TABLE:
+            fail(f"seguimiento: {season} {team}: {points[-1]} puntos tras el último partido y la clasificación final dice {final_points}")
+    current = plot_line.load_current_tracker()
+    if current is not None:
+        table_points = [entry["points"] for entry in current["table"]]
+        if table_points != sorted(table_points, reverse=True):
+            fail("seguimiento: la clasificación actual no está ordenada por puntos")
+        if len(current["table"]) != 20 or len(current["teams"]) != 20:
+            fail(f"seguimiento: {len(current['table'])} equipos en la clasificación actual")
+        for entry in current["table"]:
+            if entry["won"] + entry["drawn"] + entry["lost"] != entry["played"]:
+                fail(f"seguimiento: {entry['team']}: G + E + P no suma los partidos jugados")
+            if entry["points"] != 3 * entry["won"] + entry["drawn"]:
+                fail(f"seguimiento: {entry['team']}: los puntos no cuadran con G y E")
+
+
 def main():
     matches_by_season = standings.load_matches_by_season()
     official = load_official_standings()
@@ -239,6 +274,7 @@ def main():
     validate_outputs(computed_by_season, adjustments)
     validate_true_line()
     validate_standings_by_matchday()
+    validate_tracker_data()
     warn_about_non_official_matchdays(matches_by_season)
 
     if failures:

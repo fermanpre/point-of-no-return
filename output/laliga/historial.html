@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historial · Primera División</title>
+<style>
+  :root { --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781; --grid:#e1e0d9; --axis:#c3c2b7; --line:#2a78d6; --maximum:#eb6834; --compare:#4a3aa7; --minimum-line:#a31515; --maximum-line:#2fa866; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --surface:#1a1a19; --ink:#ffffff; --ink-2:#c3c2b7; --muted:#898781; --grid:#2c2c2a; --axis:#383835; --line:#3987e5; --maximum:#d95926; --compare:#9085e9; --minimum-line:#c9282d; --maximum-line:#3fb872; }
+  }
+  :root[data-theme="dark"] { --surface:#1a1a19; --ink:#ffffff; --ink-2:#c3c2b7; --muted:#898781; --grid:#2c2c2a; --axis:#383835; --line:#3987e5; --maximum:#d95926; --compare:#9085e9; --minimum-line:#c9282d; --maximum-line:#3fb872; }
+  body { margin:0; padding:0; background:var(--surface); color:var(--ink); font:14px system-ui, "Segoe UI", sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:24px; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  p { color:var(--ink-2); margin:0 0 16px; }
+  .filters { display:flex; flex-wrap:wrap; gap:16px; margin-bottom:12px; color:var(--ink-2); }
+  select { font:inherit; color:var(--ink); background:var(--surface); border:1px solid var(--axis); border-radius:6px; padding:4px 8px; }
+  .legend { display:flex; gap:20px; color:var(--ink-2); min-height:20px; }
+  .key { display:inline-block; width:18px; height:2px; vertical-align:middle; margin-right:6px; }
+  #chart, .chart { position:relative; }
+  svg { display:block; width:100%; height:auto; overflow:visible; }
+  svg text { fill:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; }
+  svg text.label { fill:var(--ink-2); }
+  #tooltip, .tooltip { position:absolute; display:none; pointer-events:none; background:var(--surface); border:1px solid var(--axis); border-radius:8px; padding:8px 10px; max-width:280px; box-shadow:0 4px 14px #0002; color:var(--ink-2); }
+  #tooltip b, .tooltip b { color:var(--ink); }
+  details { margin-top:20px; }
+  table { border-collapse:collapse; margin-top:8px; }
+  h2 { font-size:17px; margin:24px 0 4px; }
+  th, td { text-align:left; padding:3px 14px 3px 0; border-bottom:1px solid var(--grid); vertical-align:top; }
+  td { font-variant-numeric:tabular-nums; }
+
+  header.sitio { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:10px 20px; border-bottom:1px solid var(--axis); background:var(--surface); }
+  header.sitio .marca { font-weight:700; font-size:16px; color:var(--ink); }
+  header.sitio .migas { color:var(--ink-2); font-size:13px; }
+  header.sitio .paginas { margin-top:2px; font-size:13px; }
+  header.sitio .paginas a { color:var(--line); text-decoration:none; }
+  header.sitio .paginas a:hover { text-decoration:underline; }
+  header.sitio .paginas a[aria-current="page"] { color:var(--ink); font-weight:700; }
+  header.sitio .acciones { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+  .enlace-autor { display:inline-flex; align-items:center; justify-content:center; min-width:40px; min-height:40px; color:var(--line); }
+  .enlace-autor:hover { color:var(--ink); }
+  .enlace-autor svg { width:18px; height:18px; display:block; }
+  .boton-tema, .opcion-idioma { min-height:40px; font:inherit; font-size:12px; border:1px solid var(--axis); background:var(--surface); color:var(--ink-2); border-radius:6px; padding:6px 10px; cursor:pointer; }
+  .boton-tema { color:var(--ink); }
+  .selector-idioma { display:flex; gap:4px; }
+  .opcion-idioma { display:flex; align-items:center; gap:4px; }
+  .opcion-idioma.activa { background:var(--grid); color:var(--ink); font-weight:700; }
+  .bandera-boton { width:14px; height:10px; object-fit:cover; border-radius:1px; box-shadow:0 0 0 1px var(--axis); }
+  .boton-tema:hover, .opcion-idioma:hover { border-color:var(--muted); }
+  .tipnote { display:block; margin-top:8px; padding-top:6px; border-top:1px solid var(--grid); font-size:11px; color:var(--muted); }
+  .footnote { font-size:12px; color:var(--muted); max-width:900px; }
+  .footnote a { color:var(--line); }
+  [data-lang="es"] .i18n-en, [data-lang="en"] .i18n-es { display:none; }
+
+</style>
+<script>try{var savedTheme=localStorage.getItem('ponr-tema');if(savedTheme==='light'||savedTheme==='dark'){document.documentElement.setAttribute('data-theme',savedTheme);}}catch(e){}</script>
+</head>
+<body>
+<header class="sitio">
+  <div>
+    <div class="marca" data-i18n="title"></div>
+    <div class="migas" data-i18n="breadcrumb"></div>
+    <div class="paginas"><a href="line_of_no_return.html" data-i18n="nav_main"></a> · <a href="seguimiento.html" data-i18n="nav_track"></a> · <a href="historial.html" aria-current="page" data-i18n="nav_hist"></a> · <a href="no_return.html" data-i18n="nav_min"></a> · <a href="max_return.html" data-i18n="nav_max"></a></div>
+  </div>
+  <div class="acciones">
+    <a class="enlace-autor" href="https://github.com/fermanpre" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    <a class="enlace-autor" href="https://www.linkedin.com/in/fernandomanzanarespreciado/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg></a>
+    <a class="enlace-autor" href="https://github.com/sponsors/fermanpre" target="_blank" rel="noopener" aria-label="GitHub Sponsors" title="GitHub Sponsors"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4.25 2.5c-1.336 0-2.75 1.164-2.75 3 0 2.15 1.58 4.144 3.365 5.682A20.565 20.565 0 008 13.393a20.561 20.561 0 003.135-2.211C12.92 9.644 14.5 7.65 14.5 5.5c0-1.836-1.414-3-2.75-3 -1.373 0-2.609.986-3.029 2.456a.75.75 0 01-1.442 0C6.859 3.486 5.623 2.5 4.25 2.5z"/></svg></a>
+    <div class="selector-idioma">
+      <button class="opcion-idioma" data-lang-opcion="es" type="button"><img class="bandera-boton" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NDAgNDgwJz48cGF0aCBmaWxsPScjQUExNTFCJyBkPSdNMCAwaDY0MHY0ODBIMHonLz48cGF0aCBmaWxsPScjRjFCRjAwJyBkPSdNMCAxMjBoNjQwdjI0MEgweicvPjwvc3ZnPg==" alt="ES"> ESP</button>
+      <button class="opcion-idioma" data-lang-opcion="en" type="button"><img class="bandera-boton" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJmbGFnLWljb25zLWdiIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCI+IDxwYXRoIGZpbGw9IiMwMTIxNjkiIGQ9Ik0wIDBoNjQwdjQ4MEgweiIvPiA8cGF0aCBmaWxsPSIjRkZGIiBkPSJtNzUgMCAyNDQgMTgxTDU2MiAwaDc4djYyTDQwMCAyNDFsMjQwIDE3OHY2MWgtODBMMzIwIDMwMSA4MSA0ODBIMHYtNjBsMjM5LTE3OEwwIDY0VjB6Ii8+IDxwYXRoIGZpbGw9IiNDODEwMkUiIGQ9Im00MjQgMjgxIDIxNiAxNTl2NDBMMzY5IDI4MXptLTE4NCAyMCA2IDM1TDU0IDQ4MEgwek02NDAgMHYzTDM5MSAxOTFsMi00NEw1OTAgMHpNMCAwbDIzOSAxNzZoLTYwTDAgNDJ6Ii8+IDxwYXRoIGZpbGw9IiNGRkYiIGQ9Ik0yNDEgMHY0ODBoMTYwVjB6TTAgMTYwdjE2MGg2NDBWMTYweiIvPiA8cGF0aCBmaWxsPSIjQzgxMDJFIiBkPSJNMCAxOTN2OTZoNjQwdi05NnpNMjczIDB2NDgwaDk2VjB6Ii8+IDwvc3ZnPg==" alt="EN"> ENG</button>
+    </div>
+    <button class="boton-tema" type="button" data-i18n="theme_button"></button>
+  </div>
+</header>
+<style>
+  .registros { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; margin:12px 0 8px; padding:0; list-style:none; }
+  .registros li { border:1px solid var(--axis); border-radius:8px; padding:10px 12px; background:var(--surface); }
+  .registros .rotulo { color:var(--muted); font-size:12px; }
+  .registros .valor { font-size:22px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .registros .detalle { color:var(--ink-2); font-size:13px; margin-top:2px; }
+  .legend { flex-wrap:wrap; }
+  .tabla-ancha { overflow-x:auto; }
+  tr.igualada td { background:color-mix(in srgb, var(--maximum) 10%, transparent); }
+</style>
+<main>
+  <h1 data-i18n="title_hist"></h1>
+  <p data-i18n="intro_hist"></p>
+  <div class="legend" id="legend"></div>
+  <div id="chart" class="chart"><svg id="svg" viewBox="0 0 1100 480" role="img" data-i18n-aria="chart_aria"></svg><div id="tooltip" class="tooltip"></div></div>
+  <h2 data-i18n="records_title"></h2>
+  <ul class="registros" id="records"></ul>
+  <h2 data-i18n="table_title"></h2>
+  <p class="footnote" data-i18n="table_note"></p>
+  <div class="tabla-ancha"><table id="table"></table></div>
+  <p class="footnote" id="promotionNote" hidden data-i18n="promotion_note"></p>
+</main>
+<style>
+  footer.pie { max-width:1100px; margin:8px auto 0; padding:16px 24px 32px; border-top:1px solid var(--axis); font-size:12px; color:var(--muted); }
+  footer.pie p { margin:0 0 8px; max-width:900px; }
+  footer.pie nav { display:flex; flex-wrap:wrap; gap:6px 16px; }
+  footer.pie a { color:var(--line); text-decoration:none; }
+  footer.pie a:hover { text-decoration:underline; }
+</style>
+<footer class="pie">
+  <p><span class="i18n-es">Proyecto personal, no asociado a ninguna liga, club ni medio. Resultados: football-data.co.uk; jornadas: openfootball y footballcsv; clasificaciones y descensos: Wikipedia (CC BY-SA 4.0).</span><span class="i18n-en">Personal project, not affiliated with any league, club or media outlet. Results: football-data.co.uk; matchdays: openfootball and footballcsv; standings and relegations: Wikipedia (CC BY-SA 4.0).</span></p>
+  <nav aria-label="Footer">
+    <a href="licencia.html"><span class="i18n-es">Licencia</span><span class="i18n-en">Licence</span></a>
+    <a href="privacidad.html"><span class="i18n-es">Privacidad</span><span class="i18n-en">Privacy</span></a>
+    <a href="acerca.html"><span class="i18n-es">Acerca de</span><span class="i18n-en">About</span></a>
+    <a href="autor.html"><span class="i18n-es">Sobre el autor</span><span class="i18n-en">About the author</span></a>
+    <a href="enlaces.html"><span class="i18n-es">Enlaces</span><span class="i18n-en">Links</span></a>
+    <a href="cerveza.html"><span class="i18n-es">Invítame a una cerveza</span><span class="i18n-en">Buy me a beer</span></a>
+    <a href="https://github.com/fermanpre/point-of-no-return" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</footer>
+
+<script>
+const DATA = {"finals":{"1997-98":[["FC Barcelona",74],["Athletic Club",65],["Real Sociedad",63],["Real Madrid",63],["Mallorca",60],["Celta de Vigo",60],["Atlético de Madrid",60],["Real Betis",59],["Valencia",55],["Espanyol",53],["Real Valladolid",50],["Deportivo de La Coruña",49],["Real Zaragoza",48],["Racing de Santander",45],["UD Salamanca",45],["Tenerife",45],["Compostela",44],["Real Oviedo",40],["Mérida",39],["Sporting de Gijón",13]],"1998-99":[["FC Barcelona",79],["Real Madrid",68],["Mallorca",66],["Valencia",65],["Celta de Vigo",64],["Deportivo de La Coruña",63],["Espanyol",61],["Athletic Club",60],["Real Zaragoza",57],["Real Sociedad",54],["Real Betis",49],["Real Valladolid",48],["Atlético de Madrid",46],["Real Oviedo",45],["Racing de Santander",42],["Alavés",40],["Extremadura",39],["Villarreal",36],["Tenerife",34],["UD Salamanca",27]],"1999-00":[["Deportivo de La Coruña",69],["FC Barcelona",64],["Valencia",64],["Real Zaragoza",63],["Real Madrid",62],["Alavés",61],["Celta de Vigo",53],["Real Valladolid",53],["Rayo Vallecano",52],["Mallorca",51],["Athletic Club",50],["Málaga",48],["Real Sociedad",47],["Espanyol",47],["Racing de Santander",46],["Real Oviedo",45],["Numancia",45],["Real Betis",42],["Atlético de Madrid",38],["Sevilla",28]],"2000-01":[["Real Madrid",80],["Deportivo de La Coruña",73],["Mallorca",71],["FC Barcelona",63],["Valencia",63],["Celta de Vigo",59],["Villarreal",57],["Málaga",56],["Espanyol",50],["Alavés",49],["Las Palmas",46],["Athletic Club",43],["Real Sociedad",43],["Rayo Vallecano",43],["Osasuna",42],["Real Valladolid",42],["Real Zaragoza",42],["Real Oviedo",41],["Racing de Santander",39],["Numancia",39]],"2001-02":[["Valencia",75],["Deportivo de La Coruña",68],["Real Madrid",66],["FC Barcelona",64],["Celta de Vigo",60],["Real Betis",59],["Alavés",54],["Sevilla",53],["Athletic Club",53],["Málaga",53],["Rayo Vallecano",49],["Real Valladolid",48],["Real Sociedad",47],["Espanyol",47],["Villarreal",43],["Mallorca",43],["Osasuna",42],["Las Palmas",40],["Tenerife",38],["Real Zaragoza",37]],"2002-03":[["Real Madrid",78],["Real Sociedad",76],["Deportivo de La Coruña",72],["Celta de Vigo",61],["Valencia",60],["FC Barcelona",56],["Athletic Club",55],["Real Betis",54],["Mallorca",52],["Sevilla",50],["Osasuna",47],["Atlético de Madrid",47],["Málaga",46],["Real Valladolid",46],["Villarreal",45],["Racing de Santander",44],["Espanyol",43],["Recreativo de Huelva",36],["Alavés",35],["Rayo Vallecano",32]],"2003-04":[["Valencia",77],["FC Barcelona",72],["Deportivo de La Coruña",71],["Real Madrid",70],["Athletic Club",56],["Sevilla",55],["Atlético de Madrid",55],["Villarreal",54],["Real Betis",52],["Málaga",51],["Mallorca",51],["Real Zaragoza",48],["Osasuna",48],["Albacete",47],["Real Sociedad",46],["Espanyol",43],["Racing de Santander",42],["Real Valladolid",41],["Celta de Vigo",39],["Real Murcia",26]],"2004-05":[["FC Barcelona",84],["Real Madrid",80],["Villarreal",65],["Real Betis",62],["Espanyol",61],["Sevilla",60],["Valencia",58],["Deportivo de La Coruña",51],["Athletic Club",51],["Málaga",51],["Atlético de Madrid",50],["Real Zaragoza",50],["Getafe",47],["Real Sociedad",47],["Osasuna",46],["Racing de Santander",44],["Mallorca",39],["Levante",37],["Numancia",29],["Albacete",28]],"2005-06":[["FC Barcelona",82],["Real Madrid",70],["Valencia",69],["Osasuna",68],["Sevilla",68],["Celta de Vigo",64],["Villarreal",57],["Deportivo de La Coruña",55],["Getafe",54],["Atlético de Madrid",52],["Real Zaragoza",46],["Athletic Club",45],["Mallorca",43],["Real Betis",42],["Espanyol",41],["Real Sociedad",40],["Racing de Santander",40],["Alavés",39],["Cádiz",36],["Málaga",24]],"2006-07":[["Real Madrid",76],["FC Barcelona",76],["Sevilla",71],["Valencia",66],["Villarreal",62],["Real Zaragoza",60],["Atlético de Madrid",60],["Recreativo de Huelva",54],["Getafe",52],["Racing de Santander",50],["Espanyol",49],["Mallorca",49],["Deportivo de La Coruña",47],["Osasuna",46],["Levante",42],["Real Betis",40],["Athletic Club",40],["Celta de Vigo",39],["Real Sociedad",35],["Gimnàstic de Tarragona",28]],"2007-08":[["Real Madrid",85],["Villarreal",77],["FC Barcelona",67],["Atlético de Madrid",64],["Sevilla",64],["Racing de Santander",60],["Mallorca",59],["Almería",52],["Deportivo de La Coruña",52],["Valencia",51],["Athletic Club",50],["Espanyol",48],["Real Betis",47],["Getafe",47],["Real Valladolid",45],["Recreativo de Huelva",44],["Osasuna",43],["Real Zaragoza",42],["Real Murcia",30],["Levante",26]],"2008-09":[["FC Barcelona",87],["Real Madrid",78],["Sevilla",70],["Atlético de Madrid",67],["Villarreal",65],["Valencia",62],["Deportivo de La Coruña",58],["Málaga",55],["Mallorca",51],["Espanyol",47],["Almería",46],["Racing de Santander",46],["Athletic Club",44],["Sporting de Gijón",43],["Osasuna",43],["Real Valladolid",43],["Getafe",42],["Real Betis",42],["Numancia",35],["Recreativo de Huelva",33]],"2009-10":[["FC Barcelona",99],["Real Madrid",96],["Valencia",71],["Sevilla",63],["Mallorca",62],["Getafe",58],["Villarreal",56],["Athletic Club",54],["Atlético de Madrid",47],["Deportivo de La Coruña",47],["Espanyol",44],["Osasuna",43],["Almería",42],["Real Zaragoza",41],["Sporting de Gijón",40],["Racing de Santander",39],["Málaga",37],["Real Valladolid",36],["Tenerife",36],["Xerez",34]],"2010-11":[["FC Barcelona",96],["Real Madrid",92],["Valencia",71],["Villarreal",62],["Sevilla",58],["Athletic Club",58],["Atlético de Madrid",58],["Espanyol",49],["Osasuna",47],["Sporting de Gijón",47],["Málaga",46],["Racing de Santander",46],["Real Zaragoza",45],["Levante",45],["Real Sociedad",45],["Getafe",44],["Mallorca",44],["Deportivo de La Coruña",43],["Hércules",35],["Almería",30]],"2011-12":[["Real Madrid",100],["FC Barcelona",91],["Valencia",61],["Málaga",58],["Atlético de Madrid",56],["Levante",55],["Osasuna",54],["Mallorca",52],["Sevilla",50],["Athletic Club",49],["Getafe",47],["Real Sociedad",47],["Real Betis",47],["Espanyol",46],["Rayo Vallecano",43],["Real Zaragoza",43],["Granada",42],["Villarreal",41],["Sporting de Gijón",37],["Racing de Santander",27]],"2012-13":[["FC Barcelona",100],["Real Madrid",85],["Atlético de Madrid",76],["Real Sociedad",66],["Valencia",65],["Málaga",57],["Real Betis",56],["Rayo Vallecano",53],["Sevilla",50],["Getafe",47],["Levante",46],["Athletic Club",45],["Espanyol",44],["Real Valladolid",43],["Granada",42],["Osasuna",39],["Celta de Vigo",37],["Mallorca",36],["Deportivo de La Coruña",35],["Real Zaragoza",34]],"2013-14":[["Atlético de Madrid",90],["FC Barcelona",87],["Real Madrid",87],["Athletic Club",70],["Sevilla",63],["Villarreal",59],["Real Sociedad",59],["Valencia",49],["Celta de Vigo",49],["Levante",48],["Málaga",45],["Rayo Vallecano",43],["Getafe",42],["Espanyol",42],["Granada",41],["Elche",40],["Almería",40],["Osasuna",39],["Real Valladolid",36],["Real Betis",25]],"2014-15":[["FC Barcelona",94],["Real Madrid",92],["Atlético de Madrid",78],["Valencia",77],["Sevilla",76],["Villarreal",60],["Athletic Club",55],["Celta de Vigo",51],["Málaga",50],["Espanyol",49],["Rayo Vallecano",49],["Real Sociedad",46],["Elche",41],["Levante",37],["Getafe",37],["Deportivo de La Coruña",35],["Granada",35],["Eibar",35],["Almería",29],["Córdoba",20]],"2015-16":[["FC Barcelona",91],["Real Madrid",90],["Atlético de Madrid",88],["Villarreal",64],["Athletic Club",62],["Celta de Vigo",60],["Sevilla",52],["Málaga",48],["Real Sociedad",48],["Real Betis",45],["Las Palmas",44],["Valencia",44],["Espanyol",43],["Eibar",43],["Deportivo de La Coruña",42],["Granada",39],["Sporting de Gijón",39],["Rayo Vallecano",38],["Getafe",36],["Levante",32]],"2016-17":[["Real Madrid",93],["FC Barcelona",90],["Atlético de Madrid",78],["Sevilla",72],["Villarreal",67],["Real Sociedad",64],["Athletic Club",63],["Espanyol",56],["Alavés",55],["Eibar",54],["Málaga",46],["Valencia",46],["Celta de Vigo",45],["Las Palmas",39],["Real Betis",39],["Deportivo de La Coruña",36],["Leganés",35],["Sporting de Gijón",31],["Osasuna",22],["Granada",20]],"2017-18":[["FC Barcelona",93],["Atlético de Madrid",79],["Real Madrid",76],["Valencia",73],["Villarreal",61],["Real Betis",60],["Sevilla",58],["Getafe",55],["Eibar",51],["Girona",51],["Espanyol",49],["Real Sociedad",49],["Celta de Vigo",49],["Alavés",47],["Levante",46],["Athletic Club",43],["Leganés",43],["Deportivo de La Coruña",29],["Las Palmas",22],["Málaga",20]],"2018-19":[["FC Barcelona",87],["Atlético de Madrid",76],["Real Madrid",68],["Valencia",61],["Getafe",59],["Sevilla",59],["Espanyol",53],["Athletic Club",53],["Real Sociedad",50],["Real Betis",50],["Alavés",50],["Eibar",47],["Leganés",45],["Villarreal",44],["Levante",44],["Real Valladolid",41],["Celta de Vigo",41],["Girona",37],["Huesca",33],["Rayo Vallecano",32]],"2019-20":[["Real Madrid",87],["FC Barcelona",82],["Atlético de Madrid",70],["Sevilla",70],["Villarreal",60],["Real Sociedad",56],["Granada",56],["Getafe",54],["Valencia",53],["Osasuna",52],["Athletic Club",51],["Levante",49],["Real Valladolid",42],["Eibar",42],["Real Betis",41],["Alavés",39],["Celta de Vigo",37],["Leganés",36],["Mallorca",33],["Espanyol",25]],"2020-21":[["Atlético de Madrid",86],["Real Madrid",84],["FC Barcelona",79],["Sevilla",77],["Real Sociedad",62],["Real Betis",61],["Villarreal",58],["Celta de Vigo",53],["Granada",46],["Athletic Club",46],["Osasuna",44],["Cádiz",44],["Valencia",43],["Levante",41],["Getafe",38],["Alavés",38],["Elche",36],["Huesca",34],["Real Valladolid",31],["Eibar",30]],"2021-22":[["Real Madrid",86],["FC Barcelona",73],["Atlético de Madrid",71],["Sevilla",70],["Real Betis",65],["Real Sociedad",62],["Villarreal",59],["Athletic Club",55],["Valencia",48],["Osasuna",47],["Celta de Vigo",46],["Rayo Vallecano",42],["Elche",42],["Espanyol",42],["Getafe",39],["Mallorca",39],["Cádiz",39],["Granada",38],["Levante",35],["Alavés",31]],"2022-23":[["FC Barcelona",88],["Real Madrid",78],["Atlético de Madrid",77],["Real Sociedad",71],["Villarreal",64],["Real Betis",60],["Osasuna",53],["Athletic Club",51],["Mallorca",50],["Girona",49],["Rayo Vallecano",49],["Sevilla",49],["Celta de Vigo",43],["Cádiz",42],["Getafe",42],["Valencia",42],["Almería",41],["Real Valladolid",40],["Espanyol",37],["Elche",25]],"2023-24":[["Real Madrid",95],["FC Barcelona",85],["Girona",81],["Atlético de Madrid",76],["Athletic Club",68],["Real Sociedad",60],["Real Betis",57],["Villarreal",53],["Valencia",49],["Alavés",46],["Osasuna",45],["Getafe",43],["Celta de Vigo",41],["Sevilla",41],["Mallorca",40],["Las Palmas",40],["Rayo Vallecano",38],["Cádiz",33],["Almería",21],["Granada",21]],"2024-25":[["FC Barcelona",88],["Real Madrid",84],["Atlético de Madrid",76],["Athletic Club",70],["Villarreal",70],["Real Betis",60],["Celta de Vigo",55],["Rayo Vallecano",52],["Osasuna",52],["Mallorca",48],["Real Sociedad",46],["Valencia",46],["Getafe",42],["Espanyol",42],["Alavés",42],["Girona",41],["Sevilla",41],["Leganés",40],["Las Palmas",32],["Real Valladolid",16]],"2025-26":[["FC Barcelona",94],["Real Madrid",86],["Villarreal",72],["Atlético de Madrid",69],["Real Betis",60],["Celta de Vigo",54],["Getafe",51],["Rayo Vallecano",50],["Valencia",49],["Real Sociedad",46],["Espanyol",46],["Athletic Club",45],["Sevilla",43],["Alavés",43],["Elche",43],["Levante",42],["Osasuna",42],["Mallorca",42],["Girona",41],["Real Oviedo",29]]}};
+const WIDTH = 1100, HEIGHT = 480, LEFT = 40, RIGHT = 30, TOP = 16, BOTTOM = 44;
+// Posiciones (empezando en 0): el 17.º es el último que se salva y el 18.º el primero que desciende.
+const LAST_SAFE_INDEX = 16;
+const FIRST_RELEGATED_INDEX = 17;
+const RELEGATED_COUNT = 3;
+const PROMOTION_SEASONS = ["1997-98", "1998-99"];
+const TEXT = {
+  es: {
+    doc_title: "Historial del 17.º y el 18.º · Primera División",
+    title_hist: "Historial: el 17.º frente al 18.º",
+    intro_hist: "Cada temporada, los puntos del último equipo que se salvó (el 17.º) y del primero que descendió (el 18.º). La diferencia entre ambos es el margen entre salvarse y no. Primera División, 29 temporadas de 1997-98 a 2025-26, con la clasificación final en el campo.",
+    chart_aria: "Puntos finales del 17.º y del 18.º en cada temporada",
+    legend_stayed: "17.º: último que se salvó", legend_down: "18.º: primero que descendió",
+    pointsText: count => count + (count === 1 ? " punto" : " puntos"),
+    tip_stayed: "17.º (se salvó)", tip_down: "18.º (descendió)", tip_gap: "diferencia", tip_all_down: "Descendidos",
+    tip_level: "Igualados a puntos: decidió el desempate",
+    records_title: "Récords",
+    record_most_down: "Más puntos de un descendido", record_fewest_up: "Menos puntos de un salvado",
+    record_largest_gap: "Mayor diferencia entre el 17.º y el 18.º", record_level: "Temporadas con el 17.º y el 18.º igualados a puntos",
+    record_average: "Puntos medios del 17.º",
+    average_detail: down => "Puntos medios del 18.º: " + down,
+    seasons_count: count => count + (count === 1 ? " temporada" : " temporadas"),
+    table_title: "Temporada a temporada",
+    table_note: "Clasificación final en el campo. En las temporadas con igualdad a puntos entre el 17.º y el 18.º (sombreadas) decidió el desempate.",
+    col_season: "Temporada", col_stayed: "17.º (se salvó)", col_down: "18.º (descendió)", col_gap: "Diferencia", col_relegated: "Descendidos", col_points: "Pts",
+    promotion_note: "† En 1997-98 y 1998-99 el 17.º clasificado también jugaba una promoción de descenso y podía bajar (y el 18.º podía salvarse), pero no lo hemos tenido en cuenta: contamos como descendidos solo a los tres últimos."
+  },
+  en: {
+    doc_title: "History of the 17th and 18th places · Primera División",
+    title_hist: "History: the 17th against the 18th",
+    intro_hist: "Each season, the points of the last team that stayed up (the 17th) and of the first team that went down (the 18th). The difference between the two is the margin between staying up and going down. Spain's Primera División, 29 seasons from 1997-98 to 2025-26, with the final table on the pitch.",
+    chart_aria: "Final points of the 17th and the 18th in each season",
+    legend_stayed: "17th: last team to stay up", legend_down: "18th: first team to go down",
+    pointsText: count => count + (count === 1 ? " point" : " points"),
+    tip_stayed: "17th (stayed up)", tip_down: "18th (went down)", tip_gap: "gap", tip_all_down: "Relegated",
+    tip_level: "Level on points: decided on tie-break",
+    records_title: "Records",
+    record_most_down: "Most points by a relegated team", record_fewest_up: "Fewest points by a surviving team",
+    record_largest_gap: "Largest gap between the 17th and the 18th", record_level: "Seasons with the 17th and the 18th level on points",
+    record_average: "Average points of the 17th",
+    average_detail: down => "Average points of the 18th: " + down,
+    seasons_count: count => count + (count === 1 ? " season" : " seasons"),
+    table_title: "Season by season",
+    table_note: "Final table on the pitch. In the seasons where the 17th and the 18th finished level on points (shaded), the tie-break decided.",
+    col_season: "Season", col_stayed: "17th (stayed up)", col_down: "18th (went down)", col_gap: "Gap", col_relegated: "Relegated", col_points: "Pts",
+    promotion_note: "† In 1997-98 and 1998-99 the team finishing 17th also played a relegation play-off and could go down (and the 18th could survive), but we have not taken that into account: we count only the bottom three as relegated."
+  }
+};
+// Código común de las páginas de seguimiento e historial: idioma, tema y cabecera.
+// Cada página define antes su constante TEXT ({es: {...}, en: {...}}) y una función render()
+// que dibuja el contenido; al final de su script llama a initPage().
+const HEADER_TEXT = {
+  es: {
+    title: "La línea de no retorno",
+    breadcrumb: "Primera División, de 1997-98 a hoy",
+    nav_main: "Principal", nav_track: "Seguimiento", nav_hist: "Historial",
+    nav_min: "Punto de no retorno", nav_max: "Punto de máximo retorno",
+    theme_button: "Claro / oscuro"
+  },
+  en: {
+    title: "The point of no return",
+    breadcrumb: "Primera División, from 1997-98 to date",
+    nav_main: "Main", nav_track: "Tracker", nav_hist: "History",
+    nav_min: "Point of no return", nav_max: "Point of maximum return",
+    theme_button: "Light / Dark"
+  }
+};
+Object.keys(HEADER_TEXT).forEach(code => Object.assign(TEXT[code], HEADER_TEXT[code]));
+
+let language = "es";
+const t = (key, ...args) => {
+  const value = TEXT[language][key];
+  return typeof value === "function" ? value(...args) : value;
+};
+
+// Ordinal de un puesto: «14.º» en español y «14th» en inglés.
+function ordinal(position) {
+  if (language === "es") return position + ".º";
+  const lastTwo = position % 100;
+  if (lastTwo >= 11 && lastTwo <= 13) return position + "th";
+  const suffix = { 1: "st", 2: "nd", 3: "rd" }[position % 10] || "th";
+  return position + suffix;
+}
+
+// Un decimal con coma en español y con punto en inglés.
+function decimalText(value, digits) {
+  const text = value.toFixed(digits);
+  return language === "es" ? text.replace(".", ",") : text;
+}
+
+// 2026-12-14 → 14/12/2026
+function dateText(isoDate) {
+  return isoDate.split("-").reverse().join("/");
+}
+
+function applyLanguage(newLanguage) {
+  language = newLanguage;
+  document.documentElement.setAttribute("lang", language);
+  document.documentElement.setAttribute("data-lang", language);
+  document.title = t("doc_title");
+  document.querySelectorAll("[data-i18n]").forEach(node => { node.textContent = t(node.getAttribute("data-i18n")); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(node => { node.setAttribute("aria-label", t(node.getAttribute("data-i18n-aria"))); });
+  document.querySelectorAll(".opcion-idioma").forEach(button => {
+    button.classList.toggle("activa", button.getAttribute("data-lang-opcion") === language);
+  });
+  render();
+}
+
+function initPage() {
+  document.querySelectorAll(".opcion-idioma").forEach(button => {
+    button.addEventListener("click", () => {
+      const chosen = button.getAttribute("data-lang-opcion");
+      try { localStorage.setItem("ponr-idioma", chosen); } catch (error) { /* sin almacenamiento */ }
+      applyLanguage(chosen);
+    });
+  });
+  document.querySelector(".boton-tema").addEventListener("click", () => {
+    const explicit = document.documentElement.getAttribute("data-theme");
+    const isDark = explicit ? explicit === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const next = isDark ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("ponr-tema", next); } catch (error) { /* sin almacenamiento */ }
+  });
+  let savedLanguage = null;
+  try { savedLanguage = localStorage.getItem("ponr-idioma"); } catch (error) { /* sin almacenamiento */ }
+  const browserIsSpanish = (navigator.language || "es").toLowerCase().startsWith("es");
+  applyLanguage(savedLanguage === "es" || savedLanguage === "en" ? savedLanguage : (browserIsSpanish ? "es" : "en"));
+}
+
+
+const svg = document.getElementById("svg");
+const tooltip = document.getElementById("tooltip");
+const seasons = Object.keys(DATA.finals).sort();
+const flagged = (text, season) => text + (PROMOTION_SEASONS.includes(season) ? " †" : "");
+
+// Resumen de cada temporada: el 17.º, el 18.º, su diferencia y los tres descendidos.
+const summaries = seasons.map(season => {
+  const table = DATA.finals[season];
+  const stayed = table[LAST_SAFE_INDEX];
+  const down = table[FIRST_RELEGATED_INDEX];
+  return { season, stayed, down, gap: stayed[1] - down[1], relegated: table.slice(FIRST_RELEGATED_INDEX, FIRST_RELEGATED_INDEX + RELEGATED_COUNT) };
+});
+
+function element(name, attributes, text) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const [attribute, value] of Object.entries(attributes)) node.setAttribute(attribute, value);
+  if (text !== undefined) node.textContent = text;
+  svg.appendChild(node);
+  return node;
+}
+
+// Temporadas (y equipos) que tienen el valor más alto o más bajo de una lista de candidatos.
+function holders(candidates, pick) {
+  const best = pick(...candidates.map(candidate => candidate.value));
+  return { value: best, items: candidates.filter(candidate => candidate.value === best) };
+}
+const holderText = items => items.map(item => flagged(item.team, item.season) + " " + item.season).join(" · ");
+
+function drawChart() {
+  const allPoints = summaries.flatMap(summary => [summary.stayed[1], summary.down[1]]);
+  const yMin = Math.floor((Math.min(...allPoints) - 2) / 5) * 5;
+  const yMax = Math.ceil((Math.max(...allPoints) + 2) / 5) * 5;
+  const xOf = index => LEFT + index * (WIDTH - LEFT - RIGHT) / (seasons.length - 1);
+  const yOf = points => HEIGHT - BOTTOM - (points - yMin) * (HEIGHT - TOP - BOTTOM) / (yMax - yMin);
+  svg.textContent = "";
+  for (let points = yMin; points <= yMax; points += 5) {
+    element("line", { x1:LEFT, x2:WIDTH - RIGHT, y1:yOf(points), y2:yOf(points), stroke:"var(--grid)" });
+    element("text", { x:LEFT - 8, y:yOf(points) + 4, "text-anchor":"end" }, points);
+  }
+  summaries.forEach((summary, index) => {
+    element("text", { x:xOf(index), y:HEIGHT - BOTTOM + 16, "text-anchor":"end", transform:"rotate(-55 " + xOf(index) + " " + (HEIGHT - BOTTOM + 16) + ")" }, summary.season);
+    // El tramo entre el 17.º y el 18.º representa la diferencia de esa temporada.
+    element("line", { x1:xOf(index), x2:xOf(index), y1:yOf(summary.stayed[1]), y2:yOf(summary.down[1]), stroke:"var(--axis)", "stroke-width":2 });
+  });
+  [["stayed", "var(--line)", false], ["down", "var(--maximum)", true]].forEach(([name, color, square]) => {
+    const path = "M" + summaries.map((summary, index) => xOf(index) + " " + yOf(summary[name][1])).join("L");
+    element("path", { d:path, fill:"none", stroke:color, "stroke-width":2, "stroke-linejoin":"round" });
+    summaries.forEach((summary, index) => {
+      if (square) element("rect", { x:xOf(index) - 4, y:yOf(summary[name][1]) - 4, width:8, height:8, fill:color, stroke:"var(--surface)", "stroke-width":2 });
+      else element("circle", { cx:xOf(index), cy:yOf(summary[name][1]), r:4.5, fill:color, stroke:"var(--surface)", "stroke-width":2 });
+    });
+  });
+  // Temporadas con el 17.º y el 18.º igualados a puntos: un aro alrededor del punto.
+  summaries.forEach((summary, index) => {
+    if (summary.gap === 0) element("circle", { cx:xOf(index), cy:yOf(summary.stayed[1]), r:9, fill:"none", stroke:"var(--ink-2)", "stroke-width":1.5 });
+  });
+
+  const crosshair = element("line", { y1:TOP, y2:HEIGHT - BOTTOM, stroke:"var(--axis)", visibility:"hidden" });
+  const hitArea = element("rect", { x:LEFT - 10, y:TOP, width:WIDTH - LEFT - RIGHT + 20, height:HEIGHT - TOP - BOTTOM, fill:"transparent", style:"touch-action:pan-y" });
+  const showTooltip = event => {
+    const box = svg.getBoundingClientRect();
+    const scale = box.width / WIDTH;
+    const step = (WIDTH - LEFT - RIGHT) / (seasons.length - 1);
+    const index = Math.max(0, Math.min(seasons.length - 1, Math.round(((event.clientX - box.left) / scale - LEFT) / step)));
+    const summary = summaries[index];
+    crosshair.setAttribute("x1", xOf(index));
+    crosshair.setAttribute("x2", xOf(index));
+    crosshair.setAttribute("visibility", "visible");
+    tooltip.innerHTML = "<b>" + summary.season + "</b><br><br>" +
+      t("tip_stayed") + ": " + flagged(summary.stayed[0], summary.season) + " · " + t("pointsText", summary.stayed[1]) + "<br>" +
+      t("tip_down") + ": " + flagged(summary.down[0], summary.season) + " · " + t("pointsText", summary.down[1]) + "<br>" +
+      t("tip_gap") + ": " + t("pointsText", summary.gap) + (summary.gap === 0 ? "<br>" + t("tip_level") : "") + "<br><br>" +
+      t("tip_all_down") + ": " + summary.relegated.map(entry => entry[0]).join(", ");
+    tooltip.style.display = "block";
+    const left = xOf(index) * scale;
+    tooltip.style.left = (left > box.width / 2 ? left - tooltip.offsetWidth - 12 : left + 12) + "px";
+    tooltip.style.top = "12px";
+  };
+  hitArea.addEventListener("pointermove", showTooltip);
+  hitArea.addEventListener("pointerdown", showTooltip);
+  hitArea.addEventListener("pointerleave", () => { tooltip.style.display = "none"; crosshair.setAttribute("visibility", "hidden"); });
+  document.getElementById("legend").innerHTML =
+    '<span><span class="key" style="background:var(--line)"></span>' + t("legend_stayed") + "</span>" +
+    '<span><span class="key" style="background:var(--maximum)"></span>' + t("legend_down") + "</span>";
+}
+
+function drawRecords() {
+  const downPoints = [];
+  const stayedPoints = [];
+  seasons.forEach(season => {
+    DATA.finals[season].forEach((entry, index) => {
+      const candidate = { value: entry[1], team: entry[0], season };
+      if (index >= FIRST_RELEGATED_INDEX) downPoints.push(candidate); else stayedPoints.push(candidate);
+    });
+  });
+  const mostDown = holders(downPoints, Math.max);
+  const fewestUp = holders(stayedPoints, Math.min);
+  const largestGap = holders(summaries.map(summary => ({ value: summary.gap, team: summary.stayed[0] + " / " + summary.down[0], season: summary.season })), Math.max);
+  const levelSeasons = summaries.filter(summary => summary.gap === 0).map(summary => summary.season);
+  const averageStayed = summaries.reduce((total, summary) => total + summary.stayed[1], 0) / summaries.length;
+  const averageDown = summaries.reduce((total, summary) => total + summary.down[1], 0) / summaries.length;
+  const card = (label, value, detail) => '<li><div class="rotulo">' + label + '</div><div class="valor">' + value + '</div><div class="detalle">' + detail + "</div></li>";
+  document.getElementById("records").innerHTML =
+    card(t("record_most_down"), t("pointsText", mostDown.value), holderText(mostDown.items)) +
+    card(t("record_fewest_up"), t("pointsText", fewestUp.value), holderText(fewestUp.items)) +
+    card(t("record_largest_gap"), t("pointsText", largestGap.value), largestGap.items.map(item => item.season + " (" + item.team + ")").join(" · ")) +
+    card(t("record_level"), t("seasons_count", levelSeasons.length), levelSeasons.join(" · ")) +
+    card(t("record_average"), decimalText(averageStayed, 1), t("average_detail", decimalText(averageDown, 1)));
+}
+
+function drawTable() {
+  const header = "<tr><th>" + [t("col_season"), t("col_stayed"), t("col_points"), t("col_down"), t("col_points"), t("col_gap"), t("col_relegated")].join("</th><th>") + "</th></tr>";
+  const rows = summaries.slice().reverse().map(summary =>
+    '<tr class="' + (summary.gap === 0 ? "igualada" : "") + '"><td>' + summary.season + "</td><td>" + flagged(summary.stayed[0], summary.season) + "</td><td>" + summary.stayed[1] +
+    "</td><td>" + flagged(summary.down[0], summary.season) + "</td><td>" + summary.down[1] + "</td><td>" + summary.gap + "</td><td>" + summary.relegated.map(entry => entry[0]).join(", ") + "</td></tr>");
+  document.getElementById("table").innerHTML = header + rows.join("");
+  document.getElementById("promotionNote").hidden = false;
+}
+
+function render() {
+  drawChart();
+  drawRecords();
+  drawTable();
+}
+
+document.addEventListener("pointerdown", event => {
+  if (!event.target.closest("#chart")) tooltip.style.display = "none";
+});
+initPage();
+</script>
+
+</body>
+</html>
