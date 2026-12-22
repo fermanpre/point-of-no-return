@@ -18,6 +18,7 @@ import build_tables
 import current_fixtures
 import fetch_crests
 import info_pages
+import league_pages
 import leagues
 import standings
 import tracker_pages
@@ -301,7 +302,7 @@ def write_info_pages(main_template):
     """Escribe las páginas informativas en output/laliga y en docs, con el pie común."""
     footer_html = FOOTER_PATH.read_text(encoding="utf-8")
     for directory, main_href in ((OUTPUT_DIRECTORY, "line_of_no_return.html"), (SITE_PATH.parent, "index.html")):
-        directory.mkdir(exist_ok=True)
+        directory.mkdir(parents=True, exist_ok=True)
         for file_name, builder in info_pages.PAGES.items():
             html = info_pages.build_info_page(main_template, footer_html, builder, main_href)
             (directory / file_name).write_text(html, encoding="utf-8")
@@ -387,11 +388,11 @@ def write_threshold_pages(data):
     serialized = json.dumps(page_data, ensure_ascii=False, separators=(",", ":"))
     for page, file_name in (("min", "no_return.html"), ("max", "max_return.html")):
         for directory, main_href in ((OUTPUT_DIRECTORY, "line_of_no_return.html"), (SITE_PATH.parent, "index.html")):
-            directory.mkdir(exist_ok=True)
+            directory.mkdir(parents=True, exist_ok=True)
             html = (template.replace("__DATA__", serialized)
                     .replace("__PAGE__", page)
                     .replace("__MAIN_HREF__", main_href))
-            (directory / file_name).write_text(html, encoding="utf-8")
+            league_pages.write_page(directory / file_name, html)
 
 
 def write_tracker_pages(main_template, data, team_seasons, finals):
@@ -409,7 +410,7 @@ def write_tracker_pages(main_template, data, team_seasons, finals):
     history_data = {"finals": finals}
     footer_html = FOOTER_PATH.read_text(encoding="utf-8")
     for directory, main_href in ((OUTPUT_DIRECTORY, "line_of_no_return.html"), (SITE_PATH.parent, "index.html")):
-        directory.mkdir(exist_ok=True)
+        directory.mkdir(parents=True, exist_ok=True)
         tracker_pages.write_pages(directory, main_template, footer_html, main_href, tracker_data, history_data)
 
 
@@ -439,12 +440,14 @@ def main():
     # Los márgenes y movimientos solo los usan las páginas de no retorno y máximo de retorno.
     main_data = {key: value for key, value in data.items() if key not in ("margins", "movements")}
     page = template.replace("__DATA__", json.dumps(main_data, ensure_ascii=False, separators=(",", ":")))
-    CHART_PATH.write_text(page, encoding="utf-8")
+    league_pages.write_page(CHART_PATH, page)
     write_threshold_pages(data)
-    write_info_pages(main_template_text)
+    # Las páginas informativas son comunes: solo las genera la Primera División.
+    if leagues.ACTIVE.key == "laliga":
+        write_info_pages(main_template_text)
     write_tracker_pages(main_template_text, data, team_seasons, finals)
-    SITE_PATH.parent.mkdir(exist_ok=True)
-    SITE_PATH.write_text(page, encoding="utf-8")
+    SITE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    league_pages.write_page(SITE_PATH, page)
     if sys.stdout is not None:
         print("Escrito", CHART_PATH)
 

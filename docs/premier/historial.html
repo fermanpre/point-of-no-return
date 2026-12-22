@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historial · Premier League</title>
+<style>
+  :root { --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781; --grid:#e1e0d9; --axis:#c3c2b7; --line:#2a78d6; --maximum:#eb6834; --compare:#4a3aa7; --minimum-line:#a31515; --maximum-line:#2fa866; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --surface:#1a1a19; --ink:#ffffff; --ink-2:#c3c2b7; --muted:#898781; --grid:#2c2c2a; --axis:#383835; --line:#3987e5; --maximum:#d95926; --compare:#9085e9; --minimum-line:#c9282d; --maximum-line:#3fb872; }
+  }
+  :root[data-theme="dark"] { --surface:#1a1a19; --ink:#ffffff; --ink-2:#c3c2b7; --muted:#898781; --grid:#2c2c2a; --axis:#383835; --line:#3987e5; --maximum:#d95926; --compare:#9085e9; --minimum-line:#c9282d; --maximum-line:#3fb872; }
+  body { margin:0; padding:0; background:var(--surface); color:var(--ink); font:14px system-ui, "Segoe UI", sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:24px; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  p { color:var(--ink-2); margin:0 0 16px; }
+  .filters { display:flex; flex-wrap:wrap; gap:16px; margin-bottom:12px; color:var(--ink-2); }
+  select { font:inherit; color:var(--ink); background:var(--surface); border:1px solid var(--axis); border-radius:6px; padding:4px 8px; }
+  .legend { display:flex; flex-wrap:wrap; gap:6px 20px; color:var(--ink-2); min-height:20px; }
+  .key { display:inline-block; width:18px; height:2px; vertical-align:middle; margin-right:6px; }
+  #chart, .chart { position:relative; }
+  svg { display:block; width:100%; height:auto; overflow:visible; }
+  svg text { fill:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; }
+  svg text.label { fill:var(--ink-2); }
+  #tooltip, .tooltip { position:absolute; display:none; pointer-events:none; background:var(--surface); border:1px solid var(--axis); border-radius:8px; padding:8px 10px; max-width:280px; box-shadow:0 4px 14px #0002; color:var(--ink-2); }
+  #tooltip b, .tooltip b { color:var(--ink); }
+  details { margin-top:20px; }
+  table { border-collapse:collapse; margin-top:8px; display:block; max-width:100%; overflow-x:auto; }
+  h2 { font-size:17px; margin:24px 0 4px; }
+  th, td { text-align:left; padding:3px 14px 3px 0; border-bottom:1px solid var(--grid); vertical-align:top; }
+  td { font-variant-numeric:tabular-nums; }
+
+  header.sitio { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:10px 20px; border-bottom:1px solid var(--axis); background:var(--surface); }
+  header.sitio .marca { font-weight:700; font-size:16px; color:var(--ink); }
+  header.sitio .migas { color:var(--ink-2); font-size:13px; }
+  header.sitio .paginas { margin-top:2px; font-size:13px; }
+  header.sitio .paginas a { color:var(--line); text-decoration:none; }
+  header.sitio .paginas a:hover { text-decoration:underline; }
+  header.sitio .paginas a[aria-current="page"] { color:var(--ink); font-weight:700; }
+  header.sitio .acciones { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+  .enlace-autor { display:inline-flex; align-items:center; justify-content:center; min-width:40px; min-height:40px; color:var(--line); }
+  .enlace-autor:hover { color:var(--ink); }
+  .enlace-autor svg { width:18px; height:18px; display:block; }
+  .boton-tema, .opcion-idioma { min-height:40px; font:inherit; font-size:12px; border:1px solid var(--axis); background:var(--surface); color:var(--ink-2); border-radius:6px; padding:6px 10px; cursor:pointer; }
+  .boton-tema { color:var(--ink); }
+  .selector-idioma { display:flex; gap:4px; }
+  .opcion-idioma { display:flex; align-items:center; gap:4px; }
+  .opcion-idioma.activa { background:var(--grid); color:var(--ink); font-weight:700; }
+  .bandera-boton { width:14px; height:10px; object-fit:cover; border-radius:1px; box-shadow:0 0 0 1px var(--axis); }
+  .boton-tema:hover, .opcion-idioma:hover { border-color:var(--muted); }
+  .tipnote { display:block; margin-top:8px; padding-top:6px; border-top:1px solid var(--grid); font-size:11px; color:var(--muted); }
+  .footnote { font-size:12px; color:var(--muted); max-width:900px; }
+  .footnote a { color:var(--line); }
+  [data-lang="es"] .i18n-en, [data-lang="en"] .i18n-es { display:none; }
+
+</style>
+<script>try{var savedTheme=localStorage.getItem('ponr-tema');if(savedTheme==='light'||savedTheme==='dark'){document.documentElement.setAttribute('data-theme',savedTheme);}}catch(e){}</script>
+<style>label:has(> #criterion) { display:none; }</style>
+</head>
+<body>
+<header class="sitio">
+  <div>
+    <div class="marca" data-i18n="title"></div>
+    <div class="migas" data-i18n="breadcrumb"></div>
+    <div class="paginas ligas"><a href="../historial.html">Primera División</a> · <strong>Premier League</strong></div>
+    <div class="paginas"><a href="index.html" data-i18n="nav_main"></a> · <a href="seguimiento.html" data-i18n="nav_track"></a> · <a href="proximo.html" data-i18n="nav_next"></a> · <a href="predictor.html" data-i18n="nav_pred"></a> · <a href="historial.html" aria-current="page" data-i18n="nav_hist"></a> · <a href="no_return.html" data-i18n="nav_min"></a> · <a href="max_return.html" data-i18n="nav_max"></a></div>
+  </div>
+  <div class="acciones">
+    <a class="enlace-autor" href="https://github.com/fermanpre" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    <a class="enlace-autor" href="https://www.linkedin.com/in/fernandomanzanarespreciado/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg></a>
+    <a class="enlace-autor" href="https://github.com/sponsors/fermanpre" target="_blank" rel="noopener" aria-label="GitHub Sponsors" title="GitHub Sponsors"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4.25 2.5c-1.336 0-2.75 1.164-2.75 3 0 2.15 1.58 4.144 3.365 5.682A20.565 20.565 0 008 13.393a20.561 20.561 0 003.135-2.211C12.92 9.644 14.5 7.65 14.5 5.5c0-1.836-1.414-3-2.75-3 -1.373 0-2.609.986-3.029 2.456a.75.75 0 01-1.442 0C6.859 3.486 5.623 2.5 4.25 2.5z"/></svg></a>
+    <div class="selector-idioma">
+      <button class="opcion-idioma" data-lang-opcion="es" type="button"><img class="bandera-boton" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NDAgNDgwJz48cGF0aCBmaWxsPScjQUExNTFCJyBkPSdNMCAwaDY0MHY0ODBIMHonLz48cGF0aCBmaWxsPScjRjFCRjAwJyBkPSdNMCAxMjBoNjQwdjI0MEgweicvPjwvc3ZnPg==" alt="ES"> ESP</button>
+      <button class="opcion-idioma" data-lang-opcion="en" type="button"><img class="bandera-boton" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJmbGFnLWljb25zLWdiIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCI+IDxwYXRoIGZpbGw9IiMwMTIxNjkiIGQ9Ik0wIDBoNjQwdjQ4MEgweiIvPiA8cGF0aCBmaWxsPSIjRkZGIiBkPSJtNzUgMCAyNDQgMTgxTDU2MiAwaDc4djYyTDQwMCAyNDFsMjQwIDE3OHY2MWgtODBMMzIwIDMwMSA4MSA0ODBIMHYtNjBsMjM5LTE3OEwwIDY0VjB6Ii8+IDxwYXRoIGZpbGw9IiNDODEwMkUiIGQ9Im00MjQgMjgxIDIxNiAxNTl2NDBMMzY5IDI4MXptLTE4NCAyMCA2IDM1TDU0IDQ4MEgwek02NDAgMHYzTDM5MSAxOTFsMi00NEw1OTAgMHpNMCAwbDIzOSAxNzZoLTYwTDAgNDJ6Ii8+IDxwYXRoIGZpbGw9IiNGRkYiIGQ9Ik0yNDEgMHY0ODBoMTYwVjB6TTAgMTYwdjE2MGg2NDBWMTYweiIvPiA8cGF0aCBmaWxsPSIjQzgxMDJFIiBkPSJNMCAxOTN2OTZoNjQwdi05NnpNMjczIDB2NDgwaDk2VjB6Ii8+IDwvc3ZnPg==" alt="EN"> ENG</button>
+    </div>
+    <button class="boton-tema" type="button" data-i18n="theme_button"></button>
+  </div>
+</header>
+<style>
+  .registros { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; margin:12px 0 8px; padding:0; list-style:none; }
+  .registros li { border:1px solid var(--axis); border-radius:8px; padding:10px 12px; background:var(--surface); }
+  .registros .rotulo { color:var(--muted); font-size:12px; }
+  .registros .valor { font-size:22px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .registros .detalle { color:var(--ink-2); font-size:13px; margin-top:2px; }
+  .legend { flex-wrap:wrap; }
+  .tabla-ancha { overflow-x:auto; }
+  tr.igualada td { background:color-mix(in srgb, var(--maximum) 10%, transparent); }
+</style>
+<main>
+  <h1 data-i18n="title_hist"></h1>
+  <p data-i18n="intro_hist"></p>
+  <div class="legend" id="legend"></div>
+  <div id="chart" class="chart"><svg id="svg" viewBox="0 0 1100 480" role="img" data-i18n-aria="chart_aria"></svg><div id="tooltip" class="tooltip"></div></div>
+  <h2 data-i18n="records_title"></h2>
+  <ul class="registros" id="records"></ul>
+  <h2 data-i18n="table_title"></h2>
+  <p class="footnote" data-i18n="table_note"></p>
+  <div class="tabla-ancha"><table id="table"></table></div>
+  <p class="footnote" id="promotionNote" hidden data-i18n="promotion_note"></p>
+</main>
+<style>
+  footer.pie { max-width:1100px; margin:8px auto 0; padding:16px 24px 32px; border-top:1px solid var(--axis); font-size:12px; color:var(--muted); }
+  footer.pie p { margin:0 0 8px; max-width:900px; }
+  footer.pie nav { display:flex; flex-wrap:wrap; gap:6px 16px; }
+  footer.pie a { color:var(--line); text-decoration:none; }
+  footer.pie a:hover { text-decoration:underline; }
+</style>
+<footer class="pie">
+  <p><span class="i18n-es">Proyecto personal, no asociado a ninguna liga, club ni medio. Resultados: football-data.co.uk; jornadas: openfootball y footballcsv; clasificaciones y descensos: Wikipedia (CC BY-SA 4.0).</span><span class="i18n-en">Personal project, not affiliated with any league, club or media outlet. Results: football-data.co.uk; matchdays: openfootball and footballcsv; standings and relegations: Wikipedia (CC BY-SA 4.0).</span></p>
+  <nav aria-label="Footer">
+    <a href="../licencia.html"><span class="i18n-es">Licencia</span><span class="i18n-en">Licence</span></a>
+    <a href="../privacidad.html"><span class="i18n-es">Privacidad</span><span class="i18n-en">Privacy</span></a>
+    <a href="../acerca.html"><span class="i18n-es">Acerca de</span><span class="i18n-en">About</span></a>
+    <a href="../autor.html"><span class="i18n-es">Sobre el autor</span><span class="i18n-en">About the author</span></a>
+    <a href="../enlaces.html"><span class="i18n-es">Enlaces</span><span class="i18n-en">Links</span></a>
+    <a href="../cerveza.html"><span class="i18n-es">Invítame a una cerveza</span><span class="i18n-en">Buy me a beer</span></a>
+    <a href="https://github.com/fermanpre/point-of-no-return" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</footer>
+
+<script>
+const DATA = {"finals":{"1995-96":[["Manchester United",82],["Newcastle United",78],["Liverpool",71],["Aston Villa",63],["Arsenal",63],["Everton",61],["Blackburn Rovers",61],["Tottenham Hotspur",61],["Nottingham Forest",58],["West Ham United",51],["Chelsea",50],["Middlesbrough",43],["Leeds United",43],["Wimbledon",41],["Sheffield Wednesday",40],["Coventry City",38],["Southampton",38],["Manchester City",38],["Queens Park Rangers",33],["Bolton Wanderers",29]],"1996-97":[["Manchester United",75],["Newcastle United",68],["Arsenal",68],["Liverpool",68],["Aston Villa",61],["Chelsea",59],["Sheffield Wednesday",57],["Wimbledon",56],["Leicester City",47],["Tottenham Hotspur",46],["Leeds United",46],["Derby County",46],["Blackburn Rovers",42],["West Ham United",42],["Everton",42],["Southampton",41],["Coventry City",41],["Sunderland",40],["Middlesbrough",39],["Nottingham Forest",34]],"1997-98":[["Arsenal",78],["Manchester United",77],["Liverpool",65],["Chelsea",63],["Leeds United",59],["Blackburn Rovers",58],["Aston Villa",57],["West Ham United",56],["Derby County",55],["Leicester City",53],["Coventry City",52],["Southampton",48],["Newcastle United",44],["Tottenham Hotspur",44],["Wimbledon",44],["Sheffield Wednesday",44],["Everton",40],["Bolton Wanderers",40],["Barnsley",35],["Crystal Palace",33]],"1998-99":[["Manchester United",79],["Arsenal",78],["Chelsea",75],["Leeds United",67],["West Ham United",57],["Aston Villa",55],["Liverpool",54],["Derby County",52],["Middlesbrough",51],["Leicester City",49],["Tottenham Hotspur",47],["Sheffield Wednesday",46],["Newcastle United",46],["Everton",43],["Coventry City",42],["Wimbledon",42],["Southampton",41],["Charlton Athletic",36],["Blackburn Rovers",35],["Nottingham Forest",30]],"1999-00":[["Manchester United",91],["Arsenal",73],["Leeds United",69],["Liverpool",67],["Chelsea",65],["Aston Villa",58],["Sunderland",58],["Leicester City",55],["West Ham United",55],["Tottenham Hotspur",53],["Newcastle United",52],["Middlesbrough",52],["Everton",50],["Coventry City",44],["Southampton",44],["Derby County",38],["Bradford City",36],["Wimbledon",33],["Sheffield Wednesday",31],["Watford",24]],"2000-01":[["Manchester United",80],["Arsenal",70],["Liverpool",69],["Leeds United",68],["Ipswich Town",66],["Chelsea",61],["Sunderland",57],["Aston Villa",54],["Charlton Athletic",52],["Southampton",52],["Newcastle United",51],["Tottenham Hotspur",49],["Leicester City",48],["Middlesbrough",42],["West Ham United",42],["Everton",42],["Derby County",42],["Manchester City",34],["Coventry City",34],["Bradford City",26]],"2001-02":[["Arsenal",87],["Liverpool",80],["Manchester United",77],["Newcastle United",71],["Leeds United",66],["Chelsea",64],["West Ham United",53],["Aston Villa",50],["Tottenham Hotspur",50],["Blackburn Rovers",46],["Southampton",45],["Middlesbrough",45],["Fulham",44],["Charlton Athletic",44],["Everton",43],["Bolton Wanderers",40],["Sunderland",40],["Ipswich Town",36],["Derby County",30],["Leicester City",28]],"2002-03":[["Manchester United",83],["Arsenal",78],["Newcastle United",69],["Chelsea",67],["Liverpool",64],["Blackburn Rovers",60],["Everton",59],["Southampton",52],["Manchester City",51],["Tottenham Hotspur",50],["Middlesbrough",49],["Charlton Athletic",49],["Birmingham City",48],["Fulham",48],["Leeds United",47],["Aston Villa",45],["Bolton Wanderers",44],["West Ham United",42],["West Bromwich Albion",26],["Sunderland",19]],"2003-04":[["Arsenal",90],["Chelsea",79],["Manchester United",75],["Liverpool",60],["Newcastle United",56],["Aston Villa",56],["Charlton Athletic",53],["Bolton Wanderers",53],["Fulham",52],["Birmingham City",50],["Middlesbrough",48],["Southampton",47],["Portsmouth",45],["Tottenham Hotspur",45],["Blackburn Rovers",44],["Manchester City",41],["Everton",39],["Leicester City",33],["Leeds United",33],["Wolverhampton Wanderers",33]],"2004-05":[["Chelsea",95],["Arsenal",83],["Manchester United",77],["Everton",61],["Liverpool",58],["Bolton Wanderers",58],["Middlesbrough",55],["Manchester City",52],["Tottenham Hotspur",52],["Aston Villa",47],["Charlton Athletic",46],["Birmingham City",45],["Fulham",44],["Newcastle United",44],["Blackburn Rovers",42],["Portsmouth",39],["West Bromwich Albion",34],["Crystal Palace",33],["Norwich City",33],["Southampton",32]],"2005-06":[["Chelsea",91],["Manchester United",83],["Liverpool",82],["Arsenal",67],["Tottenham Hotspur",65],["Blackburn Rovers",63],["Newcastle United",58],["Bolton Wanderers",56],["West Ham United",55],["Wigan Athletic",51],["Everton",50],["Fulham",48],["Charlton Athletic",47],["Middlesbrough",45],["Manchester City",43],["Aston Villa",42],["Portsmouth",38],["Birmingham City",34],["West Bromwich Albion",30],["Sunderland",15]],"2006-07":[["Manchester United",89],["Chelsea",83],["Liverpool",68],["Arsenal",68],["Tottenham Hotspur",60],["Everton",58],["Bolton Wanderers",56],["Reading",55],["Portsmouth",54],["Blackburn Rovers",52],["Aston Villa",50],["Middlesbrough",46],["Newcastle United",43],["Manchester City",42],["West Ham United",41],["Fulham",39],["Wigan Athletic",38],["Sheffield United",38],["Charlton Athletic",34],["Watford",28]],"2007-08":[["Manchester United",87],["Chelsea",85],["Arsenal",83],["Liverpool",76],["Everton",65],["Aston Villa",60],["Blackburn Rovers",58],["Portsmouth",57],["Manchester City",55],["West Ham United",49],["Tottenham Hotspur",46],["Newcastle United",43],["Middlesbrough",42],["Wigan Athletic",40],["Sunderland",39],["Bolton Wanderers",37],["Fulham",36],["Reading",36],["Birmingham City",35],["Derby County",11]],"2008-09":[["Manchester United",90],["Liverpool",86],["Chelsea",83],["Arsenal",72],["Everton",63],["Aston Villa",62],["Fulham",53],["Tottenham Hotspur",51],["West Ham United",51],["Manchester City",50],["Wigan Athletic",45],["Stoke City",45],["Bolton Wanderers",41],["Portsmouth",41],["Blackburn Rovers",41],["Sunderland",36],["Hull City",35],["Newcastle United",34],["Middlesbrough",32],["West Bromwich Albion",32]],"2009-10":[["Chelsea",86],["Manchester United",85],["Arsenal",75],["Tottenham Hotspur",70],["Manchester City",67],["Aston Villa",64],["Liverpool",63],["Everton",61],["Birmingham City",50],["Blackburn Rovers",50],["Stoke City",47],["Fulham",46],["Sunderland",44],["Bolton Wanderers",39],["Wolverhampton Wanderers",38],["Wigan Athletic",36],["West Ham United",35],["Burnley",30],["Hull City",30],["Portsmouth",19]],"2010-11":[["Manchester United",80],["Chelsea",71],["Manchester City",71],["Arsenal",68],["Tottenham Hotspur",62],["Liverpool",58],["Everton",54],["Fulham",49],["Aston Villa",48],["Sunderland",47],["West Bromwich Albion",47],["Newcastle United",46],["Stoke City",46],["Bolton Wanderers",46],["Blackburn Rovers",43],["Wigan Athletic",42],["Wolverhampton Wanderers",40],["Birmingham City",39],["Blackpool",39],["West Ham United",33]],"2011-12":[["Manchester City",89],["Manchester United",89],["Arsenal",70],["Tottenham Hotspur",69],["Newcastle United",65],["Chelsea",64],["Everton",56],["Liverpool",52],["Fulham",52],["West Bromwich Albion",47],["Swansea City",47],["Norwich City",47],["Sunderland",45],["Stoke City",45],["Wigan Athletic",43],["Aston Villa",38],["Queens Park Rangers",37],["Bolton Wanderers",36],["Blackburn Rovers",31],["Wolverhampton Wanderers",25]],"2012-13":[["Manchester United",89],["Manchester City",78],["Chelsea",75],["Arsenal",73],["Tottenham Hotspur",72],["Everton",63],["Liverpool",61],["West Bromwich Albion",49],["Swansea City",46],["West Ham United",46],["Norwich City",44],["Fulham",43],["Stoke City",42],["Southampton",41],["Aston Villa",41],["Newcastle United",41],["Sunderland",39],["Wigan Athletic",36],["Reading",28],["Queens Park Rangers",25]],"2013-14":[["Manchester City",86],["Liverpool",84],["Chelsea",82],["Arsenal",79],["Everton",72],["Tottenham Hotspur",69],["Manchester United",64],["Southampton",56],["Stoke City",50],["Newcastle United",49],["Crystal Palace",45],["Swansea City",42],["West Ham United",40],["Sunderland",38],["Aston Villa",38],["Hull City",37],["West Bromwich Albion",36],["Norwich City",33],["Fulham",32],["Cardiff City",30]],"2014-15":[["Chelsea",87],["Manchester City",79],["Arsenal",75],["Manchester United",70],["Tottenham Hotspur",64],["Liverpool",62],["Southampton",60],["Swansea City",56],["Stoke City",54],["Crystal Palace",48],["Everton",47],["West Ham United",47],["West Bromwich Albion",44],["Leicester City",41],["Newcastle United",39],["Sunderland",38],["Aston Villa",38],["Hull City",35],["Burnley",33],["Queens Park Rangers",30]],"2015-16":[["Leicester City",81],["Arsenal",71],["Tottenham Hotspur",70],["Manchester City",66],["Manchester United",66],["Southampton",63],["West Ham United",62],["Liverpool",60],["Stoke City",51],["Chelsea",50],["Everton",47],["Swansea City",47],["Watford",45],["West Bromwich Albion",43],["Crystal Palace",42],["Bournemouth",42],["Sunderland",39],["Newcastle United",37],["Norwich City",34],["Aston Villa",17]],"2016-17":[["Chelsea",93],["Tottenham Hotspur",86],["Manchester City",78],["Liverpool",76],["Arsenal",75],["Manchester United",69],["Everton",61],["Southampton",46],["Bournemouth",46],["West Bromwich Albion",45],["West Ham United",45],["Leicester City",44],["Stoke City",44],["Crystal Palace",41],["Swansea City",41],["Burnley",40],["Watford",40],["Hull City",34],["Middlesbrough",28],["Sunderland",24]],"2017-18":[["Manchester City",100],["Manchester United",81],["Tottenham Hotspur",77],["Liverpool",75],["Chelsea",70],["Arsenal",63],["Burnley",54],["Everton",49],["Leicester City",47],["Newcastle United",44],["Crystal Palace",44],["Bournemouth",44],["West Ham United",42],["Watford",41],["Brighton",40],["Huddersfield Town",37],["Southampton",36],["Swansea City",33],["Stoke City",33],["West Bromwich Albion",31]],"2018-19":[["Manchester City",98],["Liverpool",97],["Chelsea",72],["Tottenham Hotspur",71],["Arsenal",70],["Manchester United",66],["Wolverhampton Wanderers",57],["Everton",54],["Leicester City",52],["West Ham United",52],["Watford",50],["Crystal Palace",49],["Newcastle United",45],["Bournemouth",45],["Burnley",40],["Southampton",39],["Brighton",36],["Cardiff City",34],["Fulham",26],["Huddersfield Town",16]],"2019-20":[["Liverpool",99],["Manchester City",81],["Manchester United",66],["Chelsea",66],["Leicester City",62],["Tottenham Hotspur",59],["Wolverhampton Wanderers",59],["Arsenal",56],["Sheffield United",54],["Burnley",54],["Southampton",52],["Everton",49],["Newcastle United",44],["Crystal Palace",43],["Brighton",41],["West Ham United",39],["Aston Villa",35],["Bournemouth",34],["Watford",34],["Norwich City",21]],"2020-21":[["Manchester City",86],["Manchester United",74],["Liverpool",69],["Chelsea",67],["Leicester City",66],["West Ham United",65],["Tottenham Hotspur",62],["Arsenal",61],["Leeds United",59],["Everton",59],["Aston Villa",55],["Newcastle United",45],["Wolverhampton Wanderers",45],["Crystal Palace",44],["Southampton",43],["Brighton",41],["Burnley",39],["Fulham",28],["West Bromwich Albion",26],["Sheffield United",23]],"2021-22":[["Manchester City",93],["Liverpool",92],["Chelsea",74],["Tottenham Hotspur",71],["Arsenal",69],["Manchester United",58],["West Ham United",56],["Leicester City",52],["Brighton",51],["Wolverhampton Wanderers",51],["Newcastle United",49],["Crystal Palace",48],["Brentford",46],["Aston Villa",45],["Southampton",40],["Everton",39],["Leeds United",38],["Burnley",35],["Watford",23],["Norwich City",22]],"2022-23":[["Manchester City",89],["Arsenal",84],["Manchester United",75],["Newcastle United",71],["Liverpool",67],["Brighton",62],["Aston Villa",61],["Tottenham Hotspur",60],["Brentford",59],["Fulham",52],["Crystal Palace",45],["Chelsea",44],["Wolverhampton Wanderers",41],["West Ham United",40],["Bournemouth",39],["Nottingham Forest",38],["Everton",36],["Leicester City",34],["Leeds United",31],["Southampton",25]],"2023-24":[["Manchester City",91],["Arsenal",89],["Liverpool",82],["Aston Villa",68],["Tottenham Hotspur",66],["Chelsea",63],["Newcastle United",60],["Manchester United",60],["West Ham United",52],["Crystal Palace",49],["Brighton",48],["Bournemouth",48],["Fulham",47],["Wolverhampton Wanderers",46],["Everton",40],["Brentford",39],["Nottingham Forest",32],["Luton Town",26],["Burnley",24],["Sheffield United",16]],"2024-25":[["Liverpool",84],["Arsenal",74],["Manchester City",71],["Chelsea",69],["Newcastle United",66],["Aston Villa",66],["Nottingham Forest",65],["Brighton",61],["Bournemouth",56],["Brentford",56],["Fulham",54],["Crystal Palace",53],["Everton",48],["West Ham United",43],["Manchester United",42],["Wolverhampton Wanderers",42],["Tottenham Hotspur",38],["Leicester City",25],["Ipswich Town",22],["Southampton",12]],"2025-26":[["Arsenal",85],["Manchester City",78],["Manchester United",71],["Aston Villa",65],["Liverpool",60],["Bournemouth",57],["Sunderland",54],["Brighton",53],["Brentford",53],["Chelsea",52],["Fulham",52],["Newcastle United",49],["Everton",49],["Leeds United",47],["Crystal Palace",45],["Nottingham Forest",44],["Tottenham Hotspur",41],["West Ham United",39],["Burnley",22],["Wolverhampton Wanderers",20]]}};
+// En el móvil el dibujo se hace casi a tamaño real (340 unidades de ancho), para que se lea.
+const narrowScreen = window.matchMedia("(max-width:600px)");
+let WIDTH, HEIGHT, LEFT, RIGHT, BOTTOM;
+function setChartSize() {
+  [WIDTH, HEIGHT, LEFT, RIGHT, BOTTOM] = narrowScreen.matches ? [340, 390, 36, 12, 60] : [1100, 480, 40, 30, 44];
+}
+setChartSize();
+// En pantalla estrecha solo se rotulan algunas marcas del eje horizontal.
+const showTick = (number, total) => !narrowScreen.matches || number === 1 || number === total || (number % 5 === 0 && total - number >= 3);
+narrowScreen.addEventListener("change", () => { setChartSize(); render(); });
+const TOP = 16;
+// Posiciones (empezando en 0): el 17.º es el último que se salva y el 18.º el primero que desciende.
+const LAST_SAFE_INDEX = 16;
+const FIRST_RELEGATED_INDEX = 17;
+const RELEGATED_COUNT = 3;
+const PROMOTION_SEASONS = [];
+const TEXT = {
+  es: {
+    doc_title: "Historial del 17.º y el 18.º · Premier League",
+    title_hist: "Historial: el 17.º frente al 18.º",
+    intro_hist: "Cada temporada, los puntos del último equipo que se salvó (el 17.º) y del primero que descendió (el 18.º). La diferencia entre ambos es el margen entre salvarse y no. Premier League, 31 temporadas de 1995-96 a 2025-26, con la clasificación final oficial.",
+    chart_aria: "Puntos finales del 17.º y del 18.º en cada temporada",
+    legend_stayed: "17.º: último que se salvó", legend_down: "18.º: primero que descendió",
+    pointsText: count => count + (count === 1 ? " punto" : " puntos"),
+    tip_stayed: "17.º (se salvó)", tip_down: "18.º (descendió)", tip_gap: "diferencia", tip_all_down: "Descendidos",
+    tip_level: "Igualados a puntos: decidió el desempate",
+    records_title: "Récords",
+    record_most_down: "Más puntos de un descendido", record_fewest_up: "Menos puntos de un salvado",
+    record_largest_gap: "Mayor diferencia entre el 17.º y el 18.º", record_level: "Temporadas con el 17.º y el 18.º igualados a puntos",
+    record_average: "Puntos medios del 17.º",
+    average_detail: down => "Puntos medios del 18.º: " + down,
+    seasons_count: count => count + (count === 1 ? " temporada" : " temporadas"),
+    table_title: "Temporada a temporada",
+    table_note: "Clasificación final en el campo. En las temporadas con igualdad a puntos entre el 17.º y el 18.º (sombreadas) decidió el desempate.",
+    col_season: "Temporada", col_stayed: "17.º (se salvó)", col_down: "18.º (descendió)", col_gap: "Diferencia", col_relegated: "Descendidos", col_points: "Pts",
+    promotion_note: "† En 1997-98 y 1998-99 el 17.º clasificado también jugaba una promoción de descenso y podía bajar (y el 18.º podía salvarse), pero no lo hemos tenido en cuenta: contamos como descendidos solo a los tres últimos."
+  },
+  en: {
+    doc_title: "History of the 17th and 18th places · Premier League",
+    title_hist: "History: the 17th against the 18th",
+    intro_hist: "Each season, the points of the last team that stayed up (the 17th) and of the first team that went down (the 18th). The difference between the two is the margin between staying up and going down. Premier League, 31 seasons from 1995-96 to 2025-26, with the official final table.",
+    chart_aria: "Final points of the 17th and the 18th in each season",
+    legend_stayed: "17th: last team to stay up", legend_down: "18th: first team to go down",
+    pointsText: count => count + (count === 1 ? " point" : " points"),
+    tip_stayed: "17th (stayed up)", tip_down: "18th (went down)", tip_gap: "gap", tip_all_down: "Relegated",
+    tip_level: "Level on points: decided on tie-break",
+    records_title: "Records",
+    record_most_down: "Most points by a relegated team", record_fewest_up: "Fewest points by a surviving team",
+    record_largest_gap: "Largest gap between the 17th and the 18th", record_level: "Seasons with the 17th and the 18th level on points",
+    record_average: "Average points of the 17th",
+    average_detail: down => "Average points of the 18th: " + down,
+    seasons_count: count => count + (count === 1 ? " season" : " seasons"),
+    table_title: "Season by season",
+    table_note: "Final table on the pitch. In the seasons where the 17th and the 18th finished level on points (shaded), the tie-break decided.",
+    col_season: "Season", col_stayed: "17th (stayed up)", col_down: "18th (went down)", col_gap: "Gap", col_relegated: "Relegated", col_points: "Pts",
+    promotion_note: "† In 1997-98 and 1998-99 the team finishing 17th also played a relegation play-off and could go down (and the 18th could survive), but we have not taken that into account: we count only the bottom three as relegated."
+  }
+};
+// Escudos enlazados desde TheSportsDB (no se copian al repositorio). plot_line.py rellena
+// {"Arsenal":"https://r2.thesportsdb.com/images/media/team/badge/uyhbfe1612467038.png","Aston Villa":"https://r2.thesportsdb.com/images/media/team/badge/uwzw561787679026.png","Barnsley":"https://r2.thesportsdb.com/images/media/team/badge/glbmdm1781719675.png","Birmingham City":"https://r2.thesportsdb.com/images/media/team/badge/wufs551672950865.png","Blackburn Rovers":"https://r2.thesportsdb.com/images/media/team/badge/rvryut1448810814.png","Blackpool":"https://r2.thesportsdb.com/images/media/team/badge/utywru1448754934.png","Bolton Wanderers":"https://r2.thesportsdb.com/images/media/team/badge/yvxxrv1448808301.png","Bournemouth":"https://r2.thesportsdb.com/images/media/team/badge/y08nak1534071116.png","Bradford City":"https://r2.thesportsdb.com/images/media/team/badge/ebl8zx1781737432.png","Brentford":"https://r2.thesportsdb.com/images/media/team/badge/grv1aw1546453779.png","Brighton":"https://r2.thesportsdb.com/images/media/team/badge/ywypts1448810904.png","Burnley":"https://r2.thesportsdb.com/images/media/team/badge/ql7nl31686893820.png","Cardiff City":"https://r2.thesportsdb.com/images/media/team/badge/xtytpt1448808285.png","Charlton Athletic":"https://r2.thesportsdb.com/images/media/team/badge/o08wvi1635872307.png","Chelsea":"https://r2.thesportsdb.com/images/media/team/badge/pbf4ul1782638263.png","Coventry City":"https://r2.thesportsdb.com/images/media/team/badge/uxyqys1424033798.png","Crystal Palace":"https://r2.thesportsdb.com/images/media/team/badge/ia6i3m1656014992.png","Derby County":"https://r2.thesportsdb.com/images/media/team/badge/jioo4z1557155744.png","Everton":"https://r2.thesportsdb.com/images/media/team/badge/eqayrf1523184794.png","Fulham":"https://r2.thesportsdb.com/images/media/team/badge/xwwvyt1448811086.png","Huddersfield Town":"https://r2.thesportsdb.com/images/media/team/badge/y11fin1677527513.png","Hull City":"https://r2.thesportsdb.com/images/media/team/badge/fbqqda1601726113.png","Ipswich Town":"https://r2.thesportsdb.com/images/media/team/badge/mdj1ey1634670785.png","Leeds United":"https://r2.thesportsdb.com/images/media/team/badge/jcgrml1756649030.png","Leicester City":"https://r2.thesportsdb.com/images/media/team/badge/xtxwtu1448813356.png","Liverpool":"https://r2.thesportsdb.com/images/media/team/badge/kfaher1737969724.png","Luton Town":"https://r2.thesportsdb.com/images/media/team/badge/v977eh1681319466.png","Manchester City":"https://r2.thesportsdb.com/images/media/team/badge/vwpvry1467462651.png","Manchester United":"https://r2.thesportsdb.com/images/media/team/badge/xzqdr11517660252.png","Middlesbrough":"https://r2.thesportsdb.com/images/media/team/badge/advjg71780068902.png","Newcastle United":"https://r2.thesportsdb.com/images/media/team/badge/kwaz8w1793219401.png","Norwich City":"https://r2.thesportsdb.com/images/media/team/badge/pabczm1679951464.png","Nottingham Forest":"https://r2.thesportsdb.com/images/media/team/badge/sar2y41781740886.png","Portsmouth":"https://r2.thesportsdb.com/images/media/team/badge/j13pfe1601726274.png","Queens Park Rangers":"https://r2.thesportsdb.com/images/media/team/badge/l4qscx1601721022.png","Reading":"https://r2.thesportsdb.com/images/media/team/badge/tprvtu1448811527.png","Sheffield United":"https://r2.thesportsdb.com/images/media/team/badge/w7f8pj1672950689.png","Sheffield Wednesday":"https://r2.thesportsdb.com/images/media/team/badge/m3km7p1781284189.png","Southampton":"https://r2.thesportsdb.com/images/media/team/badge/ggqtd01621593274.png","Stoke City":"https://r2.thesportsdb.com/images/media/team/badge/lz89v21781718914.png","Sunderland":"https://r2.thesportsdb.com/images/media/team/badge/tprtus1448813498.png","Swansea City":"https://r2.thesportsdb.com/images/media/team/badge/474rco1686920744.png","Tottenham Hotspur":"https://r2.thesportsdb.com/images/media/team/badge/dfyfhl1604094109.png","Watford":"https://r2.thesportsdb.com/images/media/team/badge/rsuswy1448813519.png","West Bromwich Albion":"https://r2.thesportsdb.com/images/media/team/badge/rsvuxw1448813527.png","West Ham United":"https://r2.thesportsdb.com/images/media/team/badge/yutyxs1467459956.png","Wigan Athletic":"https://r2.thesportsdb.com/images/media/team/badge/wtxwyw1448759640.png","Wolverhampton Wanderers":"https://r2.thesportsdb.com/images/media/team/badge/u9qr031621593327.png"} con data/laliga/crests.csv e inserta este código en todas las páginas con equipos.
+const CRESTS = {"Arsenal":"https://r2.thesportsdb.com/images/media/team/badge/uyhbfe1612467038.png","Aston Villa":"https://r2.thesportsdb.com/images/media/team/badge/uwzw561787679026.png","Barnsley":"https://r2.thesportsdb.com/images/media/team/badge/glbmdm1781719675.png","Birmingham City":"https://r2.thesportsdb.com/images/media/team/badge/wufs551672950865.png","Blackburn Rovers":"https://r2.thesportsdb.com/images/media/team/badge/rvryut1448810814.png","Blackpool":"https://r2.thesportsdb.com/images/media/team/badge/utywru1448754934.png","Bolton Wanderers":"https://r2.thesportsdb.com/images/media/team/badge/yvxxrv1448808301.png","Bournemouth":"https://r2.thesportsdb.com/images/media/team/badge/y08nak1534071116.png","Bradford City":"https://r2.thesportsdb.com/images/media/team/badge/ebl8zx1781737432.png","Brentford":"https://r2.thesportsdb.com/images/media/team/badge/grv1aw1546453779.png","Brighton":"https://r2.thesportsdb.com/images/media/team/badge/ywypts1448810904.png","Burnley":"https://r2.thesportsdb.com/images/media/team/badge/ql7nl31686893820.png","Cardiff City":"https://r2.thesportsdb.com/images/media/team/badge/xtytpt1448808285.png","Charlton Athletic":"https://r2.thesportsdb.com/images/media/team/badge/o08wvi1635872307.png","Chelsea":"https://r2.thesportsdb.com/images/media/team/badge/pbf4ul1782638263.png","Coventry City":"https://r2.thesportsdb.com/images/media/team/badge/uxyqys1424033798.png","Crystal Palace":"https://r2.thesportsdb.com/images/media/team/badge/ia6i3m1656014992.png","Derby County":"https://r2.thesportsdb.com/images/media/team/badge/jioo4z1557155744.png","Everton":"https://r2.thesportsdb.com/images/media/team/badge/eqayrf1523184794.png","Fulham":"https://r2.thesportsdb.com/images/media/team/badge/xwwvyt1448811086.png","Huddersfield Town":"https://r2.thesportsdb.com/images/media/team/badge/y11fin1677527513.png","Hull City":"https://r2.thesportsdb.com/images/media/team/badge/fbqqda1601726113.png","Ipswich Town":"https://r2.thesportsdb.com/images/media/team/badge/mdj1ey1634670785.png","Leeds United":"https://r2.thesportsdb.com/images/media/team/badge/jcgrml1756649030.png","Leicester City":"https://r2.thesportsdb.com/images/media/team/badge/xtxwtu1448813356.png","Liverpool":"https://r2.thesportsdb.com/images/media/team/badge/kfaher1737969724.png","Luton Town":"https://r2.thesportsdb.com/images/media/team/badge/v977eh1681319466.png","Manchester City":"https://r2.thesportsdb.com/images/media/team/badge/vwpvry1467462651.png","Manchester United":"https://r2.thesportsdb.com/images/media/team/badge/xzqdr11517660252.png","Middlesbrough":"https://r2.thesportsdb.com/images/media/team/badge/advjg71780068902.png","Newcastle United":"https://r2.thesportsdb.com/images/media/team/badge/kwaz8w1793219401.png","Norwich City":"https://r2.thesportsdb.com/images/media/team/badge/pabczm1679951464.png","Nottingham Forest":"https://r2.thesportsdb.com/images/media/team/badge/sar2y41781740886.png","Portsmouth":"https://r2.thesportsdb.com/images/media/team/badge/j13pfe1601726274.png","Queens Park Rangers":"https://r2.thesportsdb.com/images/media/team/badge/l4qscx1601721022.png","Reading":"https://r2.thesportsdb.com/images/media/team/badge/tprvtu1448811527.png","Sheffield United":"https://r2.thesportsdb.com/images/media/team/badge/w7f8pj1672950689.png","Sheffield Wednesday":"https://r2.thesportsdb.com/images/media/team/badge/m3km7p1781284189.png","Southampton":"https://r2.thesportsdb.com/images/media/team/badge/ggqtd01621593274.png","Stoke City":"https://r2.thesportsdb.com/images/media/team/badge/lz89v21781718914.png","Sunderland":"https://r2.thesportsdb.com/images/media/team/badge/tprtus1448813498.png","Swansea City":"https://r2.thesportsdb.com/images/media/team/badge/474rco1686920744.png","Tottenham Hotspur":"https://r2.thesportsdb.com/images/media/team/badge/dfyfhl1604094109.png","Watford":"https://r2.thesportsdb.com/images/media/team/badge/rsuswy1448813519.png","West Bromwich Albion":"https://r2.thesportsdb.com/images/media/team/badge/rsvuxw1448813527.png","West Ham United":"https://r2.thesportsdb.com/images/media/team/badge/yutyxs1467459956.png","Wigan Athletic":"https://r2.thesportsdb.com/images/media/team/badge/wtxwyw1448759640.png","Wolverhampton Wanderers":"https://r2.thesportsdb.com/images/media/team/badge/u9qr031621593327.png"};
+document.head.insertAdjacentHTML("beforeend", "<style>" +
+  ".escudo { width:18px; height:18px; object-fit:contain; vertical-align:-4px; margin-right:6px; }" +
+  ".escudo.grande { display:block; width:52px; height:52px; margin:0 auto 4px; }" +
+  ".escudo.del-selector { width:32px; height:32px; vertical-align:middle; }" +
+  // Clasificaciones en el móvil: nombre corto, en una línea, y columnas más juntas.
+  ".solo-estrecho { display:none; }" +
+  "td.equipo, .boton-equipo { white-space:nowrap; }" +
+  "@media (max-width:600px) {" +
+  " .solo-ancho { display:none; }" +
+  " .solo-estrecho { display:inline; }" +
+  " table.clasificacion th, table.clasificacion td, dialog table.clasificacion th, dialog table.clasificacion td { padding-left:2px; padding-right:4px; font-size:13px; }" +
+  " table.clasificacion .escudo { width:16px; height:16px; margin-right:4px; }" +
+  "}" +
+  "</style>");
+
+// Nombres para las pantallas estrechas; los equipos que no están aquí ya son cortos.
+const SHORT_NAMES = {"Birmingham City": "Birmingham", "Blackburn Rovers": "Blackburn", "Bolton Wanderers": "Bolton", "Charlton Athletic": "Charlton", "Coventry City": "Coventry", "Crystal Palace": "C. Palace", "Huddersfield Town": "Huddersfield", "Ipswich Town": "Ipswich", "Leeds United": "Leeds", "Leicester City": "Leicester", "Manchester City": "Man City", "Manchester United": "Man Utd", "Middlesbrough": "Boro", "Newcastle United": "Newcastle", "Nottingham Forest": "Forest", "Queens Park Rangers": "QPR", "Sheffield United": "Sheff Utd", "Sheffield Wednesday": "Sheff Wed", "Tottenham Hotspur": "Spurs", "West Bromwich Albion": "West Brom", "West Ham United": "West Ham", "Wolverhampton Wanderers": "Wolves"};
+
+// Texto que cambia según el ancho de la pantalla.
+function responsive(long, short) {
+  return '<span class="solo-ancho">' + long + '</span><span class="solo-estrecho">' + short + "</span>";
+}
+
+function teamName(team) {
+  return SHORT_NAMES[team] ? responsive(team, SHORT_NAMES[team]) : team;
+}
+
+// Imagen del escudo de un equipo; cadena vacía si no lo tenemos. Si no carga, desaparece.
+function crest(team, className) {
+  const address = CRESTS[team];
+  if (!address) return "";
+  return '<img class="escudo ' + (className || "") + '" src="' + address + (className ? "/small" : "/tiny") +
+    '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">';
+}
+// Código común de las páginas de seguimiento e historial: idioma, tema y cabecera.
+// Cada página define antes su constante TEXT ({es: {...}, en: {...}}) y una función render()
+// que dibuja el contenido; al final de su script llama a initPage().
+const HEADER_TEXT = {
+  es: {
+    title: "La línea de no retorno",
+    breadcrumb: "Premier League, de 1995-96 a hoy",
+    nav_main: "Principal", nav_track: "Seguimiento", nav_next: "Próximo partido", nav_pred: "Predictor", nav_hist: "Historial",
+    nav_min: "Punto de no retorno", nav_max: "Punto máximo de retorno",
+    theme_button: "Claro / oscuro"
+  },
+  en: {
+    title: "The point of no return",
+    breadcrumb: "Premier League, from 1995-96 to date",
+    nav_main: "Main", nav_track: "Tracker", nav_next: "Next match", nav_pred: "Predictor", nav_hist: "History",
+    nav_min: "Point of no return", nav_max: "Point of maximum return",
+    theme_button: "Light / Dark"
+  }
+};
+Object.keys(HEADER_TEXT).forEach(code => Object.assign(TEXT[code], HEADER_TEXT[code]));
+
+let language = "es";
+const t = (key, ...args) => {
+  const value = TEXT[language][key];
+  return typeof value === "function" ? value(...args) : value;
+};
+
+// Ordinal de un puesto: «14.º» en español y «14th» en inglés.
+function ordinal(position) {
+  if (language === "es") return position + ".º";
+  const lastTwo = position % 100;
+  if (lastTwo >= 11 && lastTwo <= 13) return position + "th";
+  const suffix = { 1: "st", 2: "nd", 3: "rd" }[position % 10] || "th";
+  return position + suffix;
+}
+
+// Un decimal con coma en español y con punto en inglés.
+function decimalText(value, digits) {
+  const text = value.toFixed(digits);
+  return language === "es" ? text.replace(".", ",") : text;
+}
+
+// 2026-12-14 → 14/12/2026
+function dateText(isoDate) {
+  return isoDate.split("-").reverse().join("/");
+}
+
+function applyLanguage(newLanguage) {
+  language = newLanguage;
+  document.documentElement.setAttribute("lang", language);
+  document.documentElement.setAttribute("data-lang", language);
+  document.title = t("doc_title");
+  document.querySelectorAll("[data-i18n]").forEach(node => { node.textContent = t(node.getAttribute("data-i18n")); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(node => { node.setAttribute("aria-label", t(node.getAttribute("data-i18n-aria"))); });
+  document.querySelectorAll(".opcion-idioma").forEach(button => {
+    button.classList.toggle("activa", button.getAttribute("data-lang-opcion") === language);
+  });
+  render();
+}
+
+function initPage() {
+  document.querySelectorAll(".opcion-idioma").forEach(button => {
+    button.addEventListener("click", () => {
+      const chosen = button.getAttribute("data-lang-opcion");
+      try { localStorage.setItem("ponr-idioma", chosen); } catch (error) { /* sin almacenamiento */ }
+      applyLanguage(chosen);
+    });
+  });
+  document.querySelector(".boton-tema").addEventListener("click", () => {
+    const explicit = document.documentElement.getAttribute("data-theme");
+    const isDark = explicit ? explicit === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const next = isDark ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("ponr-tema", next); } catch (error) { /* sin almacenamiento */ }
+  });
+  let savedLanguage = null;
+  try { savedLanguage = localStorage.getItem("ponr-idioma"); } catch (error) { /* sin almacenamiento */ }
+  const browserIsSpanish = (navigator.language || "es").toLowerCase().startsWith("es");
+  applyLanguage(savedLanguage === "es" || savedLanguage === "en" ? savedLanguage : (browserIsSpanish ? "es" : "en"));
+}
+
+
+const svg = document.getElementById("svg");
+const tooltip = document.getElementById("tooltip");
+const seasons = Object.keys(DATA.finals).sort();
+const flagged = (text, season) => text + (PROMOTION_SEASONS.includes(season) ? " †" : "");
+
+// Resumen de cada temporada: el 17.º, el 18.º, su diferencia y los tres descendidos.
+const summaries = seasons.map(season => {
+  const table = DATA.finals[season];
+  const stayed = table[LAST_SAFE_INDEX];
+  const down = table[FIRST_RELEGATED_INDEX];
+  return { season, stayed, down, gap: stayed[1] - down[1], relegated: table.slice(FIRST_RELEGATED_INDEX, FIRST_RELEGATED_INDEX + RELEGATED_COUNT) };
+});
+
+function element(name, attributes, text) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const [attribute, value] of Object.entries(attributes)) node.setAttribute(attribute, value);
+  if (text !== undefined) node.textContent = text;
+  svg.appendChild(node);
+  return node;
+}
+
+// Temporadas (y equipos) que tienen el valor más alto o más bajo de una lista de candidatos.
+function holders(candidates, pick) {
+  const best = pick(...candidates.map(candidate => candidate.value));
+  return { value: best, items: candidates.filter(candidate => candidate.value === best) };
+}
+const holderText = items => items.map(item => flagged(item.team, item.season) + " " + item.season).join(" · ");
+
+function drawChart() {
+  const allPoints = summaries.flatMap(summary => [summary.stayed[1], summary.down[1]]);
+  const yMin = Math.floor((Math.min(...allPoints) - 2) / 5) * 5;
+  const yMax = Math.ceil((Math.max(...allPoints) + 2) / 5) * 5;
+  const xOf = index => LEFT + index * (WIDTH - LEFT - RIGHT) / (seasons.length - 1);
+  const yOf = points => HEIGHT - BOTTOM - (points - yMin) * (HEIGHT - TOP - BOTTOM) / (yMax - yMin);
+  svg.setAttribute("viewBox", "0 0 " + WIDTH + " " + HEIGHT);
+  svg.textContent = "";
+  for (let points = yMin; points <= yMax; points += 5) {
+    element("line", { x1:LEFT, x2:WIDTH - RIGHT, y1:yOf(points), y2:yOf(points), stroke:"var(--grid)" });
+    element("text", { x:LEFT - 8, y:yOf(points) + 4, "text-anchor":"end" }, points);
+  }
+  summaries.forEach((summary, index) => {
+    if (!narrowScreen.matches || index % 4 === 0) element("text", { x:xOf(index), y:HEIGHT - BOTTOM + 16, "text-anchor":"end", transform:"rotate(-55 " + xOf(index) + " " + (HEIGHT - BOTTOM + 16) + ")" }, summary.season);
+    // El tramo entre el 17.º y el 18.º representa la diferencia de esa temporada.
+    element("line", { x1:xOf(index), x2:xOf(index), y1:yOf(summary.stayed[1]), y2:yOf(summary.down[1]), stroke:"var(--axis)", "stroke-width":2 });
+  });
+  [["stayed", "var(--line)", false], ["down", "var(--maximum)", true]].forEach(([name, color, square]) => {
+    const path = "M" + summaries.map((summary, index) => xOf(index) + " " + yOf(summary[name][1])).join("L");
+    element("path", { d:path, fill:"none", stroke:color, "stroke-width":2, "stroke-linejoin":"round" });
+    summaries.forEach((summary, index) => {
+      if (square) element("rect", { x:xOf(index) - 4, y:yOf(summary[name][1]) - 4, width:8, height:8, fill:color, stroke:"var(--surface)", "stroke-width":2 });
+      else element("circle", { cx:xOf(index), cy:yOf(summary[name][1]), r:4.5, fill:color, stroke:"var(--surface)", "stroke-width":2 });
+    });
+  });
+  // Temporadas con el 17.º y el 18.º igualados a puntos: un aro alrededor del punto.
+  summaries.forEach((summary, index) => {
+    if (summary.gap === 0) element("circle", { cx:xOf(index), cy:yOf(summary.stayed[1]), r:9, fill:"none", stroke:"var(--ink-2)", "stroke-width":1.5 });
+  });
+
+  const crosshair = element("line", { y1:TOP, y2:HEIGHT - BOTTOM, stroke:"var(--axis)", visibility:"hidden" });
+  const hitArea = element("rect", { x:LEFT - 10, y:TOP, width:WIDTH - LEFT - RIGHT + 20, height:HEIGHT - TOP - BOTTOM, fill:"transparent", style:"touch-action:pan-y" });
+  const showTooltip = event => {
+    const box = svg.getBoundingClientRect();
+    const scale = box.width / WIDTH;
+    const step = (WIDTH - LEFT - RIGHT) / (seasons.length - 1);
+    const index = Math.max(0, Math.min(seasons.length - 1, Math.round(((event.clientX - box.left) / scale - LEFT) / step)));
+    const summary = summaries[index];
+    crosshair.setAttribute("x1", xOf(index));
+    crosshair.setAttribute("x2", xOf(index));
+    crosshair.setAttribute("visibility", "visible");
+    tooltip.innerHTML = "<b>" + summary.season + "</b><br><br>" +
+      t("tip_stayed") + ": " + crest(summary.stayed[0]) + flagged(summary.stayed[0], summary.season) + " · " + t("pointsText", summary.stayed[1]) + "<br>" +
+      t("tip_down") + ": " + crest(summary.down[0]) + flagged(summary.down[0], summary.season) + " · " + t("pointsText", summary.down[1]) + "<br>" +
+      t("tip_gap") + ": " + t("pointsText", summary.gap) + (summary.gap === 0 ? "<br>" + t("tip_level") : "") + "<br><br>" +
+      t("tip_all_down") + ": " + summary.relegated.map(entry => entry[0]).join(", ");
+    tooltip.style.display = "block";
+    const left = xOf(index) * scale;
+    tooltip.style.left = Math.max(0, Math.min(box.width - tooltip.offsetWidth, left > box.width / 2 ? left - tooltip.offsetWidth - 12 : left + 12)) + "px";
+    tooltip.style.top = "12px";
+  };
+  hitArea.addEventListener("pointermove", showTooltip);
+  hitArea.addEventListener("pointerdown", showTooltip);
+  hitArea.addEventListener("pointerleave", () => { tooltip.style.display = "none"; crosshair.setAttribute("visibility", "hidden"); });
+  document.getElementById("legend").innerHTML =
+    '<span><span class="key" style="background:var(--line)"></span>' + t("legend_stayed") + "</span>" +
+    '<span><span class="key" style="background:var(--maximum)"></span>' + t("legend_down") + "</span>";
+}
+
+function drawRecords() {
+  const downPoints = [];
+  const stayedPoints = [];
+  seasons.forEach(season => {
+    DATA.finals[season].forEach((entry, index) => {
+      const candidate = { value: entry[1], team: entry[0], season };
+      if (index >= FIRST_RELEGATED_INDEX) downPoints.push(candidate); else stayedPoints.push(candidate);
+    });
+  });
+  const mostDown = holders(downPoints, Math.max);
+  const fewestUp = holders(stayedPoints, Math.min);
+  const largestGap = holders(summaries.map(summary => ({ value: summary.gap, team: summary.stayed[0] + " / " + summary.down[0], season: summary.season })), Math.max);
+  const levelSeasons = summaries.filter(summary => summary.gap === 0).map(summary => summary.season);
+  const averageStayed = summaries.reduce((total, summary) => total + summary.stayed[1], 0) / summaries.length;
+  const averageDown = summaries.reduce((total, summary) => total + summary.down[1], 0) / summaries.length;
+  const card = (label, value, detail) => '<li><div class="rotulo">' + label + '</div><div class="valor">' + value + '</div><div class="detalle">' + detail + "</div></li>";
+  document.getElementById("records").innerHTML =
+    card(t("record_most_down"), t("pointsText", mostDown.value), holderText(mostDown.items)) +
+    card(t("record_fewest_up"), t("pointsText", fewestUp.value), holderText(fewestUp.items)) +
+    card(t("record_largest_gap"), t("pointsText", largestGap.value), largestGap.items.map(item => item.season + " (" + item.team + ")").join(" · ")) +
+    card(t("record_level"), t("seasons_count", levelSeasons.length), levelSeasons.join(" · ")) +
+    card(t("record_average"), decimalText(averageStayed, 1), t("average_detail", decimalText(averageDown, 1)));
+}
+
+function drawTable() {
+  const header = "<tr><th>" + [t("col_season"), t("col_stayed"), t("col_points"), t("col_down"), t("col_points"), t("col_gap"), t("col_relegated")].join("</th><th>") + "</th></tr>";
+  const rows = summaries.slice().reverse().map(summary =>
+    '<tr class="' + (summary.gap === 0 ? "igualada" : "") + '"><td>' + summary.season + "</td><td>" + crest(summary.stayed[0]) + flagged(teamName(summary.stayed[0]), summary.season) + "</td><td>" + summary.stayed[1] +
+    "</td><td>" + crest(summary.down[0]) + flagged(teamName(summary.down[0]), summary.season) + "</td><td>" + summary.down[1] + "</td><td>" + summary.gap + "</td><td>" + summary.relegated.map(entry => '<span style="white-space:nowrap">' + crest(entry[0]) + teamName(entry[0]) + "</span>").join(", ") + "</td></tr>");
+  document.getElementById("table").innerHTML = header + rows.join("");
+  document.getElementById("promotionNote").hidden = false;
+}
+
+function render() {
+  drawChart();
+  drawRecords();
+  drawTable();
+}
+
+document.addEventListener("pointerdown", event => {
+  if (!event.target.closest("#chart")) tooltip.style.display = "none";
+});
+initPage();
+</script>
+
+</body>
+</html>

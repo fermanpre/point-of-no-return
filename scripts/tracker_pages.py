@@ -11,6 +11,7 @@ import re
 from pathlib import Path
 
 import fetch_crests
+import league_pages
 
 SCRIPTS_DIRECTORY = Path(__file__).resolve().parent
 COMMON_SCRIPT_PATH = SCRIPTS_DIRECTORY / "page_common.js"
@@ -78,4 +79,4 @@ def write_pages(directory, main_template, footer_html, main_href, tracker_data, 
         serialized = json.dumps(data_by_page[file_name], ensure_ascii=False, separators=(",", ":"))
         html = build_page(main_template, footer_html, main_href, page_template,
                           navigation_key, page_title, serialized)
-        (directory / file_name).write_text(html, encoding="utf-8")
+        league_pages.write_page(directory / file_name, html)

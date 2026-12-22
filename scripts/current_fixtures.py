@@ -19,7 +19,7 @@ import leagues
 
 FIXTURES_PATH = leagues.ACTIVE.data_directory / "fixtures_current.csv"
 FIXTURE_COLUMNS = ["matchday", "date", "time", "home_team", "away_team", "exact"]
-SPAIN_AHEAD_OF_UK = timedelta(hours=1)
+DISPLAY_TIME_AHEAD_OF_UK = timedelta(hours=leagues.ACTIVE.hours_ahead_of_uk)
 
 # Línea de partido del calendario: con hora o sin ella, con resultado o sin él.
 CALENDAR_LINE_PATTERN = re.compile(
@@ -67,17 +67,17 @@ def parse_calendar(text, aliases, season):
 
 
 def parse_football_data_fixtures(text, aliases):
-    """Fecha y hora (de España) de los próximos partidos de la Primera División, por pareja de equipos."""
+    """Fecha y hora (la que muestra la web) de los próximos partidos de la liga, por pareja de equipos."""
     exact_by_pair = {}
     for row in csv.DictReader(text.splitlines()):
-        if row.get("Div") != "SP1" or not row.get("Time"):
+        if row.get("Div") != leagues.ACTIVE.football_data_division or not row.get("Time"):
             continue
         home_key = ("football-data", row["HomeTeam"].strip())
         away_key = ("football-data", row["AwayTeam"].strip())
         if home_key not in aliases or away_key not in aliases:
             continue
         uk_time = datetime.strptime(row["Date"].strip() + " " + row["Time"].strip(), "%d/%m/%Y %H:%M")
-        spain_time = uk_time + SPAIN_AHEAD_OF_UK
+        spain_time = uk_time + DISPLAY_TIME_AHEAD_OF_UK
         exact_by_pair[(aliases[home_key], aliases[away_key])] = (spain_time.date().isoformat(), spain_time.strftime("%H:%M"))
     return exact_by_pair
 

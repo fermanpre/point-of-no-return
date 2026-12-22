@@ -28,41 +28,36 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import current_fixtures
 import fetch_sources
 import laliga_sources as sources
+import leagues
 import plot_line
 import wikipedia_results
 
 CURRENT_START_YEAR = 2026
 CURRENT_SEASON = sources.season_label(CURRENT_START_YEAR)
 
-CURRENT_PATH = sources.REPOSITORY_ROOT / "data" / "laliga" / "current_season.csv"
+CURRENT_PATH = leagues.ACTIVE.data_directory / "current_season.csv"
+OTHER_LEAGUES = [key for key in leagues.LEAGUES if key != "laliga"]
 LOG_PATH = sources.REPOSITORY_ROOT.parent / "_point_of_no_return_update.log"
 SYNC_TOOL_PATH = Path(r"P:\Claude Code\Trabajo_Local\sincronizar_proyecto.py")
 COLUMNS = ["season", "matchday", "date", "home_team", "away_team", "home_goals", "away_goals"]
 
-PUBLISHED_FILES = [
-    "data/laliga/current_season.csv",
-    "data/laliga/fixtures_current.csv",
-    "output/laliga/line_of_no_return.html",
-    "output/laliga/no_return.html",
-    "output/laliga/max_return.html",
-    "output/laliga/seguimiento.html",
-    "output/laliga/historial.html",
-    "output/laliga/proximo.html",
-    "output/laliga/predictor.html",
-    "docs/index.html",
-    "docs/no_return.html",
-    "docs/max_return.html",
-    "docs/seguimiento.html",
-    "docs/historial.html",
-    "docs/proximo.html",
-    "docs/predictor.html",
-    "docs/acerca.html",
-    "docs/autor.html",
-    "docs/cerveza.html",
-    "docs/enlaces.html",
-    "docs/privacidad.html",
-    "docs/licencia.html",
-]
+PAGE_NAMES = ["no_return", "max_return", "seguimiento", "historial", "proximo", "predictor"]
+INFO_PAGE_NAMES = ["acerca", "autor", "cerveza", "enlaces", "privacidad", "licencia"]
+
+
+def published_files():
+    """Ficheros que la actualización automática sube al repositorio, de todas las ligas."""
+    files = [f"docs/{name}.html" for name in INFO_PAGE_NAMES]
+    for league in leagues.LEAGUES.values():
+        data = league.data_directory.relative_to(sources.REPOSITORY_ROOT).as_posix()
+        output = league.output_directory.relative_to(sources.REPOSITORY_ROOT).as_posix()
+        site = league.site_directory.relative_to(sources.REPOSITORY_ROOT).as_posix()
+        candidates = [f"{data}/current_season.csv", f"{data}/fixtures_current.csv",
+                      f"{output}/line_of_no_return.html", f"{site}/index.html"]
+        for name in PAGE_NAMES:
+            candidates.extend([f"{output}/{name}.html", f"{site}/{name}.html"])
+        files.extend(path for path in candidates if (sources.REPOSITORY_ROOT / path).exists())
+    return files
 
 # Línea de partido del calendario, con o sin resultado.
 FIXTURE_PATTERN = re.compile(
@@ -164,6 +159,29 @@ def add_wikipedia_results(wikitext, matches, fixtures, previous, calendar, previ
     return matches + added
 
 
+def add_openfootball_results(calendar_text, matches, fixtures, previous, calendar, aliases):
+    """Añade los resultados que openfootball ya tiene y football-data todavía no ha publicado."""
+    known_pairs = {(match["home_team"], match["away_team"]) for match in matches}
+    dates = {(row["home_team"], row["away_team"]): row["date"] for row in calendar}
+    added = []
+    for line in calendar_text.splitlines():
+        played = sources.VERSUS_LINE_PATTERN.match(line)
+        if not played:
+            continue
+        pair = (aliases[("openfootball", played["home"].strip())], aliases[("openfootball", played["away"].strip())])
+        if pair in known_pairs:
+            continue
+        added.append({"season": CURRENT_SEASON, "matchday": fixtures[pair], "date": dates[pair],
+                      "home_team": pair[0], "away_team": pair[1],
+                      "home_goals": played["home_goals"], "away_goals": played["away_goals"]})
+        known_pairs.add(pair)
+    if added:
+        log(f"{len(added)} partidos tomados de openfootball, aún sin publicar en football-data")
+    # Lo que ya se tenía no se pierde si una fuente deja de traerlo.
+    missing = [row for row in previous if (row["home_team"], row["away_team"]) not in known_pairs]
+    return matches + added + missing
+
+
 def read_previous():
     if not CURRENT_PATH.exists():
         return []
@@ -194,9 +212,10 @@ def publish():
     if branch != "main":
         log(f"Sin commit ni push: la rama activa es {branch} y no main")
         return
-    if run_git("status", "--porcelain", "--", *PUBLISHED_FILES):
-        run_git("add", "--", *PUBLISHED_FILES)
-        run_git("commit", "-m", f"Temporada {CURRENT_SEASON}: actualización automática", "--", *PUBLISHED_FILES)
+    files = published_files()
+    if run_git("status", "--porcelain", "--", *files):
+        run_git("add", "--", *files)
+        run_git("commit", "-m", f"Temporada {CURRENT_SEASON}: actualización automática", "--", *files)
         log("Commit hecho")
     if run_git("rev-list", "--count", "origin/main..HEAD") != "0":
         run_git("push", "origin", "main")
@@ -205,8 +224,9 @@ def publish():
 
 def update():
     aliases = sources.load_aliases()
-    calendar_text = download(fetch_sources.OPENFOOTBALL_URL.format(season=CURRENT_SEASON)).decode("utf-8")
-    results_url = fetch_sources.FOOTBALL_DATA_URL.format(code=fetch_sources.football_data_code(CURRENT_START_YEAR))
+    calendar_text = download(leagues.ACTIVE.openfootball_url.format(season=CURRENT_SEASON)).decode("utf-8")
+    results_url = ("https://www.football-data.co.uk/mmz4281/"
+                   f"{fetch_sources.football_data_code(CURRENT_START_YEAR)}/{leagues.ACTIVE.football_data_division}.csv")
     results_text = download(results_url).decode("utf-8-sig", errors="replace")
     fixtures = load_fixtures(calendar_text, aliases)
     matches = load_results(results_text, fixtures, aliases)
@@ -214,13 +234,17 @@ def update():
     previous = read_previous()
     calendar = current_fixtures.parse_calendar(calendar_text, aliases, CURRENT_SEASON)
     previous_fixtures = current_fixtures.read_fixtures()
-    try:
-        wikitext = download(wikipedia_results.page_url(CURRENT_SEASON)).decode("utf-8")
-    except Exception as error:
-        log(f"AVISO: no se pudo descargar la página de Wikipedia ({type(error).__name__}: {error})")
-        wikitext = ""
-    schedule = wikipedia_results.parse_schedule(wikitext, aliases, CURRENT_START_YEAR)
-    matches = add_wikipedia_results(wikitext, matches, fixtures, previous, calendar, previous_fixtures, schedule, aliases)
+    schedule = {}
+    if leagues.ACTIVE.supplements_from_wikipedia:
+        try:
+            wikitext = download(wikipedia_results.page_url(CURRENT_SEASON)).decode("utf-8")
+        except Exception as error:
+            log(f"AVISO: no se pudo descargar la página de Wikipedia ({type(error).__name__}: {error})")
+            wikitext = ""
+        schedule = wikipedia_results.parse_schedule(wikitext, aliases, CURRENT_START_YEAR)
+        matches = add_wikipedia_results(wikitext, matches, fixtures, previous, calendar, previous_fixtures, schedule, aliases)
+    else:
+        matches = add_openfootball_results(calendar_text, matches, fixtures, previous, calendar, aliases)
     matches.sort(key=lambda match: (int(match["matchday"]), match["date"], match["home_team"]))
     if len(matches) < len(previous):
         raise ValueError(f"La fuente trae {len(matches)} partidos y ya había {len(previous)}: no se toca nada")
@@ -240,7 +264,7 @@ def update():
     fixtures_changed = current_fixtures.to_text_rows(remaining) != previous_fixtures
 
     if current == previous and not fixtures_changed:
-        log(f"Sin novedades ({len(matches)} partidos)")
+        log(f"{leagues.ACTIVE.name}: sin novedades ({len(matches)} partidos)")
         return
 
     with open(CURRENT_PATH, "w", encoding="utf-8", newline="") as handle:
@@ -249,7 +273,7 @@ def update():
         writer.writerows(current)
     current_fixtures.write_fixtures(remaining)
     plot_line.main()
-    log(f"Actualizado: {len(previous)} -> {len(matches)} partidos; faltan {len(remaining)}")
+    log(f"{leagues.ACTIVE.name}: actualizado {len(previous)} -> {len(matches)} partidos; faltan {len(remaining)}")
 
     result = subprocess.run(
         [sys.executable, str(SYNC_TOOL_PATH), "volcar", "point-of-no-return"],
@@ -259,11 +283,26 @@ def update():
 
 
 def main():
+    # Cada liga se actualiza en su propio proceso, porque la configuración se fija al importar.
+    # El proceso principal (Primera División) lanza las demás y hace un único commit al final.
+    failed = False
     try:
         update()
-        publish()
     except Exception as error:
-        log(f"ERROR: {type(error).__name__}: {error}")
+        log(f"ERROR ({leagues.ACTIVE.name}): {type(error).__name__}: {error}")
+        failed = True
+    if leagues.ACTIVE.key == "laliga":
+        for key in OTHER_LEAGUES:
+            result = subprocess.run([sys.executable, str(Path(__file__).resolve())],
+                                    env={**os.environ, "PONR_LEAGUE": key},
+                                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            failed = failed or result.returncode != 0
+        try:
+            publish()
+        except Exception as error:
+            log(f"ERROR al publicar: {type(error).__name__}: {error}")
+            failed = True
+    if failed:
         sys.exit(1)
 
 

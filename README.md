@@ -152,3 +152,15 @@ Cada mitad de la temporada es una liga completa y cada equipo juega una vez por 
 **Cambio de temporada:** revisar en `scripts/team_common.js` las listas `AWAY_VENUES` (estadio de cada equipo, sin nombres publicitarios; en español se usa en los partidos fuera de casa) y `SPOKEN_NAMES` (cómo se nombra cada equipo en una frase: «el Betis», «la Real Sociedad»).
 
 **Corte de las líneas en las páginas:** se dibujan un punto más allá del último caso observado. La roja es el mínimo de un salvado menos uno (con esto o menos, nadie se ha salvado) y la verde el máximo de un descendido más uno (con esto o más, nadie ha descendido); igual las líneas «verdaderas». Los CSV de `output/laliga/` conservan los valores observados: el desplazamiento se aplica al cargarlos en `scripts/plot_line.py`.
+
+## Premier League
+
+Web en `docs/premier/`, de 1995-96 (primera temporada con 20 equipos y tres puntos) a 2025-26, más la temporada en curso.
+
+- **Configuración:** `scripts/leagues.py`. La liga activa se elige con la variable de entorno `PONR_LEAGUE` (`laliga` por defecto, `premier`).
+- **Datos:** `python scripts\fetch_premier.py`, `python scripts\build_premier.py`; después, con `PONR_LEAGUE=premier`, `build_tables.py`, `validate.py` y `plot_line.py`.
+- **Páginas:** las plantillas son las mismas; `scripts/league_pages.py` cambia textos, colores, nombres y estadios al escribirlas y falla si queda algún resto de la Primera División.
+- **Desempate:** puntos, diferencia de goles y goles a favor. **Sanciones:** Middlesbrough 1996-97, Portsmouth 2009-10, Everton y Nottingham Forest 2023-24.
+- **Cambio de temporada:** revisar `PREMIER_TEAM_COLORS`, `PREMIER_SHORT_NAMES`, `PREMIER_AWAY_VENUES` y los escudos (`fetch_crests.py`).
+- **Actualización:** `update_current_season.py` recorre las dos ligas y hace un único commit.
+

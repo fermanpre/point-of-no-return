@@ -153,6 +153,12 @@ def read_wikipedia_table(season):
 def main():
     seasons = sources.all_season_labels()
     aliases = collect_aliases(seasons)
+    # Además, las variantes habituales de cada equipo: la temporada en curso puede traer ascendidos.
+    for team, other_names in TEAM_NAMES.items():
+        for name in [team] + other_names:
+            aliases.setdefault(("football-data", name), team)
+            for variant in (name, name + " FC", name + " AFC", "AFC " + name):
+                aliases.setdefault(("openfootball", variant), team)
     alias_rows = [{"source": source, "source_name": name, "canonical_name": team}
                   for (source, name), team in sorted(aliases.items())]
     write_csv(DATA_DIRECTORY / "team_aliases.csv", ["source", "source_name", "canonical_name"], alias_rows)

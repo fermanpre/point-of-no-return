@@ -26,8 +26,8 @@ def page_about():
     body = [
         block("h2", "Qué es", "What it is"),
         block("p",
-              "Un proyecto personal que se pregunta, para la Primera División, desde qué punto de la temporada ya no hay vuelta atrás: cuántos puntos tenía como máximo un equipo que acabó descendiendo y cuántos como mínimo uno que acabó salvándose, jornada a jornada, de 1997-98 a hoy.",
-              "A personal project that asks, for Spain's Primera División, from which point of the season there is no way back: how many points a team that was eventually relegated had at most, and how many a team that eventually stayed up had at least, matchday by matchday, from 1997-98 to date."),
+              "Un proyecto personal que se pregunta, para la Primera División española y la Premier League inglesa, desde qué punto de la temporada ya no hay vuelta atrás: cuántos puntos tenía como máximo un equipo que acabó descendiendo y cuántos como mínimo uno que acabó salvándose, jornada a jornada: en España de 1997-98 a hoy y en Inglaterra de 1995-96 a hoy.",
+              "A personal project that asks, for Spain's Primera División and England's Premier League, from which point of the season there is no way back: how many points a team that was eventually relegated had at most, and how many a team that eventually stayed up had at least, matchday by matchday: from 1997-98 in Spain and from 1995-96 in England."),
         block("h2", "Qué hay", "What is here"),
         "<ul>",
         block("li", "<b>Principal</b>: las dos líneas y la temporada en curso. La roja marca los puntos con los que, o con menos, nadie se ha salvado; la verde, los puntos con los que, o con más, nadie ha descendido.",
@@ -45,14 +45,14 @@ def page_about():
         "</ul>",
         block("h2", "Cómo se mantiene", "How it is maintained"),
         block("p",
-              "Una tarea automática actualiza la temporada en curso varias veces al día: baja los resultados nuevos (de football-data.co.uk y, mientras no los publica, de Wikipedia), regenera las páginas y las publica. Las temporadas históricas se calculan una vez a partir de los resultados partido a partido.",
-              "An automatic task updates the current season several times a day: it downloads the new results (from football-data.co.uk and, until it publishes them, from Wikipedia), rebuilds the pages and publishes them. The historical seasons are computed once from match-by-match results."),
+              "Una tarea automática actualiza la temporada en curso varias veces al día: baja los resultados nuevos (de football-data.co.uk y, mientras no los publica, de Wikipedia en España y de openfootball en Inglaterra), regenera las páginas y las publica. Las temporadas históricas se calculan una vez a partir de los resultados partido a partido.",
+              "An automatic task updates the current season several times a day: it downloads the new results (from football-data.co.uk and, until it publishes them, from Wikipedia for Spain and openfootball for England), rebuilds the pages and publishes them. The historical seasons are computed once from match-by-match results."),
         block("h2", "Qué conviene tener presente", "Worth keeping in mind"),
         "<ul>",
-        block("li", "En 1997-98 y 1998-99 el 17.º podía descender por promoción y el 18.º salvarse; no se ha tenido en cuenta: descendido es acabar 18.º, 19.º o 20.º.",
-              "In 1997-98 and 1998-99 the 17th-placed team could be relegated through a play-off and the 18th could survive; this is not taken into account: relegated means finishing 18th, 19th or 20th."),
-        block("li", "El desempate de la clasificación entre jornadas es provisional: enfrentamientos directos solo si todos los empatados han jugado ida y vuelta; si no, diferencia de goles.",
-              "The tie-break in the table between matchdays is provisional: head-to-head only if all tied teams have played home and away; otherwise goal difference."),
+        block("li", "En España, en 1997-98 y 1998-99 el 17.º podía descender por promoción y el 18.º salvarse; no se ha tenido en cuenta: descendido es acabar 18.º, 19.º o 20.º.",
+              "In Spain, in 1997-98 and 1998-99 the 17th-placed team could be relegated through a play-off and the 18th could survive; this is not taken into account: relegated means finishing 18th, 19th or 20th."),
+        block("li", "El desempate de la clasificación entre jornadas es provisional. En España, enfrentamientos directos solo si todos los empatados han jugado ida y vuelta; si no, diferencia de goles. En Inglaterra, diferencia de goles y después goles a favor.",
+              "The tie-break in the table between matchdays is provisional. In Spain, head-to-head only if all tied teams have played home and away; otherwise goal difference. In England, goal difference and then goals scored."),
         block("li", "Es un análisis histórico, no una predicción ni una recomendación de apuestas.",
               "This is a historical analysis, not a prediction or betting advice."),
         "</ul>",
@@ -96,8 +96,9 @@ def page_beer():
 def page_links():
     body = [
         block("h2", "Fuentes de los datos", "Data sources"),
+        block("p", "Las dos ligas usan football-data.co.uk y TheSportsDB.", "Both leagues use football-data.co.uk and TheSportsDB."),
         '<ul class="lista-enlaces">',
-        link_item("https://www.football-data.co.uk/spainm.php", "football-data.co.uk", "football-data.co.uk",
+        link_item("https://www.football-data.co.uk/data.php", "football-data.co.uk", "football-data.co.uk",
                   "Resultados y fechas de los partidos.", "Match results and dates."),
         link_item("https://www.thesportsdb.com/", "TheSportsDB", "TheSportsDB",
                   "Escudos de los equipos, enlazados desde su servidor. Los escudos son marcas de sus clubes.",
@@ -112,6 +113,15 @@ def page_links():
                   "Solo el número de jornada de cada partido.", "Only the matchday number of each match."),
         link_item("https://as.com/futbol/2011/07/06/mas_futbol/1309903248_850215.html", "AS: calendario 2011-12", "AS: 2011-12 calendar",
                   "Solo el número de jornada de cada partido.", "Only the matchday number of each match."),
+        "</ul>",
+        block("h2", "Premier League", "Premier League"),
+        '<ul class="lista-enlaces">',
+        link_item("https://github.com/openfootball/england", "openfootball/england", "openfootball/england",
+                  "Jornada oficial de 2000-01 a hoy y calendario (dominio público).", "Official matchday from 2000-01 onwards and fixtures (public domain)."),
+        link_item("https://github.com/footballcsv/england", "footballcsv/england", "footballcsv/england",
+                  "Jornada de 1995-96 a 1999-00 (CC0).", "Matchday from 1995-96 to 1999-00 (CC0)."),
+        link_item("https://en.wikipedia.org/wiki/Premier_League", "Wikipedia: Premier League", "Wikipedia: Premier League",
+                  "Clasificaciones finales, descendidos, sanciones de puntos y estadios (CC BY-SA 4.0).", "Final standings, relegated teams, points deductions and stadiums (CC BY-SA 4.0)."),
         "</ul>",
         block("h2", "Código", "Code"),
         '<ul class="lista-enlaces">',
@@ -164,8 +174,8 @@ def page_licence():
               'Los <b>datos</b>, las tablas de salida y las páginas generadas se distribuyen con la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">Creative Commons Atribución-CompartirIgual 4.0 Internacional (CC BY-SA 4.0)</a>, porque parte de los hechos recogidos (descendidos, clasificaciones finales) proceden de Wikipedia, que exige compartir igual.',
               'The <b>data</b>, the output tables and the generated pages are released under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)</a> licence, because part of the facts collected (relegated teams, final standings) come from Wikipedia, which requires share-alike.'),
         block("p",
-              f'Atribución sugerida: «Point of no return · Primera División», <a href="{REPOSITORY_URL}" target="_blank" rel="noopener">fermanpre/point-of-no-return</a>.',
-              f'Suggested attribution: "Point of no return · Primera División", <a href="{REPOSITORY_URL}" target="_blank" rel="noopener">fermanpre/point-of-no-return</a>.'),
+              f'Atribución sugerida: «Point of no return», <a href="{REPOSITORY_URL}" target="_blank" rel="noopener">fermanpre/point-of-no-return</a>.',
+              f'Suggested attribution: "Point of no return", <a href="{REPOSITORY_URL}" target="_blank" rel="noopener">fermanpre/point-of-no-return</a>.'),
         block("p",
               f'Los textos completos y las condiciones de cada fuente están en <a href="{REPOSITORY_URL}/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a> y <a href="{REPOSITORY_URL}/blob/main/LICENSE-DATA.md" target="_blank" rel="noopener">LICENSE-DATA.md</a>.',
               f'The full texts and the terms of each source are in <a href="{REPOSITORY_URL}/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a> and <a href="{REPOSITORY_URL}/blob/main/LICENSE-DATA.md" target="_blank" rel="noopener">LICENSE-DATA.md</a>.'),
@@ -196,8 +206,8 @@ EXTRA_CSS = """
 PAGE_SCRIPT = """
 <script>
 const SITE_TEXT = {
-  es: { title: "La línea de no retorno", breadcrumb: "Primera División, de 1997-98 a hoy", nav_main: "Principal", nav_track: "Seguimiento", nav_next: "Próximo partido", nav_pred: "Predictor", nav_hist: "Historial", nav_min: "Punto de no retorno", nav_max: "Punto máximo de retorno", theme_button: "Claro / oscuro" },
-  en: { title: "The point of no return", breadcrumb: "Primera División, from 1997-98 to date", nav_main: "Main", nav_track: "Tracker", nav_next: "Next match", nav_pred: "Predictor", nav_hist: "History", nav_min: "Point of no return", nav_max: "Point of maximum return", theme_button: "Light / Dark" }
+  es: { title: "La línea de no retorno", breadcrumb: "Primera División y Premier League", nav_main: "Principal", nav_track: "Seguimiento", nav_next: "Próximo partido", nav_pred: "Predictor", nav_hist: "Historial", nav_min: "Punto de no retorno", nav_max: "Punto máximo de retorno", theme_button: "Claro / oscuro" },
+  en: { title: "The point of no return", breadcrumb: "Primera División and Premier League", nav_main: "Main", nav_track: "Tracker", nav_next: "Next match", nav_pred: "Predictor", nav_hist: "History", nav_min: "Point of no return", nav_max: "Point of maximum return", theme_button: "Light / Dark" }
 };
 function applyLanguage(language) {
   document.documentElement.setAttribute("lang", language);
@@ -237,12 +247,12 @@ def build_info_page(main_template, footer_html, builder, main_href):
     head_and_header = head_and_header.replace("__STANDINGS_CSS__", EXTRA_CSS)
     start = head_and_header.index("<title>")
     end = head_and_header.index("</title>") + len("</title>")
-    head_and_header = head_and_header[:start] + f"<title>{title_es} · Primera División</title>" + head_and_header[end:]
+    head_and_header = head_and_header[:start] + f"<title>{title_es} · La línea de no retorno</title>" + head_and_header[end:]
     head_and_header = head_and_header.replace(
         '<a href="#" aria-current="page" data-i18n="nav_main">', f'<a href="{main_href}" data-i18n="nav_main">')
     head_and_header = head_and_header.replace("<body>", (
-        f'<body data-title-es="{title_es} · Primera División" '
-        f'data-title-en="{title_en} · Primera División">'))
+        f'<body data-title-es="{title_es} · La línea de no retorno" '
+        f'data-title-en="{title_en} · The point of no return">'))
     main_html = (
         "\n<main>\n"
         f'  <h1>{bilingual(title_es, title_en)}</h1>\n'

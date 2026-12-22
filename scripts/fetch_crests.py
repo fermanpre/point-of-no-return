@@ -18,8 +18,11 @@ from urllib.request import Request, urlopen
 
 import fetch_sources
 import laliga_sources as sources
+import leagues
 
-CRESTS_PATH = sources.REPOSITORY_ROOT / "data" / "laliga" / "crests.csv"
+CRESTS_PATH = leagues.ACTIVE.data_directory / "crests.csv"
+# País (o países) de los clubes de cada liga en TheSportsDB.
+COUNTRIES = {"laliga": ("Spain",), "premier": ("England", "Wales")}
 SCRIPT_PATH = sources.REPOSITORY_ROOT / "scripts" / "crests.js"
 SEARCH_URL = "https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t={name}"
 COLUMNS = ["team", "thesportsdb_id", "thesportsdb_name", "crest_url"]
@@ -33,6 +36,7 @@ SEARCH_NAMES = {
     "Athletic Club": "Athletic Bilbao",
     "Deportivo de La Coruña": "Deportivo La Coruna",
     "FC Barcelona": "Barcelona",
+    "Brighton": "Brighton and Hove Albion",
 }
 
 
@@ -55,7 +59,7 @@ def all_team_names():
 
 
 def search_team(name):
-    """Devuelve la ficha del equipo español de fútbol que casa con el nombre, o None."""
+    """Devuelve la ficha del equipo de fútbol de la liga que casa con el nombre, o None."""
     request = Request(SEARCH_URL.format(name=quote(name)), headers={"User-Agent": fetch_sources.USER_AGENT})
     while True:
         try:
@@ -68,8 +72,8 @@ def search_team(name):
             print("Límite de peticiones: espero un minuto", flush=True)
             time.sleep(61)
     for team in found:
-        is_spanish_football = team.get("strCountry") == "Spain" and team.get("strSport") == "Soccer"
-        if is_spanish_football and team.get("strGender") != "Female" and team.get("strBadge"):
+        is_league_football = team.get("strCountry") in COUNTRIES[leagues.ACTIVE.key] and team.get("strSport") == "Soccer"
+        if is_league_football and team.get("strGender") != "Female" and team.get("strBadge"):
             return team
     return None
 

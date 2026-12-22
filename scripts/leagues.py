@@ -28,6 +28,12 @@ class League:
     uses_head_to_head: bool
     # Temporadas en las que el 17.º podía descender por una promoción.
     promotion_playoff_seasons: frozenset
+    # Calendario de openfootball de una temporada ({season}).
+    openfootball_url: str
+    # Horas de diferencia con el Reino Unido de la hora que se muestra en la web.
+    hours_ahead_of_uk: int
+    # En España, lo que football-data aún no trae sale de Wikipedia; en Inglaterra, de openfootball.
+    supplements_from_wikipedia: bool
 
 
 LEAGUES = {
@@ -43,6 +49,9 @@ LEAGUES = {
         football_data_division="SP1",
         uses_head_to_head=True,
         promotion_playoff_seasons=frozenset({"1997-98", "1998-99"}),
+        openfootball_url="https://raw.githubusercontent.com/openfootball/espana/master/{season}/1-liga.txt",
+        hours_ahead_of_uk=1,
+        supplements_from_wikipedia=True,
     ),
     "premier": League(
         key="premier",
@@ -56,6 +65,9 @@ LEAGUES = {
         football_data_division="E0",
         uses_head_to_head=False,
         promotion_playoff_seasons=frozenset(),
+        openfootball_url="https://raw.githubusercontent.com/openfootball/england/master/{season}/1-premierleague.txt",
+        hours_ahead_of_uk=0,
+        supplements_from_wikipedia=False,
     ),
 }
 
