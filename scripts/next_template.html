@@ -34,7 +34,6 @@ __TEAM_CSS__
   <p data-i18n="intro_next"></p>
   <div class="filters">
     <label><span data-i18n="team_label"></span> <select id="team"></select></label>
-    <label><span data-i18n="criterion_label"></span> <select id="criterion"><option value="deportivo" data-i18n="criterion_pitch"></option><option value="real" data-i18n="criterion_actual"></option></select></label>
   </div>
   <div id="empty" hidden data-i18n="no_current"></div>
   <div id="content">
@@ -46,7 +45,7 @@ __TEAM_CSS__
     <section id="results"></section>
     <section id="headToHead"></section>
     <section id="league"></section>
-    <p class="footnote" id="promotionNote" hidden data-i18n="promotion_note"></p>
+    <p class="footnote" id="promotionNote" hidden data-i18n="promotion_note"></p><p class="footnote" id="promotionNote-admin" data-i18n="admin_tip" hidden></p>
   </div>
 </main>
 <script>
@@ -281,11 +280,11 @@ function render() {
     button.addEventListener("click", () => chooseTeam(button.getAttribute("data-team")));
   });
   document.getElementById("promotionNote").hidden = true;
+  document.getElementById("promotionNote-admin").hidden = true;
 }
 
 fillTeamSelect();
 teamSelect.addEventListener("change", () => { history.replaceState(null, "", "#equipo=" + encodeURIComponent(teamSelect.value)); render(); });
-criterionSelect.addEventListener("change", render);
 document.addEventListener("pointerdown", event => {
   if (!event.target.closest("#chart")) tooltip.style.display = "none";
 });

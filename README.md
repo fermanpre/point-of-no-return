@@ -20,12 +20,9 @@ Cada equipo se puede ver de dos formas, que solo coinciden mientras no haya apla
 | Por jornada oficial | Puntos tras sumar los partidos de las jornadas 1 a k, se hayan jugado cuando se hayan jugado |
 | Por partidos jugados | Puntos tras su n-ésimo partido en orden cronológico real |
 
-## Dos criterios de «salvarse»
+## Qué cuenta como descender
 
-| Criterio | Qué cuenta como salvado |
-|---|---|
-| Deportivo | No bajar en el campo (descenso directo o play-off perdido). El Elche de 2014-15 cuenta como salvado y el Eibar de 2014-15, que quedó 18.º, como descendido |
-| Real | No bajar de categoría. El Elche de 2014-15 desciende (administrativo) y el Eibar se salva |
+La web usa siempre el criterio deportivo: cuenta lo que pasó en el campo (descenso directo o play-off perdido). En la 2014-15 el Eibar, que quedó 18.º, cuenta como descendido y el Elche como salvado, aunque quien bajó por decisión administrativa fue el Elche; las páginas lo indican con ‡. Los CSV de `output/` conservan además las columnas con el criterio real (no bajar de categoría).
 
 ## Estructura
 
@@ -97,7 +94,7 @@ football-data publica con días de retraso, así que los partidos que todavía n
 | Punto de no retorno | La línea con su versión «verdadera», «Se salvaron estando hundidos», «Recuperaron mucho y no salieron» y «Sacaron la cabeza y descendieron» |
 | Punto máximo de retorno | La línea con su versión «verdadera», «Descendieron teniendo colchón», «Perdieron mucho y no entraron» y «Cayeron con colchón y se salvaron» |
 
-Las dos páginas de las líneas llevan el selector «Salvarse» (deportivo o real) y la comparación con un equipo. Cada una abre con un índice con enlaces a sus gráficos.
+Las dos páginas de las líneas llevan la comparación con un equipo. Cada una abre con un índice con enlaces a sus gráficos.
 
 ### Calendario (próximo partido y predictor)
 

@@ -12,6 +12,7 @@ const STANDINGS_TEXT = {
     cut: (seventeenth, eighteenth) => "El 17.º tiene " + seventeenth + " puntos y el 18.º, " + eighteenth + ".",
     provisional: "Orden provisional a mitad de temporada: entre equipos empatados a puntos se aplican los enfrentamientos directos solo si ya han jugado ida y vuelta; si no, decide la diferencia de goles. «PJ» cuenta los partidos de las jornadas hasta la elegida, así que un partido aplazado no suma hasta su jornada.",
     final: "Clasificación final, con los ajustes oficiales de puntos.",
+    admin: "‡ 2014-15: la referencia del 18.º es el Eibar, que acabó en puesto de descenso en el campo, aunque quien bajó fue el Elche, por decisión administrativa.",
     promotion: "† 1997-98 y 1998-99: el 17.º podía descender por promoción y el 18.º salvarse; no lo hemos tenido en cuenta (descendidos = los tres últimos).",
     hint_mouse: "Clic para fijar el recuadro; luego, pulsa un equipo para ver su clasificación.",
     hint_touch: "Pulsa un equipo para ver su clasificación de esa jornada."
@@ -23,6 +24,7 @@ const STANDINGS_TEXT = {
     cut: (seventeenth, eighteenth) => "17th place has " + seventeenth + " points and 18th, " + eighteenth + ".",
     provisional: "Provisional order mid-season: among teams level on points, head-to-head results count only if all of them have already played home and away; otherwise goal difference decides. “MP” counts the matches of the matchdays up to the chosen one, so a postponed match is not added until its own matchday.",
     final: "Final standings, with the official points adjustments.",
+    admin: "‡ 2014-15: the 18th-placed reference is Eibar, which finished in the relegation places on the pitch, although Elche was the team sent down by administrative decision.",
     promotion: "† 1997-98 and 1998-99: the 17th could go down via play-off and the 18th survive; we have not taken that into account (relegated = the bottom three).",
     hint_mouse: "Click to pin the panel; then press a team to see its standings.",
     hint_touch: "Press a team to see its standings on that matchday."
@@ -104,6 +106,7 @@ function renderStandings() {
   const seventeenth = pointsOf(order[16]);
   const eighteenth = pointsOf(order[17]);
   const promotion = ["1997-98", "1998-99"].includes(season) ? "<p class=\"footnote\">" + standingsText("promotion") + "</p>" : "";
+  const administrative = season === "2014-15" && data.teams && /Eibar/.test(data.teams.join()) ? "<p class=\"footnote\">" + standingsText("admin") + "</p>" : "";
   standingsDialog.innerHTML =
     '<div class="standings-head"><h3>' + standingsText("title", matchday, season) + "</h3>" +
     '<span class="standings-buttons">' +
@@ -113,7 +116,7 @@ function renderStandings() {
     '<table class="clasificacion"><tr><th>' + [standingsText("position"), standingsText("team"), standingsText("played"), standingsText("points"),
       standingsText("goals_for"), standingsText("goals_against"), standingsText("difference")].join("</th><th>") + "</th></tr>" +
     rows.join("") + "</table>" +
-    '<p class="footnote">' + standingsText("cut", seventeenth, eighteenth) + " " + standingsText(matchday === 38 ? "final" : "provisional") + "</p>" + promotion;
+    '<p class="footnote">' + standingsText("cut", seventeenth, eighteenth) + " " + standingsText(matchday === 38 ? "final" : "provisional") + "</p>" + promotion + administrative;
 }
 
 function openStandings(team, matchday) {

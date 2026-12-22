@@ -55,7 +55,6 @@
 
 </style>
 <script>try{var savedTheme=localStorage.getItem('ponr-tema');if(savedTheme==='light'||savedTheme==='dark'){document.documentElement.setAttribute('data-theme',savedTheme);}}catch(e){}</script>
-<style>label:has(> #criterion) { display:none; }</style>
 </head>
 <body>
 <header class="sitio">
@@ -125,7 +124,6 @@
   <p data-i18n="intro_pred"></p>
   <div class="filters">
     <label><span data-i18n="team_label"></span> <select id="team"></select></label>
-    <label><span data-i18n="criterion_label"></span> <select id="criterion"><option value="deportivo" data-i18n="criterion_pitch"></option><option value="real" data-i18n="criterion_actual"></option></select></label>
   </div>
   <div id="empty" hidden data-i18n="no_current"></div>
   <div id="content">
@@ -149,7 +147,7 @@
     <div class="objetivo"><label><span data-i18n="target_label"></span> <input type="number" id="target" min="0" max="114" step="1" value="40"></label></div>
     <section id="targetResult"></section>
     <details><summary data-i18n="totals_title"></summary><div class="tabla-ancha"><table id="totalsTable"></table></div></details>
-    <p class="footnote" id="promotionNote" hidden data-i18n="promotion_note"></p>
+    <p class="footnote" id="promotionNote" hidden data-i18n="promotion_note"></p><p class="footnote" id="promotionNote-admin" data-i18n="admin_tip" hidden></p>
   </div>
 </main>
 <style>
@@ -392,7 +390,6 @@ function initPage() {
 const TEAM_TEXT = {
   es: {
     team_label: "Equipo",
-    criterion_label: "Salvarse", criterion_pitch: "Deportivo (en el campo)", criterion_actual: "Real (no bajar de categoría)",
     pointsText: count => count + (count === 1 ? " punto" : " puntos"),
     match: "Partido",
     result_won: "G", result_drawn: "E", result_lost: "P",
@@ -410,13 +407,13 @@ const TEAM_TEXT = {
     league_note: date => "Con todos los partidos jugados hasta el " + date + ". Desempate provisional: diferencia de goles y, después, goles a favor. En rojo, los tres últimos.",
     col_position: "Puesto", col_team: "Equipo", col_played: "PJ", col_won: "G", col_drawn: "E", col_lost: "P",
     col_goals_for: "GF", col_goals_against: "GC", col_goal_difference: "DG", col_points_total: "Pts",
+    admin_tip: "‡ 2014-15: la referencia del 18.º es el Eibar, que acabó en puesto de descenso en el campo, aunque quien bajó fue el Elche, por decisión administrativa.",
     promotion_note: "† En 1997-98 y 1998-99 el 17.º clasificado también jugaba una promoción de descenso y podía bajar (y el 18.º podía salvarse), pero no lo hemos tenido en cuenta: contamos como descendidos solo a los tres últimos.",
     small_sample: "Muestra pequeña: conviene mirar también el intervalo.",
     no_current: "No hay datos de la temporada en curso."
   },
   en: {
     team_label: "Team",
-    criterion_label: "Avoiding relegation", criterion_pitch: "On the pitch", criterion_actual: "Actual (not dropping a division)",
     pointsText: count => count + (count === 1 ? " point" : " points"),
     match: "Match",
     result_won: "W", result_drawn: "D", result_lost: "L",
@@ -434,6 +431,7 @@ const TEAM_TEXT = {
     league_note: date => "With all matches played up to " + date + ". Provisional tie-break: goal difference, then goals scored. The bottom three are in red.",
     col_position: "Pos", col_team: "Team", col_played: "MP", col_won: "W", col_drawn: "D", col_lost: "L",
     col_goals_for: "GF", col_goals_against: "GA", col_goal_difference: "GD", col_points_total: "Pts",
+    admin_tip: "‡ 2014-15: the 18th-placed reference is Eibar, which finished in the relegation places on the pitch, although Elche was the team sent down by administrative decision.",
     promotion_note: "† In 1997-98 and 1998-99 the team finishing 17th also played a relegation play-off and could go down (and the 18th could survive), but we have not taken that into account: we count only the bottom three as relegated.",
     small_sample: "Small sample: it is worth looking at the range as well.",
     no_current: "There is no data for the current season."
@@ -462,12 +460,15 @@ const BAND_MARGIN = 1;
 const PROMOTION_SEASONS = [];
 
 const teamColor = team => TEAM_COLORS[team] || "var(--compare)";
-const criterionSelect = document.getElementById("criterion");
 const teamSelect = document.getElementById("team");
-const criterion = () => criterionSelect.value;
+// Qué cuenta como descender: lo que pasó en el campo.
+const criterion = () => "deportivo";
 const matchPoints = (goalsFor, goalsAgainst) => goalsFor > goalsAgainst ? 3 : (goalsFor === goalsAgainst ? 1 : 0);
 const isRelegated = outcome => DATA.relegatedKinds[criterion()].includes(outcome);
-const flagged = (text, season) => text + (PROMOTION_SEASONS.includes(season) ? " †" : "");
+// En la 2014-15 bajó el Elche por decisión administrativa; aquí cuenta lo del campo (bajaba el Eibar).
+const ADMIN_SEASON = "";
+const flagged = (text, season) => text + (PROMOTION_SEASONS.includes(season) ? " †" : "") +
+  (season === ADMIN_SEASON && /Eibar|Elche/.test(text) ? " ‡" : "");
 const outcomeLabel = outcome => TEXT[language]["outcome_" + outcome] || outcome.replaceAll("_", " ");
 const percentOf = (count, total) => Math.round(100 * count / total);
 
@@ -844,6 +845,7 @@ function drawOutlook(team, info, projected) {
   if (exact.relegated) html += "<p>" + t("relegated_list", namesOfRelegated(exactRows)) + "</p>";
   document.getElementById("outlook").innerHTML = html;
   document.getElementById("promotionNote").hidden = !html.includes("†");
+  document.getElementById("promotionNote-admin").hidden = !html.includes("‡");
 }
 
 // Equipos históricos que acabaron con exactamente «total» puntos.
@@ -871,6 +873,7 @@ function drawTarget(team, info) {
   if (summary.relegated) html += "<p>" + t("relegated_list", namesOfRelegated(rows)) + "</p>";
   document.getElementById("targetResult").innerHTML = html;
   document.getElementById("promotionNote").hidden = document.getElementById("promotionNote").hidden && !html.includes("†");
+  document.getElementById("promotionNote-admin").hidden = document.getElementById("promotionNote-admin").hidden && !html.includes("‡");
 }
 
 function drawTotals() {
@@ -920,7 +923,6 @@ function setAllPicks(pick) {
 fillTeamSelect();
 if (DATA.current) loadPicksFor(teamSelect.value, true);
 teamSelect.addEventListener("change", () => { loadPicksFor(teamSelect.value, false); writeHash(); render(); });
-criterionSelect.addEventListener("change", render);
 targetInput.addEventListener("input", render);
 document.getElementById("allWon").addEventListener("click", () => setAllPicks("W"));
 document.getElementById("allDrawn").addEventListener("click", () => setAllPicks("D"));

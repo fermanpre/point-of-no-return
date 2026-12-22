@@ -74,7 +74,6 @@
   dialog.standings tr.selected td { font-weight:700; outline:0; box-shadow:inset 0 0 0 9999px color-mix(in srgb, var(--line) 18%, transparent); }
 </style>
 <script>try{var savedTheme=localStorage.getItem('ponr-tema');if(savedTheme==='light'||savedTheme==='dark'){document.documentElement.setAttribute('data-theme',savedTheme);}}catch(e){}</script>
-<style>label:has(> #criterion) { display:none; }</style>
 </head>
 <body>
 <header class="sitio">
@@ -100,46 +99,45 @@
   <p data-i18n="page_intro"></p>
   <nav class="indice" id="indice" aria-label="Índice"></nav>
   <div class="filters">
-    <label><span data-i18n="criterion_label"></span> <select id="criterion"><option value="deportivo" data-i18n="criterion_pitch"></option><option value="real" data-i18n="criterion_actual"></option></select></label>
     <label><span data-i18n="compare_label"></span> <select id="compareSeason"><option value="" data-i18n="compare_season_none"></option></select>
       <select id="compareTeam" disabled><option value="" data-i18n="compare_none"></option></select></label>
   </div>
   <div class="legend" id="legend"></div>
   <div id="chart" class="chart"><svg id="svg" viewBox="0 0 1100 520" role="img" data-i18n-aria="page_title"></svg><div id="tooltip" class="tooltip"></div></div>
   <p class="footnote" data-i18n="foot"></p>
-  <details><summary data-i18n="view_table"></summary><table id="table"></table><p class="footnote" id="note" data-i18n="promotion_note" hidden></p></details>
+  <details><summary data-i18n="view_table"></summary><table id="table"></table><p class="footnote" id="note" data-i18n="promotion_note" hidden></p><p class="footnote" id="note-admin" data-i18n="admin_tip" hidden></p></details>
   <div data-only="min">
   <h2 id="sec-below" data-i18n="below_h"></h2>
   <p data-i18n="below_p"></p>
   <div class="legend" id="below-legend"></div>
   <div class="chart"><svg id="below-svg" viewBox="0 0 1100 360" role="img" data-i18n-aria="below_h"></svg><div class="tooltip" id="below-tooltip"></div></div>
-  <details><summary data-i18n="view_table"></summary><table id="below-table"></table><p class="footnote" id="below-note" data-i18n="promotion_note" hidden></p></details>
+  <details><summary data-i18n="view_table"></summary><table id="below-table"></table><p class="footnote" id="below-note" data-i18n="promotion_note" hidden></p><p class="footnote" id="below-note-admin" data-i18n="admin_tip" hidden></p></details>
   </div>
   <div data-only="max">
   <h2 id="sec-above" data-i18n="above_h"></h2>
   <p data-i18n="above_p"></p>
   <div class="legend" id="above-legend"></div>
   <div class="chart"><svg id="above-svg" viewBox="0 0 1100 360" role="img" data-i18n-aria="above_h"></svg><div class="tooltip" id="above-tooltip"></div></div>
-  <details><summary data-i18n="view_table"></summary><table id="above-table"></table><p class="footnote" id="above-note" data-i18n="promotion_note" hidden></p></details>
+  <details><summary data-i18n="view_table"></summary><table id="above-table"></table><p class="footnote" id="above-note" data-i18n="promotion_note" hidden></p><p class="footnote" id="above-note-admin" data-i18n="admin_tip" hidden></p></details>
   </div>
   <h2 id="sec-rec" data-i18n="page_rec_h"></h2>
   <p data-i18n="page_rec_p"></p>
   <div class="legend" id="rec-legend"></div>
   <div class="chart"><svg id="rec-svg" viewBox="0 0 1100 360" role="img" data-i18n-aria="page_rec_h"></svg><div class="tooltip" id="rec-tooltip"></div></div>
-  <details><summary data-i18n="view_table"></summary><table id="rec-table"></table><p class="footnote" id="rec-note" data-i18n="promotion_note" hidden></p></details>
+  <details><summary data-i18n="view_table"></summary><table id="rec-table"></table><p class="footnote" id="rec-note" data-i18n="promotion_note" hidden></p><p class="footnote" id="rec-note-admin" data-i18n="admin_tip" hidden></p></details>
   <div data-only="min">
   <h2 id="sec-escaped" data-i18n="escaped_h"></h2>
   <p data-i18n="escaped_p"></p>
   <div class="legend" id="escaped-legend"></div>
   <div class="chart"><svg id="escaped-svg" viewBox="0 0 1100 360" role="img" data-i18n-aria="escaped_h"></svg><div class="tooltip" id="escaped-tooltip"></div></div>
-  <details><summary data-i18n="view_table"></summary><table id="escaped-table"></table><p class="footnote" id="escaped-note" data-i18n="promotion_note" hidden></p></details>
+  <details><summary data-i18n="view_table"></summary><table id="escaped-table"></table><p class="footnote" id="escaped-note" data-i18n="promotion_note" hidden></p><p class="footnote" id="escaped-note-admin" data-i18n="admin_tip" hidden></p></details>
   </div>
   <div data-only="max">
   <h2 id="sec-fell" data-i18n="fell_h"></h2>
   <p data-i18n="fell_p"></p>
   <div class="legend" id="fell-legend"></div>
   <div class="chart"><svg id="fell-svg" viewBox="0 0 1100 360" role="img" data-i18n-aria="fell_h"></svg><div class="tooltip" id="fell-tooltip"></div></div>
-  <details><summary data-i18n="view_table"></summary><table id="fell-table"></table><p class="footnote" id="fell-note" data-i18n="promotion_note" hidden></p></details>
+  <details><summary data-i18n="view_table"></summary><table id="fell-table"></table><p class="footnote" id="fell-note" data-i18n="promotion_note" hidden></p><p class="footnote" id="fell-note-admin" data-i18n="admin_tip" hidden></p></details>
   </div>
 </main>
 <style>
@@ -215,6 +213,7 @@ const STANDINGS_TEXT = {
     cut: (seventeenth, eighteenth) => "El 17.º tiene " + seventeenth + " puntos y el 18.º, " + eighteenth + ".",
     provisional: "Orden provisional a mitad de temporada: entre equipos empatados a puntos decide la diferencia de goles y, después, los goles a favor. «PJ» cuenta los partidos de las jornadas hasta la elegida, así que un partido aplazado no suma hasta su jornada.",
     final: "Clasificación final, con los ajustes oficiales de puntos.",
+    admin: "‡ 2014-15: la referencia del 18.º es el Eibar, que acabó en puesto de descenso en el campo, aunque quien bajó fue el Elche, por decisión administrativa.",
     promotion: "† 1997-98 y 1998-99: el 17.º podía descender por promoción y el 18.º salvarse; no lo hemos tenido en cuenta (descendidos = los tres últimos).",
     hint_mouse: "Clic para fijar el recuadro; luego, pulsa un equipo para ver su clasificación.",
     hint_touch: "Pulsa un equipo para ver su clasificación de esa jornada."
@@ -226,6 +225,7 @@ const STANDINGS_TEXT = {
     cut: (seventeenth, eighteenth) => "17th place has " + seventeenth + " points and 18th, " + eighteenth + ".",
     provisional: "Provisional order mid-season: among teams level on points, goal difference decides and then goals scored. “MP” counts the matches of the matchdays up to the chosen one, so a postponed match is not added until its own matchday.",
     final: "Final standings, with the official points adjustments.",
+    admin: "‡ 2014-15: the 18th-placed reference is Eibar, which finished in the relegation places on the pitch, although Elche was the team sent down by administrative decision.",
     promotion: "† 1997-98 and 1998-99: the 17th could go down via play-off and the 18th survive; we have not taken that into account (relegated = the bottom three).",
     hint_mouse: "Click to pin the panel; then press a team to see its standings.",
     hint_touch: "Press a team to see its standings on that matchday."
@@ -307,6 +307,7 @@ function renderStandings() {
   const seventeenth = pointsOf(order[16]);
   const eighteenth = pointsOf(order[17]);
   const promotion = [].includes(season) ? "<p class=\"footnote\">" + standingsText("promotion") + "</p>" : "";
+  const administrative = season === "2014-15" && data.teams && /Eibar/.test(data.teams.join()) ? "<p class=\"footnote\">" + standingsText("admin") + "</p>" : "";
   standingsDialog.innerHTML =
     '<div class="standings-head"><h3>' + standingsText("title", matchday, season) + "</h3>" +
     '<span class="standings-buttons">' +
@@ -316,7 +317,7 @@ function renderStandings() {
     '<table class="clasificacion"><tr><th>' + [standingsText("position"), standingsText("team"), standingsText("played"), standingsText("points"),
       standingsText("goals_for"), standingsText("goals_against"), standingsText("difference")].join("</th><th>") + "</th></tr>" +
     rows.join("") + "</table>" +
-    '<p class="footnote">' + standingsText("cut", seventeenth, eighteenth) + " " + standingsText(matchday === 38 ? "final" : "provisional") + "</p>" + promotion;
+    '<p class="footnote">' + standingsText("cut", seventeenth, eighteenth) + " " + standingsText(matchday === 38 ? "final" : "provisional") + "</p>" + promotion + administrative;
 }
 
 function openStandings(team, matchday) {
@@ -402,7 +403,6 @@ const TEXT = {
     escaped_p: "La mayor distancia al 17.º desde la que un equipo llegó más adelante a salir de los tres últimos y aun así acabó descendiendo.",
     escaped_name: "Récord de puntos bajo el 17.º de un equipo que después salió de los tres últimos y descendió", escaped_col: "Bajo el 17.º",
     idx_line: "La línea",
-    criterion_label: "Salvarse", criterion_pitch: "Deportivo (en el campo)", criterion_actual: "Real (no bajar de categoría)",
     compare_label: "Comparar con", compare_season_none: "— temporada —", compare_none: "— equipo —",
     view_table: "Ver como tabla", seen: points => "con " + points + ", sí:",
     matchday: "Jornada", who: "Quién", point: "punto", points: "puntos",
@@ -411,6 +411,7 @@ const TEXT = {
     outcome_salvado: "salvado", outcome_campo: "descendido", outcome_administrativo: "descendido administrativamente",
     "outcome_salvado_administrativo": "salvado por vía administrativa", "outcome_play-off": "descendido en la promoción", "outcome_en curso": "en curso",
     promotion_tip: "† 1997-98 y 1998-99: el 17.º podía descender por promoción y el 18.º salvarse; no lo hemos tenido en cuenta (descendidos = los tres últimos).",
+    admin_tip: "‡ 2014-15: la referencia del 18.º es el Eibar, que acabó en puesto de descenso en el campo, aunque quien bajó fue el Elche, por decisión administrativa.",
     promotion_note: "† En 1997-98 y 1998-99 el 17.º clasificado también jugaba una promoción de descenso y podía bajar (y el 18.º podía salvarse), pero no lo hemos tenido en cuenta: contamos como descendidos solo a los tres últimos (del 18.º al 20.º) y como salvados a todos los demás."
   },
   en: {
@@ -455,7 +456,6 @@ const TEXT = {
     escaped_p: "The greatest distance from 17th place from which a team went on to climb out of the bottom three and yet still ended up relegated.",
     escaped_name: "Record points below 17th place for a team that later climbed out of the bottom three and was relegated", escaped_col: "Below 17th",
     idx_line: "The line",
-    criterion_label: "Avoiding relegation", criterion_pitch: "On the pitch", criterion_actual: "Actual (not dropping a division)",
     compare_label: "Compare with", compare_season_none: "— season —", compare_none: "— team —",
     view_table: "View as table", seen: points => "with " + points + ", someone has:",
     matchday: "Matchday", who: "Who", point: "point", points: "points",
@@ -464,6 +464,7 @@ const TEXT = {
     outcome_salvado: "survived", outcome_campo: "relegated", outcome_administrativo: "relegated administratively",
     "outcome_salvado_administrativo": "saved administratively", "outcome_play-off": "relegated in the play-off", "outcome_en curso": "in progress",
     promotion_tip: "† 1997-98 and 1998-99: the 17th could go down via play-off and the 18th survive; we have not taken that into account (relegated = the bottom three).",
+    admin_tip: "‡ 2014-15: the 18th-placed reference is Eibar, which finished in the relegation places on the pitch, although Elche was the team sent down by administrative decision.",
     promotion_note: "† In 1997-98 and 1998-99 the team finishing 17th also played a relegation play-off and could go down (and the 18th could survive), but we have not taken that into account: we count only the bottom three (18th to 20th) as relegated and everyone else as survivors."
   }
 };
@@ -476,10 +477,17 @@ const t = (key, ...args) => {
 };
 // Temporadas con promoción de descenso para el 17.º: sus equipos llevan un † que remite a la nota al pie.
 const PROMOTION_SEASONS = [];
-const flagged = name => name + (PROMOTION_SEASONS.includes(name.slice(-7)) ? " †" : "");
-const withTipNote = html => html.includes("†") ? html + '<span class="tipnote">' + t("promotion_tip") + "</span>" : html;
+// En la 2014-15 bajó el Elche por decisión administrativa; aquí cuenta lo del campo (bajaba el Eibar).
+const ADMIN_SEASON = "";
+// Qué cuenta como descender: lo que pasó en el campo.
+const CRITERION = "deportivo";
+const flagged = name => name + (PROMOTION_SEASONS.includes(name.slice(-7)) ? " †" : "") +
+  (name.slice(-7) === ADMIN_SEASON && /Eibar|Elche/.test(name) ? " ‡" : "");
+const withTipNote = html => html + (html.includes("†") ? '<span class="tipnote">' + t("promotion_tip") + "</span>" : "") +
+  (html.includes("‡") ? '<span class="tipnote">' + t("admin_tip") + "</span>" : "");
 function toggleNote(noteId, ...containers) {
   document.getElementById(noteId).hidden = !containers.some(node => node.textContent.includes("†"));
+  document.getElementById(noteId + "-admin").hidden = !containers.some(node => node.textContent.includes("‡"));
 }
 function hideTooltips() {
   document.querySelectorAll(".tooltip").forEach(panel => { panel.style.display = "none"; panel.classList.remove("pinned", "touch"); });
@@ -512,7 +520,7 @@ const compareChooser = {
   },
   addEventListener: (type, listener) => teamSelect.addEventListener(type, listener)
 };
-const selectors = { criterion:document.getElementById("criterion"), compare:compareChooser };
+const selectors = { compare:compareChooser };
 
 [...new Set(Object.keys(DATA.trajectories.jornada).map(key => key.slice(-7)))]
   .sort().reverse()
@@ -575,7 +583,7 @@ function drawMain() {
   const panel = document.getElementById("tooltip");
   const height = HEIGHT;
   canvas.setAttribute("viewBox", "0 0 " + WIDTH + " " + height);
-  const criterion = selectors.criterion.value;
+  const criterion = CRITERION;
   const line = DATA.line[criterion];
   const exact = DATA.trueLine;
   const compareKey = selectors.compare.value;
@@ -749,7 +757,7 @@ const DISTANCE_CHARTS = IS_MIN
 function drawDistance(chart) {
   const canvas = document.getElementById(chart.id + "-svg");
   const panel = document.getElementById(chart.id + "-tooltip");
-  const line = chart.movement ? DATA.movements[selectors.criterion.value] : DATA.margins[selectors.criterion.value];
+  const line = chart.movement ? DATA.movements[CRITERION] : DATA.margins[CRITERION];
   const compareKey = selectors.compare.value;
   // null cuando el equipo está en el otro lado del corte: ahí su línea se interrumpe.
   const compare = compareKey
@@ -820,7 +828,6 @@ function draw() {
   drawRecovery();
   drawDistance(DISTANCE_CHARTS[1]);
 }
-selectors.criterion.addEventListener("change", draw);
 selectors.compare.addEventListener("change", draw);
 const requested = new URLSearchParams(location.hash.slice(1)).get("equipo");
 if (requested && DATA.trajectories.jornada[requested]) selectors.compare.value = requested;

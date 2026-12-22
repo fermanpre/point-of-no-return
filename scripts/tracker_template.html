@@ -6,7 +6,6 @@ __TEAM_CSS__
   <p data-i18n="intro_track"></p>
   <div class="filters">
     <label><span data-i18n="team_label"></span> <select id="team"></select></label>
-    <label><span data-i18n="criterion_label"></span> <select id="criterion"><option value="deportivo" data-i18n="criterion_pitch"></option><option value="real" data-i18n="criterion_actual"></option></select></label>
   </div>
   <div id="empty" hidden data-i18n="no_current"></div>
   <div id="content">
@@ -20,7 +19,7 @@ __TEAM_CSS__
     <section id="outlook"></section>
     <section id="league"></section>
     <section id="matches"></section>
-    <p class="footnote" id="promotionNote" hidden data-i18n="promotion_note"></p>
+    <p class="footnote" id="promotionNote" hidden data-i18n="promotion_note"></p><p class="footnote" id="promotionNote-admin" data-i18n="admin_tip" hidden></p>
   </div>
 </main>
 <script>
@@ -163,6 +162,7 @@ function drawOutlook(team, info, shownGame) {
   }
   document.getElementById("outlook").innerHTML = html;
   document.getElementById("promotionNote").hidden = !html.includes("†");
+  document.getElementById("promotionNote-admin").hidden = !html.includes("‡");
 }
 
 function drawLeague(team) {
@@ -214,7 +214,6 @@ function render() {
 
 fillTeamSelect();
 teamSelect.addEventListener("change", () => { selectedGame = null; history.replaceState(null, "", "#equipo=" + encodeURIComponent(teamSelect.value)); render(); });
-criterionSelect.addEventListener("change", render);
 previousButton.addEventListener("click", () => {
   const played = teamData(teamSelect.value).matches.length;
   selectedGame = Math.max(1, (selectedGame === null ? played : selectedGame) - 1);

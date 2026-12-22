@@ -21,7 +21,6 @@ __TEAM_CSS__
   <p data-i18n="intro_pred"></p>
   <div class="filters">
     <label><span data-i18n="team_label"></span> <select id="team"></select></label>
-    <label><span data-i18n="criterion_label"></span> <select id="criterion"><option value="deportivo" data-i18n="criterion_pitch"></option><option value="real" data-i18n="criterion_actual"></option></select></label>
   </div>
   <div id="empty" hidden data-i18n="no_current"></div>
   <div id="content">
@@ -45,7 +44,7 @@ __TEAM_CSS__
     <div class="objetivo"><label><span data-i18n="target_label"></span> <input type="number" id="target" min="0" max="114" step="1" value="40"></label></div>
     <section id="targetResult"></section>
     <details><summary data-i18n="totals_title"></summary><div class="tabla-ancha"><table id="totalsTable"></table></div></details>
-    <p class="footnote" id="promotionNote" hidden data-i18n="promotion_note"></p>
+    <p class="footnote" id="promotionNote" hidden data-i18n="promotion_note"></p><p class="footnote" id="promotionNote-admin" data-i18n="admin_tip" hidden></p>
   </div>
 </main>
 <script>
@@ -271,6 +270,7 @@ function drawOutlook(team, info, projected) {
   if (exact.relegated) html += "<p>" + t("relegated_list", namesOfRelegated(exactRows)) + "</p>";
   document.getElementById("outlook").innerHTML = html;
   document.getElementById("promotionNote").hidden = !html.includes("†");
+  document.getElementById("promotionNote-admin").hidden = !html.includes("‡");
 }
 
 // Equipos históricos que acabaron con exactamente «total» puntos.
@@ -298,6 +298,7 @@ function drawTarget(team, info) {
   if (summary.relegated) html += "<p>" + t("relegated_list", namesOfRelegated(rows)) + "</p>";
   document.getElementById("targetResult").innerHTML = html;
   document.getElementById("promotionNote").hidden = document.getElementById("promotionNote").hidden && !html.includes("†");
+  document.getElementById("promotionNote-admin").hidden = document.getElementById("promotionNote-admin").hidden && !html.includes("‡");
 }
 
 function drawTotals() {
@@ -347,7 +348,6 @@ function setAllPicks(pick) {
 fillTeamSelect();
 if (DATA.current) loadPicksFor(teamSelect.value, true);
 teamSelect.addEventListener("change", () => { loadPicksFor(teamSelect.value, false); writeHash(); render(); });
-criterionSelect.addEventListener("change", render);
 targetInput.addEventListener("input", render);
 document.getElementById("allWon").addEventListener("click", () => setAllPicks("W"));
 document.getElementById("allDrawn").addEventListener("click", () => setAllPicks("D"));

@@ -79,13 +79,12 @@ __STANDINGS_CSS__
   <p data-i18n="intro"></p>
   <div class="filters">
     <label><span data-i18n="order_label"></span> <select id="order"><option value="jornada" data-i18n="order_matchday"></option><option value="partidos" data-i18n="order_played"></option></select></label>
-    <label><span data-i18n="criterion_label"></span> <select id="criterion"><option value="deportivo" data-i18n="criterion_pitch"></option><option value="real" data-i18n="criterion_actual"></option></select></label>
     <label><span data-i18n="compare_label"></span> <select id="compareSeason"><option value="" data-i18n="compare_season_none"></option></select>
       <select id="compareTeam" disabled><option value="" data-i18n="compare_none"></option></select></label>
   </div>
   <div class="legend" id="legend"></div>
   <div id="chart"><svg id="svg" viewBox="0 0 1100 520" role="img" data-i18n-aria="chart_aria"></svg><div id="tooltip"></div></div>
-  <details><summary data-i18n="view_table"></summary><table id="table"></table><p class="footnote" id="note" data-i18n="promotion_note" hidden></p></details>
+  <details><summary data-i18n="view_table"></summary><table id="table"></table><p class="footnote" id="note" data-i18n="promotion_note" hidden></p><p class="footnote" id="note-admin" data-i18n="admin_tip" hidden></p></details>
   <p class="footnote"><span class="i18n-es">Para un equipo de esta temporada, mira su <a href="seguimiento.html">seguimiento</a>; el <a href="historial.html">historial</a> compara el 17.º y el 18.º de cada año. Más detalle: <a href="no_return.html">punto de no retorno</a> (los equipos que estaban en el pozo) y <a href="max_return.html">punto máximo de retorno</a> (los que tenían colchón), con sus gráficos de distancia, recuperación y movimientos.</span><span class="i18n-en">For a team of this season, see its <a href="seguimiento.html">tracker</a>; the <a href="historial.html">history</a> compares the 17th and the 18th of each year. More detail: <a href="no_return.html">point of no return</a> (teams that were in the pit) and <a href="max_return.html">point of maximum return</a> (teams with a cushion), with their distance, recovery and movement charts.</span></p>
   <section id="current"></section>
 </main>
@@ -119,7 +118,6 @@ const TEXT = {
     theme_button: "Claro / oscuro",
     intro: "La línea roja marca, en cada momento de la temporada, los puntos con los que (o con menos) nadie se ha salvado del descenso; la verde, los puntos con los que (o con más) nadie ha descendido. Entre ambas ha habido de todo. Primera División, de 1997-98 a 2025-26 (29 temporadas).",
     order_label: "Orden", order_matchday: "Por jornada oficial", order_played: "Por partidos jugados",
-    criterion_label: "Salvarse", criterion_pitch: "Deportivo (en el campo)", criterion_actual: "Real (no bajar de categoría)",
     compare_label: "Comparar con", compare_season_none: "— temporada —", compare_none: "— equipo —",
     chart_aria: "Línea de no retorno por jornada", view_table: "Ver como tabla",
     matchday: "Jornada", match: "Partido", who: "Quién", point: "punto", points: "puntos",
@@ -138,6 +136,7 @@ const TEXT = {
     zone_above: "En la verde o por encima: nadie ha descendido así", zone_below: "En la roja o por debajo: nadie se ha salvado así", zone_middle: "Zona intermedia",
     short_min: "Roja", short_max: "Verde", short_above: "Segura", short_below: "Crítica", short_middle: "Intermedia",
     promotion_tip: "† 1997-98 y 1998-99: el 17.º podía descender por promoción y el 18.º salvarse; no lo hemos tenido en cuenta (descendidos = los tres últimos).",
+    admin_tip: "‡ 2014-15: la referencia del 18.º es el Eibar, que acabó en puesto de descenso en el campo, aunque quien bajó fue el Elche, por decisión administrativa.",
     promotion_note: "† En 1997-98 y 1998-99 el 17.º clasificado también jugaba una promoción de descenso y podía bajar (y el 18.º podía salvarse), pero no lo hemos tenido en cuenta: contamos como descendidos solo a los tres últimos (del 18.º al 20.º) y como salvados a todos los demás."
   },
   en: {
@@ -148,7 +147,6 @@ const TEXT = {
     theme_button: "Light / Dark",
     intro: "The red line marks, at each moment of the season, the points total with which (or with fewer) nobody has avoided relegation; the green one, the total with which (or with more) nobody has been relegated. In between, anything has happened. Spain's Primera División, from 1997-98 to 2025-26 (29 seasons).",
     order_label: "Order", order_matchday: "By official matchday", order_played: "By matches played",
-    criterion_label: "Avoiding relegation", criterion_pitch: "On the pitch", criterion_actual: "Actual (not dropping a division)",
     compare_label: "Compare with", compare_season_none: "— season —", compare_none: "— team —",
     chart_aria: "Point-of-no-return line by matchday", view_table: "View as table",
     matchday: "Matchday", match: "Match", who: "Who", point: "point", points: "points",
@@ -167,6 +165,7 @@ const TEXT = {
     zone_above: "On or above the green line: no one has been relegated like this", zone_below: "On or below the red line: no one has survived like this", zone_middle: "Middle zone",
     short_min: "Red", short_max: "Green", short_above: "Safe", short_below: "Critical", short_middle: "Middle",
     promotion_tip: "† 1997-98 and 1998-99: the 17th could go down via play-off and the 18th survive; we have not taken that into account (relegated = the bottom three).",
+    admin_tip: "‡ 2014-15: the 18th-placed reference is Eibar, which finished in the relegation places on the pitch, although Elche was the team sent down by administrative decision.",
     promotion_note: "† In 1997-98 and 1998-99 the team finishing 17th also played a relegation play-off and could go down (and the 18th could survive), but we have not taken that into account: we count only the bottom three (18th to 20th) as relegated and everyone else as survivors."
   }
 };
@@ -177,11 +176,18 @@ const t = (key, ...args) => {
 };
 // Temporadas con promoción de descenso para el 17.º: sus equipos llevan un † que remite a la nota al pie.
 const PROMOTION_SEASONS = ["1997-98", "1998-99"];
-const flagged = name => name + (PROMOTION_SEASONS.includes(name.slice(-7)) ? " †" : "");
+// En la 2014-15 bajó el Elche por decisión administrativa; aquí cuenta lo del campo (bajaba el Eibar).
+const ADMIN_SEASON = "2014-15";
+// Qué cuenta como descender: lo que pasó en el campo.
+const CRITERION = "deportivo";
+const flagged = name => name + (PROMOTION_SEASONS.includes(name.slice(-7)) ? " †" : "") +
+  (name.slice(-7) === ADMIN_SEASON && /Eibar|Elche/.test(name) ? " ‡" : "");
 // Si el recuadro enseña algún equipo con †, la indicación va al pie del propio recuadro.
-const withTipNote = html => html.includes("†") ? html + '<span class="tipnote">' + t("promotion_tip") + "</span>" : html;
+const withTipNote = html => html + (html.includes("†") ? '<span class="tipnote">' + t("promotion_tip") + "</span>" : "") +
+  (html.includes("‡") ? '<span class="tipnote">' + t("admin_tip") + "</span>" : "");
 function toggleNote(noteId, ...containers) {
   document.getElementById(noteId).hidden = !containers.some(node => node.textContent.includes("†"));
+  document.getElementById(noteId + "-admin").hidden = !containers.some(node => node.textContent.includes("‡"));
 }
 function hideTooltips() {
   document.querySelectorAll("#tooltip, .tooltip").forEach(panel => { panel.style.display = "none"; panel.classList.remove("pinned", "touch"); });
@@ -216,7 +222,7 @@ const compareChooser = {
   },
   addEventListener: (type, listener) => teamSelect.addEventListener(type, listener)
 };
-const selectors = { order:document.getElementById("order"), criterion:document.getElementById("criterion"), compare:compareChooser };
+const selectors = { order:document.getElementById("order"), compare:compareChooser };
 
 [...new Set(Object.keys(DATA.trajectories.jornada).map(key => key.slice(-7)))]
   .sort().reverse()
@@ -237,7 +243,7 @@ function element(name, attributes, text) {
 
 function draw() {
   const order = selectors.order.value;
-  const line = DATA.line[order][selectors.criterion.value];
+  const line = DATA.line[order][CRITERION];
   const compareKey = selectors.compare.value;
   const compare = compareKey ? DATA.trajectories[order][compareKey] : null;
   const unit = order === "jornada" ? t("matchday") : t("match");
@@ -340,7 +346,7 @@ function draw() {
 function drawCurrent() {
   if (!DATA.current) return;
   const season = DATA.current.season;
-  const line = DATA.line.partidos[selectors.criterion.value];
+  const line = DATA.line.partidos[CRITERION];
   const teams = Object.entries(DATA.trajectories.partidos)
     .filter(([key]) => key.endsWith(season))
     .map(([key, trajectory]) => {
@@ -359,7 +365,6 @@ function drawCurrent() {
     teams.map(item => '<tr><td class="equipo">' + [crest(item.team) + teamName(item.team), item.played, item.points, item.minimum, item.maximum, item.zone].join("</td><td>") + "</td></tr>").join("") + "</table>";
 }
 
-selectors.criterion.addEventListener("change", drawCurrent);
 Object.values(selectors).forEach(selector => selector.addEventListener("change", draw));
 const requested = new URLSearchParams(location.hash.slice(1)).get("equipo");
 if (requested) selectors.compare.value = requested;

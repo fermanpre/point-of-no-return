@@ -30,6 +30,7 @@ PREMIER_TEXTS = [
     ("29 temporadas", "31 temporadas"),
     ("29 seasons", "31 seasons"),
     ('["1997-98", "1998-99"]', "[]"),
+    ('const ADMIN_SEASON = "2014-15";', 'const ADMIN_SEASON = "";'),
     ("const SPANISH_SHIFT_HOURS = 0;", "const SPANISH_SHIFT_HOURS = 1;"),
     ("(Spanish mainland time)", "(UK time)"),
     ("con la clasificación final en el campo", "con la clasificación final oficial"),
@@ -122,7 +123,6 @@ def adapt_to_premier(html):
     html = replace_constant(html, "SPOKEN_NAMES", spoken_names)
     html = replace_constant(html, "AWAY_VENUES", PREMIER_AWAY_VENUES)
     # En Inglaterra no hay descensos administrativos ni promociones que distinguir.
-    html = html.replace("</head>", "<style>label:has(> #criterion) { display:none; }</style>\n</head>")
     leftovers = [text for text in SPANISH_LEFTOVERS if text in html]
     if leftovers:
         raise ValueError(f"Quedan restos de la Primera División en una página de la Premier: {leftovers}")
