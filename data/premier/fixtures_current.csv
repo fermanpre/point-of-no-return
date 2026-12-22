@@ -1,45 +1,46 @@
 matchday,date,time,home_team,away_team,exact
-17,2026-12-26,,Fulham,Brighton,0
-17,2026-12-26,,Ipswich Town,Brentford,0
-17,2026-12-26,,Tottenham Hotspur,Bournemouth,0
-17,2026-12-26,12:30,Aston Villa,Leeds United,0
-17,2026-12-26,15:00,Everton,Sunderland,0
-17,2026-12-26,17:30,Hull City,Liverpool,0
-17,2026-12-26,20:00,Newcastle United,Manchester City,0
-17,2026-12-27,14:00,Coventry City,Chelsea,0
-17,2026-12-27,16:30,Manchester United,Nottingham Forest,0
-17,2026-12-27,19:00,Crystal Palace,Arsenal,0
-18,2026-12-29,,Tottenham Hotspur,Brighton,0
-18,2026-12-29,19:30,Hull City,Leeds United,0
-18,2026-12-29,20:15,Everton,Manchester City,0
-18,2026-12-30,,Coventry City,Brentford,0
-18,2026-12-30,,Crystal Palace,Bournemouth,0
-18,2026-12-30,,Ipswich Town,Chelsea,0
-18,2026-12-30,,Manchester United,Sunderland,0
-18,2026-12-30,,Newcastle United,Nottingham Forest,0
-18,2026-12-30,19:30,Fulham,Arsenal,0
-18,2026-12-30,20:15,Aston Villa,Liverpool,0
-19,2027-01-01,20:00,Leeds United,Everton,0
-19,2027-01-02,,Arsenal,Ipswich Town,0
-19,2027-01-02,,Liverpool,Coventry City,0
-19,2027-01-02,,Nottingham Forest,Fulham,0
-19,2027-01-02,,Sunderland,Hull City,0
-19,2027-01-02,12:30,Brighton,Manchester United,0
-19,2027-01-02,15:00,Brentford,Crystal Palace,0
-19,2027-01-02,17:30,Bournemouth,Aston Villa,0
-19,2027-01-03,14:00,Chelsea,Newcastle United,0
-19,2027-01-03,16:30,Manchester City,Tottenham Hotspur,0
-20,2027-01-05,,Brighton,Bournemouth,0
-20,2027-01-05,,Everton,Aston Villa,0
-20,2027-01-05,,Nottingham Forest,Hull City,0
-20,2027-01-05,19:30,Arsenal,Brentford,0
-20,2027-01-05,20:15,Sunderland,Liverpool,0
-20,2027-01-06,,Crystal Palace,Chelsea,0
-20,2027-01-06,,Ipswich Town,Coventry City,0
-20,2027-01-06,19:30,Fulham,Tottenham Hotspur,0
-20,2027-01-06,20:15,Leeds United,Manchester City,0
-20,2027-01-07,20:00,Manchester United,Newcastle United,0
+17,2026-12-26,12:30,Aston Villa,Leeds United,1
+17,2026-12-26,15:00,Everton,Sunderland,1
+17,2026-12-26,15:00,Fulham,Brighton,1
+17,2026-12-26,15:00,Ipswich Town,Brentford,1
+17,2026-12-26,15:00,Tottenham Hotspur,Bournemouth,1
+17,2026-12-26,17:30,Hull City,Liverpool,1
+17,2026-12-26,20:00,Newcastle United,Manchester City,1
+17,2026-12-27,14:00,Coventry City,Chelsea,1
+17,2026-12-27,16:30,Manchester United,Nottingham Forest,1
+17,2026-12-27,19:00,Crystal Palace,Arsenal,1
+18,2026-12-29,19:30,Hull City,Leeds United,1
+18,2026-12-29,19:30,Tottenham Hotspur,Brighton,1
+18,2026-12-29,20:15,Everton,Manchester City,1
+18,2026-12-30,19:30,Coventry City,Brentford,1
+18,2026-12-30,19:30,Crystal Palace,Bournemouth,1
+18,2026-12-30,19:30,Fulham,Arsenal,1
+18,2026-12-30,19:30,Manchester United,Sunderland,1
+18,2026-12-30,19:30,Newcastle United,Nottingham Forest,1
+18,2026-12-30,20:15,Aston Villa,Liverpool,1
+18,2026-12-30,20:15,Ipswich Town,Chelsea,1
+19,2027-01-01,20:00,Leeds United,Everton,1
+19,2027-01-02,12:30,Brighton,Manchester United,1
+19,2027-01-02,15:00,Arsenal,Ipswich Town,1
+19,2027-01-02,15:00,Brentford,Crystal Palace,1
+19,2027-01-02,15:00,Liverpool,Coventry City,1
+19,2027-01-02,15:00,Nottingham Forest,Fulham,1
+19,2027-01-02,15:00,Sunderland,Hull City,1
+19,2027-01-02,17:30,Bournemouth,Aston Villa,1
+19,2027-01-03,14:00,Chelsea,Newcastle United,1
+19,2027-01-03,16:30,Manchester City,Tottenham Hotspur,1
+20,2027-01-05,19:30,Arsenal,Brentford,1
+20,2027-01-05,19:30,Brighton,Bournemouth,1
+20,2027-01-05,19:30,Everton,Aston Villa,1
+20,2027-01-05,19:30,Nottingham Forest,Hull City,1
+20,2027-01-05,20:15,Sunderland,Liverpool,1
+20,2027-01-06,19:30,Crystal Palace,Chelsea,1
+20,2027-01-06,19:30,Fulham,Tottenham Hotspur,1
+20,2027-01-06,19:30,Ipswich Town,Coventry City,1
+20,2027-01-06,20:15,Leeds United,Manchester City,1
+20,2027-01-07,20:00,Manchester United,Newcastle United,1
 21,2027-01-16,,Aston Villa,Manchester United,0
+21,2027-01-16,,Bournemouth,Ipswich Town,0
 21,2027-01-16,,Brentford,Brighton,0
 21,2027-01-16,,Chelsea,Sunderland,0
 21,2027-01-16,,Coventry City,Everton,0
@@ -48,17 +49,16 @@ matchday,date,time,home_team,away_team,exact
 21,2027-01-16,,Manchester City,Nottingham Forest,0
 21,2027-01-16,,Newcastle United,Fulham,0
 21,2027-01-16,,Tottenham Hotspur,Leeds United,0
-21,2027-01-16,15:00,Bournemouth,Ipswich Town,0
 22,2027-01-23,,Arsenal,Newcastle United,0
 22,2027-01-23,,Brighton,Manchester City,0
 22,2027-01-23,,Crystal Palace,Tottenham Hotspur,0
 22,2027-01-23,,Everton,Brentford,0
 22,2027-01-23,,Fulham,Aston Villa,0
+22,2027-01-23,,Ipswich Town,Hull City,0
 22,2027-01-23,,Leeds United,Chelsea,0
 22,2027-01-23,,Manchester United,Liverpool,0
 22,2027-01-23,,Nottingham Forest,Bournemouth,0
 22,2027-01-23,,Sunderland,Coventry City,0
-22,2027-01-23,15:00,Ipswich Town,Hull City,0
 23,2027-01-30,,Aston Villa,Ipswich Town,0
 23,2027-01-30,,Bournemouth,Fulham,0
 23,2027-01-30,,Brentford,Manchester United,0
@@ -68,7 +68,8 @@ matchday,date,time,home_team,away_team,exact
 23,2027-01-30,,Liverpool,Everton,0
 23,2027-01-30,,Manchester City,Arsenal,0
 23,2027-01-30,,Newcastle United,Brighton,0
-23,2027-01-30,15:00,Tottenham Hotspur,Sunderland,0
+23,2027-01-30,,Tottenham Hotspur,Sunderland,0
+24,2027-02-06,,Arsenal,Liverpool,0
 24,2027-02-06,,Brighton,Hull City,0
 24,2027-02-06,,Crystal Palace,Coventry City,0
 24,2027-02-06,,Everton,Newcastle United,0
@@ -78,17 +79,16 @@ matchday,date,time,home_team,away_team,exact
 24,2027-02-06,,Manchester United,Chelsea,0
 24,2027-02-06,,Nottingham Forest,Brentford,0
 24,2027-02-06,,Sunderland,Aston Villa,0
-24,2027-02-06,15:00,Arsenal,Liverpool,0
 25,2027-02-10,,Aston Villa,Bournemouth,0
 25,2027-02-10,,Coventry City,Liverpool,0
 25,2027-02-10,,Crystal Palace,Brentford,0
+25,2027-02-10,,Everton,Leeds United,0
 25,2027-02-10,,Fulham,Nottingham Forest,0
 25,2027-02-10,,Hull City,Sunderland,0
 25,2027-02-10,,Ipswich Town,Arsenal,0
 25,2027-02-10,,Manchester United,Brighton,0
 25,2027-02-10,,Newcastle United,Chelsea,0
 25,2027-02-10,,Tottenham Hotspur,Manchester City,0
-25,2027-02-10,20:00,Everton,Leeds United,0
 26,2027-02-20,,Arsenal,Fulham,0
 26,2027-02-20,,Bournemouth,Crystal Palace,0
 26,2027-02-20,,Brentford,Coventry City,0
@@ -96,11 +96,12 @@ matchday,date,time,home_team,away_team,exact
 26,2027-02-20,,Chelsea,Ipswich Town,0
 26,2027-02-20,,Leeds United,Aston Villa,0
 26,2027-02-20,,Liverpool,Hull City,0
+26,2027-02-20,,Manchester City,Newcastle United,0
 26,2027-02-20,,Nottingham Forest,Manchester United,0
 26,2027-02-20,,Sunderland,Everton,0
-26,2027-02-20,15:00,Manchester City,Newcastle United,0
 27,2027-02-27,,Aston Villa,Chelsea,0
 27,2027-02-27,,Coventry City,Bournemouth,0
+27,2027-02-27,,Crystal Palace,Sunderland,0
 27,2027-02-27,,Everton,Nottingham Forest,0
 27,2027-02-27,,Fulham,Leeds United,0
 27,2027-02-27,,Hull City,Manchester City,0
@@ -108,7 +109,6 @@ matchday,date,time,home_team,away_team,exact
 27,2027-02-27,,Manchester United,Arsenal,0
 27,2027-02-27,,Newcastle United,Brentford,0
 27,2027-02-27,,Tottenham Hotspur,Liverpool,0
-27,2027-02-27,15:00,Crystal Palace,Sunderland,0
 28,2027-03-03,,Arsenal,Crystal Palace,0
 28,2027-03-03,,Bournemouth,Tottenham Hotspur,0
 28,2027-03-03,,Brentford,Ipswich Town,0
@@ -117,19 +117,20 @@ matchday,date,time,home_team,away_team,exact
 28,2027-03-03,,Leeds United,Hull City,0
 28,2027-03-03,,Liverpool,Aston Villa,0
 28,2027-03-03,,Manchester City,Everton,0
+28,2027-03-03,,Nottingham Forest,Newcastle United,0
 28,2027-03-03,,Sunderland,Manchester United,0
-28,2027-03-03,20:00,Nottingham Forest,Newcastle United,0
 29,2027-03-13,,Aston Villa,Hull City,0
 29,2027-03-13,,Bournemouth,Newcastle United,0
 29,2027-03-13,,Chelsea,Arsenal,0
 29,2027-03-13,,Coventry City,Manchester City,0
 29,2027-03-13,,Crystal Palace,Fulham,0
+29,2027-03-13,,Leeds United,Brighton,0
 29,2027-03-13,,Liverpool,Ipswich Town,0
 29,2027-03-13,,Manchester United,Everton,0
 29,2027-03-13,,Sunderland,Brentford,0
 29,2027-03-13,,Tottenham Hotspur,Nottingham Forest,0
-29,2027-03-13,15:00,Leeds United,Brighton,0
 30,2027-03-20,,Arsenal,Sunderland,0
+30,2027-03-20,,Brentford,Bournemouth,0
 30,2027-03-20,,Brighton,Coventry City,0
 30,2027-03-20,,Everton,Tottenham Hotspur,0
 30,2027-03-20,,Fulham,Liverpool,0
@@ -138,7 +139,6 @@ matchday,date,time,home_team,away_team,exact
 30,2027-03-20,,Manchester City,Manchester United,0
 30,2027-03-20,,Newcastle United,Leeds United,0
 30,2027-03-20,,Nottingham Forest,Aston Villa,0
-30,2027-03-20,15:00,Brentford,Bournemouth,0
 31,2027-04-10,,Aston Villa,Brighton,0
 31,2027-04-10,,Bournemouth,Manchester City,0
 31,2027-04-10,,Chelsea,Fulham,0
@@ -147,10 +147,11 @@ matchday,date,time,home_team,away_team,exact
 31,2027-04-10,,Leeds United,Nottingham Forest,0
 31,2027-04-10,,Liverpool,Newcastle United,0
 31,2027-04-10,,Manchester United,Hull City,0
+31,2027-04-10,,Sunderland,Ipswich Town,0
 31,2027-04-10,,Tottenham Hotspur,Brentford,0
-31,2027-04-10,15:00,Sunderland,Ipswich Town,0
 32,2027-04-17,,Arsenal,Aston Villa,0
 32,2027-04-17,,Brentford,Leeds United,0
+32,2027-04-17,,Brighton,Chelsea,0
 32,2027-04-17,,Everton,Bournemouth,0
 32,2027-04-17,,Fulham,Sunderland,0
 32,2027-04-17,,Hull City,Coventry City,0
@@ -158,17 +159,16 @@ matchday,date,time,home_team,away_team,exact
 32,2027-04-17,,Manchester City,Crystal Palace,0
 32,2027-04-17,,Newcastle United,Tottenham Hotspur,0
 32,2027-04-17,,Nottingham Forest,Liverpool,0
-32,2027-04-17,15:00,Brighton,Chelsea,0
 33,2027-04-24,,Aston Villa,Coventry City,0
 33,2027-04-24,,Bournemouth,Arsenal,0
 33,2027-04-24,,Brentford,Fulham,0
+33,2027-04-24,,Chelsea,Manchester City,0
 33,2027-04-24,,Everton,Brighton,0
 33,2027-04-24,,Leeds United,Liverpool,0
 33,2027-04-24,,Manchester United,Crystal Palace,0
 33,2027-04-24,,Newcastle United,Ipswich Town,0
 33,2027-04-24,,Nottingham Forest,Sunderland,0
 33,2027-04-24,,Tottenham Hotspur,Hull City,0
-33,2027-04-24,15:00,Chelsea,Manchester City,0
 34,2027-05-01,,Arsenal,Tottenham Hotspur,0
 34,2027-05-01,,Brighton,Nottingham Forest,0
 34,2027-05-01,,Coventry City,Manchester United,0
@@ -178,28 +178,29 @@ matchday,date,time,home_team,away_team,exact
 34,2027-05-01,,Ipswich Town,Leeds United,0
 34,2027-05-01,,Liverpool,Chelsea,0
 34,2027-05-01,,Manchester City,Brentford,0
-34,2027-05-01,15:00,Sunderland,Newcastle United,0
+34,2027-05-01,,Sunderland,Newcastle United,0
 35,2027-05-08,,Bournemouth,Manchester United,0
 35,2027-05-08,,Brentford,Aston Villa,0
 35,2027-05-08,,Brighton,Sunderland,0
 35,2027-05-08,,Everton,Hull City,0
 35,2027-05-08,,Fulham,Ipswich Town,0
 35,2027-05-08,,Leeds United,Arsenal,0
+35,2027-05-08,,Manchester City,Liverpool,0
 35,2027-05-08,,Newcastle United,Coventry City,0
 35,2027-05-08,,Nottingham Forest,Crystal Palace,0
 35,2027-05-08,,Tottenham Hotspur,Chelsea,0
-35,2027-05-08,15:00,Manchester City,Liverpool,0
 36,2027-05-15,,Arsenal,Nottingham Forest,0
 36,2027-05-15,,Aston Villa,Newcastle United,0
 36,2027-05-15,,Chelsea,Everton,0
 36,2027-05-15,,Coventry City,Tottenham Hotspur,0
 36,2027-05-15,,Crystal Palace,Brighton,0
+36,2027-05-15,,Hull City,Fulham,0
 36,2027-05-15,,Ipswich Town,Manchester City,0
 36,2027-05-15,,Liverpool,Brentford,0
 36,2027-05-15,,Manchester United,Leeds United,0
 36,2027-05-15,,Sunderland,Bournemouth,0
-36,2027-05-15,15:00,Hull City,Fulham,0
 37,2027-05-23,,Bournemouth,Chelsea,0
+37,2027-05-23,,Brentford,Hull City,0
 37,2027-05-23,,Brighton,Liverpool,0
 37,2027-05-23,,Everton,Arsenal,0
 37,2027-05-23,,Fulham,Coventry City,0
@@ -208,14 +209,13 @@ matchday,date,time,home_team,away_team,exact
 37,2027-05-23,,Newcastle United,Crystal Palace,0
 37,2027-05-23,,Nottingham Forest,Ipswich Town,0
 37,2027-05-23,,Tottenham Hotspur,Manchester United,0
-37,2027-05-23,15:00,Brentford,Hull City,0
 38,2027-05-30,,Arsenal,Brighton,0
 38,2027-05-30,,Aston Villa,Tottenham Hotspur,0
 38,2027-05-30,,Chelsea,Brentford,0
 38,2027-05-30,,Coventry City,Nottingham Forest,0
 38,2027-05-30,,Crystal Palace,Leeds United,0
 38,2027-05-30,,Hull City,Newcastle United,0
+38,2027-05-30,,Ipswich Town,Everton,0
 38,2027-05-30,,Liverpool,Bournemouth,0
 38,2027-05-30,,Manchester United,Fulham,0
 38,2027-05-30,,Sunderland,Manchester City,0
-38,2027-05-30,16:00,Ipswich Town,Everton,0
