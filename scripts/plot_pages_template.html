@@ -129,7 +129,7 @@ __FOOTER__
 <script>
 const DATA = __DATA__;
 __STANDINGS_JS__
-// «min»: página del punto de no retorno; «max»: página del punto de máximo retorno.
+// «min»: página del punto de no retorno; «max»: página del punto máximo de retorno.
 const PAGE = "__PAGE__";
 const IS_MIN = PAGE === "min";
 // Las curvas del mínimo no se dibujan antes de esta jornada: hasta entonces las fijan
@@ -151,7 +151,7 @@ narrowScreen.addEventListener("change", () => { setChartSize(); draw(); });
 const TOP = 16, BOTTOM = 40;
 const TEXT = {
   es: {
-    nav_main: "Principal", nav_track: "Seguimiento", nav_next: "Próximo partido", nav_pred: "Predictor", nav_hist: "Historial", nav_min: "Punto de no retorno", nav_max: "Punto de máximo retorno",
+    nav_main: "Principal", nav_track: "Seguimiento", nav_next: "Próximo partido", nav_pred: "Predictor", nav_hist: "Historial", nav_min: "Punto de no retorno", nav_max: "Punto máximo de retorno",
     breadcrumb: "Primera División, de 1997-98 a hoy",
     theme_button: "Claro / oscuro",
     min_title: "El punto de no retorno",
@@ -166,14 +166,14 @@ const TEXT = {
     min_rec_h: "Recuperaron mucho y no salieron",
     min_rec_p: "Entre los equipos que estaban entre los tres últimos tras cada jornada y no llegaron a salir de ellos en ninguna jornada posterior, la mayor distancia al 17.º que consiguieron recuperar (déficit en esa jornada menos el mejor déficit posterior).",
     min_rec_name: "Máxima recuperación sin salir del pozo", min_rec_col: "Puntos recuperados",
-    max_title: "El punto de máximo retorno",
-    max_doc_title: "El punto de máximo retorno · Primera División",
-    max_intro: "Tras cada jornada, la línea clásica marca los puntos con los que (o con más) nadie ha descendido. El «verdadero punto de máximo retorno» marca los puntos con los que (o con más) nadie que estuviera fuera de los tres últimos ha acabado entrando en ellos, ni siquiera para salvarse después. Primera División, de 1997-98 a 2025-26 (29 temporadas).",
+    max_title: "El punto máximo de retorno",
+    max_doc_title: "El punto máximo de retorno · Primera División",
+    max_intro: "Tras cada jornada, la línea clásica marca los puntos con los que (o con más) nadie ha descendido. El «verdadero punto máximo de retorno» marca los puntos con los que (o con más) nadie que estuviera fuera de los tres últimos ha acabado entrando en ellos, ni siquiera para salvarse después. Primera División, de 1997-98 a 2025-26 (29 temporadas).",
     max_classic: "Con esto o más, nadie ha descendido",
-    max_true: "Verdadero punto de máximo retorno: con esto o más, nadie ha caído al pozo",
+    max_true: "Verdadero punto máximo de retorno: con esto o más, nadie ha caído al pozo",
     max_band: "Solo cayeron al pozo equipos que después se salvaron",
     max_holder_classic: points => "con " + points + " o más, nadie ha descendido", max_holder_true: points => "con " + points + " o más, nadie ha caído al pozo",
-    max_vs_true: "respecto al verdadero punto de máximo retorno",
+    max_vs_true: "respecto al verdadero punto máximo de retorno",
     max_col_classic: "Nadie descendido con ≥", max_col_true: "Nadie ha caído con ≥",
     max_rec_h: "Perdieron mucho y no entraron",
     max_rec_p: "Entre los equipos que estaban fuera de los tres últimos tras cada jornada y no llegaron a entrar en ellos en ninguna jornada posterior, la mayor ventaja sobre el 18.º que llegaron a perder (margen en esa jornada menos el peor margen posterior).",

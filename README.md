@@ -1,6 +1,6 @@
 # point-of-no-return
 
-**Verlo en la web:** https://fermanpre.github.io/point-of-no-return/ (se actualiza solo tras cada jornada de la Primera División). Páginas aparte: [punto de no retorno](https://fermanpre.github.io/point-of-no-return/no_return.html) y [punto de máximo retorno](https://fermanpre.github.io/point-of-no-return/max_return.html).
+**Verlo en la web:** https://fermanpre.github.io/point-of-no-return/ (se actualiza solo tras cada jornada de la Primera División). Páginas aparte: [punto de no retorno](https://fermanpre.github.io/point-of-no-return/no_return.html) y [punto máximo de retorno](https://fermanpre.github.io/point-of-no-return/max_return.html).
 
 Puntos acumulados de cada equipo en cada jornada, para dibujar la **línea de no retorno**: el mínimo de puntos, jornada a jornada, con el que algún equipo ha logrado salvarse del descenso.
 
@@ -44,7 +44,7 @@ Cada equipo se puede ver de dos formas, que solo coinciden mientras no haya apla
 | `output/laliga/movements.csv` | Tras cada jornada: máxima ventaja de quien después cayó a los tres últimos y se salvó, y máxima desventaja de quien después salió de ellos y descendió |
 | `output/laliga/standings_by_matchday.csv` | Clasificación completa de cada temporada tras cada jornada oficial (puesto, PJ, puntos, goles); la 38 es la final con ajustes, y las anteriores usan el desempate provisional |
 | `output/laliga/true_line.csv` | Tras cada jornada (1 a 37): las líneas «true» y las recuperaciones máximas (ver «Las líneas true») |
-| `output/laliga/no_return.html`, `max_return.html` | Páginas del punto de no retorno y del punto de máximo retorno (copias en `docs/`) |
+| `output/laliga/no_return.html`, `max_return.html` | Páginas del punto de no retorno y del punto máximo de retorno (copias en `docs/`) |
 | `output/laliga/line_of_no_return.html` | Gráfico interactivo de la línea, con comparación por equipo y temporada |
 
 ## Clasificación de cada jornada
@@ -95,7 +95,7 @@ football-data publica con días de retraso, así que los partidos que todavía n
 | Predictor | Elegir un resultado para cada partido que le queda a un equipo, ver los puntos proyectados y qué les pasó a los equipos con esos puntos; y qué haría falta para llegar a una cifra de puntos |
 | Historial | Los puntos del 17.º y del 18.º de cada temporada, la diferencia entre ambos y los récords |
 | Punto de no retorno | La línea con su versión «verdadera», «Se salvaron estando hundidos», «Recuperaron mucho y no salieron» y «Sacaron la cabeza y descendieron» |
-| Punto de máximo retorno | La línea con su versión «verdadera», «Descendieron teniendo colchón», «Perdieron mucho y no entraron» y «Cayeron con colchón y se salvaron» |
+| Punto máximo de retorno | La línea con su versión «verdadera», «Descendieron teniendo colchón», «Perdieron mucho y no entraron» y «Cayeron con colchón y se salvaron» |
 
 Las dos páginas de las líneas llevan el selector «Salvarse» (deportivo o real) y la comparación con un equipo. Cada una abre con un índice con enlaces a sus gráficos.
 

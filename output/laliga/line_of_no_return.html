@@ -101,7 +101,7 @@
   <div class="legend" id="legend"></div>
   <div id="chart"><svg id="svg" viewBox="0 0 1100 520" role="img" data-i18n-aria="chart_aria"></svg><div id="tooltip"></div></div>
   <details><summary data-i18n="view_table"></summary><table id="table"></table><p class="footnote" id="note" data-i18n="promotion_note" hidden></p></details>
-  <p class="footnote"><span class="i18n-es">Para un equipo de esta temporada, mira su <a href="seguimiento.html">seguimiento</a>; el <a href="historial.html">historial</a> compara el 17.º y el 18.º de cada año. Más detalle: <a href="no_return.html">punto de no retorno</a> (los equipos que estaban en el pozo) y <a href="max_return.html">punto de máximo retorno</a> (los que tenían colchón), con sus gráficos de distancia, recuperación y movimientos.</span><span class="i18n-en">For a team of this season, see its <a href="seguimiento.html">tracker</a>; the <a href="historial.html">history</a> compares the 17th and the 18th of each year. More detail: <a href="no_return.html">point of no return</a> (teams that were in the pit) and <a href="max_return.html">point of maximum return</a> (teams with a cushion), with their distance, recovery and movement charts.</span></p>
+  <p class="footnote"><span class="i18n-es">Para un equipo de esta temporada, mira su <a href="seguimiento.html">seguimiento</a>; el <a href="historial.html">historial</a> compara el 17.º y el 18.º de cada año. Más detalle: <a href="no_return.html">punto de no retorno</a> (los equipos que estaban en el pozo) y <a href="max_return.html">punto máximo de retorno</a> (los que tenían colchón), con sus gráficos de distancia, recuperación y movimientos.</span><span class="i18n-en">For a team of this season, see its <a href="seguimiento.html">tracker</a>; the <a href="historial.html">history</a> compares the 17th and the 18th of each year. More detail: <a href="no_return.html">point of no return</a> (teams that were in the pit) and <a href="max_return.html">point of maximum return</a> (teams with a cushion), with their distance, recovery and movement charts.</span></p>
   <section id="current"></section>
 </main>
 <style>
@@ -329,7 +329,7 @@ const TEXT = {
     doc_title: "La línea de no retorno · Primera División",
     title: "La línea de no retorno",
     breadcrumb: "Primera División, de 1997-98 a hoy",
-    nav_main: "Principal", nav_track: "Seguimiento", nav_next: "Próximo partido", nav_pred: "Predictor", nav_hist: "Historial", nav_min: "Punto de no retorno", nav_max: "Punto de máximo retorno",
+    nav_main: "Principal", nav_track: "Seguimiento", nav_next: "Próximo partido", nav_pred: "Predictor", nav_hist: "Historial", nav_min: "Punto de no retorno", nav_max: "Punto máximo de retorno",
     theme_button: "Claro / oscuro",
     intro: "La línea roja marca, en cada momento de la temporada, los puntos con los que (o con menos) nadie se ha salvado del descenso; la verde, los puntos con los que (o con más) nadie ha descendido. Entre ambas ha habido de todo. Primera División, de 1997-98 a 2025-26 (29 temporadas).",
     order_label: "Orden", order_matchday: "Por jornada oficial", order_played: "Por partidos jugados",
@@ -547,7 +547,7 @@ function draw() {
       t("advanced", compare.advanced.map(item => t("advanced_item", item.matchday, pointsText(item.points))).join(", ")) + "</span>";
   }
   document.getElementById("table").innerHTML = "<tr><th>" + unit + "</th><th>" + t("col_min") + "</th>" + (compare ? "<th>" + flagged(compareKey) + "</th>" : "") + "<th>" + t("who") + "</th><th>" + t("col_max") + "</th><th>" + t("who") + "</th></tr>" +
-    line.map((item, index) => "<tr><td>" + (index + 1) + "</td><td>" + (index + 1 >= FIRST_POSITION_SHOWN && item.points >= 0 ? item.points : "") + "</td>" + (compare ? "<td>" + (compare.points[index] ?? "") + "</td>" : "") + "<td>" + (index + 1 >= FIRST_POSITION_SHOWN ? item.holders.map(flagged).join(", ") : "") + "</td><td>" + item.maximum + "</td><td>" + item.maximumHolders.map(flagged).join(", ") + "</td></tr>").join("");
+    line.map((item, index) => "<tr><td>" + (index + 1) + "</td><td>" + (index + 1 >= FIRST_POSITION_SHOWN && item.points >= 0 ? item.points : "") + "</td>" + (compare ? "<td>" + (compare.points[index] ?? "") + "</td>" : "") + "<td>" + (index + 1 >= FIRST_POSITION_SHOWN ? item.holders.map(flagged).join(", ") : "") + "</td><td>" + item.maximum + "</td><td>" + item.maximumHolders.map(flagged).join(", ") + "</td></tr>").slice(FIRST_POSITION_SHOWN).join("");
   toggleNote("note", svg, document.getElementById("legend"), document.getElementById("table"));
 }
 

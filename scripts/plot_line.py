@@ -368,7 +368,7 @@ def add_current_season(trajectories):
 
 
 def write_threshold_pages(data):
-    """Escribe las páginas «punto de no retorno» y «punto de máximo retorno».
+    """Escribe las páginas «punto de no retorno» y «punto máximo de retorno».
 
     Cada una va en output/laliga (enlace a la principal: line_of_no_return.html) y en docs
     (enlace a la principal: index.html). Solo usan el orden por jornada oficial.
@@ -435,7 +435,7 @@ def main():
     data["current"] = add_current_season(data["trajectories"])
     main_template_text = TEMPLATE_PATH.read_text(encoding="utf-8")
     template = with_footer(with_standings_dialog(main_template_text))
-    # Los márgenes y movimientos solo los usan las páginas de no retorno y de máximo retorno.
+    # Los márgenes y movimientos solo los usan las páginas de no retorno y máximo de retorno.
     main_data = {key: value for key, value in data.items() if key not in ("margins", "movements")}
     page = template.replace("__DATA__", json.dumps(main_data, ensure_ascii=False, separators=(",", ":")))
     CHART_PATH.write_text(page, encoding="utf-8")

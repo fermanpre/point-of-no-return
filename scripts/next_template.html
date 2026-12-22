@@ -20,6 +20,12 @@ __TEAM_CSS__
     .frente .chips { display:flex; flex-wrap:nowrap; gap:2px; }
     .frente .chips .chip { min-width:0; width:19px; padding:2px 0; margin:0; font-size:11px; text-align:center; }
   }
+  @media (max-width:600px) {
+    table.compacta { width:100%; font-size:12px; }
+    table.compacta th, table.compacta td { padding:5px 5px 5px 0; }
+    table.compacta .chip { min-width:0; width:19px; padding:2px 0; }
+  }
+  @media (max-width:600px) { .solo-ancho-celda { display:none; } }
   .resultado-g { color:var(--maximum-line); font-weight:700; }
   .resultado-p { color:var(--minimum-line); font-weight:700; }
 </style>
@@ -71,6 +77,7 @@ const TEXT = {
     results_intro: (team, points, game) => sentenceStart(team) + " tiene " + points + " tras " + (game - 1) + " partidos. Con cada resultado del próximo partido tendría, tras " + game + " partidos:",
     result_win: "Victoria", result_draw: "Empate", result_loss: "Derrota",
     col_result: "Resultado", col_points_after: "Puntos", col_zone: "Zona", col_comparable: "Equipos con esos puntos", col_relegated_count: "Descendieron", col_percent: "% descenso",
+    short_result: "Res.", short_points_after: "Pts", short_zone: "Zona", short_comparable: "Igual", short_relegated_count: "Desc.", short_percent: "%", short_band: "±1", zone_short_safe: "Segura", zone_short_danger: "Peligro", zone_short_down: "Nadie",
     col_band: "Con ±1 punto",
     comparable_text: (total, saved) => total === 0 ? "ninguno" : total + " (" + saved + (saved === 1 ? " se salvó" : " se salvaron") + ")",
     band_text: (total, relegated, percent) => total === 0 ? "ninguno" : relegated + " de " + total + " (" + percent + "%)",
@@ -105,6 +112,7 @@ const TEXT = {
     results_intro: (team, points, game) => team + " has " + points + " after " + (game - 1) + " matches. With each result of the next match it would have, after " + game + " matches:",
     result_win: "Win", result_draw: "Draw", result_loss: "Loss",
     col_result: "Result", col_points_after: "Points", col_zone: "Zone", col_comparable: "Teams on those points", col_relegated_count: "Relegated", col_percent: "% relegated",
+    short_result: "Res.", short_points_after: "Pts", short_zone: "Zone", short_comparable: "Same", short_relegated_count: "Rel.", short_percent: "%", short_band: "±1", zone_short_safe: "Safe", zone_short_danger: "Danger", zone_short_down: "None",
     col_band: "Within ±1 point",
     comparable_text: (total, saved) => total === 0 ? "none" : total + " (" + saved + " stayed up)",
     band_text: (total, relegated, percent) => total === 0 ? "none" : relegated + " of " + total + " (" + percent + "%)",
@@ -197,13 +205,14 @@ function drawResults(team, info) {
     const total = points + gained;
     const exact = summarize(comparableTeams(game, total, total));
     const band = summarize(comparableTeams(game, Math.max(0, total - BAND_MARGIN), total + BAND_MARGIN));
-    return "<tr><td class=\"" + className + "\">" + t(nameKey) + "</td><td>" + total + "</td><td>" + t("zone_name_" + zoneOf(game, total)) + "</td><td>" +
-      t("comparable_text", exact.total, exact.saved) + "</td><td>" + (exact.total ? exact.relegated : t("none")) + "</td><td>" +
+    const zone = zoneOf(game, total);
+    return "<tr><td class=\"" + className + "\">" + t(nameKey) + "</td><td>" + total + "</td><td>" + responsive(t("zone_name_" + zone), t("zone_short_" + zone)) + "</td><td>" +
+      responsive(t("comparable_text", exact.total, exact.saved), exact.total) + "</td><td>" + (exact.total ? exact.relegated : t("none")) + "</td><td>" +
       (exact.total ? percentOf(exact.relegated, exact.total) + "%" : t("none")) + "</td><td>" +
-      t("band_text", band.total, band.relegated, band.total ? percentOf(band.relegated, band.total) : 0) + "</td></tr>";
+      responsive(t("band_text", band.total, band.relegated, band.total ? percentOf(band.relegated, band.total) : 0), band.total ? band.relegated + "/" + band.total : "—") + "</td></tr>";
   });
   container.innerHTML = "<h2>" + t("results_title") + "</h2><p>" + t("results_intro", team, t("pointsText", points), game) + "</p>" +
-    '<div class="tabla-ancha"><table><tr><th>' + [t("col_result"), t("col_points_after"), t("col_zone"), t("col_comparable"), t("col_relegated_count"), t("col_percent"), t("col_band")].join("</th><th>") +
+    '<div class="tabla-ancha"><table class="compacta"><tr><th>' + ["result", "points_after", "zone", "comparable", "relegated_count", "percent", "band"].map(column => responsive(t("col_" + column), t("short_" + column))).join("</th><th>") +
     "</th></tr>" + rows.join("") + "</table></div>";
 }
 
@@ -221,10 +230,10 @@ function drawHeadToHead(team, rival) {
     const teamGoals = home === team ? homeGoals : awayGoals;
     const rivalGoals = home === team ? awayGoals : homeGoals;
     const result = resultOf(teamGoals, rivalGoals);
-    return "<tr><td>" + dateText(date) + "</td><td>" + season + '</td><td class="equipo">' + teamName(home) + " " + homeGoals + "-" + awayGoals + " " + teamName(away) + '</td><td><span class="chip ' + result + '">' + t("result_" + result) + "</span></td></tr>";
+    return "<tr><td>" + responsive(dateText(date), dateText(date).replace(/\/20(\d\d)$/, "/$1")) + '</td><td class="solo-ancho-celda">' + season + '</td><td class="equipo">' + teamName(home) + " " + homeGoals + "-" + awayGoals + " " + teamName(away) + '</td><td><span class="chip ' + result + '">' + t("result_" + result) + "</span></td></tr>";
   });
   container.innerHTML = "<h2>" + t("h2h_title") + "</h2><p>" + t("h2h_record", team, wins + draws + losses, wins, draws, losses) + "</p>" +
-    (rows.length ? "<h3>" + t("h2h_last") + '</h3><div class="tabla-ancha"><table><tr><th>' + [t("col_date"), t("col_season"), t("col_match"), t("col_outcome") + " " + teamName(team)].join("</th><th>") + "</th></tr>" + rows.join("") + "</table></div>" : "");
+    (rows.length ? "<h3>" + t("h2h_last") + '</h3><div class="tabla-ancha"><table class="compacta"><tr><th>' + t("col_date") + '</th><th class="solo-ancho-celda">' + t("col_season") + "</th><th>" + t("col_match") + "</th><th>" + responsive(t("col_outcome") + " " + teamName(team), "") + "</th></tr>" + rows.join("") + "</table></div>" : "");
 }
 
 function drawLeague(highlighted) {
