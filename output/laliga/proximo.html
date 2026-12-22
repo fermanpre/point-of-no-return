@@ -100,6 +100,8 @@
   tr.propio.descenso td { background:color-mix(in srgb, var(--minimum-line) 16%, transparent); }
   .aviso-muestra { color:var(--muted); font-size:13px; }
   .tabla-ancha { overflow-x:auto; }
+  /* En el móvil las tablas ocupan todo el ancho: la regla general las hace bloque y se quedaban cortas. */
+  @media (max-width:600px) { .tabla-ancha > table { display:table; width:100%; } }
 
   .partido { border:1px solid var(--axis); border-radius:10px; padding:14px 16px; margin:12px 0; background:var(--surface); }
   .partido .jornada { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
@@ -116,7 +118,7 @@
   .frente .valor.alerta { color:var(--minimum-line); }
   /* En el móvil, la comparación tiene que caber entera: menos relleno y marcas más pequeñas. */
   @media (max-width:600px) {
-    .frente th, .frente td { padding:6px 6px 6px 0; }
+    .frente th, .frente td { padding:6px 4px 6px 0; }
     .frente td.etiqueta { font-size:11px; max-width:76px; }
     .frente .chips { display:flex; flex-wrap:nowrap; gap:2px; }
     .frente .chips .chip { min-width:0; width:19px; padding:2px 0; margin:0; font-size:11px; text-align:center; }
