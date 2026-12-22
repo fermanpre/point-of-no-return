@@ -152,12 +152,13 @@ Cada mitad de la temporada es una liga completa y cada equipo juega una vez por 
 
 ## Premier League
 
-Web en `docs/premier/`, de 1995-96 (primera temporada con 20 equipos y tres puntos) a 2025-26, más la temporada en curso.
+Web en `docs/premier/`, con las 34 temporadas de 20 equipos y tres puntos: 1988-89 a 1990-91 (First Division) y 1995-96 a 2025-26, más la temporada en curso. De 1991-92 a 1994-95 fueron 22 equipos.
 
 - **Configuración:** `scripts/leagues.py`. La liga activa se elige con la variable de entorno `PONR_LEAGUE` (`laliga` por defecto, `premier`).
 - **Datos:** `python scripts\fetch_premier.py`, `python scripts\build_premier.py`; después, con `PONR_LEAGUE=premier`, `build_tables.py`, `validate.py` y `plot_line.py`.
 - **Páginas:** las plantillas son las mismas; `scripts/league_pages.py` cambia textos, colores, nombres y estadios al escribirlas y falla si queda algún resto de la Primera División.
-- **Desempate:** puntos, diferencia de goles y goles a favor. **Sanciones:** Middlesbrough 1996-97, Portsmouth 2009-10, Everton y Nottingham Forest 2023-24.
+- **Desempate:** puntos, diferencia de goles y goles a favor. **Sanciones:** Middlesbrough 1996-97, Portsmouth 2009-10, Everton y Nottingham Forest 2023-24, y Arsenal y Manchester United 1990-91.
+- **1988-89 a 1990-91:** resultados de engsoccerdata. No hay jornada oficial: la «jornada» de cada equipo es su número de partido (`away_matchday` en `matches.csv`). En 1990-91 solo bajaron dos.
 - **Cambio de temporada:** revisar `PREMIER_TEAM_COLORS`, `PREMIER_SHORT_NAMES`, `PREMIER_AWAY_VENUES` y los escudos (`fetch_crests.py`).
 - **Actualización:** `update_current_season.py` recorre las dos ligas y hace un único commit.
 

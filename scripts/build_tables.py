@@ -95,7 +95,9 @@ def team_matches(season_matches):
         home_points = standings.match_points(match["home_goals"], match["away_goals"])
         away_points = standings.match_points(match["away_goals"], match["home_goals"])
         by_team.setdefault(match["home_team"], []).append((match, home_points))
-        by_team.setdefault(match["away_team"], []).append((match, away_points))
+        # Sin jornada oficial, el visitante lleva su propio número de partido.
+        away_view = dict(match, matchday=match.get("away_matchday", match["matchday"]))
+        by_team.setdefault(match["away_team"], []).append((away_view, away_points))
     return by_team
 
 
@@ -155,8 +157,9 @@ def build_margin_rows(matchday_rows):
     deficits = {}
     for (matchday, season), table in tables.items():
         ranked_points = sorted((row["points"] for row in table), reverse=True)
-        points_of_17th = ranked_points[16]
-        points_of_18th = ranked_points[17]
+        last_safe = SAFE_POSITION_COUNT + (3 - leagues.relegated_places(season)) - 1
+        points_of_17th = ranked_points[last_safe]
+        points_of_18th = ranked_points[last_safe + 1]
         for row in table:
             for criterion, kinds_relegated in (("deportivo", KINDS_RELEGATED_ON_THE_PITCH),
                                                ("real", KINDS_RELEGATED_IN_REALITY)):
@@ -214,11 +217,12 @@ def provisional_ranking(played_matches):
 def bottom_three_by_matchday(season_matches, adjustments):
     """Lista de 38 conjuntos: los equipos en los tres últimos puestos tras cada jornada."""
     bottom_three = []
+    places = leagues.relegated_places(season_matches[0]["season"])
     for matchday in range(1, MATCHES_PER_TEAM):
-        played = [match for match in season_matches if match["matchday"] <= matchday]
-        bottom_three.append(set(provisional_ranking(played)[-3:]))
+        played = standings.played_up_to(season_matches, matchday)
+        bottom_three.append(set(provisional_ranking(played)[-places:]))
     final_ranking = [row[0] for row in standings.final_standings(season_matches, adjustments)]
-    bottom_three.append(set(final_ranking[-3:]))
+    bottom_three.append(set(final_ranking[-places:]))
     return bottom_three
 
 
@@ -239,6 +243,7 @@ def build_movement_rows(matchday_rows, matches_by_season, adjustments, relegatio
                               if adjusted_season == season}
         bottom_three = bottom_three_by_matchday(season_matches, season_adjustments)
         teams = sorted({match["home_team"] for match in season_matches})
+        last_safe = SAFE_POSITION_COUNT + (3 - leagues.relegated_places(season)) - 1
         for matchday in range(1, MATCHES_PER_TEAM + 1):
             ranked_points = sorted((points[(season, team, matchday)] for team in teams), reverse=True)
             later = bottom_three[matchday:]
@@ -251,10 +256,10 @@ def build_movement_rows(matchday_rows, matches_by_season, adjustments, relegatio
                     if team in bottom_three[matchday - 1]:
                         if not saved and any(team not in group for group in later):
                             candidates.setdefault(("deficit_escaped_relegated", criterion, matchday), []).append(
-                                (ranked_points[16] - own_points, season, team))
+                                (ranked_points[last_safe] - own_points, season, team))
                     elif saved and any(team in group for group in later):
                         candidates.setdefault(("margin_fell_saved", criterion, matchday), []).append(
-                            (own_points - ranked_points[17], season, team))
+                            (own_points - ranked_points[last_safe + 1], season, team))
 
     movement_rows = []
     for matchday in range(1, MATCHES_PER_TEAM + 1):
@@ -282,12 +287,13 @@ def build_standings_rows(matches_by_season, adjustments):
         season_adjustments = {team: value for (adjusted_season, team), value in adjustments.items()
                               if adjusted_season == season}
         for matchday in range(1, MATCHES_PER_TEAM + 1):
-            played_matches = [match for match in season_matches if match["matchday"] <= matchday]
+            played_matches = standings.played_up_to(season_matches, matchday)
             overall = standings.accumulate(played_matches)
             matches_played = {}
             for match in played_matches:
-                for team in (match["home_team"], match["away_team"]):
-                    matches_played[team] = matches_played.get(team, 0) + 1
+                for team, counts in ((match["home_team"], match["counts_home"]), (match["away_team"], match["counts_away"])):
+                    if counts:
+                        matches_played[team] = matches_played.get(team, 0) + 1
             if matchday == MATCHES_PER_TEAM:
                 ranking = [row[0] for row in standings.final_standings(season_matches, season_adjustments)]
             else:
@@ -304,7 +310,7 @@ def build_standings_rows(matches_by_season, adjustments):
     return standings_rows
 
 
-def is_relegation_still_possible(points_of_all_teams, own_points, matches_left):
+def is_relegation_still_possible(points_of_all_teams, own_points, matches_left, safe_count=SAFE_POSITION_COUNT):
     """¿Puede el equipo acabar todavía entre los tres últimos?
 
     Caso más desfavorable: el equipo no suma nada más y los demás suman todo lo que pueden. Un
@@ -317,10 +323,10 @@ def is_relegation_still_possible(points_of_all_teams, own_points, matches_left):
         if other_points + POINTS_PER_WIN * matches_left >= own_points:
             teams_that_can_reach_it += 1
     # El propio equipo también cumple la condición, así que se descuenta.
-    return teams_that_can_reach_it - 1 >= SAFE_POSITION_COUNT
+    return teams_that_can_reach_it - 1 >= safe_count
 
 
-def is_survival_still_possible(points_of_all_teams, own_points, matches_left):
+def is_survival_still_possible(points_of_all_teams, own_points, matches_left, safe_count=SAFE_POSITION_COUNT):
     """¿Puede el equipo acabar todavía fuera de los tres últimos?
 
     Caso más favorable: el equipo gana todo lo que le queda y los demás no suman nada más.
@@ -332,7 +338,7 @@ def is_survival_still_possible(points_of_all_teams, own_points, matches_left):
     for other_points in points_of_all_teams:
         if other_points > best_final_points:
             teams_certainly_above += 1
-    return teams_certainly_above < SAFE_POSITION_COUNT
+    return teams_certainly_above < safe_count
 
 
 def build_true_line_rows(matchday_rows, matches_by_season, adjustments):
@@ -366,8 +372,9 @@ def build_true_line_rows(matchday_rows, matches_by_season, adjustments):
         points_of_18th = {}
         for matchday in range(1, MATCHES_PER_TEAM + 1):
             ranked_points = sorted((points[(season, team, matchday)] for team in teams), reverse=True)
-            points_of_17th[matchday] = ranked_points[16]
-            points_of_18th[matchday] = ranked_points[17]
+            safe_count = SAFE_POSITION_COUNT + (3 - leagues.relegated_places(season))
+            points_of_17th[matchday] = ranked_points[safe_count - 1]
+            points_of_18th[matchday] = ranked_points[safe_count]
 
         for matchday in range(1, MATCHES_PER_TEAM):
             later_matchdays = range(matchday + 1, MATCHES_PER_TEAM + 1)
@@ -387,7 +394,7 @@ def build_true_line_rows(matchday_rows, matches_by_season, adjustments):
                 elif not was_in_the_zone and changed_side:
                     candidates.setdefault(("true_max", matchday), []).append((own_points, season, team))
                 elif was_in_the_zone:
-                    if not is_survival_still_possible(points_of_all_teams, own_points, matches_left):
+                    if not is_survival_still_possible(points_of_all_teams, own_points, matches_left, safe_count):
                         continue
                     deficit_now = points_of_17th[matchday] - own_points
                     best_deficit = deficit_now
@@ -396,7 +403,7 @@ def build_true_line_rows(matchday_rows, matches_by_season, adjustments):
                     candidates.setdefault(("recovery_stuck", matchday), []).append(
                         (deficit_now - best_deficit, season, team))
                 else:
-                    if not is_relegation_still_possible(points_of_all_teams, own_points, matches_left):
+                    if not is_relegation_still_possible(points_of_all_teams, own_points, matches_left, safe_count):
                         continue
                     margin_now = own_points - points_of_18th[matchday]
                     worst_margin = margin_now

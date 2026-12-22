@@ -25,7 +25,6 @@ import leagues
 DATA_DIRECTORY = leagues.ACTIVE.data_directory
 RAW_DIRECTORY = leagues.ACTIVE.raw_directory
 FIRST_OPENFOOTBALL_START_YEAR = 2000
-FIRST_RELEGATED_POSITION = 18
 
 # Nombre canónico de cada equipo y las formas en que aparece en las fuentes (sin «FC» ni «AFC»).
 TEAM_NAMES = {
@@ -42,7 +41,7 @@ TEAM_NAMES = {
     "Sheffield Wednesday": ["Sheffield Weds"], "Southampton": [], "Stoke City": ["Stoke"], "Sunderland": [],
     "Swansea City": ["Swansea"], "Tottenham Hotspur": ["Tottenham"], "Watford": [],
     "West Bromwich Albion": ["West Brom"], "West Ham United": ["West Ham"], "Wigan Athletic": ["Wigan"],
-    "Wimbledon": [], "Wolverhampton Wanderers": ["Wolves"],
+    "Wimbledon": [], "Wolverhampton Wanderers": ["Wolves"], "Millwall": [],
 }
 
 CANONICAL_BY_NAME = {}
@@ -74,6 +73,8 @@ def collect_aliases(seasons):
         aliases[(source, name.strip())] = canonical(name)
 
     for season in seasons:
+        if is_earlier_season(season):
+            continue
         with open(RAW_DIRECTORY / "footballdata" / f"{season}.csv", encoding="utf-8-sig",
                   errors="replace", newline="") as handle:
             for row in csv.DictReader(handle):
@@ -90,6 +91,35 @@ def collect_aliases(seasons):
                 add("openfootball", match["home_team"])
                 add("openfootball", match["away_team"])
     return aliases
+
+
+def is_earlier_season(season):
+    return int(season[:4]) in leagues.ACTIVE.earlier_start_years
+
+
+def build_earlier_matches(season):
+    """Partidos de 1988-89 a 1990-91 (engsoccerdata). No hay jornada oficial.
+
+    La «jornada» de cada equipo es el número de partido que ha jugado, por orden de fecha: por eso
+    el local lleva la suya en «matchday» y el visitante en «away_matchday».
+    """
+    with open(RAW_DIRECTORY / "engsoccerdata" / "england.csv", encoding="utf-8", newline="") as handle:
+        rows = [row for row in csv.DictReader(handle) if row["tier"] == "1" and row["Season"] == season[:4]]
+    if len(rows) != sources.MATCHES_PER_SEASON:
+        raise ValueError(f"{season}: engsoccerdata trae {len(rows)} partidos")
+    rows.sort(key=lambda row: (row["Date"], row["home"]))
+    games_played = {}
+    built = []
+    for row in rows:
+        home_team, away_team = canonical(row["home"]), canonical(row["visitor"])
+        for team in (home_team, away_team):
+            games_played[team] = games_played.get(team, 0) + 1
+        built.append({"season": season, "matchday": games_played[home_team],
+                      "away_matchday": games_played[away_team], "date": row["Date"],
+                      "home_team": home_team, "away_team": away_team, "home_goals": int(row["hgoal"]),
+                      "away_goals": int(row["vgoal"]), "matchday_source": "partidos"})
+    built.sort(key=lambda match: (match["matchday"], match["date"], match["home_team"]))
+    return built
 
 
 def build_matches(season, aliases, warnings):
@@ -165,11 +195,14 @@ def main():
 
     matches, standings_rows, relegated_rows, adjustment_rows, warnings = [], [], [], [], []
     for season in seasons:
-        matches.extend(build_matches(season, aliases, warnings))
+        if is_earlier_season(season):
+            matches.extend(build_earlier_matches(season))
+        else:
+            matches.extend(build_matches(season, aliases, warnings))
         table = read_wikipedia_table(season)
         standings_rows.extend(table)
         for row in table:
-            if row["position"] >= FIRST_RELEGATED_POSITION:
+            if row["position"] > sources.TEAMS_PER_SEASON - leagues.relegated_places(season):
                 relegated_rows.append({"season": season, "team": row["team"], "kind": "campo",
                                        "note": "Descenso deportivo"})
             if row["adjustment"]:
@@ -177,8 +210,8 @@ def main():
                                         "reason": f"Sanción de puntos ({row['adjustment']})"})
 
     write_csv(DATA_DIRECTORY / "matches.csv",
-              ["season", "matchday", "date", "home_team", "away_team", "home_goals", "away_goals",
-               "matchday_source"], matches)
+              ["season", "matchday", "away_matchday", "date", "home_team", "away_team", "home_goals",
+               "away_goals", "matchday_source"], matches)
     write_csv(DATA_DIRECTORY / "standings_final.csv", list(standings_rows[0]), standings_rows)
     write_csv(DATA_DIRECTORY / "relegated.csv", ["season", "team", "kind", "note"], relegated_rows)
     write_csv(DATA_DIRECTORY / "adjustments.csv", ["season", "team", "points", "reason"], adjustment_rows)

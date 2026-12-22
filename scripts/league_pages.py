@@ -14,6 +14,11 @@ import leagues
 
 # Textos que cambian en la Premier, en este orden (los más largos, primero).
 PREMIER_TEXTS = [
+    # Desde 1988 hay temporadas de la First Division: se habla de «máxima categoría».
+    ("No se han enfrentado en Primera División desde 1997-98.", "No se han enfrentado en la máxima categoría en las temporadas analizadas."),
+    ('"Desde 1997-98, " + total + " partidos de Primera División: "', '"En las temporadas analizadas, " + total + " partidos en la máxima categoría: "'),
+    ("They have not met in the Primera División since 1997-98.", "They have not met in the top flight in the seasons covered."),
+    ('"Since 1997-98, " + total + " Primera División matches: "', '"In the seasons covered, " + total + " top-flight matches: "'),
     ("Spain's Primera División", "Premier League"),
     ("in the Primera División", "in the Premier League"),
     ("en Primera División", "en la Premier League"),
@@ -21,14 +26,14 @@ PREMIER_TEXTS = [
     ("Primera División", "Premier League"),
     ("salen de football-data.co.uk y de Wikipedia", "salen de openfootball y de football-data.co.uk"),
     ("come from football-data.co.uk and Wikipedia", "come from openfootball and football-data.co.uk"),
-    ("de 1997-98 a hoy", "de 1995-96 a hoy"),
-    ("from 1997-98 to date", "from 1995-96 to date"),
-    ("de 1997-98 a 2025-26", "de 1995-96 a 2025-26"),
-    ("from 1997-98 to 2025-26", "from 1995-96 to 2025-26"),
-    ("esde 1997-98", "esde 1995-96"),
-    ("ince 1997-98", "ince 1995-96"),
-    ("29 temporadas", "31 temporadas"),
-    ("29 seasons", "31 seasons"),
+    ("de 1997-98 a hoy", "de 1988-89 a 1990-91 y de 1995-96 a hoy"),
+    ("from 1997-98 to date", "from 1988-89 to 1990-91 and from 1995-96 to date"),
+    ("de 1997-98 a 2025-26", "de 1988-89 a 1990-91 y de 1995-96 a 2025-26"),
+    ("from 1997-98 to 2025-26", "from 1988-89 to 1990-91 and from 1995-96 to 2025-26"),
+    ("esde 1997-98", "esde 1988-89"),
+    ("ince 1997-98", "ince 1988-89"),
+    ("29 temporadas", "34 temporadas"),
+    ("29 seasons", "34 seasons"),
     ('["1997-98", "1998-99"]', "[]"),
     ('const ADMIN_SEASON = "2014-15";', 'const ADMIN_SEASON = "";'),
     ("const SPANISH_SHIFT_HOURS = 0;", "const SPANISH_SHIFT_HOURS = 1;"),
@@ -65,7 +70,7 @@ PREMIER_TEAM_COLORS = {
     "Sheffield Wednesday": "#3872c6", "Southampton": "#cf3540", "Stoke City": "#cf4a55", "Sunderland": "#dc3b32",
     "Swansea City": "#6d7480", "Tottenham Hotspur": "#4c5fa8", "Watford": "#b59210",
     "West Bromwich Albion": "#4a6bb0", "West Ham United": "#9c3a55", "Wigan Athletic": "#2f74c8",
-    "Wimbledon": "#4763c4", "Wolverhampton Wanderers": "#cf8a0c",
+    "Wimbledon": "#4763c4", "Wolverhampton Wanderers": "#cf8a0c", "Millwall": "#2f5fbf",
 }
 
 PREMIER_SHORT_NAMES = {

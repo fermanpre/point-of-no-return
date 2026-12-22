@@ -525,7 +525,8 @@ function distances(key) {
   const rivals = Object.entries(DATA.trajectories.jornada).filter(([name]) => name.endsWith(season)).map(([, item]) => item.points);
   return DATA.trajectories.jornada[key].points.map((points, index) => {
     const ranked = rivals.map(item => item[index]).sort((first, second) => second - first);
-    return points >= ranked[16] ? points - ranked[17] : points - ranked[16];
+    const lastSafe = season === "1990-91" ? 17 : 16;
+    return points >= ranked[lastSafe] ? points - ranked[lastSafe + 1] : points - ranked[lastSafe];
   });
 }
 

@@ -216,6 +216,8 @@ const STANDINGS_TEXT = {
     title: (matchday, season) => "Clasificación tras la jornada " + matchday + " · " + season,
     position: "Pos.", team: "Equipo", played: "PJ", points: "Pts", goals_for: "GF", goals_against: "GC", difference: "DG",
     previous: "Jornada anterior", next: "Jornada siguiente", close: "Cerrar",
+    cut_two: (last, first) => "El 18.º tiene " + last + " puntos y el 19.º, " + first + " (ese año bajaron dos).",
+    counted: "Sin jornada oficial: la «jornada N» es la tabla con cada equipo tras su N-ésimo partido.",
     cut: (seventeenth, eighteenth) => "El 17.º tiene " + seventeenth + " puntos y el 18.º, " + eighteenth + ".",
     provisional: "Orden provisional a mitad de temporada: entre equipos empatados a puntos se aplican los enfrentamientos directos solo si ya han jugado ida y vuelta; si no, decide la diferencia de goles. «PJ» cuenta los partidos de las jornadas hasta la elegida, así que un partido aplazado no suma hasta su jornada.",
     final: "Clasificación final, con los ajustes oficiales de puntos.",
@@ -228,6 +230,8 @@ const STANDINGS_TEXT = {
     title: (matchday, season) => "Standings after matchday " + matchday + " · " + season,
     position: "Pos", team: "Team", played: "MP", points: "Pts", goals_for: "GF", goals_against: "GA", difference: "GD",
     previous: "Previous matchday", next: "Next matchday", close: "Close",
+    cut_two: (last, first) => "18th place has " + last + " points and 19th, " + first + " (only two went down that season).",
+    counted: "No official matchdays: “matchday N” is the table with every team after its Nth match.",
     cut: (seventeenth, eighteenth) => "17th place has " + seventeenth + " points and 18th, " + eighteenth + ".",
     provisional: "Provisional order mid-season: among teams level on points, head-to-head results count only if all of them have already played home and away; otherwise goal difference decides. “MP” counts the matches of the matchdays up to the chosen one, so a postponed match is not added until its own matchday.",
     final: "Final standings, with the official points adjustments.",
@@ -300,18 +304,21 @@ function renderStandings() {
   const data = DATA.standings[season];
   const order = data.order[matchday - 1];
   const pointsOf = teamIndex => DATA.trajectories.jornada[data.teams[teamIndex] + " " + season].points[matchday - 1];
+  // En 1990-91 (Inglaterra) solo bajaron dos; en 1988-91 no hay jornada oficial.
+  const firstDown = season === "1990-91" ? 19 : 18;
   const rows = order.map((teamIndex, index) => {
     const name = data.teams[teamIndex];
     const goalsFor = data.goalsFor[teamIndex][matchday - 1];
     const goalsAgainst = data.goalsAgainst[teamIndex][matchday - 1];
     const difference = goalsFor - goalsAgainst;
-    const classes = (name === team ? "selected " : "") + (index + 1 >= 18 ? "relegation " : "") + (index + 1 === 18 ? "cut" : "");
+    const classes = (name === team ? "selected " : "") + (index + 1 >= firstDown ? "relegation " : "") + (index + 1 === firstDown ? "cut" : "");
     return '<tr class="' + classes + '"><td>' + (index + 1) + '</td><td class="equipo">' + crest(name) + teamName(name) + "</td><td>" + data.played[teamIndex][matchday - 1] +
       "</td><td><b>" + pointsOf(teamIndex) + "</b></td><td>" + goalsFor + "</td><td>" + goalsAgainst + "</td><td>" +
       (difference > 0 ? "+" : "") + difference + "</td></tr>";
   });
-  const seventeenth = pointsOf(order[16]);
-  const eighteenth = pointsOf(order[17]);
+  const seventeenth = pointsOf(order[firstDown - 2]);
+  const eighteenth = pointsOf(order[firstDown - 1]);
+  const counted = ["1988-89", "1989-90", "1990-91"].includes(season) ? "<p class=\"footnote\">" + standingsText("counted") + "</p>" : "";
   const promotion = ["1997-98", "1998-99"].includes(season) ? "<p class=\"footnote\">" + standingsText("promotion") + "</p>" : "";
   const administrative = season === "2014-15" && data.teams && /Eibar/.test(data.teams.join()) ? "<p class=\"footnote\">" + standingsText("admin") + "</p>" : "";
   standingsDialog.innerHTML =
@@ -323,7 +330,7 @@ function renderStandings() {
     '<table class="clasificacion"><tr><th>' + [standingsText("position"), standingsText("team"), standingsText("played"), standingsText("points"),
       standingsText("goals_for"), standingsText("goals_against"), standingsText("difference")].join("</th><th>") + "</th></tr>" +
     rows.join("") + "</table>" +
-    '<p class="footnote">' + standingsText("cut", seventeenth, eighteenth) + " " + standingsText(matchday === 38 ? "final" : "provisional") + "</p>" + promotion + administrative;
+    '<p class="footnote">' + standingsText(firstDown === 19 ? "cut_two" : "cut", seventeenth, eighteenth) + " " + standingsText(matchday === 38 ? "final" : "provisional") + "</p>" + promotion + administrative + counted;
 }
 
 function openStandings(team, matchday) {
@@ -743,7 +750,8 @@ function distances(key) {
   const rivals = Object.entries(DATA.trajectories.jornada).filter(([name]) => name.endsWith(season)).map(([, item]) => item.points);
   return DATA.trajectories.jornada[key].points.map((points, index) => {
     const ranked = rivals.map(item => item[index]).sort((first, second) => second - first);
-    return points >= ranked[16] ? points - ranked[17] : points - ranked[16];
+    const lastSafe = season === "1990-91" ? 17 : 16;
+    return points >= ranked[lastSafe] ? points - ranked[lastSafe + 1] : points - ranked[lastSafe];
   });
 }
 

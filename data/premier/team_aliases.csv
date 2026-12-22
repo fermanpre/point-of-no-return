@@ -46,6 +46,7 @@ football-data,Man United,Manchester United
 football-data,Manchester City,Manchester City
 football-data,Manchester United,Manchester United
 football-data,Middlesbrough,Middlesbrough
+football-data,Millwall,Millwall
 football-data,Newcastle,Newcastle United
 football-data,Newcastle United,Newcastle United
 football-data,Norwich,Norwich City
@@ -152,6 +153,7 @@ openfootball,AFC Man United,Manchester United
 openfootball,AFC Manchester City,Manchester City
 openfootball,AFC Manchester United,Manchester United
 openfootball,AFC Middlesbrough,Middlesbrough
+openfootball,AFC Millwall,Millwall
 openfootball,AFC Newcastle,Newcastle United
 openfootball,AFC Newcastle United,Newcastle United
 openfootball,AFC Norwich,Norwich City
@@ -324,6 +326,9 @@ openfootball,Manchester United FC,Manchester United
 openfootball,Middlesbrough,Middlesbrough
 openfootball,Middlesbrough AFC,Middlesbrough
 openfootball,Middlesbrough FC,Middlesbrough
+openfootball,Millwall,Millwall
+openfootball,Millwall AFC,Millwall
+openfootball,Millwall FC,Millwall
 openfootball,Newcastle,Newcastle United
 openfootball,Newcastle AFC,Newcastle United
 openfootball,Newcastle FC,Newcastle United

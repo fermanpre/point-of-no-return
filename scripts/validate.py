@@ -60,11 +60,14 @@ def validate_structure(season, season_matches):
     pairs = {}
     for match in season_matches:
         matches_per_matchday[match["matchday"]] = matches_per_matchday.get(match["matchday"], 0) + 1
-        for team in (match["home_team"], match["away_team"]):
-            matchdays_by_team.setdefault(team, []).append(match["matchday"])
+        matchdays_by_team.setdefault(match["home_team"], []).append(match["matchday"])
+        matchdays_by_team.setdefault(match["away_team"], []).append(match["away_matchday"])
         pairs.setdefault(frozenset((match["home_team"], match["away_team"])), []).append(
             (match["home_team"], match["away_team"])
         )
+
+    if season_matches[0].get("matchday_source") == "partidos":
+        matches_per_matchday = {day: 10 for day in range(1, MATCHDAYS_PER_SEASON + 1)}
 
     if sorted(matches_per_matchday) != list(range(1, MATCHDAYS_PER_SEASON + 1)):
         fail(f"{season}: las jornadas no son exactamente 1..{MATCHDAYS_PER_SEASON}")
@@ -120,7 +123,7 @@ def validate_relegations(season, computed, kinds):
         if kind in ("campo", "salvado_administrativo") and position_by_team[team] < LOWEST_POSITION_OF_A_PITCH_RELEGATION:
             fail(f"{season}: {team} ({kind}) quedó {position_by_team[team]}.º")
     actual = [team for team, kind in season_kinds.items() if kind in build_tables.KINDS_RELEGATED_IN_REALITY]
-    if len(actual) not in (3, 4):
+    if len(actual) not in ((3, 4) if leagues.relegated_places(season) == 3 else (2,)):
         fail(f"{season}: {len(actual)} descendidos reales")
 
 

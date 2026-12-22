@@ -120,6 +120,8 @@ def page_links():
                   "Jornada oficial de 2000-01 a hoy y calendario (dominio público).", "Official matchday from 2000-01 onwards and fixtures (public domain)."),
         link_item("https://github.com/footballcsv/england", "footballcsv/england", "footballcsv/england",
                   "Jornada de 1995-96 a 1999-00 (CC0).", "Matchday from 1995-96 to 1999-00 (CC0)."),
+        link_item("https://github.com/jalapic/engsoccerdata", "jalapic/engsoccerdata", "jalapic/engsoccerdata",
+                  "Resultados de la First Division de 1988-89 a 1990-91 (GPL).", "First Division results from 1988-89 to 1990-91 (GPL)."),
         link_item("https://en.wikipedia.org/wiki/Premier_League", "Wikipedia: Premier League", "Wikipedia: Premier League",
                   "Clasificaciones finales, descendidos, sanciones de puntos y estadios (CC BY-SA 4.0).", "Final standings, relegated teams, points deductions and stadiums (CC BY-SA 4.0)."),
         "</ul>",

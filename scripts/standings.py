@@ -26,6 +26,8 @@ def load_matches_by_season():
     with open(MATCHES_PATH, encoding="utf-8", newline="") as handle:
         for row in csv.DictReader(handle):
             row["matchday"] = int(row["matchday"])
+            # Solo difiere de «matchday» cuando no hay jornada oficial.
+            row["away_matchday"] = int(row.get("away_matchday") or row["matchday"])
             row["home_goals"] = int(row["home_goals"])
             row["away_goals"] = int(row["away_goals"])
             matches_by_season.setdefault(row["season"], []).append(row)
@@ -40,6 +42,17 @@ def match_points(goals_for, goals_against):
     return 0
 
 
+def played_up_to(season_matches, matchday):
+    """Los partidos que cuentan tras la jornada dada, marcando qué lado de cada uno cuenta."""
+    played = []
+    for match in season_matches:
+        counts_home = match["matchday"] <= matchday
+        counts_away = match.get("away_matchday", match["matchday"]) <= matchday
+        if counts_home or counts_away:
+            played.append(dict(match, counts_home=counts_home, counts_away=counts_away))
+    return played
+
+
 def accumulate(matches, teams=None):
     """Puntos, goles a favor y en contra por equipo, contando solo partidos entre 'teams'."""
     table = {}
@@ -48,10 +61,12 @@ def accumulate(matches, teams=None):
         away_team = match["away_team"]
         if teams is not None and (home_team not in teams or away_team not in teams):
             continue
-        for team, goals_for, goals_against in (
-            (home_team, match["home_goals"], match["away_goals"]),
-            (away_team, match["away_goals"], match["home_goals"]),
+        for team, goals_for, goals_against, counts in (
+            (home_team, match["home_goals"], match["away_goals"], match.get("counts_home", True)),
+            (away_team, match["away_goals"], match["home_goals"], match.get("counts_away", True)),
         ):
+            if not counts:
+                continue
             entry = table.setdefault(team, {"points": 0, "goals_for": 0, "goals_against": 0})
             entry["points"] += match_points(goals_for, goals_against)
             entry["goals_for"] += goals_for

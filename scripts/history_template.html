@@ -18,7 +18,7 @@
   <h2 data-i18n="table_title"></h2>
   <p class="footnote" data-i18n="table_note"></p>
   <div class="tabla-ancha"><table id="table"></table></div>
-  <p class="footnote" id="promotionNote" hidden data-i18n="promotion_note"></p><p class="footnote" id="promotionNote-admin" data-i18n="admin_tip" hidden></p>
+  <p class="footnote" id="promotionNote" hidden data-i18n="promotion_note"></p><p class="footnote" id="promotionNote-admin" data-i18n="admin_tip" hidden></p><p class="footnote" id="twoDownNote" data-i18n="two_down_note" hidden></p>
 </main>
 <script>
 const DATA = __DATA__;
@@ -37,6 +37,9 @@ const TOP = 16;
 const LAST_SAFE_INDEX = 16;
 const FIRST_RELEGATED_INDEX = 17;
 const RELEGATED_COUNT = 3;
+// En 1990-91 (Inglaterra) solo bajaron el 19.º y el 20.º: el último salvado fue el 18.º.
+const TWO_DOWN_SEASONS = ["1990-91"];
+const relegatedFrom = season => FIRST_RELEGATED_INDEX + (TWO_DOWN_SEASONS.includes(season) ? 1 : 0);
 const PROMOTION_SEASONS = ["1997-98", "1998-99"];
 const TEXT = {
   es: {
@@ -57,6 +60,7 @@ const TEXT = {
     table_title: "Temporada a temporada",
     table_note: "Clasificación final en el campo. En las temporadas con igualdad a puntos entre el 17.º y el 18.º (sombreadas) decidió el desempate.",
     col_season: "Temporada", col_stayed: "17.º (se salvó)", col_down: "18.º (descendió)", col_gap: "Diferencia", col_relegated: "Descendidos", col_points: "Pts",
+    two_down_note: "1990-91: bajaron solo dos porque la liga pasaba a 22 equipos; en esa temporada se comparan el 18.º y el 19.º.",
     admin_tip: "‡ 2014-15: la referencia del 18.º es el Eibar, que acabó en puesto de descenso en el campo, aunque quien bajó fue el Elche, por decisión administrativa.",
     promotion_note: "† En 1997-98 y 1998-99 el 17.º clasificado también jugaba una promoción de descenso y podía bajar (y el 18.º podía salvarse), pero no lo hemos tenido en cuenta: contamos como descendidos solo a los tres últimos."
   },
@@ -78,6 +82,7 @@ const TEXT = {
     table_title: "Season by season",
     table_note: "Final table on the pitch. In the seasons where the 17th and the 18th finished level on points (shaded), the tie-break decided.",
     col_season: "Season", col_stayed: "17th (stayed up)", col_down: "18th (went down)", col_gap: "Gap", col_relegated: "Relegated", col_points: "Pts",
+    two_down_note: "1990-91: only two went down because the league was expanding to 22; that season the 18th and the 19th are compared.",
     admin_tip: "‡ 2014-15: the 18th-placed reference is Eibar, which finished in the relegation places on the pitch, although Elche was the team sent down by administrative decision.",
     promotion_note: "† In 1997-98 and 1998-99 the team finishing 17th also played a relegation play-off and could go down (and the 18th could survive), but we have not taken that into account: we count only the bottom three as relegated."
   }
@@ -95,9 +100,10 @@ const flagged = (text, season) => text + (PROMOTION_SEASONS.includes(season) ? "
 // Resumen de cada temporada: el 17.º, el 18.º, su diferencia y los tres descendidos.
 const summaries = seasons.map(season => {
   const table = DATA.finals[season];
-  const stayed = table[LAST_SAFE_INDEX];
-  const down = table[FIRST_RELEGATED_INDEX];
-  return { season, stayed, down, gap: stayed[1] - down[1], relegated: table.slice(FIRST_RELEGATED_INDEX, FIRST_RELEGATED_INDEX + RELEGATED_COUNT) };
+  const first = relegatedFrom(season);
+  const stayed = table[first - 1];
+  const down = table[first];
+  return { season, stayed, down, gap: stayed[1] - down[1], relegated: table.slice(first, LAST_SAFE_INDEX + 1 + RELEGATED_COUNT) };
 });
 
 function element(name, attributes, text) {
@@ -180,7 +186,7 @@ function drawRecords() {
   seasons.forEach(season => {
     DATA.finals[season].forEach((entry, index) => {
       const candidate = { value: entry[1], team: entry[0], season };
-      if (index >= FIRST_RELEGATED_INDEX) downPoints.push(candidate); else stayedPoints.push(candidate);
+      if (index >= relegatedFrom(season)) downPoints.push(candidate); else stayedPoints.push(candidate);
     });
   });
   const mostDown = holders(downPoints, Math.max);
@@ -206,6 +212,7 @@ function drawTable() {
   document.getElementById("table").innerHTML = header + rows.join("");
   document.getElementById("promotionNote").hidden = false;
   document.getElementById("promotionNote-admin").hidden = ADMIN_SEASON === "";
+  document.getElementById("twoDownNote").hidden = !seasons.some(season => TWO_DOWN_SEASONS.includes(season));
 }
 
 function render() {

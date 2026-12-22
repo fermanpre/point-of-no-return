@@ -13,6 +13,7 @@ Uso:
 from urllib.parse import quote
 
 import fetch_sources
+import leagues
 
 RAW_DIRECTORY = fetch_sources.REPOSITORY_ROOT / "data" / "raw" / "premier"
 
@@ -36,7 +37,29 @@ def wikipedia_title(start_year):
     return f"{years}_{competition}"
 
 
+ENGSOCCERDATA_URL = "https://raw.githubusercontent.com/jalapic/engsoccerdata/master/data-raw/england.csv"
+
+
+def earlier_wikipedia_title(start_year):
+    """La temporada 1988-89 está en el artículo general; las dos siguientes, en el de First Division."""
+    years = f"{start_year}–{(start_year + 1) % 100:02d}"
+    return f"{years}_Football_League" + ("" if start_year == 1988 else "_First_Division")
+
+
+def fetch_earlier_seasons():
+    """Resultados de engsoccerdata y clasificaciones de Wikipedia de la First Division de 20 equipos."""
+    downloads = [(ENGSOCCERDATA_URL, RAW_DIRECTORY / "engsoccerdata" / "england.csv")]
+    for start_year in leagues.LEAGUES["premier"].earlier_start_years:
+        label = fetch_sources.season_label(start_year)
+        downloads.append((WIKIPEDIA_URL.format(title=quote(earlier_wikipedia_title(start_year))),
+                          RAW_DIRECTORY / "wikipedia" / f"{label}.txt"))
+    for url, destination in downloads:
+        if fetch_sources.download_if_missing(url, destination):
+            print("descargado", destination.relative_to(RAW_DIRECTORY), flush=True)
+
+
 def main():
+    fetch_earlier_seasons()
     for start_year in range(FIRST_START_YEAR, LAST_START_YEAR + 1):
         label = fetch_sources.season_label(start_year)
         downloads = [

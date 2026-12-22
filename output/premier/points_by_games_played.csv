@@ -1,4 +1,2284 @@
 season,team,games_played,date,matchday,points,outcome
+1988-89,Arsenal,1,1988-08-27,1,3,salvado
+1988-89,Arsenal,2,1988-09-03,2,3,salvado
+1988-89,Arsenal,3,1988-09-10,3,6,salvado
+1988-89,Arsenal,4,1988-09-17,4,7,salvado
+1988-89,Arsenal,5,1988-09-24,5,7,salvado
+1988-89,Arsenal,6,1988-10-01,6,10,salvado
+1988-89,Arsenal,7,1988-10-22,7,13,salvado
+1988-89,Arsenal,8,1988-10-25,8,14,salvado
+1988-89,Arsenal,9,1988-10-29,9,17,salvado
+1988-89,Arsenal,10,1988-11-06,10,20,salvado
+1988-89,Arsenal,11,1988-11-12,11,23,salvado
+1988-89,Arsenal,12,1988-11-19,12,26,salvado
+1988-89,Arsenal,13,1988-11-26,13,26,salvado
+1988-89,Arsenal,14,1988-12-04,14,27,salvado
+1988-89,Arsenal,15,1988-12-10,15,28,salvado
+1988-89,Arsenal,16,1988-12-17,16,31,salvado
+1988-89,Arsenal,17,1988-12-26,17,34,salvado
+1988-89,Arsenal,18,1988-12-31,18,37,salvado
+1988-89,Arsenal,19,1989-01-02,19,40,salvado
+1988-89,Arsenal,20,1989-01-14,20,43,salvado
+1988-89,Arsenal,21,1989-01-21,21,44,salvado
+1988-89,Arsenal,22,1989-02-04,22,47,salvado
+1988-89,Arsenal,23,1989-02-11,23,50,salvado
+1988-89,Arsenal,24,1989-02-18,24,51,salvado
+1988-89,Arsenal,25,1989-02-21,25,51,salvado
+1988-89,Arsenal,26,1989-02-25,26,54,salvado
+1988-89,Arsenal,27,1989-02-28,27,55,salvado
+1988-89,Arsenal,28,1989-03-11,28,55,salvado
+1988-89,Arsenal,29,1989-03-21,29,56,salvado
+1988-89,Arsenal,30,1989-03-25,30,59,salvado
+1988-89,Arsenal,31,1989-04-02,31,60,salvado
+1988-89,Arsenal,32,1989-04-08,32,63,salvado
+1988-89,Arsenal,33,1989-04-15,33,66,salvado
+1988-89,Arsenal,34,1989-05-01,34,69,salvado
+1988-89,Arsenal,35,1989-05-06,35,72,salvado
+1988-89,Arsenal,36,1989-05-13,36,72,salvado
+1988-89,Arsenal,37,1989-05-17,37,73,salvado
+1988-89,Arsenal,38,1989-05-26,38,76,salvado
+1988-89,Aston Villa,1,1988-08-27,1,1,salvado
+1988-89,Aston Villa,2,1988-09-03,2,4,salvado
+1988-89,Aston Villa,3,1988-09-10,3,5,salvado
+1988-89,Aston Villa,4,1988-09-17,4,6,salvado
+1988-89,Aston Villa,5,1988-09-24,5,7,salvado
+1988-89,Aston Villa,6,1988-10-01,6,7,salvado
+1988-89,Aston Villa,7,1988-10-08,7,7,salvado
+1988-89,Aston Villa,8,1988-10-15,8,8,salvado
+1988-89,Aston Villa,9,1988-10-22,9,11,salvado
+1988-89,Aston Villa,10,1988-10-29,10,14,salvado
+1988-89,Aston Villa,11,1988-11-05,11,15,salvado
+1988-89,Aston Villa,12,1988-11-12,12,15,salvado
+1988-89,Aston Villa,13,1988-11-19,13,15,salvado
+1988-89,Aston Villa,14,1988-11-26,14,15,salvado
+1988-89,Aston Villa,15,1988-12-03,15,18,salvado
+1988-89,Aston Villa,16,1988-12-10,16,19,salvado
+1988-89,Aston Villa,17,1988-12-17,17,20,salvado
+1988-89,Aston Villa,18,1988-12-26,18,23,salvado
+1988-89,Aston Villa,19,1988-12-31,19,23,salvado
+1988-89,Aston Villa,20,1989-01-03,20,23,salvado
+1988-89,Aston Villa,21,1989-01-14,21,26,salvado
+1988-89,Aston Villa,22,1989-01-21,22,26,salvado
+1988-89,Aston Villa,23,1989-02-04,23,29,salvado
+1988-89,Aston Villa,24,1989-02-11,24,29,salvado
+1988-89,Aston Villa,25,1989-02-14,25,30,salvado
+1988-89,Aston Villa,26,1989-02-25,26,30,salvado
+1988-89,Aston Villa,27,1989-03-01,27,30,salvado
+1988-89,Aston Villa,28,1989-03-12,28,31,salvado
+1988-89,Aston Villa,29,1989-03-18,29,31,salvado
+1988-89,Aston Villa,30,1989-03-25,30,31,salvado
+1988-89,Aston Villa,31,1989-03-27,31,31,salvado
+1988-89,Aston Villa,32,1989-04-01,32,34,salvado
+1988-89,Aston Villa,33,1989-04-08,33,37,salvado
+1988-89,Aston Villa,34,1989-04-22,34,38,salvado
+1988-89,Aston Villa,35,1989-04-29,35,39,salvado
+1988-89,Aston Villa,36,1989-05-02,36,39,salvado
+1988-89,Aston Villa,37,1989-05-06,37,39,salvado
+1988-89,Aston Villa,38,1989-05-13,38,40,salvado
+1988-89,Charlton Athletic,1,1988-08-27,1,0,salvado
+1988-89,Charlton Athletic,2,1988-09-03,2,3,salvado
+1988-89,Charlton Athletic,3,1988-09-10,3,3,salvado
+1988-89,Charlton Athletic,4,1988-09-17,4,3,salvado
+1988-89,Charlton Athletic,5,1988-09-24,5,4,salvado
+1988-89,Charlton Athletic,6,1988-10-01,6,7,salvado
+1988-89,Charlton Athletic,7,1988-10-08,7,8,salvado
+1988-89,Charlton Athletic,8,1988-10-15,8,9,salvado
+1988-89,Charlton Athletic,9,1988-10-22,9,10,salvado
+1988-89,Charlton Athletic,10,1988-10-29,10,13,salvado
+1988-89,Charlton Athletic,11,1988-11-05,11,13,salvado
+1988-89,Charlton Athletic,12,1988-11-12,12,13,salvado
+1988-89,Charlton Athletic,13,1988-11-19,13,14,salvado
+1988-89,Charlton Athletic,14,1988-11-26,14,14,salvado
+1988-89,Charlton Athletic,15,1988-12-03,15,14,salvado
+1988-89,Charlton Athletic,16,1988-12-10,16,15,salvado
+1988-89,Charlton Athletic,17,1988-12-17,17,16,salvado
+1988-89,Charlton Athletic,18,1988-12-26,18,16,salvado
+1988-89,Charlton Athletic,19,1988-12-31,19,17,salvado
+1988-89,Charlton Athletic,20,1989-01-02,20,17,salvado
+1988-89,Charlton Athletic,21,1989-01-14,21,20,salvado
+1988-89,Charlton Athletic,22,1989-01-21,22,23,salvado
+1988-89,Charlton Athletic,23,1989-02-04,23,23,salvado
+1988-89,Charlton Athletic,24,1989-02-11,24,24,salvado
+1988-89,Charlton Athletic,25,1989-02-25,25,27,salvado
+1988-89,Charlton Athletic,26,1989-03-01,26,27,salvado
+1988-89,Charlton Athletic,27,1989-03-04,27,27,salvado
+1988-89,Charlton Athletic,28,1989-03-11,28,28,salvado
+1988-89,Charlton Athletic,29,1989-03-21,29,29,salvado
+1988-89,Charlton Athletic,30,1989-03-25,30,30,salvado
+1988-89,Charlton Athletic,31,1989-04-01,31,33,salvado
+1988-89,Charlton Athletic,32,1989-04-10,32,33,salvado
+1988-89,Charlton Athletic,33,1989-04-22,33,36,salvado
+1988-89,Charlton Athletic,34,1989-04-29,34,36,salvado
+1988-89,Charlton Athletic,35,1989-05-02,35,36,salvado
+1988-89,Charlton Athletic,36,1989-05-06,36,39,salvado
+1988-89,Charlton Athletic,37,1989-05-10,37,42,salvado
+1988-89,Charlton Athletic,38,1989-05-13,38,42,salvado
+1988-89,Coventry City,1,1988-09-03,1,0,salvado
+1988-89,Coventry City,2,1988-09-10,2,3,salvado
+1988-89,Coventry City,3,1988-09-17,3,6,salvado
+1988-89,Coventry City,4,1988-09-24,4,9,salvado
+1988-89,Coventry City,5,1988-10-01,5,9,salvado
+1988-89,Coventry City,6,1988-10-08,6,12,salvado
+1988-89,Coventry City,7,1988-10-15,7,13,salvado
+1988-89,Coventry City,8,1988-10-22,8,14,salvado
+1988-89,Coventry City,9,1988-10-29,9,14,salvado
+1988-89,Coventry City,10,1988-11-05,10,15,salvado
+1988-89,Coventry City,11,1988-11-12,11,18,salvado
+1988-89,Coventry City,12,1988-11-19,12,19,salvado
+1988-89,Coventry City,13,1988-11-23,13,20,salvado
+1988-89,Coventry City,14,1988-11-26,14,23,salvado
+1988-89,Coventry City,15,1988-12-03,15,23,salvado
+1988-89,Coventry City,16,1988-12-10,16,26,salvado
+1988-89,Coventry City,17,1988-12-17,17,26,salvado
+1988-89,Coventry City,18,1988-12-26,18,27,salvado
+1988-89,Coventry City,19,1988-12-31,19,27,salvado
+1988-89,Coventry City,20,1989-01-02,20,30,salvado
+1988-89,Coventry City,21,1989-01-14,21,33,salvado
+1988-89,Coventry City,22,1989-01-21,22,36,salvado
+1988-89,Coventry City,23,1989-02-04,23,37,salvado
+1988-89,Coventry City,24,1989-02-11,24,37,salvado
+1988-89,Coventry City,25,1989-02-21,25,40,salvado
+1988-89,Coventry City,26,1989-02-25,26,40,salvado
+1988-89,Coventry City,27,1989-03-11,27,41,salvado
+1988-89,Coventry City,28,1989-03-18,28,42,salvado
+1988-89,Coventry City,29,1989-03-22,29,42,salvado
+1988-89,Coventry City,30,1989-03-25,30,43,salvado
+1988-89,Coventry City,31,1989-03-27,31,46,salvado
+1988-89,Coventry City,32,1989-04-01,32,46,salvado
+1988-89,Coventry City,33,1989-04-08,33,49,salvado
+1988-89,Coventry City,34,1989-04-15,34,50,salvado
+1988-89,Coventry City,35,1989-04-22,35,50,salvado
+1988-89,Coventry City,36,1989-04-29,36,53,salvado
+1988-89,Coventry City,37,1989-05-13,37,54,salvado
+1988-89,Coventry City,38,1989-05-15,38,55,salvado
+1988-89,Derby County,1,1988-08-27,1,3,salvado
+1988-89,Derby County,2,1988-09-03,2,3,salvado
+1988-89,Derby County,3,1988-09-10,3,6,salvado
+1988-89,Derby County,4,1988-09-17,4,7,salvado
+1988-89,Derby County,5,1988-09-24,5,7,salvado
+1988-89,Derby County,6,1988-10-01,6,8,salvado
+1988-89,Derby County,7,1988-10-08,7,8,salvado
+1988-89,Derby County,8,1988-10-22,8,9,salvado
+1988-89,Derby County,9,1988-10-29,9,12,salvado
+1988-89,Derby County,10,1988-11-05,10,15,salvado
+1988-89,Derby County,11,1988-11-12,11,16,salvado
+1988-89,Derby County,12,1988-11-19,12,19,salvado
+1988-89,Derby County,13,1988-11-26,13,22,salvado
+1988-89,Derby County,14,1988-12-03,14,23,salvado
+1988-89,Derby County,15,1988-12-10,15,23,salvado
+1988-89,Derby County,16,1988-12-17,16,26,salvado
+1988-89,Derby County,17,1988-12-26,17,26,salvado
+1988-89,Derby County,18,1988-12-31,18,26,salvado
+1988-89,Derby County,19,1989-01-02,19,29,salvado
+1988-89,Derby County,20,1989-01-14,20,29,salvado
+1988-89,Derby County,21,1989-01-21,21,32,salvado
+1988-89,Derby County,22,1989-02-04,22,35,salvado
+1988-89,Derby County,23,1989-02-11,23,35,salvado
+1988-89,Derby County,24,1989-02-25,24,38,salvado
+1988-89,Derby County,25,1989-03-01,25,38,salvado
+1988-89,Derby County,26,1989-03-11,26,39,salvado
+1988-89,Derby County,27,1989-03-18,27,42,salvado
+1988-89,Derby County,28,1989-03-25,28,42,salvado
+1988-89,Derby County,29,1989-03-29,29,42,salvado
+1988-89,Derby County,30,1989-04-01,30,45,salvado
+1988-89,Derby County,31,1989-04-08,31,46,salvado
+1988-89,Derby County,32,1989-04-15,32,49,salvado
+1988-89,Derby County,33,1989-04-22,33,52,salvado
+1988-89,Derby County,34,1989-04-29,34,52,salvado
+1988-89,Derby County,35,1989-05-06,35,55,salvado
+1988-89,Derby County,36,1989-05-10,36,55,salvado
+1988-89,Derby County,37,1989-05-13,37,58,salvado
+1988-89,Derby County,38,1989-05-15,38,58,salvado
+1988-89,Everton,1,1988-08-27,1,3,salvado
+1988-89,Everton,2,1988-09-03,2,6,salvado
+1988-89,Everton,3,1988-09-10,3,7,salvado
+1988-89,Everton,4,1988-09-17,4,7,salvado
+1988-89,Everton,5,1988-09-24,5,7,salvado
+1988-89,Everton,6,1988-10-01,6,7,salvado
+1988-89,Everton,7,1988-10-08,7,10,salvado
+1988-89,Everton,8,1988-10-22,8,10,salvado
+1988-89,Everton,9,1988-10-30,9,11,salvado
+1988-89,Everton,10,1988-11-05,10,12,salvado
+1988-89,Everton,11,1988-11-12,11,15,salvado
+1988-89,Everton,12,1988-11-19,12,16,salvado
+1988-89,Everton,13,1988-11-26,13,19,salvado
+1988-89,Everton,14,1988-12-03,14,22,salvado
+1988-89,Everton,15,1988-12-11,15,23,salvado
+1988-89,Everton,16,1988-12-17,16,24,salvado
+1988-89,Everton,17,1988-12-26,17,27,salvado
+1988-89,Everton,18,1988-12-31,18,30,salvado
+1988-89,Everton,19,1989-01-02,19,30,salvado
+1988-89,Everton,20,1989-01-14,20,30,salvado
+1988-89,Everton,21,1989-01-21,21,30,salvado
+1988-89,Everton,22,1989-02-04,22,31,salvado
+1988-89,Everton,23,1989-02-11,23,32,salvado
+1988-89,Everton,24,1989-02-14,24,33,salvado
+1988-89,Everton,25,1989-02-25,25,33,salvado
+1988-89,Everton,26,1989-03-11,26,36,salvado
+1988-89,Everton,27,1989-03-22,27,36,salvado
+1988-89,Everton,28,1989-03-25,28,37,salvado
+1988-89,Everton,29,1989-03-27,29,38,salvado
+1988-89,Everton,30,1989-04-01,30,41,salvado
+1988-89,Everton,31,1989-04-08,31,41,salvado
+1988-89,Everton,32,1989-04-10,32,44,salvado
+1988-89,Everton,33,1989-04-22,33,44,salvado
+1988-89,Everton,34,1989-05-03,34,45,salvado
+1988-89,Everton,35,1989-05-06,35,45,salvado
+1988-89,Everton,36,1989-05-10,36,48,salvado
+1988-89,Everton,37,1989-05-13,37,51,salvado
+1988-89,Everton,38,1989-05-15,38,54,salvado
+1988-89,Liverpool,1,1988-08-27,1,3,salvado
+1988-89,Liverpool,2,1988-09-03,2,6,salvado
+1988-89,Liverpool,3,1988-09-10,3,7,salvado
+1988-89,Liverpool,4,1988-09-17,4,8,salvado
+1988-89,Liverpool,5,1988-09-24,5,11,salvado
+1988-89,Liverpool,6,1988-10-01,6,11,salvado
+1988-89,Liverpool,7,1988-10-08,7,11,salvado
+1988-89,Liverpool,8,1988-10-22,8,12,salvado
+1988-89,Liverpool,9,1988-10-26,9,12,salvado
+1988-89,Liverpool,10,1988-10-29,10,15,salvado
+1988-89,Liverpool,11,1988-11-05,11,18,salvado
+1988-89,Liverpool,12,1988-11-12,12,19,salvado
+1988-89,Liverpool,13,1988-11-19,13,22,salvado
+1988-89,Liverpool,14,1988-11-26,14,23,salvado
+1988-89,Liverpool,15,1988-12-04,15,24,salvado
+1988-89,Liverpool,16,1988-12-11,16,25,salvado
+1988-89,Liverpool,17,1988-12-17,17,25,salvado
+1988-89,Liverpool,18,1988-12-26,18,28,salvado
+1988-89,Liverpool,19,1989-01-01,19,28,salvado
+1988-89,Liverpool,20,1989-01-03,20,31,salvado
+1988-89,Liverpool,21,1989-01-14,21,32,salvado
+1988-89,Liverpool,22,1989-01-21,22,35,salvado
+1988-89,Liverpool,23,1989-02-04,23,36,salvado
+1988-89,Liverpool,24,1989-03-01,24,39,salvado
+1988-89,Liverpool,25,1989-03-11,25,42,salvado
+1988-89,Liverpool,26,1989-03-14,26,45,salvado
+1988-89,Liverpool,27,1989-03-22,27,48,salvado
+1988-89,Liverpool,28,1989-03-26,28,51,salvado
+1988-89,Liverpool,29,1989-03-29,29,54,salvado
+1988-89,Liverpool,30,1989-04-01,30,57,salvado
+1988-89,Liverpool,31,1989-04-08,31,60,salvado
+1988-89,Liverpool,32,1989-04-11,32,63,salvado
+1988-89,Liverpool,33,1989-05-03,33,64,salvado
+1988-89,Liverpool,34,1989-05-10,34,67,salvado
+1988-89,Liverpool,35,1989-05-13,35,70,salvado
+1988-89,Liverpool,36,1989-05-16,36,73,salvado
+1988-89,Liverpool,37,1989-05-23,37,76,salvado
+1988-89,Liverpool,38,1989-05-26,38,76,salvado
+1988-89,Luton Town,1,1988-08-27,1,0,salvado
+1988-89,Luton Town,2,1988-09-03,2,1,salvado
+1988-89,Luton Town,3,1988-09-10,3,1,salvado
+1988-89,Luton Town,4,1988-09-17,4,1,salvado
+1988-89,Luton Town,5,1988-09-24,5,4,salvado
+1988-89,Luton Town,6,1988-10-01,6,5,salvado
+1988-89,Luton Town,7,1988-10-08,7,8,salvado
+1988-89,Luton Town,8,1988-10-22,8,8,salvado
+1988-89,Luton Town,9,1988-10-25,9,9,salvado
+1988-89,Luton Town,10,1988-10-29,10,10,salvado
+1988-89,Luton Town,11,1988-11-05,11,10,salvado
+1988-89,Luton Town,12,1988-11-12,12,10,salvado
+1988-89,Luton Town,13,1988-11-19,13,13,salvado
+1988-89,Luton Town,14,1988-11-26,14,14,salvado
+1988-89,Luton Town,15,1988-12-03,15,15,salvado
+1988-89,Luton Town,16,1988-12-10,16,18,salvado
+1988-89,Luton Town,17,1988-12-17,17,19,salvado
+1988-89,Luton Town,18,1988-12-26,18,20,salvado
+1988-89,Luton Town,19,1988-12-31,19,20,salvado
+1988-89,Luton Town,20,1989-01-02,20,23,salvado
+1988-89,Luton Town,21,1989-01-14,21,23,salvado
+1988-89,Luton Town,22,1989-01-21,22,26,salvado
+1988-89,Luton Town,23,1989-02-04,23,26,salvado
+1988-89,Luton Town,24,1989-02-18,24,29,salvado
+1988-89,Luton Town,25,1989-02-25,25,29,salvado
+1988-89,Luton Town,26,1989-03-11,26,29,salvado
+1988-89,Luton Town,27,1989-03-14,27,29,salvado
+1988-89,Luton Town,28,1989-03-18,28,29,salvado
+1988-89,Luton Town,29,1989-03-21,29,30,salvado
+1988-89,Luton Town,30,1989-03-25,30,30,salvado
+1988-89,Luton Town,31,1989-03-28,31,30,salvado
+1988-89,Luton Town,32,1989-04-01,32,30,salvado
+1988-89,Luton Town,33,1989-04-15,33,31,salvado
+1988-89,Luton Town,34,1989-04-22,34,32,salvado
+1988-89,Luton Town,35,1989-04-29,35,35,salvado
+1988-89,Luton Town,36,1989-05-02,36,38,salvado
+1988-89,Luton Town,37,1989-05-06,37,38,salvado
+1988-89,Luton Town,38,1989-05-13,38,41,salvado
+1988-89,Manchester United,1,1988-08-27,1,1,salvado
+1988-89,Manchester United,2,1988-09-03,2,1,salvado
+1988-89,Manchester United,3,1988-09-10,3,4,salvado
+1988-89,Manchester United,4,1988-09-17,4,7,salvado
+1988-89,Manchester United,5,1988-09-24,5,10,salvado
+1988-89,Manchester United,6,1988-10-01,6,11,salvado
+1988-89,Manchester United,7,1988-10-22,7,12,salvado
+1988-89,Manchester United,8,1988-10-26,8,12,salvado
+1988-89,Manchester United,9,1988-10-30,9,13,salvado
+1988-89,Manchester United,10,1988-11-05,10,14,salvado
+1988-89,Manchester United,11,1988-11-12,11,15,salvado
+1988-89,Manchester United,12,1988-11-19,12,16,salvado
+1988-89,Manchester United,13,1988-11-23,13,17,salvado
+1988-89,Manchester United,14,1988-11-27,14,18,salvado
+1988-89,Manchester United,15,1988-12-03,15,21,salvado
+1988-89,Manchester United,16,1988-12-10,16,21,salvado
+1988-89,Manchester United,17,1988-12-17,17,21,salvado
+1988-89,Manchester United,18,1988-12-26,18,24,salvado
+1988-89,Manchester United,19,1989-01-01,19,27,salvado
+1988-89,Manchester United,20,1989-01-02,20,27,salvado
+1988-89,Manchester United,21,1989-01-14,21,30,salvado
+1988-89,Manchester United,22,1989-01-21,22,33,salvado
+1988-89,Manchester United,23,1989-02-05,23,36,salvado
+1988-89,Manchester United,24,1989-02-11,24,39,salvado
+1988-89,Manchester United,25,1989-02-25,25,39,salvado
+1988-89,Manchester United,26,1989-03-12,26,40,salvado
+1988-89,Manchester United,27,1989-03-25,27,43,salvado
+1988-89,Manchester United,28,1989-03-27,28,43,salvado
+1988-89,Manchester United,29,1989-04-02,29,44,salvado
+1988-89,Manchester United,30,1989-04-08,30,45,salvado
+1988-89,Manchester United,31,1989-04-15,31,45,salvado
+1988-89,Manchester United,32,1989-04-22,32,45,salvado
+1988-89,Manchester United,33,1989-04-29,33,45,salvado
+1988-89,Manchester United,34,1989-05-02,34,48,salvado
+1988-89,Manchester United,35,1989-05-06,35,48,salvado
+1988-89,Manchester United,36,1989-05-08,36,48,salvado
+1988-89,Manchester United,37,1989-05-10,37,48,salvado
+1988-89,Manchester United,38,1989-05-13,38,51,salvado
+1988-89,Middlesbrough,1,1988-08-27,1,0,campo
+1988-89,Middlesbrough,2,1988-09-03,2,0,campo
+1988-89,Middlesbrough,3,1988-09-10,3,0,campo
+1988-89,Middlesbrough,4,1988-09-17,4,3,campo
+1988-89,Middlesbrough,5,1988-09-24,5,3,campo
+1988-89,Middlesbrough,6,1988-10-01,6,6,campo
+1988-89,Middlesbrough,7,1988-10-08,7,9,campo
+1988-89,Middlesbrough,8,1988-10-22,8,12,campo
+1988-89,Middlesbrough,9,1988-10-26,9,12,campo
+1988-89,Middlesbrough,10,1988-10-29,10,15,campo
+1988-89,Middlesbrough,11,1988-11-05,11,15,campo
+1988-89,Middlesbrough,12,1988-11-12,12,18,campo
+1988-89,Middlesbrough,13,1988-11-19,13,18,campo
+1988-89,Middlesbrough,14,1988-11-26,14,18,campo
+1988-89,Middlesbrough,15,1988-12-03,15,19,campo
+1988-89,Middlesbrough,16,1988-12-10,16,20,campo
+1988-89,Middlesbrough,17,1988-12-17,17,21,campo
+1988-89,Middlesbrough,18,1988-12-26,18,21,campo
+1988-89,Middlesbrough,19,1988-12-31,19,22,campo
+1988-89,Middlesbrough,20,1989-01-02,20,25,campo
+1988-89,Middlesbrough,21,1989-01-14,21,28,campo
+1988-89,Middlesbrough,22,1989-01-21,22,29,campo
+1988-89,Middlesbrough,23,1989-02-04,23,30,campo
+1988-89,Middlesbrough,24,1989-02-18,24,30,campo
+1988-89,Middlesbrough,25,1989-02-21,25,30,campo
+1988-89,Middlesbrough,26,1989-02-26,26,31,campo
+1988-89,Middlesbrough,27,1989-03-11,27,31,campo
+1988-89,Middlesbrough,28,1989-03-18,28,31,campo
+1988-89,Middlesbrough,29,1989-03-25,29,32,campo
+1988-89,Middlesbrough,30,1989-03-27,30,33,campo
+1988-89,Middlesbrough,31,1989-04-01,31,33,campo
+1988-89,Middlesbrough,32,1989-04-08,32,34,campo
+1988-89,Middlesbrough,33,1989-04-11,33,37,campo
+1988-89,Middlesbrough,34,1989-04-15,34,38,campo
+1988-89,Middlesbrough,35,1989-04-22,35,38,campo
+1988-89,Middlesbrough,36,1989-04-29,36,39,campo
+1988-89,Middlesbrough,37,1989-05-06,37,39,campo
+1988-89,Middlesbrough,38,1989-05-13,38,39,campo
+1988-89,Millwall,1,1988-08-27,1,1,salvado
+1988-89,Millwall,2,1988-09-03,2,4,salvado
+1988-89,Millwall,3,1988-09-10,3,7,salvado
+1988-89,Millwall,4,1988-09-17,4,10,salvado
+1988-89,Millwall,5,1988-09-24,5,11,salvado
+1988-89,Millwall,6,1988-10-01,6,14,salvado
+1988-89,Millwall,7,1988-10-15,7,15,salvado
+1988-89,Millwall,8,1988-10-22,8,16,salvado
+1988-89,Millwall,9,1988-10-29,9,16,salvado
+1988-89,Millwall,10,1988-11-05,10,19,salvado
+1988-89,Millwall,11,1988-11-12,11,20,salvado
+1988-89,Millwall,12,1988-11-19,12,23,salvado
+1988-89,Millwall,13,1988-11-26,13,24,salvado
+1988-89,Millwall,14,1988-12-03,14,24,salvado
+1988-89,Millwall,15,1988-12-10,15,24,salvado
+1988-89,Millwall,16,1988-12-17,16,27,salvado
+1988-89,Millwall,17,1988-12-26,17,27,salvado
+1988-89,Millwall,18,1988-12-31,18,30,salvado
+1988-89,Millwall,19,1989-01-02,19,33,salvado
+1988-89,Millwall,20,1989-01-14,20,33,salvado
+1988-89,Millwall,21,1989-01-22,21,33,salvado
+1988-89,Millwall,22,1989-02-04,22,36,salvado
+1988-89,Millwall,23,1989-02-11,23,36,salvado
+1988-89,Millwall,24,1989-02-21,24,39,salvado
+1988-89,Millwall,25,1989-02-25,25,42,salvado
+1988-89,Millwall,26,1989-02-28,26,43,salvado
+1988-89,Millwall,27,1989-03-11,27,46,salvado
+1988-89,Millwall,28,1989-03-18,28,49,salvado
+1988-89,Millwall,29,1989-03-25,29,50,salvado
+1988-89,Millwall,30,1989-03-27,30,50,salvado
+1988-89,Millwall,31,1989-04-01,31,50,salvado
+1988-89,Millwall,32,1989-04-08,32,51,salvado
+1988-89,Millwall,33,1989-04-11,33,51,salvado
+1988-89,Millwall,34,1989-04-22,34,51,salvado
+1988-89,Millwall,35,1989-04-29,35,51,salvado
+1988-89,Millwall,36,1989-05-03,36,51,salvado
+1988-89,Millwall,37,1989-05-06,37,52,salvado
+1988-89,Millwall,38,1989-05-13,38,53,salvado
+1988-89,Newcastle United,1,1988-08-27,1,0,campo
+1988-89,Newcastle United,2,1988-09-03,2,1,campo
+1988-89,Newcastle United,3,1988-09-10,3,1,campo
+1988-89,Newcastle United,4,1988-09-17,4,1,campo
+1988-89,Newcastle United,5,1988-09-24,5,2,campo
+1988-89,Newcastle United,6,1988-10-01,6,5,campo
+1988-89,Newcastle United,7,1988-10-08,7,5,campo
+1988-89,Newcastle United,8,1988-10-22,8,5,campo
+1988-89,Newcastle United,9,1988-10-26,9,8,campo
+1988-89,Newcastle United,10,1988-10-29,10,8,campo
+1988-89,Newcastle United,11,1988-11-05,11,8,campo
+1988-89,Newcastle United,12,1988-11-12,12,8,campo
+1988-89,Newcastle United,13,1988-11-19,13,8,campo
+1988-89,Newcastle United,14,1988-11-27,14,9,campo
+1988-89,Newcastle United,15,1988-12-03,15,10,campo
+1988-89,Newcastle United,16,1988-12-10,16,13,campo
+1988-89,Newcastle United,17,1988-12-17,17,14,campo
+1988-89,Newcastle United,18,1988-12-26,18,17,campo
+1988-89,Newcastle United,19,1988-12-31,19,17,campo
+1988-89,Newcastle United,20,1989-01-02,20,17,campo
+1988-89,Newcastle United,21,1989-01-14,21,17,campo
+1988-89,Newcastle United,22,1989-01-21,22,17,campo
+1988-89,Newcastle United,23,1989-02-04,23,18,campo
+1988-89,Newcastle United,24,1989-02-11,24,21,campo
+1988-89,Newcastle United,25,1989-02-26,25,22,campo
+1988-89,Newcastle United,26,1989-03-11,26,22,campo
+1988-89,Newcastle United,27,1989-03-15,27,23,campo
+1988-89,Newcastle United,28,1989-03-22,28,26,campo
+1988-89,Newcastle United,29,1989-03-25,29,29,campo
+1988-89,Newcastle United,30,1989-03-27,30,29,campo
+1988-89,Newcastle United,31,1989-04-01,31,29,campo
+1988-89,Newcastle United,32,1989-04-08,32,29,campo
+1988-89,Newcastle United,33,1989-04-15,33,29,campo
+1988-89,Newcastle United,34,1989-04-22,34,30,campo
+1988-89,Newcastle United,35,1989-04-29,35,30,campo
+1988-89,Newcastle United,36,1989-05-03,36,30,campo
+1988-89,Newcastle United,37,1989-05-06,37,31,campo
+1988-89,Newcastle United,38,1989-05-13,38,31,campo
+1988-89,Norwich City,1,1988-08-27,1,3,salvado
+1988-89,Norwich City,2,1988-09-03,2,6,salvado
+1988-89,Norwich City,3,1988-09-10,3,9,salvado
+1988-89,Norwich City,4,1988-09-17,4,12,salvado
+1988-89,Norwich City,5,1988-09-24,5,13,salvado
+1988-89,Norwich City,6,1988-10-01,6,13,salvado
+1988-89,Norwich City,7,1988-10-08,7,16,salvado
+1988-89,Norwich City,8,1988-10-22,8,19,salvado
+1988-89,Norwich City,9,1988-10-26,9,22,salvado
+1988-89,Norwich City,10,1988-10-29,10,23,salvado
+1988-89,Norwich City,11,1988-11-05,11,26,salvado
+1988-89,Norwich City,12,1988-11-12,12,27,salvado
+1988-89,Norwich City,13,1988-11-19,13,28,salvado
+1988-89,Norwich City,14,1988-11-26,14,29,salvado
+1988-89,Norwich City,15,1988-12-03,15,29,salvado
+1988-89,Norwich City,16,1988-12-10,16,30,salvado
+1988-89,Norwich City,17,1988-12-17,17,33,salvado
+1988-89,Norwich City,18,1988-12-27,18,36,salvado
+1988-89,Norwich City,19,1988-12-31,19,37,salvado
+1988-89,Norwich City,20,1989-01-02,20,38,salvado
+1988-89,Norwich City,21,1989-01-14,21,38,salvado
+1988-89,Norwich City,22,1989-01-22,22,41,salvado
+1988-89,Norwich City,23,1989-02-04,23,44,salvado
+1988-89,Norwich City,24,1989-02-11,24,47,salvado
+1988-89,Norwich City,25,1989-02-21,25,47,salvado
+1988-89,Norwich City,26,1989-02-25,26,50,salvado
+1988-89,Norwich City,27,1989-03-11,27,53,salvado
+1988-89,Norwich City,28,1989-03-25,28,53,salvado
+1988-89,Norwich City,29,1989-03-27,29,56,salvado
+1988-89,Norwich City,30,1989-04-01,30,56,salvado
+1988-89,Norwich City,31,1989-04-05,31,56,salvado
+1988-89,Norwich City,32,1989-04-08,32,56,salvado
+1988-89,Norwich City,33,1989-04-19,33,57,salvado
+1988-89,Norwich City,34,1989-04-22,34,58,salvado
+1988-89,Norwich City,35,1989-05-01,35,58,salvado
+1988-89,Norwich City,36,1989-05-06,36,61,salvado
+1988-89,Norwich City,37,1989-05-13,37,61,salvado
+1988-89,Norwich City,38,1989-05-17,38,62,salvado
+1988-89,Nottingham Forest,1,1988-08-27,1,0,salvado
+1988-89,Nottingham Forest,2,1988-09-03,2,1,salvado
+1988-89,Nottingham Forest,3,1988-09-10,3,2,salvado
+1988-89,Nottingham Forest,4,1988-09-17,4,3,salvado
+1988-89,Nottingham Forest,5,1988-09-24,5,4,salvado
+1988-89,Nottingham Forest,6,1988-10-01,6,5,salvado
+1988-89,Nottingham Forest,7,1988-10-08,7,8,salvado
+1988-89,Nottingham Forest,8,1988-10-22,8,9,salvado
+1988-89,Nottingham Forest,9,1988-10-26,9,12,salvado
+1988-89,Nottingham Forest,10,1988-10-29,10,15,salvado
+1988-89,Nottingham Forest,11,1988-11-06,11,15,salvado
+1988-89,Nottingham Forest,12,1988-11-12,12,16,salvado
+1988-89,Nottingham Forest,13,1988-11-19,13,17,salvado
+1988-89,Nottingham Forest,14,1988-11-26,14,20,salvado
+1988-89,Nottingham Forest,15,1988-12-03,15,21,salvado
+1988-89,Nottingham Forest,16,1988-12-10,16,22,salvado
+1988-89,Nottingham Forest,17,1988-12-18,17,22,salvado
+1988-89,Nottingham Forest,18,1988-12-26,18,22,salvado
+1988-89,Nottingham Forest,19,1988-12-31,19,25,salvado
+1988-89,Nottingham Forest,20,1989-01-02,20,28,salvado
+1988-89,Nottingham Forest,21,1989-01-15,21,31,salvado
+1988-89,Nottingham Forest,22,1989-01-21,22,34,salvado
+1988-89,Nottingham Forest,23,1989-02-04,23,37,salvado
+1988-89,Nottingham Forest,24,1989-02-11,24,38,salvado
+1988-89,Nottingham Forest,25,1989-03-11,25,41,salvado
+1988-89,Nottingham Forest,26,1989-03-15,26,42,salvado
+1988-89,Nottingham Forest,27,1989-03-22,27,42,salvado
+1988-89,Nottingham Forest,28,1989-03-25,28,45,salvado
+1988-89,Nottingham Forest,29,1989-03-27,29,48,salvado
+1988-89,Nottingham Forest,30,1989-04-01,30,48,salvado
+1988-89,Nottingham Forest,31,1989-04-05,31,51,salvado
+1988-89,Nottingham Forest,32,1989-04-12,32,54,salvado
+1988-89,Nottingham Forest,33,1989-04-22,33,57,salvado
+1988-89,Nottingham Forest,34,1989-05-03,34,60,salvado
+1988-89,Nottingham Forest,35,1989-05-10,35,60,salvado
+1988-89,Nottingham Forest,36,1989-05-13,36,63,salvado
+1988-89,Nottingham Forest,37,1989-05-15,37,64,salvado
+1988-89,Nottingham Forest,38,1989-05-18,38,64,salvado
+1988-89,Queens Park Rangers,1,1988-08-27,1,1,salvado
+1988-89,Queens Park Rangers,2,1988-09-03,2,1,salvado
+1988-89,Queens Park Rangers,3,1988-09-10,3,1,salvado
+1988-89,Queens Park Rangers,4,1988-09-17,4,4,salvado
+1988-89,Queens Park Rangers,5,1988-09-24,5,7,salvado
+1988-89,Queens Park Rangers,6,1988-10-01,6,7,salvado
+1988-89,Queens Park Rangers,7,1988-10-08,7,7,salvado
+1988-89,Queens Park Rangers,8,1988-10-15,8,10,salvado
+1988-89,Queens Park Rangers,9,1988-10-22,9,10,salvado
+1988-89,Queens Park Rangers,10,1988-10-29,10,11,salvado
+1988-89,Queens Park Rangers,11,1988-11-05,11,14,salvado
+1988-89,Queens Park Rangers,12,1988-11-12,12,14,salvado
+1988-89,Queens Park Rangers,13,1988-11-19,13,14,salvado
+1988-89,Queens Park Rangers,14,1988-11-26,14,15,salvado
+1988-89,Queens Park Rangers,15,1988-12-03,15,18,salvado
+1988-89,Queens Park Rangers,16,1988-12-10,16,19,salvado
+1988-89,Queens Park Rangers,17,1988-12-17,17,20,salvado
+1988-89,Queens Park Rangers,18,1988-12-26,18,20,salvado
+1988-89,Queens Park Rangers,19,1988-12-31,19,23,salvado
+1988-89,Queens Park Rangers,20,1989-01-02,20,24,salvado
+1988-89,Queens Park Rangers,21,1989-01-14,21,24,salvado
+1988-89,Queens Park Rangers,22,1989-01-21,22,24,salvado
+1988-89,Queens Park Rangers,23,1989-02-04,23,24,salvado
+1988-89,Queens Park Rangers,24,1989-02-11,24,25,salvado
+1988-89,Queens Park Rangers,25,1989-02-18,25,26,salvado
+1988-89,Queens Park Rangers,26,1989-02-25,26,27,salvado
+1988-89,Queens Park Rangers,27,1989-03-11,27,30,salvado
+1988-89,Queens Park Rangers,28,1989-03-21,28,31,salvado
+1988-89,Queens Park Rangers,29,1989-03-25,29,34,salvado
+1988-89,Queens Park Rangers,30,1989-03-27,30,37,salvado
+1988-89,Queens Park Rangers,31,1989-04-01,31,37,salvado
+1988-89,Queens Park Rangers,32,1989-04-08,32,40,salvado
+1988-89,Queens Park Rangers,33,1989-04-15,33,41,salvado
+1988-89,Queens Park Rangers,34,1989-04-22,34,44,salvado
+1988-89,Queens Park Rangers,35,1989-04-29,35,47,salvado
+1988-89,Queens Park Rangers,36,1989-05-08,36,50,salvado
+1988-89,Queens Park Rangers,37,1989-05-13,37,53,salvado
+1988-89,Queens Park Rangers,38,1989-05-16,38,53,salvado
+1988-89,Sheffield Wednesday,1,1988-08-27,1,3,salvado
+1988-89,Sheffield Wednesday,2,1988-09-03,2,4,salvado
+1988-89,Sheffield Wednesday,3,1988-09-10,3,4,salvado
+1988-89,Sheffield Wednesday,4,1988-09-17,4,4,salvado
+1988-89,Sheffield Wednesday,5,1988-09-24,5,7,salvado
+1988-89,Sheffield Wednesday,6,1988-10-01,6,10,salvado
+1988-89,Sheffield Wednesday,7,1988-10-22,7,13,salvado
+1988-89,Sheffield Wednesday,8,1988-10-29,8,13,salvado
+1988-89,Sheffield Wednesday,9,1988-11-05,9,14,salvado
+1988-89,Sheffield Wednesday,10,1988-11-12,10,15,salvado
+1988-89,Sheffield Wednesday,11,1988-11-20,11,15,salvado
+1988-89,Sheffield Wednesday,12,1988-11-23,12,16,salvado
+1988-89,Sheffield Wednesday,13,1988-11-26,13,19,salvado
+1988-89,Sheffield Wednesday,14,1988-12-03,14,20,salvado
+1988-89,Sheffield Wednesday,15,1988-12-10,15,21,salvado
+1988-89,Sheffield Wednesday,16,1988-12-17,16,21,salvado
+1988-89,Sheffield Wednesday,17,1988-12-26,17,21,salvado
+1988-89,Sheffield Wednesday,18,1988-12-31,18,21,salvado
+1988-89,Sheffield Wednesday,19,1989-01-02,19,21,salvado
+1988-89,Sheffield Wednesday,20,1989-01-14,20,22,salvado
+1988-89,Sheffield Wednesday,21,1989-01-21,21,23,salvado
+1988-89,Sheffield Wednesday,22,1989-02-04,22,23,salvado
+1988-89,Sheffield Wednesday,23,1989-02-11,23,23,salvado
+1988-89,Sheffield Wednesday,24,1989-02-18,24,24,salvado
+1988-89,Sheffield Wednesday,25,1989-02-25,25,24,salvado
+1988-89,Sheffield Wednesday,26,1989-03-04,26,27,salvado
+1988-89,Sheffield Wednesday,27,1989-03-11,27,27,salvado
+1988-89,Sheffield Wednesday,28,1989-03-18,28,30,salvado
+1988-89,Sheffield Wednesday,29,1989-03-25,29,30,salvado
+1988-89,Sheffield Wednesday,30,1989-03-27,30,33,salvado
+1988-89,Sheffield Wednesday,31,1989-04-01,31,36,salvado
+1988-89,Sheffield Wednesday,32,1989-04-05,32,37,salvado
+1988-89,Sheffield Wednesday,33,1989-04-08,33,37,salvado
+1988-89,Sheffield Wednesday,34,1989-04-12,34,38,salvado
+1988-89,Sheffield Wednesday,35,1989-04-22,35,38,salvado
+1988-89,Sheffield Wednesday,36,1989-05-09,36,38,salvado
+1988-89,Sheffield Wednesday,37,1989-05-13,37,41,salvado
+1988-89,Sheffield Wednesday,38,1989-05-17,38,42,salvado
+1988-89,Southampton,1,1988-08-27,1,3,salvado
+1988-89,Southampton,2,1988-09-03,2,6,salvado
+1988-89,Southampton,3,1988-09-10,3,9,salvado
+1988-89,Southampton,4,1988-09-17,4,10,salvado
+1988-89,Southampton,5,1988-09-24,5,10,salvado
+1988-89,Southampton,6,1988-10-01,6,11,salvado
+1988-89,Southampton,7,1988-10-08,7,11,salvado
+1988-89,Southampton,8,1988-10-22,8,11,salvado
+1988-89,Southampton,9,1988-10-25,9,14,salvado
+1988-89,Southampton,10,1988-10-29,10,15,salvado
+1988-89,Southampton,11,1988-11-05,11,18,salvado
+1988-89,Southampton,12,1988-11-12,12,21,salvado
+1988-89,Southampton,13,1988-11-19,13,22,salvado
+1988-89,Southampton,14,1988-11-26,14,23,salvado
+1988-89,Southampton,15,1988-12-03,15,23,salvado
+1988-89,Southampton,16,1988-12-10,16,24,salvado
+1988-89,Southampton,17,1988-12-17,17,25,salvado
+1988-89,Southampton,18,1988-12-26,18,26,salvado
+1988-89,Southampton,19,1988-12-31,19,26,salvado
+1988-89,Southampton,20,1989-01-02,20,26,salvado
+1988-89,Southampton,21,1989-01-14,21,26,salvado
+1988-89,Southampton,22,1989-01-21,22,26,salvado
+1988-89,Southampton,23,1989-02-04,23,26,salvado
+1988-89,Southampton,24,1989-02-11,24,27,salvado
+1988-89,Southampton,25,1989-02-18,25,28,salvado
+1988-89,Southampton,26,1989-02-25,26,28,salvado
+1988-89,Southampton,27,1989-03-11,27,29,salvado
+1988-89,Southampton,28,1989-03-25,28,29,salvado
+1988-89,Southampton,29,1989-03-27,29,29,salvado
+1988-89,Southampton,30,1989-04-01,30,32,salvado
+1988-89,Southampton,31,1989-04-08,31,33,salvado
+1988-89,Southampton,32,1989-04-12,32,33,salvado
+1988-89,Southampton,33,1989-04-15,33,36,salvado
+1988-89,Southampton,34,1989-04-19,34,37,salvado
+1988-89,Southampton,35,1989-04-22,35,38,salvado
+1988-89,Southampton,36,1989-05-02,36,41,salvado
+1988-89,Southampton,37,1989-05-06,37,44,salvado
+1988-89,Southampton,38,1989-05-13,38,45,salvado
+1988-89,Tottenham Hotspur,1,1988-09-03,1,1,salvado
+1988-89,Tottenham Hotspur,2,1988-09-10,2,1,salvado
+1988-89,Tottenham Hotspur,3,1988-09-17,3,2,salvado
+1988-89,Tottenham Hotspur,4,1988-09-24,4,5,salvado
+1988-89,Tottenham Hotspur,5,1988-10-01,5,6,salvado
+1988-89,Tottenham Hotspur,6,1988-10-08,6,7,salvado
+1988-89,Tottenham Hotspur,7,1988-10-22,7,7,salvado
+1988-89,Tottenham Hotspur,8,1988-10-25,8,7,salvado
+1988-89,Tottenham Hotspur,9,1988-10-29,9,7,salvado
+1988-89,Tottenham Hotspur,10,1988-11-05,10,7,salvado
+1988-89,Tottenham Hotspur,11,1988-11-12,11,10,salvado
+1988-89,Tottenham Hotspur,12,1988-11-20,12,13,salvado
+1988-89,Tottenham Hotspur,13,1988-11-23,13,14,salvado
+1988-89,Tottenham Hotspur,14,1988-11-26,14,15,salvado
+1988-89,Tottenham Hotspur,15,1988-12-03,15,15,salvado
+1988-89,Tottenham Hotspur,16,1988-12-10,16,18,salvado
+1988-89,Tottenham Hotspur,17,1988-12-17,17,21,salvado
+1988-89,Tottenham Hotspur,18,1988-12-26,18,22,salvado
+1988-89,Tottenham Hotspur,19,1988-12-31,19,25,salvado
+1988-89,Tottenham Hotspur,20,1989-01-02,20,25,salvado
+1988-89,Tottenham Hotspur,21,1989-01-15,21,25,salvado
+1988-89,Tottenham Hotspur,22,1989-01-21,22,26,salvado
+1988-89,Tottenham Hotspur,23,1989-02-05,23,26,salvado
+1988-89,Tottenham Hotspur,24,1989-02-11,24,27,salvado
+1988-89,Tottenham Hotspur,25,1989-02-21,25,30,salvado
+1988-89,Tottenham Hotspur,26,1989-02-25,26,33,salvado
+1988-89,Tottenham Hotspur,27,1989-03-01,27,36,salvado
+1988-89,Tottenham Hotspur,28,1989-03-11,28,37,salvado
+1988-89,Tottenham Hotspur,29,1989-03-18,29,38,salvado
+1988-89,Tottenham Hotspur,30,1989-03-22,30,41,salvado
+1988-89,Tottenham Hotspur,31,1989-03-26,31,41,salvado
+1988-89,Tottenham Hotspur,32,1989-03-28,32,44,salvado
+1988-89,Tottenham Hotspur,33,1989-04-01,33,47,salvado
+1988-89,Tottenham Hotspur,34,1989-04-12,34,48,salvado
+1988-89,Tottenham Hotspur,35,1989-04-15,35,51,salvado
+1988-89,Tottenham Hotspur,36,1989-04-22,36,54,salvado
+1988-89,Tottenham Hotspur,37,1989-04-29,37,57,salvado
+1988-89,Tottenham Hotspur,38,1989-05-13,38,57,salvado
+1988-89,West Ham United,1,1988-08-27,1,0,campo
+1988-89,West Ham United,2,1988-09-03,2,0,campo
+1988-89,West Ham United,3,1988-09-10,3,3,campo
+1988-89,West Ham United,4,1988-09-17,4,4,campo
+1988-89,West Ham United,5,1988-09-24,5,4,campo
+1988-89,West Ham United,6,1988-10-01,6,4,campo
+1988-89,West Ham United,7,1988-10-08,7,4,campo
+1988-89,West Ham United,8,1988-10-15,8,4,campo
+1988-89,West Ham United,9,1988-10-22,9,7,campo
+1988-89,West Ham United,10,1988-10-29,10,7,campo
+1988-89,West Ham United,11,1988-11-05,11,8,campo
+1988-89,West Ham United,12,1988-11-12,12,9,campo
+1988-89,West Ham United,13,1988-11-19,13,9,campo
+1988-89,West Ham United,14,1988-11-26,14,9,campo
+1988-89,West Ham United,15,1988-12-03,15,12,campo
+1988-89,West Ham United,16,1988-12-10,16,13,campo
+1988-89,West Ham United,17,1988-12-17,17,13,campo
+1988-89,West Ham United,18,1988-12-27,18,13,campo
+1988-89,West Ham United,19,1988-12-31,19,14,campo
+1988-89,West Ham United,20,1989-01-02,20,14,campo
+1988-89,West Ham United,21,1989-01-14,21,17,campo
+1988-89,West Ham United,22,1989-01-21,22,17,campo
+1988-89,West Ham United,23,1989-02-04,23,17,campo
+1988-89,West Ham United,24,1989-02-25,24,18,campo
+1988-89,West Ham United,25,1989-03-11,25,19,campo
+1988-89,West Ham United,26,1989-03-25,26,22,campo
+1988-89,West Ham United,27,1989-03-27,27,22,campo
+1988-89,West Ham United,28,1989-04-01,28,22,campo
+1988-89,West Ham United,29,1989-04-08,29,23,campo
+1988-89,West Ham United,30,1989-04-11,30,23,campo
+1988-89,West Ham United,31,1989-04-15,31,23,campo
+1988-89,West Ham United,32,1989-04-22,32,26,campo
+1988-89,West Ham United,33,1989-05-03,33,29,campo
+1988-89,West Ham United,34,1989-05-06,34,32,campo
+1988-89,West Ham United,35,1989-05-09,35,35,campo
+1988-89,West Ham United,36,1989-05-13,36,35,campo
+1988-89,West Ham United,37,1989-05-18,37,38,campo
+1988-89,West Ham United,38,1989-05-23,38,38,campo
+1988-89,Wimbledon,1,1988-08-27,1,0,salvado
+1988-89,Wimbledon,2,1988-09-03,2,1,salvado
+1988-89,Wimbledon,3,1988-09-10,3,1,salvado
+1988-89,Wimbledon,4,1988-09-17,4,1,salvado
+1988-89,Wimbledon,5,1988-09-24,5,1,salvado
+1988-89,Wimbledon,6,1988-10-01,6,4,salvado
+1988-89,Wimbledon,7,1988-10-08,7,7,salvado
+1988-89,Wimbledon,8,1988-10-22,8,8,salvado
+1988-89,Wimbledon,9,1988-10-29,9,8,salvado
+1988-89,Wimbledon,10,1988-11-05,10,8,salvado
+1988-89,Wimbledon,11,1988-11-12,11,8,salvado
+1988-89,Wimbledon,12,1988-11-19,12,9,salvado
+1988-89,Wimbledon,13,1988-11-26,13,10,salvado
+1988-89,Wimbledon,14,1988-12-03,14,13,salvado
+1988-89,Wimbledon,15,1988-12-10,15,13,salvado
+1988-89,Wimbledon,16,1988-12-18,16,16,salvado
+1988-89,Wimbledon,17,1988-12-26,17,19,salvado
+1988-89,Wimbledon,18,1988-12-31,18,22,salvado
+1988-89,Wimbledon,19,1989-01-02,19,25,salvado
+1988-89,Wimbledon,20,1989-01-14,20,28,salvado
+1988-89,Wimbledon,21,1989-01-21,21,28,salvado
+1988-89,Wimbledon,22,1989-02-04,22,29,salvado
+1988-89,Wimbledon,23,1989-02-11,23,32,salvado
+1988-89,Wimbledon,24,1989-02-25,24,35,salvado
+1988-89,Wimbledon,25,1989-03-01,25,38,salvado
+1988-89,Wimbledon,26,1989-03-11,26,38,salvado
+1988-89,Wimbledon,27,1989-03-25,27,39,salvado
+1988-89,Wimbledon,28,1989-03-27,28,42,salvado
+1988-89,Wimbledon,29,1989-04-01,29,45,salvado
+1988-89,Wimbledon,30,1989-04-05,30,46,salvado
+1988-89,Wimbledon,31,1989-04-08,31,46,salvado
+1988-89,Wimbledon,32,1989-04-15,32,46,salvado
+1988-89,Wimbledon,33,1989-04-22,33,47,salvado
+1988-89,Wimbledon,34,1989-04-29,34,50,salvado
+1988-89,Wimbledon,35,1989-05-02,35,50,salvado
+1988-89,Wimbledon,36,1989-05-06,36,50,salvado
+1988-89,Wimbledon,37,1989-05-13,37,50,salvado
+1988-89,Wimbledon,38,1989-05-17,38,51,salvado
+1989-90,Arsenal,1,1989-08-19,1,0,salvado
+1989-90,Arsenal,2,1989-08-22,2,3,salvado
+1989-90,Arsenal,3,1989-08-26,3,4,salvado
+1989-90,Arsenal,4,1989-09-09,4,7,salvado
+1989-90,Arsenal,5,1989-09-16,5,10,salvado
+1989-90,Arsenal,6,1989-09-23,6,13,salvado
+1989-90,Arsenal,7,1989-09-30,7,14,salvado
+1989-90,Arsenal,8,1989-10-14,8,17,salvado
+1989-90,Arsenal,9,1989-10-18,9,17,salvado
+1989-90,Arsenal,10,1989-10-21,10,17,salvado
+1989-90,Arsenal,11,1989-10-28,11,18,salvado
+1989-90,Arsenal,12,1989-11-04,12,21,salvado
+1989-90,Arsenal,13,1989-11-11,13,24,salvado
+1989-90,Arsenal,14,1989-11-18,14,27,salvado
+1989-90,Arsenal,15,1989-11-26,15,27,salvado
+1989-90,Arsenal,16,1989-12-03,16,30,salvado
+1989-90,Arsenal,17,1989-12-09,17,33,salvado
+1989-90,Arsenal,18,1989-12-16,18,36,salvado
+1989-90,Arsenal,19,1989-12-26,19,36,salvado
+1989-90,Arsenal,20,1989-12-30,20,36,salvado
+1989-90,Arsenal,21,1990-01-01,21,39,salvado
+1989-90,Arsenal,22,1990-01-13,22,39,salvado
+1989-90,Arsenal,23,1990-01-20,23,42,salvado
+1989-90,Arsenal,24,1990-02-17,24,42,salvado
+1989-90,Arsenal,25,1990-02-27,25,43,salvado
+1989-90,Arsenal,26,1990-03-03,26,43,salvado
+1989-90,Arsenal,27,1990-03-07,27,46,salvado
+1989-90,Arsenal,28,1990-03-10,28,47,salvado
+1989-90,Arsenal,29,1990-03-17,29,47,salvado
+1989-90,Arsenal,30,1990-03-24,30,50,salvado
+1989-90,Arsenal,31,1990-03-31,31,53,salvado
+1989-90,Arsenal,32,1990-04-11,32,53,salvado
+1989-90,Arsenal,33,1990-04-14,33,54,salvado
+1989-90,Arsenal,34,1990-04-18,34,55,salvado
+1989-90,Arsenal,35,1990-04-21,35,55,salvado
+1989-90,Arsenal,36,1990-04-28,36,58,salvado
+1989-90,Arsenal,37,1990-05-02,37,61,salvado
+1989-90,Arsenal,38,1990-05-05,38,62,salvado
+1989-90,Aston Villa,1,1989-08-19,1,1,salvado
+1989-90,Aston Villa,2,1989-08-23,2,2,salvado
+1989-90,Aston Villa,3,1989-08-26,3,3,salvado
+1989-90,Aston Villa,4,1989-08-29,4,3,salvado
+1989-90,Aston Villa,5,1989-09-09,5,6,salvado
+1989-90,Aston Villa,6,1989-09-16,6,6,salvado
+1989-90,Aston Villa,7,1989-09-23,7,6,salvado
+1989-90,Aston Villa,8,1989-09-30,8,9,salvado
+1989-90,Aston Villa,9,1989-10-14,9,12,salvado
+1989-90,Aston Villa,10,1989-10-22,10,15,salvado
+1989-90,Aston Villa,11,1989-10-28,11,18,salvado
+1989-90,Aston Villa,12,1989-11-05,12,21,salvado
+1989-90,Aston Villa,13,1989-11-11,13,21,salvado
+1989-90,Aston Villa,14,1989-11-18,14,24,salvado
+1989-90,Aston Villa,15,1989-11-25,15,27,salvado
+1989-90,Aston Villa,16,1989-12-02,16,30,salvado
+1989-90,Aston Villa,17,1989-12-09,17,31,salvado
+1989-90,Aston Villa,18,1989-12-16,18,31,salvado
+1989-90,Aston Villa,19,1989-12-26,19,34,salvado
+1989-90,Aston Villa,20,1989-12-30,20,37,salvado
+1989-90,Aston Villa,21,1990-01-01,21,40,salvado
+1989-90,Aston Villa,22,1990-01-13,22,43,salvado
+1989-90,Aston Villa,23,1990-01-20,23,46,salvado
+1989-90,Aston Villa,24,1990-02-10,24,49,salvado
+1989-90,Aston Villa,25,1990-02-21,25,52,salvado
+1989-90,Aston Villa,26,1990-02-24,26,52,salvado
+1989-90,Aston Villa,27,1990-03-04,27,52,salvado
+1989-90,Aston Villa,28,1990-03-10,28,55,salvado
+1989-90,Aston Villa,29,1990-03-17,29,58,salvado
+1989-90,Aston Villa,30,1990-03-20,30,59,salvado
+1989-90,Aston Villa,31,1990-03-24,31,59,salvado
+1989-90,Aston Villa,32,1990-04-01,32,59,salvado
+1989-90,Aston Villa,33,1990-04-11,33,62,salvado
+1989-90,Aston Villa,34,1990-04-14,34,65,salvado
+1989-90,Aston Villa,35,1990-04-17,35,65,salvado
+1989-90,Aston Villa,36,1990-04-21,36,68,salvado
+1989-90,Aston Villa,37,1990-04-28,37,69,salvado
+1989-90,Aston Villa,38,1990-05-05,38,70,salvado
+1989-90,Charlton Athletic,1,1989-08-19,1,1,campo
+1989-90,Charlton Athletic,2,1989-08-22,2,2,campo
+1989-90,Charlton Athletic,3,1989-08-26,3,3,campo
+1989-90,Charlton Athletic,4,1989-08-29,4,6,campo
+1989-90,Charlton Athletic,5,1989-09-09,5,6,campo
+1989-90,Charlton Athletic,6,1989-09-16,6,6,campo
+1989-90,Charlton Athletic,7,1989-09-23,7,6,campo
+1989-90,Charlton Athletic,8,1989-09-30,8,6,campo
+1989-90,Charlton Athletic,9,1989-10-14,9,6,campo
+1989-90,Charlton Athletic,10,1989-10-21,10,9,campo
+1989-90,Charlton Athletic,11,1989-10-28,11,10,campo
+1989-90,Charlton Athletic,12,1989-11-04,12,13,campo
+1989-90,Charlton Athletic,13,1989-11-11,13,13,campo
+1989-90,Charlton Athletic,14,1989-11-18,14,14,campo
+1989-90,Charlton Athletic,15,1989-11-25,15,15,campo
+1989-90,Charlton Athletic,16,1989-12-02,16,15,campo
+1989-90,Charlton Athletic,17,1989-12-09,17,16,campo
+1989-90,Charlton Athletic,18,1989-12-16,18,16,campo
+1989-90,Charlton Athletic,19,1989-12-26,19,16,campo
+1989-90,Charlton Athletic,20,1989-12-30,20,16,campo
+1989-90,Charlton Athletic,21,1990-01-01,21,16,campo
+1989-90,Charlton Athletic,22,1990-01-13,22,16,campo
+1989-90,Charlton Athletic,23,1990-01-20,23,16,campo
+1989-90,Charlton Athletic,24,1990-02-10,24,16,campo
+1989-90,Charlton Athletic,25,1990-02-19,25,19,campo
+1989-90,Charlton Athletic,26,1990-02-24,26,22,campo
+1989-90,Charlton Athletic,27,1990-02-27,27,23,campo
+1989-90,Charlton Athletic,28,1990-03-03,28,23,campo
+1989-90,Charlton Athletic,29,1990-03-10,29,23,campo
+1989-90,Charlton Athletic,30,1990-03-17,30,24,campo
+1989-90,Charlton Athletic,31,1990-03-24,31,27,campo
+1989-90,Charlton Athletic,32,1990-03-31,32,30,campo
+1989-90,Charlton Athletic,33,1990-04-11,33,30,campo
+1989-90,Charlton Athletic,34,1990-04-14,34,30,campo
+1989-90,Charlton Athletic,35,1990-04-17,35,30,campo
+1989-90,Charlton Athletic,36,1990-04-21,36,30,campo
+1989-90,Charlton Athletic,37,1990-04-28,37,30,campo
+1989-90,Charlton Athletic,38,1990-05-05,38,30,campo
+1989-90,Chelsea,1,1989-08-19,1,3,salvado
+1989-90,Chelsea,2,1989-08-22,2,4,salvado
+1989-90,Chelsea,3,1989-08-26,3,7,salvado
+1989-90,Chelsea,4,1989-08-29,4,7,salvado
+1989-90,Chelsea,5,1989-09-09,5,8,salvado
+1989-90,Chelsea,6,1989-09-16,6,11,salvado
+1989-90,Chelsea,7,1989-09-23,7,14,salvado
+1989-90,Chelsea,8,1989-09-30,8,15,salvado
+1989-90,Chelsea,9,1989-10-14,9,15,salvado
+1989-90,Chelsea,10,1989-10-21,10,18,salvado
+1989-90,Chelsea,11,1989-10-28,11,19,salvado
+1989-90,Chelsea,12,1989-11-04,12,22,salvado
+1989-90,Chelsea,13,1989-11-11,13,25,salvado
+1989-90,Chelsea,14,1989-11-18,14,26,salvado
+1989-90,Chelsea,15,1989-11-25,15,27,salvado
+1989-90,Chelsea,16,1989-12-02,16,27,salvado
+1989-90,Chelsea,17,1989-12-09,17,27,salvado
+1989-90,Chelsea,18,1989-12-16,18,27,salvado
+1989-90,Chelsea,19,1989-12-26,19,28,salvado
+1989-90,Chelsea,20,1989-12-30,20,31,salvado
+1989-90,Chelsea,21,1990-01-01,21,31,salvado
+1989-90,Chelsea,22,1990-01-14,22,32,salvado
+1989-90,Chelsea,23,1990-01-20,23,35,salvado
+1989-90,Chelsea,24,1990-02-03,24,35,salvado
+1989-90,Chelsea,25,1990-02-10,25,35,salvado
+1989-90,Chelsea,26,1990-02-17,26,36,salvado
+1989-90,Chelsea,27,1990-02-24,27,39,salvado
+1989-90,Chelsea,28,1990-03-03,28,42,salvado
+1989-90,Chelsea,29,1990-03-10,29,43,salvado
+1989-90,Chelsea,30,1990-03-17,30,46,salvado
+1989-90,Chelsea,31,1990-03-21,31,47,salvado
+1989-90,Chelsea,32,1990-03-31,32,48,salvado
+1989-90,Chelsea,33,1990-04-07,33,51,salvado
+1989-90,Chelsea,34,1990-04-14,34,51,salvado
+1989-90,Chelsea,35,1990-04-16,35,54,salvado
+1989-90,Chelsea,36,1990-04-21,36,54,salvado
+1989-90,Chelsea,37,1990-04-28,37,57,salvado
+1989-90,Chelsea,38,1990-05-05,38,60,salvado
+1989-90,Coventry City,1,1989-08-19,1,3,salvado
+1989-90,Coventry City,2,1989-08-22,2,3,salvado
+1989-90,Coventry City,3,1989-08-26,3,6,salvado
+1989-90,Coventry City,4,1989-08-30,4,9,salvado
+1989-90,Coventry City,5,1989-09-09,5,9,salvado
+1989-90,Coventry City,6,1989-09-16,6,12,salvado
+1989-90,Coventry City,7,1989-09-23,7,12,salvado
+1989-90,Coventry City,8,1989-09-30,8,13,salvado
+1989-90,Coventry City,9,1989-10-14,9,13,salvado
+1989-90,Coventry City,10,1989-10-21,10,13,salvado
+1989-90,Coventry City,11,1989-10-28,11,14,salvado
+1989-90,Coventry City,12,1989-11-04,12,17,salvado
+1989-90,Coventry City,13,1989-11-11,13,20,salvado
+1989-90,Coventry City,14,1989-11-18,14,20,salvado
+1989-90,Coventry City,15,1989-11-25,15,23,salvado
+1989-90,Coventry City,16,1989-12-02,16,23,salvado
+1989-90,Coventry City,17,1989-12-09,17,23,salvado
+1989-90,Coventry City,18,1989-12-16,18,26,salvado
+1989-90,Coventry City,19,1989-12-26,19,27,salvado
+1989-90,Coventry City,20,1989-12-30,20,27,salvado
+1989-90,Coventry City,21,1990-01-01,21,28,salvado
+1989-90,Coventry City,22,1990-01-13,22,31,salvado
+1989-90,Coventry City,23,1990-01-20,23,31,salvado
+1989-90,Coventry City,24,1990-02-03,24,34,salvado
+1989-90,Coventry City,25,1990-02-17,25,37,salvado
+1989-90,Coventry City,26,1990-03-04,26,40,salvado
+1989-90,Coventry City,27,1990-03-07,27,40,salvado
+1989-90,Coventry City,28,1990-03-10,28,43,salvado
+1989-90,Coventry City,29,1990-03-14,29,44,salvado
+1989-90,Coventry City,30,1990-03-17,30,44,salvado
+1989-90,Coventry City,31,1990-03-24,31,44,salvado
+1989-90,Coventry City,32,1990-03-31,32,44,salvado
+1989-90,Coventry City,33,1990-04-07,33,47,salvado
+1989-90,Coventry City,34,1990-04-14,34,47,salvado
+1989-90,Coventry City,35,1990-04-16,35,48,salvado
+1989-90,Coventry City,36,1990-04-21,36,49,salvado
+1989-90,Coventry City,37,1990-04-28,37,49,salvado
+1989-90,Coventry City,38,1990-05-05,38,49,salvado
+1989-90,Crystal Palace,1,1989-08-19,1,0,salvado
+1989-90,Crystal Palace,2,1989-08-22,2,1,salvado
+1989-90,Crystal Palace,3,1989-08-26,3,1,salvado
+1989-90,Crystal Palace,4,1989-09-09,4,4,salvado
+1989-90,Crystal Palace,5,1989-09-12,5,4,salvado
+1989-90,Crystal Palace,6,1989-09-16,6,5,salvado
+1989-90,Crystal Palace,7,1989-09-23,7,8,salvado
+1989-90,Crystal Palace,8,1989-09-30,8,11,salvado
+1989-90,Crystal Palace,9,1989-10-14,9,11,salvado
+1989-90,Crystal Palace,10,1989-10-21,10,14,salvado
+1989-90,Crystal Palace,11,1989-10-28,11,14,salvado
+1989-90,Crystal Palace,12,1989-11-04,12,14,salvado
+1989-90,Crystal Palace,13,1989-11-11,13,15,salvado
+1989-90,Crystal Palace,14,1989-11-18,14,15,salvado
+1989-90,Crystal Palace,15,1989-11-25,15,16,salvado
+1989-90,Crystal Palace,16,1989-12-02,16,16,salvado
+1989-90,Crystal Palace,17,1989-12-09,17,19,salvado
+1989-90,Crystal Palace,18,1989-12-16,18,22,salvado
+1989-90,Crystal Palace,19,1989-12-26,19,23,salvado
+1989-90,Crystal Palace,20,1989-12-30,20,26,salvado
+1989-90,Crystal Palace,21,1990-01-01,21,26,salvado
+1989-90,Crystal Palace,22,1990-01-13,22,26,salvado
+1989-90,Crystal Palace,23,1990-01-20,23,26,salvado
+1989-90,Crystal Palace,24,1990-02-03,24,26,salvado
+1989-90,Crystal Palace,25,1990-02-10,25,29,salvado
+1989-90,Crystal Palace,26,1990-02-24,26,30,salvado
+1989-90,Crystal Palace,27,1990-03-03,27,33,salvado
+1989-90,Crystal Palace,28,1990-03-17,28,33,salvado
+1989-90,Crystal Palace,29,1990-03-20,29,34,salvado
+1989-90,Crystal Palace,30,1990-03-24,30,37,salvado
+1989-90,Crystal Palace,31,1990-03-31,31,40,salvado
+1989-90,Crystal Palace,32,1990-04-04,32,40,salvado
+1989-90,Crystal Palace,33,1990-04-14,33,41,salvado
+1989-90,Crystal Palace,34,1990-04-16,34,41,salvado
+1989-90,Crystal Palace,35,1990-04-21,35,44,salvado
+1989-90,Crystal Palace,36,1990-04-28,36,44,salvado
+1989-90,Crystal Palace,37,1990-05-02,37,47,salvado
+1989-90,Crystal Palace,38,1990-05-05,38,48,salvado
+1989-90,Derby County,1,1989-08-19,1,1,salvado
+1989-90,Derby County,2,1989-08-23,2,2,salvado
+1989-90,Derby County,3,1989-08-26,3,5,salvado
+1989-90,Derby County,4,1989-08-30,4,5,salvado
+1989-90,Derby County,5,1989-09-09,5,5,salvado
+1989-90,Derby County,6,1989-09-16,6,8,salvado
+1989-90,Derby County,7,1989-09-23,7,8,salvado
+1989-90,Derby County,8,1989-09-30,8,8,salvado
+1989-90,Derby County,9,1989-10-14,9,11,salvado
+1989-90,Derby County,10,1989-10-21,10,11,salvado
+1989-90,Derby County,11,1989-10-28,11,12,salvado
+1989-90,Derby County,12,1989-11-04,12,12,salvado
+1989-90,Derby County,13,1989-11-11,13,15,salvado
+1989-90,Derby County,14,1989-11-18,14,18,salvado
+1989-90,Derby County,15,1989-11-25,15,21,salvado
+1989-90,Derby County,16,1989-12-02,16,24,salvado
+1989-90,Derby County,17,1989-12-09,17,25,salvado
+1989-90,Derby County,18,1989-12-16,18,25,salvado
+1989-90,Derby County,19,1989-12-26,19,25,salvado
+1989-90,Derby County,20,1989-12-30,20,28,salvado
+1989-90,Derby County,21,1990-01-01,21,29,salvado
+1989-90,Derby County,22,1990-01-13,22,32,salvado
+1989-90,Derby County,23,1990-01-20,23,32,salvado
+1989-90,Derby County,24,1990-02-10,24,35,salvado
+1989-90,Derby County,25,1990-02-24,25,38,salvado
+1989-90,Derby County,26,1990-03-03,26,38,salvado
+1989-90,Derby County,27,1990-03-10,27,38,salvado
+1989-90,Derby County,28,1990-03-17,28,38,salvado
+1989-90,Derby County,29,1990-03-20,29,39,salvado
+1989-90,Derby County,30,1990-03-24,30,39,salvado
+1989-90,Derby County,31,1990-03-31,31,40,salvado
+1989-90,Derby County,32,1990-04-07,32,40,salvado
+1989-90,Derby County,33,1990-04-14,33,43,salvado
+1989-90,Derby County,34,1990-04-16,34,43,salvado
+1989-90,Derby County,35,1990-04-21,35,43,salvado
+1989-90,Derby County,36,1990-04-28,36,46,salvado
+1989-90,Derby County,37,1990-05-01,37,46,salvado
+1989-90,Derby County,38,1990-05-05,38,46,salvado
+1989-90,Everton,1,1989-08-19,1,0,salvado
+1989-90,Everton,2,1989-08-22,2,3,salvado
+1989-90,Everton,3,1989-08-26,3,6,salvado
+1989-90,Everton,4,1989-08-30,4,7,salvado
+1989-90,Everton,5,1989-09-09,5,10,salvado
+1989-90,Everton,6,1989-09-16,6,13,salvado
+1989-90,Everton,7,1989-09-23,7,13,salvado
+1989-90,Everton,8,1989-09-30,8,13,salvado
+1989-90,Everton,9,1989-10-14,9,16,salvado
+1989-90,Everton,10,1989-10-21,10,19,salvado
+1989-90,Everton,11,1989-10-28,11,20,salvado
+1989-90,Everton,12,1989-11-05,12,20,salvado
+1989-90,Everton,13,1989-11-11,13,20,salvado
+1989-90,Everton,14,1989-11-18,14,21,salvado
+1989-90,Everton,15,1989-11-25,15,21,salvado
+1989-90,Everton,16,1989-12-02,16,24,salvado
+1989-90,Everton,17,1989-12-09,17,24,salvado
+1989-90,Everton,18,1989-12-17,18,25,salvado
+1989-90,Everton,19,1989-12-26,19,28,salvado
+1989-90,Everton,20,1989-12-30,20,28,salvado
+1989-90,Everton,21,1990-01-01,21,31,salvado
+1989-90,Everton,22,1990-01-13,22,32,salvado
+1989-90,Everton,23,1990-01-20,23,35,salvado
+1989-90,Everton,24,1990-02-03,24,35,salvado
+1989-90,Everton,25,1990-02-10,25,38,salvado
+1989-90,Everton,26,1990-03-03,26,38,salvado
+1989-90,Everton,27,1990-03-14,27,39,salvado
+1989-90,Everton,28,1990-03-17,28,42,salvado
+1989-90,Everton,29,1990-03-21,29,45,salvado
+1989-90,Everton,30,1990-03-24,30,48,salvado
+1989-90,Everton,31,1990-03-31,31,48,salvado
+1989-90,Everton,32,1990-04-04,32,51,salvado
+1989-90,Everton,33,1990-04-07,33,54,salvado
+1989-90,Everton,34,1990-04-14,34,55,salvado
+1989-90,Everton,35,1990-04-16,35,58,salvado
+1989-90,Everton,36,1990-04-21,36,58,salvado
+1989-90,Everton,37,1990-04-28,37,58,salvado
+1989-90,Everton,38,1990-05-05,38,59,salvado
+1989-90,Liverpool,1,1989-08-19,1,3,salvado
+1989-90,Liverpool,2,1989-08-23,2,4,salvado
+1989-90,Liverpool,3,1989-08-26,3,5,salvado
+1989-90,Liverpool,4,1989-09-09,4,8,salvado
+1989-90,Liverpool,5,1989-09-12,5,11,salvado
+1989-90,Liverpool,6,1989-09-16,6,12,salvado
+1989-90,Liverpool,7,1989-09-23,7,15,salvado
+1989-90,Liverpool,8,1989-10-14,8,18,salvado
+1989-90,Liverpool,9,1989-10-21,9,18,salvado
+1989-90,Liverpool,10,1989-10-29,10,21,salvado
+1989-90,Liverpool,11,1989-11-04,11,21,salvado
+1989-90,Liverpool,12,1989-11-11,12,21,salvado
+1989-90,Liverpool,13,1989-11-19,13,24,salvado
+1989-90,Liverpool,14,1989-11-26,14,27,salvado
+1989-90,Liverpool,15,1989-11-29,15,27,salvado
+1989-90,Liverpool,16,1989-12-02,16,30,salvado
+1989-90,Liverpool,17,1989-12-09,17,31,salvado
+1989-90,Liverpool,18,1989-12-16,18,34,salvado
+1989-90,Liverpool,19,1989-12-23,19,35,salvado
+1989-90,Liverpool,20,1989-12-26,20,38,salvado
+1989-90,Liverpool,21,1989-12-30,21,41,salvado
+1989-90,Liverpool,22,1990-01-01,22,42,salvado
+1989-90,Liverpool,23,1990-01-13,23,43,salvado
+1989-90,Liverpool,24,1990-01-20,24,46,salvado
+1989-90,Liverpool,25,1990-02-03,25,49,salvado
+1989-90,Liverpool,26,1990-02-10,26,50,salvado
+1989-90,Liverpool,27,1990-03-03,27,53,salvado
+1989-90,Liverpool,28,1990-03-18,28,56,salvado
+1989-90,Liverpool,29,1990-03-21,29,56,salvado
+1989-90,Liverpool,30,1990-03-31,30,59,salvado
+1989-90,Liverpool,31,1990-04-03,31,62,salvado
+1989-90,Liverpool,32,1990-04-11,32,65,salvado
+1989-90,Liverpool,33,1990-04-14,33,66,salvado
+1989-90,Liverpool,34,1990-04-18,34,67,salvado
+1989-90,Liverpool,35,1990-04-21,35,70,salvado
+1989-90,Liverpool,36,1990-04-28,36,73,salvado
+1989-90,Liverpool,37,1990-05-01,37,76,salvado
+1989-90,Liverpool,38,1990-05-05,38,79,salvado
+1989-90,Luton Town,1,1989-08-19,1,0,salvado
+1989-90,Luton Town,2,1989-08-22,2,3,salvado
+1989-90,Luton Town,3,1989-08-26,3,4,salvado
+1989-90,Luton Town,4,1989-08-30,4,5,salvado
+1989-90,Luton Town,5,1989-09-09,5,8,salvado
+1989-90,Luton Town,6,1989-09-16,6,8,salvado
+1989-90,Luton Town,7,1989-09-23,7,9,salvado
+1989-90,Luton Town,8,1989-09-30,8,9,salvado
+1989-90,Luton Town,9,1989-10-14,9,9,salvado
+1989-90,Luton Town,10,1989-10-21,10,12,salvado
+1989-90,Luton Town,11,1989-10-28,11,13,salvado
+1989-90,Luton Town,12,1989-11-04,12,16,salvado
+1989-90,Luton Town,13,1989-11-11,13,17,salvado
+1989-90,Luton Town,14,1989-11-18,14,17,salvado
+1989-90,Luton Town,15,1989-11-25,15,17,salvado
+1989-90,Luton Town,16,1989-12-02,16,18,salvado
+1989-90,Luton Town,17,1989-12-09,17,19,salvado
+1989-90,Luton Town,18,1989-12-16,18,19,salvado
+1989-90,Luton Town,19,1989-12-26,19,20,salvado
+1989-90,Luton Town,20,1989-12-30,20,20,salvado
+1989-90,Luton Town,21,1990-01-01,21,20,salvado
+1989-90,Luton Town,22,1990-01-13,22,21,salvado
+1989-90,Luton Town,23,1990-01-20,23,22,salvado
+1989-90,Luton Town,24,1990-02-14,24,25,salvado
+1989-90,Luton Town,25,1990-02-19,25,25,salvado
+1989-90,Luton Town,26,1990-02-24,26,26,salvado
+1989-90,Luton Town,27,1990-03-03,27,26,salvado
+1989-90,Luton Town,28,1990-03-07,28,29,salvado
+1989-90,Luton Town,29,1990-03-10,29,29,salvado
+1989-90,Luton Town,30,1990-03-17,30,30,salvado
+1989-90,Luton Town,31,1990-03-24,31,33,salvado
+1989-90,Luton Town,32,1990-03-31,32,33,salvado
+1989-90,Luton Town,33,1990-04-07,33,33,salvado
+1989-90,Luton Town,34,1990-04-14,34,34,salvado
+1989-90,Luton Town,35,1990-04-16,35,34,salvado
+1989-90,Luton Town,36,1990-04-21,36,37,salvado
+1989-90,Luton Town,37,1990-04-28,37,40,salvado
+1989-90,Luton Town,38,1990-05-05,38,43,salvado
+1989-90,Manchester City,1,1989-08-19,1,0,salvado
+1989-90,Manchester City,2,1989-08-23,2,0,salvado
+1989-90,Manchester City,3,1989-08-26,3,1,salvado
+1989-90,Manchester City,4,1989-08-30,4,1,salvado
+1989-90,Manchester City,5,1989-09-09,5,4,salvado
+1989-90,Manchester City,6,1989-09-16,6,4,salvado
+1989-90,Manchester City,7,1989-09-23,7,7,salvado
+1989-90,Manchester City,8,1989-09-30,8,10,salvado
+1989-90,Manchester City,9,1989-10-14,9,10,salvado
+1989-90,Manchester City,10,1989-10-22,10,10,salvado
+1989-90,Manchester City,11,1989-10-28,11,11,salvado
+1989-90,Manchester City,12,1989-11-04,12,14,salvado
+1989-90,Manchester City,13,1989-11-11,13,14,salvado
+1989-90,Manchester City,14,1989-11-18,14,14,salvado
+1989-90,Manchester City,15,1989-11-25,15,15,salvado
+1989-90,Manchester City,16,1989-12-02,16,15,salvado
+1989-90,Manchester City,17,1989-12-09,17,15,salvado
+1989-90,Manchester City,18,1989-12-17,18,16,salvado
+1989-90,Manchester City,19,1989-12-26,19,19,salvado
+1989-90,Manchester City,20,1989-12-30,20,22,salvado
+1989-90,Manchester City,21,1990-01-01,21,22,salvado
+1989-90,Manchester City,22,1990-01-13,22,23,salvado
+1989-90,Manchester City,23,1990-01-20,23,26,salvado
+1989-90,Manchester City,24,1990-02-03,24,27,salvado
+1989-90,Manchester City,25,1990-02-10,25,28,salvado
+1989-90,Manchester City,26,1990-02-24,26,28,salvado
+1989-90,Manchester City,27,1990-03-03,27,28,salvado
+1989-90,Manchester City,28,1990-03-10,28,29,salvado
+1989-90,Manchester City,29,1990-03-17,29,30,salvado
+1989-90,Manchester City,30,1990-03-21,30,31,salvado
+1989-90,Manchester City,31,1990-04-01,31,34,salvado
+1989-90,Manchester City,32,1990-04-07,32,35,salvado
+1989-90,Manchester City,33,1990-04-11,33,38,salvado
+1989-90,Manchester City,34,1990-04-14,34,41,salvado
+1989-90,Manchester City,35,1990-04-16,35,44,salvado
+1989-90,Manchester City,36,1990-04-21,36,47,salvado
+1989-90,Manchester City,37,1990-04-28,37,47,salvado
+1989-90,Manchester City,38,1990-05-05,38,48,salvado
+1989-90,Manchester United,1,1989-08-19,1,3,salvado
+1989-90,Manchester United,2,1989-08-22,2,4,salvado
+1989-90,Manchester United,3,1989-08-26,3,4,salvado
+1989-90,Manchester United,4,1989-08-30,4,4,salvado
+1989-90,Manchester United,5,1989-09-09,5,4,salvado
+1989-90,Manchester United,6,1989-09-16,6,7,salvado
+1989-90,Manchester United,7,1989-09-23,7,7,salvado
+1989-90,Manchester United,8,1989-10-14,8,8,salvado
+1989-90,Manchester United,9,1989-10-21,9,11,salvado
+1989-90,Manchester United,10,1989-10-28,10,14,salvado
+1989-90,Manchester United,11,1989-11-04,11,14,salvado
+1989-90,Manchester United,12,1989-11-12,12,17,salvado
+1989-90,Manchester United,13,1989-11-18,13,20,salvado
+1989-90,Manchester United,14,1989-11-25,14,21,salvado
+1989-90,Manchester United,15,1989-12-03,15,21,salvado
+1989-90,Manchester United,16,1989-12-09,16,21,salvado
+1989-90,Manchester United,17,1989-12-16,17,21,salvado
+1989-90,Manchester United,18,1989-12-23,18,22,salvado
+1989-90,Manchester United,19,1989-12-26,19,22,salvado
+1989-90,Manchester United,20,1989-12-30,20,23,salvado
+1989-90,Manchester United,21,1990-01-01,21,24,salvado
+1989-90,Manchester United,22,1990-01-13,22,24,salvado
+1989-90,Manchester United,23,1990-01-21,23,24,salvado
+1989-90,Manchester United,24,1990-02-03,24,25,salvado
+1989-90,Manchester United,25,1990-02-10,25,28,salvado
+1989-90,Manchester United,26,1990-02-24,26,28,salvado
+1989-90,Manchester United,27,1990-03-03,27,31,salvado
+1989-90,Manchester United,28,1990-03-14,28,32,salvado
+1989-90,Manchester United,29,1990-03-18,29,32,salvado
+1989-90,Manchester United,30,1990-03-21,30,32,salvado
+1989-90,Manchester United,31,1990-03-24,31,35,salvado
+1989-90,Manchester United,32,1990-03-31,32,38,salvado
+1989-90,Manchester United,33,1990-04-14,33,41,salvado
+1989-90,Manchester United,34,1990-04-17,34,44,salvado
+1989-90,Manchester United,35,1990-04-21,35,44,salvado
+1989-90,Manchester United,36,1990-04-30,36,45,salvado
+1989-90,Manchester United,37,1990-05-02,37,45,salvado
+1989-90,Manchester United,38,1990-05-05,38,48,salvado
+1989-90,Millwall,1,1989-08-19,1,3,campo
+1989-90,Millwall,2,1989-08-22,2,4,campo
+1989-90,Millwall,3,1989-08-26,3,7,campo
+1989-90,Millwall,4,1989-08-29,4,8,campo
+1989-90,Millwall,5,1989-09-09,5,11,campo
+1989-90,Millwall,6,1989-09-16,6,11,campo
+1989-90,Millwall,7,1989-09-23,7,14,campo
+1989-90,Millwall,8,1989-09-30,8,14,campo
+1989-90,Millwall,9,1989-10-14,9,14,campo
+1989-90,Millwall,10,1989-10-21,10,14,campo
+1989-90,Millwall,11,1989-10-28,11,15,campo
+1989-90,Millwall,12,1989-11-04,12,15,campo
+1989-90,Millwall,13,1989-11-11,13,15,campo
+1989-90,Millwall,14,1989-11-19,14,15,campo
+1989-90,Millwall,15,1989-11-25,15,16,campo
+1989-90,Millwall,16,1989-12-02,16,17,campo
+1989-90,Millwall,17,1989-12-09,17,18,campo
+1989-90,Millwall,18,1989-12-16,18,21,campo
+1989-90,Millwall,19,1989-12-26,19,21,campo
+1989-90,Millwall,20,1989-12-30,20,21,campo
+1989-90,Millwall,21,1990-01-01,21,22,campo
+1989-90,Millwall,22,1990-01-13,22,22,campo
+1989-90,Millwall,23,1990-01-20,23,23,campo
+1989-90,Millwall,24,1990-02-03,24,24,campo
+1989-90,Millwall,25,1990-02-10,25,24,campo
+1989-90,Millwall,26,1990-02-17,26,24,campo
+1989-90,Millwall,27,1990-02-24,27,24,campo
+1989-90,Millwall,28,1990-03-03,28,24,campo
+1989-90,Millwall,29,1990-03-17,29,25,campo
+1989-90,Millwall,30,1990-03-21,30,25,campo
+1989-90,Millwall,31,1990-03-24,31,25,campo
+1989-90,Millwall,32,1990-03-31,32,25,campo
+1989-90,Millwall,33,1990-04-07,33,26,campo
+1989-90,Millwall,34,1990-04-14,34,26,campo
+1989-90,Millwall,35,1990-04-16,35,26,campo
+1989-90,Millwall,36,1990-04-21,36,26,campo
+1989-90,Millwall,37,1990-04-28,37,26,campo
+1989-90,Millwall,38,1990-05-05,38,26,campo
+1989-90,Norwich City,1,1989-08-19,1,3,salvado
+1989-90,Norwich City,2,1989-08-23,2,4,salvado
+1989-90,Norwich City,3,1989-08-26,3,5,salvado
+1989-90,Norwich City,4,1989-08-30,4,8,salvado
+1989-90,Norwich City,5,1989-09-09,5,9,salvado
+1989-90,Norwich City,6,1989-09-16,6,10,salvado
+1989-90,Norwich City,7,1989-09-23,7,11,salvado
+1989-90,Norwich City,8,1989-09-30,8,14,salvado
+1989-90,Norwich City,9,1989-10-14,9,17,salvado
+1989-90,Norwich City,10,1989-10-21,10,17,salvado
+1989-90,Norwich City,11,1989-10-28,11,18,salvado
+1989-90,Norwich City,12,1989-11-04,12,18,salvado
+1989-90,Norwich City,13,1989-11-11,13,21,salvado
+1989-90,Norwich City,14,1989-11-18,14,22,salvado
+1989-90,Norwich City,15,1989-11-25,15,22,salvado
+1989-90,Norwich City,16,1989-12-02,16,25,salvado
+1989-90,Norwich City,17,1989-12-09,17,28,salvado
+1989-90,Norwich City,18,1989-12-16,18,31,salvado
+1989-90,Norwich City,19,1989-12-26,19,31,salvado
+1989-90,Norwich City,20,1989-12-30,20,31,salvado
+1989-90,Norwich City,21,1990-01-01,21,31,salvado
+1989-90,Norwich City,22,1990-01-13,22,31,salvado
+1989-90,Norwich City,23,1990-01-21,23,34,salvado
+1989-90,Norwich City,24,1990-02-04,24,34,salvado
+1989-90,Norwich City,25,1990-02-10,25,35,salvado
+1989-90,Norwich City,26,1990-02-27,26,35,salvado
+1989-90,Norwich City,27,1990-03-03,27,38,salvado
+1989-90,Norwich City,28,1990-03-10,28,39,salvado
+1989-90,Norwich City,29,1990-03-14,29,40,salvado
+1989-90,Norwich City,30,1990-03-17,30,41,salvado
+1989-90,Norwich City,31,1990-03-24,31,41,salvado
+1989-90,Norwich City,32,1990-03-31,32,44,salvado
+1989-90,Norwich City,33,1990-04-04,33,47,salvado
+1989-90,Norwich City,34,1990-04-14,34,48,salvado
+1989-90,Norwich City,35,1990-04-16,35,48,salvado
+1989-90,Norwich City,36,1990-04-21,36,51,salvado
+1989-90,Norwich City,37,1990-04-28,37,52,salvado
+1989-90,Norwich City,38,1990-05-05,38,53,salvado
+1989-90,Nottingham Forest,1,1989-08-19,1,1,salvado
+1989-90,Nottingham Forest,2,1989-08-23,2,2,salvado
+1989-90,Nottingham Forest,3,1989-08-26,3,2,salvado
+1989-90,Nottingham Forest,4,1989-08-30,4,5,salvado
+1989-90,Nottingham Forest,5,1989-09-09,5,6,salvado
+1989-90,Nottingham Forest,6,1989-09-16,6,6,salvado
+1989-90,Nottingham Forest,7,1989-09-23,7,6,salvado
+1989-90,Nottingham Forest,8,1989-09-30,8,9,salvado
+1989-90,Nottingham Forest,9,1989-10-14,9,12,salvado
+1989-90,Nottingham Forest,10,1989-10-21,10,15,salvado
+1989-90,Nottingham Forest,11,1989-10-28,11,16,salvado
+1989-90,Nottingham Forest,12,1989-11-04,12,16,salvado
+1989-90,Nottingham Forest,13,1989-11-12,13,16,salvado
+1989-90,Nottingham Forest,14,1989-11-18,14,19,salvado
+1989-90,Nottingham Forest,15,1989-11-25,15,22,salvado
+1989-90,Nottingham Forest,16,1989-12-02,16,22,salvado
+1989-90,Nottingham Forest,17,1989-12-09,17,22,salvado
+1989-90,Nottingham Forest,18,1989-12-17,18,25,salvado
+1989-90,Nottingham Forest,19,1989-12-26,19,26,salvado
+1989-90,Nottingham Forest,20,1989-12-30,20,29,salvado
+1989-90,Nottingham Forest,21,1990-01-01,21,30,salvado
+1989-90,Nottingham Forest,22,1990-01-13,22,33,salvado
+1989-90,Nottingham Forest,23,1990-01-20,23,36,salvado
+1989-90,Nottingham Forest,24,1990-02-03,24,39,salvado
+1989-90,Nottingham Forest,25,1990-02-17,25,40,salvado
+1989-90,Nottingham Forest,26,1990-03-03,26,43,salvado
+1989-90,Nottingham Forest,27,1990-03-07,27,43,salvado
+1989-90,Nottingham Forest,28,1990-03-10,28,43,salvado
+1989-90,Nottingham Forest,29,1990-03-17,29,44,salvado
+1989-90,Nottingham Forest,30,1990-03-24,30,44,salvado
+1989-90,Nottingham Forest,31,1990-03-31,31,44,salvado
+1989-90,Nottingham Forest,32,1990-04-04,32,44,salvado
+1989-90,Nottingham Forest,33,1990-04-07,33,44,salvado
+1989-90,Nottingham Forest,34,1990-04-14,34,45,salvado
+1989-90,Nottingham Forest,35,1990-04-16,35,48,salvado
+1989-90,Nottingham Forest,36,1990-04-21,36,48,salvado
+1989-90,Nottingham Forest,37,1990-05-02,37,51,salvado
+1989-90,Nottingham Forest,38,1990-05-05,38,54,salvado
+1989-90,Queens Park Rangers,1,1989-08-19,1,3,salvado
+1989-90,Queens Park Rangers,2,1989-08-22,2,4,salvado
+1989-90,Queens Park Rangers,3,1989-08-26,3,5,salvado
+1989-90,Queens Park Rangers,4,1989-08-30,4,6,salvado
+1989-90,Queens Park Rangers,5,1989-09-09,5,6,salvado
+1989-90,Queens Park Rangers,6,1989-09-16,6,6,salvado
+1989-90,Queens Park Rangers,7,1989-09-23,7,9,salvado
+1989-90,Queens Park Rangers,8,1989-09-30,8,9,salvado
+1989-90,Queens Park Rangers,9,1989-10-14,9,9,salvado
+1989-90,Queens Park Rangers,10,1989-10-21,10,9,salvado
+1989-90,Queens Park Rangers,11,1989-10-28,11,10,salvado
+1989-90,Queens Park Rangers,12,1989-11-04,12,11,salvado
+1989-90,Queens Park Rangers,13,1989-11-11,13,14,salvado
+1989-90,Queens Park Rangers,14,1989-11-18,14,14,salvado
+1989-90,Queens Park Rangers,15,1989-11-25,15,15,salvado
+1989-90,Queens Park Rangers,16,1989-12-02,16,18,salvado
+1989-90,Queens Park Rangers,17,1989-12-09,17,21,salvado
+1989-90,Queens Park Rangers,18,1989-12-16,18,21,salvado
+1989-90,Queens Park Rangers,19,1989-12-26,19,22,salvado
+1989-90,Queens Park Rangers,20,1989-12-30,20,25,salvado
+1989-90,Queens Park Rangers,21,1990-01-01,21,26,salvado
+1989-90,Queens Park Rangers,22,1990-01-13,22,29,salvado
+1989-90,Queens Park Rangers,23,1990-01-20,23,30,salvado
+1989-90,Queens Park Rangers,24,1990-02-10,24,30,salvado
+1989-90,Queens Park Rangers,25,1990-02-24,25,33,salvado
+1989-90,Queens Park Rangers,26,1990-03-03,26,36,salvado
+1989-90,Queens Park Rangers,27,1990-03-17,27,39,salvado
+1989-90,Queens Park Rangers,28,1990-03-20,28,40,salvado
+1989-90,Queens Park Rangers,29,1990-03-24,29,43,salvado
+1989-90,Queens Park Rangers,30,1990-03-31,30,43,salvado
+1989-90,Queens Park Rangers,31,1990-04-03,31,46,salvado
+1989-90,Queens Park Rangers,32,1990-04-07,32,46,salvado
+1989-90,Queens Park Rangers,33,1990-04-11,33,46,salvado
+1989-90,Queens Park Rangers,34,1990-04-14,34,46,salvado
+1989-90,Queens Park Rangers,35,1990-04-16,35,47,salvado
+1989-90,Queens Park Rangers,36,1990-04-21,36,50,salvado
+1989-90,Queens Park Rangers,37,1990-04-28,37,50,salvado
+1989-90,Queens Park Rangers,38,1990-05-05,38,50,salvado
+1989-90,Sheffield Wednesday,1,1989-08-19,1,0,campo
+1989-90,Sheffield Wednesday,2,1989-08-22,2,0,campo
+1989-90,Sheffield Wednesday,3,1989-08-26,3,0,campo
+1989-90,Sheffield Wednesday,4,1989-08-30,4,1,campo
+1989-90,Sheffield Wednesday,5,1989-09-09,5,1,campo
+1989-90,Sheffield Wednesday,6,1989-09-16,6,4,campo
+1989-90,Sheffield Wednesday,7,1989-09-23,7,4,campo
+1989-90,Sheffield Wednesday,8,1989-09-30,8,5,campo
+1989-90,Sheffield Wednesday,9,1989-10-14,9,6,campo
+1989-90,Sheffield Wednesday,10,1989-10-21,10,6,campo
+1989-90,Sheffield Wednesday,11,1989-10-28,11,6,campo
+1989-90,Sheffield Wednesday,12,1989-11-04,12,9,campo
+1989-90,Sheffield Wednesday,13,1989-11-11,13,12,campo
+1989-90,Sheffield Wednesday,14,1989-11-18,14,12,campo
+1989-90,Sheffield Wednesday,15,1989-11-25,15,13,campo
+1989-90,Sheffield Wednesday,16,1989-11-29,16,16,campo
+1989-90,Sheffield Wednesday,17,1989-12-02,17,16,campo
+1989-90,Sheffield Wednesday,18,1989-12-09,18,17,campo
+1989-90,Sheffield Wednesday,19,1989-12-16,19,20,campo
+1989-90,Sheffield Wednesday,20,1989-12-26,20,20,campo
+1989-90,Sheffield Wednesday,21,1989-12-30,21,21,campo
+1989-90,Sheffield Wednesday,22,1990-01-01,22,24,campo
+1989-90,Sheffield Wednesday,23,1990-01-14,23,25,campo
+1989-90,Sheffield Wednesday,24,1990-01-20,24,25,campo
+1989-90,Sheffield Wednesday,25,1990-02-03,25,26,campo
+1989-90,Sheffield Wednesday,26,1990-02-10,26,26,campo
+1989-90,Sheffield Wednesday,27,1990-02-17,27,29,campo
+1989-90,Sheffield Wednesday,28,1990-02-24,28,30,campo
+1989-90,Sheffield Wednesday,29,1990-03-03,29,33,campo
+1989-90,Sheffield Wednesday,30,1990-03-17,30,36,campo
+1989-90,Sheffield Wednesday,31,1990-03-21,31,39,campo
+1989-90,Sheffield Wednesday,32,1990-03-24,32,40,campo
+1989-90,Sheffield Wednesday,33,1990-03-31,33,40,campo
+1989-90,Sheffield Wednesday,34,1990-04-07,34,40,campo
+1989-90,Sheffield Wednesday,35,1990-04-14,35,40,campo
+1989-90,Sheffield Wednesday,36,1990-04-21,36,40,campo
+1989-90,Sheffield Wednesday,37,1990-04-28,37,43,campo
+1989-90,Sheffield Wednesday,38,1990-05-05,38,43,campo
+1989-90,Southampton,1,1989-08-19,1,0,salvado
+1989-90,Southampton,2,1989-08-23,2,3,salvado
+1989-90,Southampton,3,1989-08-26,3,3,salvado
+1989-90,Southampton,4,1989-08-29,4,6,salvado
+1989-90,Southampton,5,1989-09-09,5,7,salvado
+1989-90,Southampton,6,1989-09-16,6,8,salvado
+1989-90,Southampton,7,1989-09-23,7,11,salvado
+1989-90,Southampton,8,1989-09-30,8,12,salvado
+1989-90,Southampton,9,1989-10-14,9,15,salvado
+1989-90,Southampton,10,1989-10-21,10,18,salvado
+1989-90,Southampton,11,1989-10-28,11,18,salvado
+1989-90,Southampton,12,1989-11-04,12,19,salvado
+1989-90,Southampton,13,1989-11-11,13,19,salvado
+1989-90,Southampton,14,1989-11-18,14,20,salvado
+1989-90,Southampton,15,1989-11-25,15,23,salvado
+1989-90,Southampton,16,1989-12-02,16,24,salvado
+1989-90,Southampton,17,1989-12-09,17,27,salvado
+1989-90,Southampton,18,1989-12-17,18,27,salvado
+1989-90,Southampton,19,1989-12-26,19,30,salvado
+1989-90,Southampton,20,1989-12-30,20,31,salvado
+1989-90,Southampton,21,1990-01-01,21,34,salvado
+1989-90,Southampton,22,1990-01-13,22,35,salvado
+1989-90,Southampton,23,1990-01-20,23,35,salvado
+1989-90,Southampton,24,1990-02-10,24,35,salvado
+1989-90,Southampton,25,1990-02-24,25,36,salvado
+1989-90,Southampton,26,1990-02-27,26,39,salvado
+1989-90,Southampton,27,1990-03-03,27,39,salvado
+1989-90,Southampton,28,1990-03-10,28,42,salvado
+1989-90,Southampton,29,1990-03-17,29,43,salvado
+1989-90,Southampton,30,1990-03-24,30,43,salvado
+1989-90,Southampton,31,1990-03-31,31,43,salvado
+1989-90,Southampton,32,1990-04-03,32,43,salvado
+1989-90,Southampton,33,1990-04-07,33,46,salvado
+1989-90,Southampton,34,1990-04-14,34,49,salvado
+1989-90,Southampton,35,1990-04-21,35,52,salvado
+1989-90,Southampton,36,1990-04-28,36,55,salvado
+1989-90,Southampton,37,1990-05-02,37,55,salvado
+1989-90,Southampton,38,1990-05-05,38,55,salvado
+1989-90,Tottenham Hotspur,1,1989-08-19,1,3,salvado
+1989-90,Tottenham Hotspur,2,1989-08-22,2,3,salvado
+1989-90,Tottenham Hotspur,3,1989-08-26,3,4,salvado
+1989-90,Tottenham Hotspur,4,1989-09-09,4,4,salvado
+1989-90,Tottenham Hotspur,5,1989-09-16,5,4,salvado
+1989-90,Tottenham Hotspur,6,1989-09-23,6,5,salvado
+1989-90,Tottenham Hotspur,7,1989-09-30,7,8,salvado
+1989-90,Tottenham Hotspur,8,1989-10-14,8,11,salvado
+1989-90,Tottenham Hotspur,9,1989-10-18,9,14,salvado
+1989-90,Tottenham Hotspur,10,1989-10-21,10,17,salvado
+1989-90,Tottenham Hotspur,11,1989-10-29,11,17,salvado
+1989-90,Tottenham Hotspur,12,1989-11-04,12,18,salvado
+1989-90,Tottenham Hotspur,13,1989-11-11,13,18,salvado
+1989-90,Tottenham Hotspur,14,1989-11-18,14,21,salvado
+1989-90,Tottenham Hotspur,15,1989-11-25,15,21,salvado
+1989-90,Tottenham Hotspur,16,1989-12-02,16,22,salvado
+1989-90,Tottenham Hotspur,17,1989-12-09,17,25,salvado
+1989-90,Tottenham Hotspur,18,1989-12-16,18,28,salvado
+1989-90,Tottenham Hotspur,19,1989-12-26,19,31,salvado
+1989-90,Tottenham Hotspur,20,1989-12-30,20,31,salvado
+1989-90,Tottenham Hotspur,21,1990-01-01,21,32,salvado
+1989-90,Tottenham Hotspur,22,1990-01-13,22,33,salvado
+1989-90,Tottenham Hotspur,23,1990-01-20,23,33,salvado
+1989-90,Tottenham Hotspur,24,1990-02-04,24,36,salvado
+1989-90,Tottenham Hotspur,25,1990-02-10,25,39,salvado
+1989-90,Tottenham Hotspur,26,1990-02-21,26,39,salvado
+1989-90,Tottenham Hotspur,27,1990-02-24,27,39,salvado
+1989-90,Tottenham Hotspur,28,1990-03-03,28,39,salvado
+1989-90,Tottenham Hotspur,29,1990-03-10,29,42,salvado
+1989-90,Tottenham Hotspur,30,1990-03-17,30,42,salvado
+1989-90,Tottenham Hotspur,31,1990-03-21,31,45,salvado
+1989-90,Tottenham Hotspur,32,1990-03-31,32,48,salvado
+1989-90,Tottenham Hotspur,33,1990-04-07,33,51,salvado
+1989-90,Tottenham Hotspur,34,1990-04-14,34,54,salvado
+1989-90,Tottenham Hotspur,35,1990-04-16,35,57,salvado
+1989-90,Tottenham Hotspur,36,1990-04-21,36,60,salvado
+1989-90,Tottenham Hotspur,37,1990-04-28,37,60,salvado
+1989-90,Tottenham Hotspur,38,1990-05-05,38,63,salvado
+1989-90,Wimbledon,1,1989-08-19,1,0,salvado
+1989-90,Wimbledon,2,1989-08-23,2,1,salvado
+1989-90,Wimbledon,3,1989-08-26,3,2,salvado
+1989-90,Wimbledon,4,1989-08-29,4,3,salvado
+1989-90,Wimbledon,5,1989-09-09,5,3,salvado
+1989-90,Wimbledon,6,1989-09-16,6,6,salvado
+1989-90,Wimbledon,7,1989-09-23,7,7,salvado
+1989-90,Wimbledon,8,1989-09-30,8,8,salvado
+1989-90,Wimbledon,9,1989-10-14,9,8,salvado
+1989-90,Wimbledon,10,1989-10-21,10,8,salvado
+1989-90,Wimbledon,11,1989-10-28,11,11,salvado
+1989-90,Wimbledon,12,1989-11-04,12,12,salvado
+1989-90,Wimbledon,13,1989-11-11,13,15,salvado
+1989-90,Wimbledon,14,1989-11-18,14,16,salvado
+1989-90,Wimbledon,15,1989-11-25,15,16,salvado
+1989-90,Wimbledon,16,1989-12-02,16,19,salvado
+1989-90,Wimbledon,17,1989-12-09,17,20,salvado
+1989-90,Wimbledon,18,1989-12-16,18,20,salvado
+1989-90,Wimbledon,19,1989-12-26,19,23,salvado
+1989-90,Wimbledon,20,1989-12-30,20,24,salvado
+1989-90,Wimbledon,21,1990-01-01,21,27,salvado
+1989-90,Wimbledon,22,1990-01-13,22,30,salvado
+1989-90,Wimbledon,23,1990-01-20,23,31,salvado
+1989-90,Wimbledon,24,1990-02-10,24,32,salvado
+1989-90,Wimbledon,25,1990-02-14,25,32,salvado
+1989-90,Wimbledon,26,1990-02-24,26,35,salvado
+1989-90,Wimbledon,27,1990-03-03,27,38,salvado
+1989-90,Wimbledon,28,1990-03-17,28,39,salvado
+1989-90,Wimbledon,29,1990-03-24,29,40,salvado
+1989-90,Wimbledon,30,1990-03-31,30,43,salvado
+1989-90,Wimbledon,31,1990-04-03,31,43,salvado
+1989-90,Wimbledon,32,1990-04-14,32,44,salvado
+1989-90,Wimbledon,33,1990-04-17,33,47,salvado
+1989-90,Wimbledon,34,1990-04-21,34,48,salvado
+1989-90,Wimbledon,35,1990-04-28,35,51,salvado
+1989-90,Wimbledon,36,1990-04-30,36,52,salvado
+1989-90,Wimbledon,37,1990-05-02,37,52,salvado
+1989-90,Wimbledon,38,1990-05-05,38,55,salvado
+1990-91,Arsenal,1,1990-08-25,1,3,salvado
+1990-91,Arsenal,2,1990-08-29,2,6,salvado
+1990-91,Arsenal,3,1990-09-01,3,7,salvado
+1990-91,Arsenal,4,1990-09-08,4,8,salvado
+1990-91,Arsenal,5,1990-09-15,5,11,salvado
+1990-91,Arsenal,6,1990-09-22,6,14,salvado
+1990-91,Arsenal,7,1990-09-29,7,15,salvado
+1990-91,Arsenal,8,1990-10-06,8,18,salvado
+1990-91,Arsenal,9,1990-10-20,9,21,salvado
+1990-91,Arsenal,10,1990-10-27,10,24,salvado
+1990-91,Arsenal,11,1990-11-03,11,27,salvado
+1990-91,Arsenal,12,1990-11-10,12,28,salvado
+1990-91,Arsenal,13,1990-11-17,13,31,salvado
+1990-91,Arsenal,14,1990-11-24,14,34,salvado
+1990-91,Arsenal,15,1990-12-02,15,37,salvado
+1990-91,Arsenal,16,1990-12-08,16,38,salvado
+1990-91,Arsenal,17,1990-12-15,17,39,salvado
+1990-91,Arsenal,18,1990-12-23,18,40,salvado
+1990-91,Arsenal,19,1990-12-26,19,43,salvado
+1990-91,Arsenal,20,1990-12-29,20,46,salvado
+1990-91,Arsenal,21,1991-01-01,21,49,salvado
+1990-91,Arsenal,22,1991-01-12,22,50,salvado
+1990-91,Arsenal,23,1991-01-19,23,53,salvado
+1990-91,Arsenal,24,1991-02-02,24,53,salvado
+1990-91,Arsenal,25,1991-02-23,25,56,salvado
+1990-91,Arsenal,26,1991-03-03,26,59,salvado
+1990-91,Arsenal,27,1991-03-17,27,62,salvado
+1990-91,Arsenal,28,1991-03-20,28,63,salvado
+1990-91,Arsenal,29,1991-03-23,29,64,salvado
+1990-91,Arsenal,30,1991-03-30,30,67,salvado
+1990-91,Arsenal,31,1991-04-03,31,70,salvado
+1990-91,Arsenal,32,1991-04-06,32,73,salvado
+1990-91,Arsenal,33,1991-04-09,33,74,salvado
+1990-91,Arsenal,34,1991-04-17,34,75,salvado
+1990-91,Arsenal,35,1991-04-23,35,78,salvado
+1990-91,Arsenal,36,1991-05-04,36,79,salvado
+1990-91,Arsenal,37,1991-05-06,37,82,salvado
+1990-91,Arsenal,38,1991-05-11,38,83,salvado
+1990-91,Aston Villa,1,1990-08-25,1,1,salvado
+1990-91,Aston Villa,2,1990-09-01,2,1,salvado
+1990-91,Aston Villa,3,1990-09-05,3,1,salvado
+1990-91,Aston Villa,4,1990-09-08,4,4,salvado
+1990-91,Aston Villa,5,1990-09-15,5,7,salvado
+1990-91,Aston Villa,6,1990-09-22,6,8,salvado
+1990-91,Aston Villa,7,1990-09-29,7,8,salvado
+1990-91,Aston Villa,8,1990-10-06,8,11,salvado
+1990-91,Aston Villa,9,1990-10-20,9,12,salvado
+1990-91,Aston Villa,10,1990-10-27,10,13,salvado
+1990-91,Aston Villa,11,1990-11-03,11,13,salvado
+1990-91,Aston Villa,12,1990-11-10,12,14,salvado
+1990-91,Aston Villa,13,1990-11-17,13,14,salvado
+1990-91,Aston Villa,14,1990-11-24,14,14,salvado
+1990-91,Aston Villa,15,1990-12-01,15,17,salvado
+1990-91,Aston Villa,16,1990-12-15,16,18,salvado
+1990-91,Aston Villa,17,1990-12-23,17,19,salvado
+1990-91,Aston Villa,18,1990-12-26,18,19,salvado
+1990-91,Aston Villa,19,1990-12-29,19,20,salvado
+1990-91,Aston Villa,20,1991-01-01,20,23,salvado
+1990-91,Aston Villa,21,1991-01-12,21,24,salvado
+1990-91,Aston Villa,22,1991-01-19,22,24,salvado
+1990-91,Aston Villa,23,1991-02-02,23,27,salvado
+1990-91,Aston Villa,24,1991-02-23,24,28,salvado
+1990-91,Aston Villa,25,1991-03-02,25,28,salvado
+1990-91,Aston Villa,26,1991-03-09,26,28,salvado
+1990-91,Aston Villa,27,1991-03-16,27,31,salvado
+1990-91,Aston Villa,28,1991-03-23,28,34,salvado
+1990-91,Aston Villa,29,1991-03-30,29,35,salvado
+1990-91,Aston Villa,30,1991-04-03,30,35,salvado
+1990-91,Aston Villa,31,1991-04-06,31,36,salvado
+1990-91,Aston Villa,32,1991-04-10,32,36,salvado
+1990-91,Aston Villa,33,1991-04-13,33,37,salvado
+1990-91,Aston Villa,34,1991-04-20,34,37,salvado
+1990-91,Aston Villa,35,1991-04-23,35,37,salvado
+1990-91,Aston Villa,36,1991-05-04,36,37,salvado
+1990-91,Aston Villa,37,1991-05-08,37,40,salvado
+1990-91,Aston Villa,38,1991-05-11,38,41,salvado
+1990-91,Chelsea,1,1990-08-25,1,3,salvado
+1990-91,Chelsea,2,1990-08-28,2,3,salvado
+1990-91,Chelsea,3,1990-09-01,3,3,salvado
+1990-91,Chelsea,4,1990-09-08,4,6,salvado
+1990-91,Chelsea,5,1990-09-15,5,6,salvado
+1990-91,Chelsea,6,1990-09-22,6,7,salvado
+1990-91,Chelsea,7,1990-09-29,7,8,salvado
+1990-91,Chelsea,8,1990-10-06,8,9,salvado
+1990-91,Chelsea,9,1990-10-20,9,10,salvado
+1990-91,Chelsea,10,1990-10-27,10,10,salvado
+1990-91,Chelsea,11,1990-11-03,11,13,salvado
+1990-91,Chelsea,12,1990-11-10,12,14,salvado
+1990-91,Chelsea,13,1990-11-17,13,14,salvado
+1990-91,Chelsea,14,1990-11-25,14,17,salvado
+1990-91,Chelsea,15,1990-12-01,15,20,salvado
+1990-91,Chelsea,16,1990-12-08,16,23,salvado
+1990-91,Chelsea,17,1990-12-15,17,26,salvado
+1990-91,Chelsea,18,1990-12-22,18,29,salvado
+1990-91,Chelsea,19,1990-12-26,19,29,salvado
+1990-91,Chelsea,20,1990-12-29,20,29,salvado
+1990-91,Chelsea,21,1991-01-01,21,29,salvado
+1990-91,Chelsea,22,1991-01-12,22,32,salvado
+1990-91,Chelsea,23,1991-01-19,23,32,salvado
+1990-91,Chelsea,24,1991-02-02,24,35,salvado
+1990-91,Chelsea,25,1991-02-09,25,35,salvado
+1990-91,Chelsea,26,1991-02-16,26,36,salvado
+1990-91,Chelsea,27,1991-03-02,27,37,salvado
+1990-91,Chelsea,28,1991-03-09,28,40,salvado
+1990-91,Chelsea,29,1991-03-16,29,40,salvado
+1990-91,Chelsea,30,1991-03-23,30,40,salvado
+1990-91,Chelsea,31,1991-03-30,31,40,salvado
+1990-91,Chelsea,32,1991-04-01,32,40,salvado
+1990-91,Chelsea,33,1991-04-06,33,41,salvado
+1990-91,Chelsea,34,1991-04-13,34,42,salvado
+1990-91,Chelsea,35,1991-04-17,35,45,salvado
+1990-91,Chelsea,36,1991-04-20,36,45,salvado
+1990-91,Chelsea,37,1991-05-04,37,48,salvado
+1990-91,Chelsea,38,1991-05-11,38,49,salvado
+1990-91,Coventry City,1,1990-08-25,1,0,salvado
+1990-91,Coventry City,2,1990-08-29,2,3,salvado
+1990-91,Coventry City,3,1990-09-01,3,4,salvado
+1990-91,Coventry City,4,1990-09-08,4,4,salvado
+1990-91,Coventry City,5,1990-09-15,5,5,salvado
+1990-91,Coventry City,6,1990-09-22,6,5,salvado
+1990-91,Coventry City,7,1990-09-29,7,8,salvado
+1990-91,Coventry City,8,1990-10-06,8,8,salvado
+1990-91,Coventry City,9,1990-10-20,9,8,salvado
+1990-91,Coventry City,10,1990-10-27,10,11,salvado
+1990-91,Coventry City,11,1990-11-03,11,11,salvado
+1990-91,Coventry City,12,1990-11-10,12,12,salvado
+1990-91,Coventry City,13,1990-11-17,13,12,salvado
+1990-91,Coventry City,14,1990-11-24,14,13,salvado
+1990-91,Coventry City,15,1990-12-01,15,13,salvado
+1990-91,Coventry City,16,1990-12-08,16,13,salvado
+1990-91,Coventry City,17,1990-12-15,17,14,salvado
+1990-91,Coventry City,18,1990-12-22,18,14,salvado
+1990-91,Coventry City,19,1990-12-26,19,17,salvado
+1990-91,Coventry City,20,1990-12-29,20,20,salvado
+1990-91,Coventry City,21,1991-01-01,21,21,salvado
+1990-91,Coventry City,22,1991-01-12,22,21,salvado
+1990-91,Coventry City,23,1991-01-19,23,24,salvado
+1990-91,Coventry City,24,1991-02-02,24,24,salvado
+1990-91,Coventry City,25,1991-02-23,25,25,salvado
+1990-91,Coventry City,26,1991-03-02,26,28,salvado
+1990-91,Coventry City,27,1991-03-09,27,28,salvado
+1990-91,Coventry City,28,1991-03-13,28,31,salvado
+1990-91,Coventry City,29,1991-03-16,29,31,salvado
+1990-91,Coventry City,30,1991-03-23,30,34,salvado
+1990-91,Coventry City,31,1991-03-30,31,35,salvado
+1990-91,Coventry City,32,1991-04-01,32,38,salvado
+1990-91,Coventry City,33,1991-04-06,33,39,salvado
+1990-91,Coventry City,34,1991-04-09,34,40,salvado
+1990-91,Coventry City,35,1991-04-13,35,43,salvado
+1990-91,Coventry City,36,1991-04-20,36,43,salvado
+1990-91,Coventry City,37,1991-05-04,37,44,salvado
+1990-91,Coventry City,38,1991-05-11,38,44,salvado
+1990-91,Crystal Palace,1,1990-08-25,1,1,salvado
+1990-91,Crystal Palace,2,1990-08-28,2,4,salvado
+1990-91,Crystal Palace,3,1990-09-01,3,7,salvado
+1990-91,Crystal Palace,4,1990-09-08,4,10,salvado
+1990-91,Crystal Palace,5,1990-09-15,5,11,salvado
+1990-91,Crystal Palace,6,1990-09-22,6,12,salvado
+1990-91,Crystal Palace,7,1990-09-29,7,15,salvado
+1990-91,Crystal Palace,8,1990-10-06,8,16,salvado
+1990-91,Crystal Palace,9,1990-10-20,9,17,salvado
+1990-91,Crystal Palace,10,1990-10-27,10,20,salvado
+1990-91,Crystal Palace,11,1990-11-03,11,20,salvado
+1990-91,Crystal Palace,12,1990-11-10,12,21,salvado
+1990-91,Crystal Palace,13,1990-11-17,13,24,salvado
+1990-91,Crystal Palace,14,1990-11-24,14,27,salvado
+1990-91,Crystal Palace,15,1990-12-01,15,30,salvado
+1990-91,Crystal Palace,16,1990-12-08,16,30,salvado
+1990-91,Crystal Palace,17,1990-12-16,17,33,salvado
+1990-91,Crystal Palace,18,1990-12-22,18,36,salvado
+1990-91,Crystal Palace,19,1990-12-26,19,39,salvado
+1990-91,Crystal Palace,20,1990-12-30,20,42,salvado
+1990-91,Crystal Palace,21,1991-01-01,21,42,salvado
+1990-91,Crystal Palace,22,1991-01-12,22,45,salvado
+1990-91,Crystal Palace,23,1991-01-19,23,45,salvado
+1990-91,Crystal Palace,24,1991-02-02,24,48,salvado
+1990-91,Crystal Palace,25,1991-02-16,25,49,salvado
+1990-91,Crystal Palace,26,1991-02-23,26,49,salvado
+1990-91,Crystal Palace,27,1991-03-02,27,49,salvado
+1990-91,Crystal Palace,28,1991-03-09,28,52,salvado
+1990-91,Crystal Palace,29,1991-03-16,29,55,salvado
+1990-91,Crystal Palace,30,1991-03-23,30,58,salvado
+1990-91,Crystal Palace,31,1991-03-30,31,58,salvado
+1990-91,Crystal Palace,32,1991-04-01,32,58,salvado
+1990-91,Crystal Palace,33,1991-04-13,33,59,salvado
+1990-91,Crystal Palace,34,1991-04-17,34,62,salvado
+1990-91,Crystal Palace,35,1991-04-20,35,63,salvado
+1990-91,Crystal Palace,36,1991-04-23,36,63,salvado
+1990-91,Crystal Palace,37,1991-05-04,37,66,salvado
+1990-91,Crystal Palace,38,1991-05-11,38,69,salvado
+1990-91,Derby County,1,1990-08-25,1,0,campo
+1990-91,Derby County,2,1990-08-29,2,1,campo
+1990-91,Derby County,3,1990-09-01,3,2,campo
+1990-91,Derby County,4,1990-09-08,4,2,campo
+1990-91,Derby County,5,1990-09-15,5,2,campo
+1990-91,Derby County,6,1990-09-22,6,2,campo
+1990-91,Derby County,7,1990-09-29,7,2,campo
+1990-91,Derby County,8,1990-10-06,8,2,campo
+1990-91,Derby County,9,1990-10-20,9,3,campo
+1990-91,Derby County,10,1990-10-27,10,6,campo
+1990-91,Derby County,11,1990-11-03,11,9,campo
+1990-91,Derby County,12,1990-11-10,12,10,campo
+1990-91,Derby County,13,1990-11-17,13,10,campo
+1990-91,Derby County,14,1990-11-24,14,13,campo
+1990-91,Derby County,15,1990-12-01,15,16,campo
+1990-91,Derby County,16,1990-12-15,16,16,campo
+1990-91,Derby County,17,1990-12-23,17,17,campo
+1990-91,Derby County,18,1990-12-26,18,17,campo
+1990-91,Derby County,19,1990-12-29,19,17,campo
+1990-91,Derby County,20,1991-01-01,20,18,campo
+1990-91,Derby County,21,1991-01-12,21,18,campo
+1990-91,Derby County,22,1991-01-20,22,18,campo
+1990-91,Derby County,23,1991-01-26,23,18,campo
+1990-91,Derby County,24,1991-02-02,24,18,campo
+1990-91,Derby County,25,1991-02-23,25,19,campo
+1990-91,Derby County,26,1991-03-02,26,20,campo
+1990-91,Derby County,27,1991-03-16,27,20,campo
+1990-91,Derby County,28,1991-03-23,28,20,campo
+1990-91,Derby County,29,1991-03-30,29,20,campo
+1990-91,Derby County,30,1991-04-01,30,21,campo
+1990-91,Derby County,31,1991-04-10,31,21,campo
+1990-91,Derby County,32,1991-04-13,32,21,campo
+1990-91,Derby County,33,1991-04-16,33,21,campo
+1990-91,Derby County,34,1991-04-20,34,21,campo
+1990-91,Derby County,35,1991-04-23,35,21,campo
+1990-91,Derby County,36,1991-05-04,36,24,campo
+1990-91,Derby County,37,1991-05-08,37,24,campo
+1990-91,Derby County,38,1991-05-11,38,24,campo
+1990-91,Everton,1,1990-08-25,1,0,salvado
+1990-91,Everton,2,1990-08-29,2,0,salvado
+1990-91,Everton,3,1990-09-01,3,0,salvado
+1990-91,Everton,4,1990-09-08,4,1,salvado
+1990-91,Everton,5,1990-09-15,5,2,salvado
+1990-91,Everton,6,1990-09-22,6,2,salvado
+1990-91,Everton,7,1990-09-29,7,5,salvado
+1990-91,Everton,8,1990-10-07,8,5,salvado
+1990-91,Everton,9,1990-10-20,9,6,salvado
+1990-91,Everton,10,1990-10-27,10,7,salvado
+1990-91,Everton,11,1990-11-03,11,10,salvado
+1990-91,Everton,12,1990-11-10,12,11,salvado
+1990-91,Everton,13,1990-11-18,13,12,salvado
+1990-91,Everton,14,1990-11-24,14,12,salvado
+1990-91,Everton,15,1990-12-01,15,12,salvado
+1990-91,Everton,16,1990-12-08,16,15,salvado
+1990-91,Everton,17,1990-12-16,17,15,salvado
+1990-91,Everton,18,1990-12-22,18,15,salvado
+1990-91,Everton,19,1990-12-26,19,18,salvado
+1990-91,Everton,20,1990-12-29,20,21,salvado
+1990-91,Everton,21,1991-01-01,21,24,salvado
+1990-91,Everton,22,1991-01-13,22,27,salvado
+1990-91,Everton,23,1991-01-19,23,27,salvado
+1990-91,Everton,24,1991-02-02,24,30,salvado
+1990-91,Everton,25,1991-02-09,25,30,salvado
+1990-91,Everton,26,1991-02-23,26,30,salvado
+1990-91,Everton,27,1991-03-02,27,33,salvado
+1990-91,Everton,28,1991-03-16,28,36,salvado
+1990-91,Everton,29,1991-03-23,29,37,salvado
+1990-91,Everton,30,1991-03-30,30,38,salvado
+1990-91,Everton,31,1991-04-01,31,41,salvado
+1990-91,Everton,32,1991-04-10,32,41,salvado
+1990-91,Everton,33,1991-04-13,33,42,salvado
+1990-91,Everton,34,1991-04-20,34,43,salvado
+1990-91,Everton,35,1991-04-24,35,44,salvado
+1990-91,Everton,36,1991-05-04,36,47,salvado
+1990-91,Everton,37,1991-05-08,37,50,salvado
+1990-91,Everton,38,1991-05-11,38,51,salvado
+1990-91,Leeds United,1,1990-08-25,1,3,salvado
+1990-91,Leeds United,2,1990-08-28,2,4,salvado
+1990-91,Leeds United,3,1990-09-01,3,7,salvado
+1990-91,Leeds United,4,1990-09-08,4,7,salvado
+1990-91,Leeds United,5,1990-09-15,5,7,salvado
+1990-91,Leeds United,6,1990-09-23,6,10,salvado
+1990-91,Leeds United,7,1990-09-29,7,11,salvado
+1990-91,Leeds United,8,1990-10-06,8,12,salvado
+1990-91,Leeds United,9,1990-10-20,9,12,salvado
+1990-91,Leeds United,10,1990-10-27,10,13,salvado
+1990-91,Leeds United,11,1990-11-03,11,16,salvado
+1990-91,Leeds United,12,1990-11-11,12,19,salvado
+1990-91,Leeds United,13,1990-11-17,13,22,salvado
+1990-91,Leeds United,14,1990-11-24,14,23,salvado
+1990-91,Leeds United,15,1990-12-01,15,26,salvado
+1990-91,Leeds United,16,1990-12-08,16,27,salvado
+1990-91,Leeds United,17,1990-12-16,17,30,salvado
+1990-91,Leeds United,18,1990-12-23,18,33,salvado
+1990-91,Leeds United,19,1990-12-26,19,36,salvado
+1990-91,Leeds United,20,1990-12-29,20,39,salvado
+1990-91,Leeds United,21,1991-01-01,21,39,salvado
+1990-91,Leeds United,22,1991-01-12,22,39,salvado
+1990-91,Leeds United,23,1991-01-19,23,42,salvado
+1990-91,Leeds United,24,1991-02-02,24,43,salvado
+1990-91,Leeds United,25,1991-03-02,25,43,salvado
+1990-91,Leeds United,26,1991-03-09,26,46,salvado
+1990-91,Leeds United,27,1991-03-17,27,46,salvado
+1990-91,Leeds United,28,1991-03-23,28,46,salvado
+1990-91,Leeds United,29,1991-03-30,29,49,salvado
+1990-91,Leeds United,30,1991-04-02,30,52,salvado
+1990-91,Leeds United,31,1991-04-06,31,55,salvado
+1990-91,Leeds United,32,1991-04-10,32,55,salvado
+1990-91,Leeds United,33,1991-04-13,33,55,salvado
+1990-91,Leeds United,34,1991-04-17,34,55,salvado
+1990-91,Leeds United,35,1991-04-23,35,58,salvado
+1990-91,Leeds United,36,1991-05-04,36,61,salvado
+1990-91,Leeds United,37,1991-05-08,37,64,salvado
+1990-91,Leeds United,38,1991-05-11,38,64,salvado
+1990-91,Liverpool,1,1990-08-25,1,3,salvado
+1990-91,Liverpool,2,1990-08-28,2,6,salvado
+1990-91,Liverpool,3,1990-09-01,3,9,salvado
+1990-91,Liverpool,4,1990-09-08,4,12,salvado
+1990-91,Liverpool,5,1990-09-16,5,15,salvado
+1990-91,Liverpool,6,1990-09-22,6,18,salvado
+1990-91,Liverpool,7,1990-09-29,7,21,salvado
+1990-91,Liverpool,8,1990-10-06,8,24,salvado
+1990-91,Liverpool,9,1990-10-20,9,25,salvado
+1990-91,Liverpool,10,1990-10-27,10,28,salvado
+1990-91,Liverpool,11,1990-11-04,11,31,salvado
+1990-91,Liverpool,12,1990-11-10,12,34,salvado
+1990-91,Liverpool,13,1990-11-17,13,37,salvado
+1990-91,Liverpool,14,1990-11-24,14,38,salvado
+1990-91,Liverpool,15,1990-12-02,15,38,salvado
+1990-91,Liverpool,16,1990-12-15,16,41,salvado
+1990-91,Liverpool,17,1990-12-22,17,44,salvado
+1990-91,Liverpool,18,1990-12-26,18,45,salvado
+1990-91,Liverpool,19,1990-12-30,19,45,salvado
+1990-91,Liverpool,20,1991-01-01,20,48,salvado
+1990-91,Liverpool,21,1991-01-12,21,49,salvado
+1990-91,Liverpool,22,1991-01-19,22,50,salvado
+1990-91,Liverpool,23,1991-02-03,23,51,salvado
+1990-91,Liverpool,24,1991-02-09,24,54,salvado
+1990-91,Liverpool,25,1991-02-23,25,54,salvado
+1990-91,Liverpool,26,1991-03-03,26,54,salvado
+1990-91,Liverpool,27,1991-03-09,27,57,salvado
+1990-91,Liverpool,28,1991-03-16,28,60,salvado
+1990-91,Liverpool,29,1991-03-23,29,63,salvado
+1990-91,Liverpool,30,1991-03-30,30,63,salvado
+1990-91,Liverpool,31,1991-04-01,31,63,salvado
+1990-91,Liverpool,32,1991-04-09,32,64,salvado
+1990-91,Liverpool,33,1991-04-13,33,67,salvado
+1990-91,Liverpool,34,1991-04-20,34,70,salvado
+1990-91,Liverpool,35,1991-04-23,35,73,salvado
+1990-91,Liverpool,36,1991-05-04,36,73,salvado
+1990-91,Liverpool,37,1991-05-06,37,73,salvado
+1990-91,Liverpool,38,1991-05-11,38,76,salvado
+1990-91,Luton Town,1,1990-08-25,1,1,salvado
+1990-91,Luton Town,2,1990-08-29,2,1,salvado
+1990-91,Luton Town,3,1990-09-01,3,4,salvado
+1990-91,Luton Town,4,1990-09-04,4,4,salvado
+1990-91,Luton Town,5,1990-09-08,5,7,salvado
+1990-91,Luton Town,6,1990-09-15,6,7,salvado
+1990-91,Luton Town,7,1990-09-22,7,10,salvado
+1990-91,Luton Town,8,1990-09-29,8,13,salvado
+1990-91,Luton Town,9,1990-10-20,9,13,salvado
+1990-91,Luton Town,10,1990-10-27,10,14,salvado
+1990-91,Luton Town,11,1990-11-03,11,14,salvado
+1990-91,Luton Town,12,1990-11-10,12,14,salvado
+1990-91,Luton Town,13,1990-11-17,13,15,salvado
+1990-91,Luton Town,14,1990-11-24,14,18,salvado
+1990-91,Luton Town,15,1990-12-01,15,19,salvado
+1990-91,Luton Town,16,1990-12-08,16,20,salvado
+1990-91,Luton Town,17,1990-12-16,17,20,salvado
+1990-91,Luton Town,18,1990-12-22,18,20,salvado
+1990-91,Luton Town,19,1990-12-26,19,20,salvado
+1990-91,Luton Town,20,1990-12-29,20,23,salvado
+1990-91,Luton Town,21,1991-01-01,21,23,salvado
+1990-91,Luton Town,22,1991-01-12,22,23,salvado
+1990-91,Luton Town,23,1991-01-19,23,23,salvado
+1990-91,Luton Town,24,1991-02-02,24,23,salvado
+1990-91,Luton Town,25,1991-02-23,25,26,salvado
+1990-91,Luton Town,26,1991-03-02,26,29,salvado
+1990-91,Luton Town,27,1991-03-05,27,29,salvado
+1990-91,Luton Town,28,1991-03-09,28,32,salvado
+1990-91,Luton Town,29,1991-03-13,29,32,salvado
+1990-91,Luton Town,30,1991-03-16,30,32,salvado
+1990-91,Luton Town,31,1991-03-23,31,32,salvado
+1990-91,Luton Town,32,1991-03-30,32,32,salvado
+1990-91,Luton Town,33,1991-04-01,33,33,salvado
+1990-91,Luton Town,34,1991-04-06,34,34,salvado
+1990-91,Luton Town,35,1991-04-13,35,34,salvado
+1990-91,Luton Town,36,1991-04-20,36,34,salvado
+1990-91,Luton Town,37,1991-05-04,37,34,salvado
+1990-91,Luton Town,38,1991-05-11,38,37,salvado
+1990-91,Manchester City,1,1990-08-25,1,0,salvado
+1990-91,Manchester City,2,1990-09-01,2,3,salvado
+1990-91,Manchester City,3,1990-09-05,3,6,salvado
+1990-91,Manchester City,4,1990-09-08,4,7,salvado
+1990-91,Manchester City,5,1990-09-15,5,10,salvado
+1990-91,Manchester City,6,1990-09-22,6,11,salvado
+1990-91,Manchester City,7,1990-09-29,7,12,salvado
+1990-91,Manchester City,8,1990-10-06,8,15,salvado
+1990-91,Manchester City,9,1990-10-20,9,16,salvado
+1990-91,Manchester City,10,1990-10-27,10,17,salvado
+1990-91,Manchester City,11,1990-11-03,11,18,salvado
+1990-91,Manchester City,12,1990-11-11,12,18,salvado
+1990-91,Manchester City,13,1990-11-17,13,19,salvado
+1990-91,Manchester City,14,1990-11-24,14,20,salvado
+1990-91,Manchester City,15,1990-12-01,15,23,salvado
+1990-91,Manchester City,16,1990-12-15,16,26,salvado
+1990-91,Manchester City,17,1990-12-22,17,26,salvado
+1990-91,Manchester City,18,1990-12-26,18,26,salvado
+1990-91,Manchester City,19,1990-12-29,19,29,salvado
+1990-91,Manchester City,20,1991-01-01,20,29,salvado
+1990-91,Manchester City,21,1991-01-13,21,29,salvado
+1990-91,Manchester City,22,1991-01-19,22,32,salvado
+1990-91,Manchester City,23,1991-02-02,23,35,salvado
+1990-91,Manchester City,24,1991-02-09,24,38,salvado
+1990-91,Manchester City,25,1991-03-02,25,38,salvado
+1990-91,Manchester City,26,1991-03-05,26,41,salvado
+1990-91,Manchester City,27,1991-03-09,27,41,salvado
+1990-91,Manchester City,28,1991-03-16,28,42,salvado
+1990-91,Manchester City,29,1991-03-23,29,42,salvado
+1990-91,Manchester City,30,1991-03-30,30,43,salvado
+1990-91,Manchester City,31,1991-04-01,31,46,salvado
+1990-91,Manchester City,32,1991-04-06,32,49,salvado
+1990-91,Manchester City,33,1991-04-10,33,52,salvado
+1990-91,Manchester City,34,1991-04-17,34,53,salvado
+1990-91,Manchester City,35,1991-04-20,35,56,salvado
+1990-91,Manchester City,36,1991-04-23,36,59,salvado
+1990-91,Manchester City,37,1991-05-04,37,59,salvado
+1990-91,Manchester City,38,1991-05-11,38,62,salvado
+1990-91,Manchester United,1,1990-08-25,1,3,salvado
+1990-91,Manchester United,2,1990-08-28,2,4,salvado
+1990-91,Manchester United,3,1990-09-01,3,4,salvado
+1990-91,Manchester United,4,1990-09-04,4,7,salvado
+1990-91,Manchester United,5,1990-09-08,5,10,salvado
+1990-91,Manchester United,6,1990-09-16,6,10,salvado
+1990-91,Manchester United,7,1990-09-22,7,13,salvado
+1990-91,Manchester United,8,1990-09-29,8,13,salvado
+1990-91,Manchester United,9,1990-10-20,9,13,salvado
+1990-91,Manchester United,10,1990-10-27,10,14,salvado
+1990-91,Manchester United,11,1990-11-03,11,17,salvado
+1990-91,Manchester United,12,1990-11-10,12,18,salvado
+1990-91,Manchester United,13,1990-11-17,13,21,salvado
+1990-91,Manchester United,14,1990-11-25,14,21,salvado
+1990-91,Manchester United,15,1990-12-01,15,24,salvado
+1990-91,Manchester United,16,1990-12-08,16,25,salvado
+1990-91,Manchester United,17,1990-12-15,17,26,salvado
+1990-91,Manchester United,18,1990-12-22,18,29,salvado
+1990-91,Manchester United,19,1990-12-26,19,32,salvado
+1990-91,Manchester United,20,1990-12-29,20,33,salvado
+1990-91,Manchester United,21,1991-01-01,21,36,salvado
+1990-91,Manchester United,22,1991-01-12,22,39,salvado
+1990-91,Manchester United,23,1991-01-19,23,40,salvado
+1990-91,Manchester United,24,1991-02-03,24,41,salvado
+1990-91,Manchester United,25,1991-02-26,25,41,salvado
+1990-91,Manchester United,26,1991-03-02,26,41,salvado
+1990-91,Manchester United,27,1991-03-09,27,41,salvado
+1990-91,Manchester United,28,1991-03-13,28,42,salvado
+1990-91,Manchester United,29,1991-03-16,29,43,salvado
+1990-91,Manchester United,30,1991-03-23,30,46,salvado
+1990-91,Manchester United,31,1991-03-30,31,49,salvado
+1990-91,Manchester United,32,1991-04-02,32,52,salvado
+1990-91,Manchester United,33,1991-04-06,33,53,salvado
+1990-91,Manchester United,34,1991-04-16,34,56,salvado
+1990-91,Manchester United,35,1991-05-04,35,59,salvado
+1990-91,Manchester United,36,1991-05-06,36,59,salvado
+1990-91,Manchester United,37,1991-05-11,37,59,salvado
+1990-91,Manchester United,38,1991-05-20,38,59,salvado
+1990-91,Norwich City,1,1990-08-25,1,3,salvado
+1990-91,Norwich City,2,1990-08-28,2,3,salvado
+1990-91,Norwich City,3,1990-09-01,3,3,salvado
+1990-91,Norwich City,4,1990-09-08,4,3,salvado
+1990-91,Norwich City,5,1990-09-15,5,3,salvado
+1990-91,Norwich City,6,1990-09-22,6,6,salvado
+1990-91,Norwich City,7,1990-09-29,7,6,salvado
+1990-91,Norwich City,8,1990-10-06,8,6,salvado
+1990-91,Norwich City,9,1990-10-20,9,7,salvado
+1990-91,Norwich City,10,1990-10-27,10,10,salvado
+1990-91,Norwich City,11,1990-11-03,11,13,salvado
+1990-91,Norwich City,12,1990-11-10,12,14,salvado
+1990-91,Norwich City,13,1990-11-17,13,17,salvado
+1990-91,Norwich City,14,1990-11-24,14,17,salvado
+1990-91,Norwich City,15,1990-12-01,15,17,salvado
+1990-91,Norwich City,16,1990-12-08,16,20,salvado
+1990-91,Norwich City,17,1990-12-15,17,23,salvado
+1990-91,Norwich City,18,1990-12-22,18,26,salvado
+1990-91,Norwich City,19,1990-12-26,19,26,salvado
+1990-91,Norwich City,20,1990-12-29,20,26,salvado
+1990-91,Norwich City,21,1991-01-02,21,26,salvado
+1990-91,Norwich City,22,1991-01-12,22,29,salvado
+1990-91,Norwich City,23,1991-01-19,23,32,salvado
+1990-91,Norwich City,24,1991-02-02,24,32,salvado
+1990-91,Norwich City,25,1991-02-23,25,33,salvado
+1990-91,Norwich City,26,1991-03-02,26,34,salvado
+1990-91,Norwich City,27,1991-03-16,27,37,salvado
+1990-91,Norwich City,28,1991-03-23,28,38,salvado
+1990-91,Norwich City,29,1991-03-30,29,38,salvado
+1990-91,Norwich City,30,1991-04-01,30,38,salvado
+1990-91,Norwich City,31,1991-04-06,31,39,salvado
+1990-91,Norwich City,32,1991-04-10,32,42,salvado
+1990-91,Norwich City,33,1991-04-17,33,42,salvado
+1990-91,Norwich City,34,1991-04-20,34,42,salvado
+1990-91,Norwich City,35,1991-04-24,35,42,salvado
+1990-91,Norwich City,36,1991-05-04,36,45,salvado
+1990-91,Norwich City,37,1991-05-08,37,45,salvado
+1990-91,Norwich City,38,1991-05-11,38,45,salvado
+1990-91,Nottingham Forest,1,1990-08-25,1,1,salvado
+1990-91,Nottingham Forest,2,1990-08-28,2,1,salvado
+1990-91,Nottingham Forest,3,1990-09-01,3,2,salvado
+1990-91,Nottingham Forest,4,1990-09-08,4,5,salvado
+1990-91,Nottingham Forest,5,1990-09-15,5,6,salvado
+1990-91,Nottingham Forest,6,1990-09-22,6,6,salvado
+1990-91,Nottingham Forest,7,1990-09-29,7,9,salvado
+1990-91,Nottingham Forest,8,1990-10-07,8,12,salvado
+1990-91,Nottingham Forest,9,1990-10-20,9,13,salvado
+1990-91,Nottingham Forest,10,1990-10-27,10,13,salvado
+1990-91,Nottingham Forest,11,1990-11-03,11,13,salvado
+1990-91,Nottingham Forest,12,1990-11-10,12,14,salvado
+1990-91,Nottingham Forest,13,1990-11-17,13,17,salvado
+1990-91,Nottingham Forest,14,1990-11-24,14,17,salvado
+1990-91,Nottingham Forest,15,1990-12-01,15,18,salvado
+1990-91,Nottingham Forest,16,1990-12-15,16,21,salvado
+1990-91,Nottingham Forest,17,1990-12-22,17,21,salvado
+1990-91,Nottingham Forest,18,1990-12-26,18,24,salvado
+1990-91,Nottingham Forest,19,1990-12-29,19,24,salvado
+1990-91,Nottingham Forest,20,1991-01-02,20,27,salvado
+1990-91,Nottingham Forest,21,1991-01-12,21,30,salvado
+1990-91,Nottingham Forest,22,1991-01-19,22,31,salvado
+1990-91,Nottingham Forest,23,1991-02-02,23,31,salvado
+1990-91,Nottingham Forest,24,1991-02-16,24,31,salvado
+1990-91,Nottingham Forest,25,1991-02-23,25,32,salvado
+1990-91,Nottingham Forest,26,1991-03-02,26,32,salvado
+1990-91,Nottingham Forest,27,1991-03-16,27,33,salvado
+1990-91,Nottingham Forest,28,1991-03-20,28,34,salvado
+1990-91,Nottingham Forest,29,1991-03-23,29,35,salvado
+1990-91,Nottingham Forest,30,1991-03-30,30,35,salvado
+1990-91,Nottingham Forest,31,1991-04-01,31,38,salvado
+1990-91,Nottingham Forest,32,1991-04-06,32,38,salvado
+1990-91,Nottingham Forest,33,1991-04-10,33,41,salvado
+1990-91,Nottingham Forest,34,1991-04-20,34,44,salvado
+1990-91,Nottingham Forest,35,1991-04-24,35,47,salvado
+1990-91,Nottingham Forest,36,1991-05-04,36,48,salvado
+1990-91,Nottingham Forest,37,1991-05-06,37,51,salvado
+1990-91,Nottingham Forest,38,1991-05-11,38,54,salvado
+1990-91,Queens Park Rangers,1,1990-08-25,1,1,salvado
+1990-91,Queens Park Rangers,2,1990-08-29,2,1,salvado
+1990-91,Queens Park Rangers,3,1990-09-01,3,4,salvado
+1990-91,Queens Park Rangers,4,1990-09-08,4,4,salvado
+1990-91,Queens Park Rangers,5,1990-09-15,5,7,salvado
+1990-91,Queens Park Rangers,6,1990-09-22,6,8,salvado
+1990-91,Queens Park Rangers,7,1990-09-29,7,8,salvado
+1990-91,Queens Park Rangers,8,1990-10-06,8,9,salvado
+1990-91,Queens Park Rangers,9,1990-10-20,9,12,salvado
+1990-91,Queens Park Rangers,10,1990-10-27,10,12,salvado
+1990-91,Queens Park Rangers,11,1990-11-03,11,12,salvado
+1990-91,Queens Park Rangers,12,1990-11-10,12,12,salvado
+1990-91,Queens Park Rangers,13,1990-11-17,13,12,salvado
+1990-91,Queens Park Rangers,14,1990-11-24,14,12,salvado
+1990-91,Queens Park Rangers,15,1990-12-01,15,12,salvado
+1990-91,Queens Park Rangers,16,1990-12-08,16,12,salvado
+1990-91,Queens Park Rangers,17,1990-12-15,17,12,salvado
+1990-91,Queens Park Rangers,18,1990-12-23,18,13,salvado
+1990-91,Queens Park Rangers,19,1990-12-26,19,14,salvado
+1990-91,Queens Park Rangers,20,1990-12-29,20,17,salvado
+1990-91,Queens Park Rangers,21,1991-01-01,21,17,salvado
+1990-91,Queens Park Rangers,22,1991-01-12,22,17,salvado
+1990-91,Queens Park Rangers,23,1991-01-19,23,18,salvado
+1990-91,Queens Park Rangers,24,1991-02-02,24,21,salvado
+1990-91,Queens Park Rangers,25,1991-02-16,25,22,salvado
+1990-91,Queens Park Rangers,26,1991-02-23,26,25,salvado
+1990-91,Queens Park Rangers,27,1991-03-02,27,28,salvado
+1990-91,Queens Park Rangers,28,1991-03-16,28,31,salvado
+1990-91,Queens Park Rangers,29,1991-03-23,29,32,salvado
+1990-91,Queens Park Rangers,30,1991-03-30,30,35,salvado
+1990-91,Queens Park Rangers,31,1991-04-01,31,36,salvado
+1990-91,Queens Park Rangers,32,1991-04-06,32,39,salvado
+1990-91,Queens Park Rangers,33,1991-04-10,33,42,salvado
+1990-91,Queens Park Rangers,34,1991-04-13,34,42,salvado
+1990-91,Queens Park Rangers,35,1991-04-17,35,45,salvado
+1990-91,Queens Park Rangers,36,1991-04-23,36,45,salvado
+1990-91,Queens Park Rangers,37,1991-05-04,37,45,salvado
+1990-91,Queens Park Rangers,38,1991-05-11,38,46,salvado
+1990-91,Sheffield United,1,1990-08-25,1,0,salvado
+1990-91,Sheffield United,2,1990-08-29,2,1,salvado
+1990-91,Sheffield United,3,1990-09-01,3,1,salvado
+1990-91,Sheffield United,4,1990-09-08,4,2,salvado
+1990-91,Sheffield United,5,1990-09-15,5,2,salvado
+1990-91,Sheffield United,6,1990-09-23,6,2,salvado
+1990-91,Sheffield United,7,1990-09-29,7,3,salvado
+1990-91,Sheffield United,8,1990-10-06,8,3,salvado
+1990-91,Sheffield United,9,1990-10-20,9,3,salvado
+1990-91,Sheffield United,10,1990-10-27,10,3,salvado
+1990-91,Sheffield United,11,1990-11-03,11,3,salvado
+1990-91,Sheffield United,12,1990-11-10,12,4,salvado
+1990-91,Sheffield United,13,1990-11-17,13,4,salvado
+1990-91,Sheffield United,14,1990-11-24,14,4,salvado
+1990-91,Sheffield United,15,1990-12-01,15,4,salvado
+1990-91,Sheffield United,16,1990-12-15,16,4,salvado
+1990-91,Sheffield United,17,1990-12-22,17,7,salvado
+1990-91,Sheffield United,18,1990-12-26,18,10,salvado
+1990-91,Sheffield United,19,1990-12-29,19,10,salvado
+1990-91,Sheffield United,20,1991-01-01,20,13,salvado
+1990-91,Sheffield United,21,1991-01-12,21,13,salvado
+1990-91,Sheffield United,22,1991-01-19,22,13,salvado
+1990-91,Sheffield United,23,1991-01-26,23,16,salvado
+1990-91,Sheffield United,24,1991-02-02,24,19,salvado
+1990-91,Sheffield United,25,1991-02-23,25,22,salvado
+1990-91,Sheffield United,26,1991-02-26,26,25,salvado
+1990-91,Sheffield United,27,1991-03-02,27,28,salvado
+1990-91,Sheffield United,28,1991-03-09,28,31,salvado
+1990-91,Sheffield United,29,1991-03-16,29,34,salvado
+1990-91,Sheffield United,30,1991-03-23,30,35,salvado
+1990-91,Sheffield United,31,1991-03-30,31,38,salvado
+1990-91,Sheffield United,32,1991-04-01,32,38,salvado
+1990-91,Sheffield United,33,1991-04-06,33,38,salvado
+1990-91,Sheffield United,34,1991-04-13,34,41,salvado
+1990-91,Sheffield United,35,1991-04-20,35,42,salvado
+1990-91,Sheffield United,36,1991-05-04,36,43,salvado
+1990-91,Sheffield United,37,1991-05-08,37,43,salvado
+1990-91,Sheffield United,38,1991-05-11,38,46,salvado
+1990-91,Southampton,1,1990-08-25,1,1,salvado
+1990-91,Southampton,2,1990-08-28,2,4,salvado
+1990-91,Southampton,3,1990-09-01,3,4,salvado
+1990-91,Southampton,4,1990-09-08,4,4,salvado
+1990-91,Southampton,5,1990-09-15,5,7,salvado
+1990-91,Southampton,6,1990-09-22,6,7,salvado
+1990-91,Southampton,7,1990-09-29,7,7,salvado
+1990-91,Southampton,8,1990-10-06,8,8,salvado
+1990-91,Southampton,9,1990-10-20,9,11,salvado
+1990-91,Southampton,10,1990-10-27,10,11,salvado
+1990-91,Southampton,11,1990-11-03,11,12,salvado
+1990-91,Southampton,12,1990-11-10,12,15,salvado
+1990-91,Southampton,13,1990-11-17,13,15,salvado
+1990-91,Southampton,14,1990-11-24,14,15,salvado
+1990-91,Southampton,15,1990-12-01,15,15,salvado
+1990-91,Southampton,16,1990-12-08,16,15,salvado
+1990-91,Southampton,17,1990-12-15,17,16,salvado
+1990-91,Southampton,18,1990-12-22,18,16,salvado
+1990-91,Southampton,19,1990-12-26,19,19,salvado
+1990-91,Southampton,20,1990-12-29,20,22,salvado
+1990-91,Southampton,21,1991-01-01,21,22,salvado
+1990-91,Southampton,22,1991-01-12,22,25,salvado
+1990-91,Southampton,23,1991-01-19,23,26,salvado
+1990-91,Southampton,24,1991-02-02,24,26,salvado
+1990-91,Southampton,25,1991-02-23,25,26,salvado
+1990-91,Southampton,26,1991-03-02,26,29,salvado
+1990-91,Southampton,27,1991-03-09,27,29,salvado
+1990-91,Southampton,28,1991-03-13,28,30,salvado
+1990-91,Southampton,29,1991-03-16,29,30,salvado
+1990-91,Southampton,30,1991-03-23,30,33,salvado
+1990-91,Southampton,31,1991-03-30,31,34,salvado
+1990-91,Southampton,32,1991-04-01,32,37,salvado
+1990-91,Southampton,33,1991-04-06,33,37,salvado
+1990-91,Southampton,34,1991-04-09,34,38,salvado
+1990-91,Southampton,35,1991-04-13,35,41,salvado
+1990-91,Southampton,36,1991-04-20,36,44,salvado
+1990-91,Southampton,37,1991-05-04,37,44,salvado
+1990-91,Southampton,38,1991-05-11,38,45,salvado
+1990-91,Sunderland,1,1990-08-25,1,0,campo
+1990-91,Sunderland,2,1990-08-28,2,1,campo
+1990-91,Sunderland,3,1990-09-01,3,4,campo
+1990-91,Sunderland,4,1990-09-08,4,4,campo
+1990-91,Sunderland,5,1990-09-15,5,5,campo
+1990-91,Sunderland,6,1990-09-22,6,6,campo
+1990-91,Sunderland,7,1990-09-29,7,6,campo
+1990-91,Sunderland,8,1990-10-06,8,6,campo
+1990-91,Sunderland,9,1990-10-20,9,9,campo
+1990-91,Sunderland,10,1990-10-27,10,9,campo
+1990-91,Sunderland,11,1990-11-03,11,10,campo
+1990-91,Sunderland,12,1990-11-10,12,11,campo
+1990-91,Sunderland,13,1990-11-17,13,11,campo
+1990-91,Sunderland,14,1990-11-24,14,14,campo
+1990-91,Sunderland,15,1990-12-01,15,14,campo
+1990-91,Sunderland,16,1990-12-08,16,15,campo
+1990-91,Sunderland,17,1990-12-15,17,15,campo
+1990-91,Sunderland,18,1990-12-23,18,15,campo
+1990-91,Sunderland,19,1990-12-26,19,15,campo
+1990-91,Sunderland,20,1990-12-29,20,15,campo
+1990-91,Sunderland,21,1991-01-01,21,18,campo
+1990-91,Sunderland,22,1991-01-12,22,18,campo
+1990-91,Sunderland,23,1991-01-19,23,21,campo
+1990-91,Sunderland,24,1991-02-02,24,21,campo
+1990-91,Sunderland,25,1991-02-16,25,24,campo
+1990-91,Sunderland,26,1991-02-23,26,25,campo
+1990-91,Sunderland,27,1991-03-02,27,26,campo
+1990-91,Sunderland,28,1991-03-09,28,26,campo
+1990-91,Sunderland,29,1991-03-16,29,26,campo
+1990-91,Sunderland,30,1991-03-23,30,26,campo
+1990-91,Sunderland,31,1991-03-30,31,29,campo
+1990-91,Sunderland,32,1991-04-02,32,29,campo
+1990-91,Sunderland,33,1991-04-06,33,29,campo
+1990-91,Sunderland,34,1991-04-13,34,29,campo
+1990-91,Sunderland,35,1991-04-20,35,32,campo
+1990-91,Sunderland,36,1991-04-23,36,33,campo
+1990-91,Sunderland,37,1991-05-04,37,34,campo
+1990-91,Sunderland,38,1991-05-11,38,34,campo
+1990-91,Tottenham Hotspur,1,1990-08-25,1,3,salvado
+1990-91,Tottenham Hotspur,2,1990-08-28,2,4,salvado
+1990-91,Tottenham Hotspur,3,1990-09-01,3,5,salvado
+1990-91,Tottenham Hotspur,4,1990-09-08,4,8,salvado
+1990-91,Tottenham Hotspur,5,1990-09-15,5,11,salvado
+1990-91,Tottenham Hotspur,6,1990-09-22,6,12,salvado
+1990-91,Tottenham Hotspur,7,1990-09-29,7,15,salvado
+1990-91,Tottenham Hotspur,8,1990-10-06,8,16,salvado
+1990-91,Tottenham Hotspur,9,1990-10-20,9,19,salvado
+1990-91,Tottenham Hotspur,10,1990-10-27,10,22,salvado
+1990-91,Tottenham Hotspur,11,1990-11-04,11,22,salvado
+1990-91,Tottenham Hotspur,12,1990-11-10,12,25,salvado
+1990-91,Tottenham Hotspur,13,1990-11-18,13,26,salvado
+1990-91,Tottenham Hotspur,14,1990-11-24,14,29,salvado
+1990-91,Tottenham Hotspur,15,1990-12-01,15,29,salvado
+1990-91,Tottenham Hotspur,16,1990-12-08,16,30,salvado
+1990-91,Tottenham Hotspur,17,1990-12-15,17,30,salvado
+1990-91,Tottenham Hotspur,18,1990-12-22,18,33,salvado
+1990-91,Tottenham Hotspur,19,1990-12-26,19,33,salvado
+1990-91,Tottenham Hotspur,20,1990-12-29,20,33,salvado
+1990-91,Tottenham Hotspur,21,1991-01-01,21,33,salvado
+1990-91,Tottenham Hotspur,22,1991-01-12,22,34,salvado
+1990-91,Tottenham Hotspur,23,1991-01-20,23,37,salvado
+1990-91,Tottenham Hotspur,24,1991-02-02,24,38,salvado
+1990-91,Tottenham Hotspur,25,1991-02-23,25,38,salvado
+1990-91,Tottenham Hotspur,26,1991-03-02,26,39,salvado
+1990-91,Tottenham Hotspur,27,1991-03-16,27,39,salvado
+1990-91,Tottenham Hotspur,28,1991-03-23,28,40,salvado
+1990-91,Tottenham Hotspur,29,1991-03-30,29,41,salvado
+1990-91,Tottenham Hotspur,30,1991-04-01,30,42,salvado
+1990-91,Tottenham Hotspur,31,1991-04-06,31,45,salvado
+1990-91,Tottenham Hotspur,32,1991-04-10,32,45,salvado
+1990-91,Tottenham Hotspur,33,1991-04-17,33,45,salvado
+1990-91,Tottenham Hotspur,34,1991-04-20,34,46,salvado
+1990-91,Tottenham Hotspur,35,1991-04-24,35,47,salvado
+1990-91,Tottenham Hotspur,36,1991-05-04,36,48,salvado
+1990-91,Tottenham Hotspur,37,1991-05-11,37,48,salvado
+1990-91,Tottenham Hotspur,38,1991-05-20,38,49,salvado
+1990-91,Wimbledon,1,1990-08-25,1,0,salvado
+1990-91,Wimbledon,2,1990-08-29,2,3,salvado
+1990-91,Wimbledon,3,1990-09-01,3,4,salvado
+1990-91,Wimbledon,4,1990-09-08,4,4,salvado
+1990-91,Wimbledon,5,1990-09-15,5,5,salvado
+1990-91,Wimbledon,6,1990-09-22,6,6,salvado
+1990-91,Wimbledon,7,1990-09-29,7,7,salvado
+1990-91,Wimbledon,8,1990-10-06,8,10,salvado
+1990-91,Wimbledon,9,1990-10-20,9,11,salvado
+1990-91,Wimbledon,10,1990-10-27,10,11,salvado
+1990-91,Wimbledon,11,1990-11-03,11,12,salvado
+1990-91,Wimbledon,12,1990-11-10,12,12,salvado
+1990-91,Wimbledon,13,1990-11-17,13,15,salvado
+1990-91,Wimbledon,14,1990-11-24,14,18,salvado
+1990-91,Wimbledon,15,1990-12-01,15,21,salvado
+1990-91,Wimbledon,16,1990-12-08,16,24,salvado
+1990-91,Wimbledon,17,1990-12-15,17,25,salvado
+1990-91,Wimbledon,18,1990-12-22,18,25,salvado
+1990-91,Wimbledon,19,1990-12-26,19,25,salvado
+1990-91,Wimbledon,20,1990-12-29,20,25,salvado
+1990-91,Wimbledon,21,1991-01-01,21,28,salvado
+1990-91,Wimbledon,22,1991-01-12,22,31,salvado
+1990-91,Wimbledon,23,1991-01-19,23,32,salvado
+1990-91,Wimbledon,24,1991-02-02,24,35,salvado
+1990-91,Wimbledon,25,1991-02-16,25,36,salvado
+1990-91,Wimbledon,26,1991-02-23,26,39,salvado
+1990-91,Wimbledon,27,1991-03-02,27,40,salvado
+1990-91,Wimbledon,28,1991-03-16,28,41,salvado
+1990-91,Wimbledon,29,1991-03-23,29,42,salvado
+1990-91,Wimbledon,30,1991-03-30,30,45,salvado
+1990-91,Wimbledon,31,1991-04-02,31,45,salvado
+1990-91,Wimbledon,32,1991-04-06,32,45,salvado
+1990-91,Wimbledon,33,1991-04-10,33,48,salvado
+1990-91,Wimbledon,34,1991-04-13,34,51,salvado
+1990-91,Wimbledon,35,1991-04-20,35,54,salvado
+1990-91,Wimbledon,36,1991-04-23,36,55,salvado
+1990-91,Wimbledon,37,1991-05-04,37,55,salvado
+1990-91,Wimbledon,38,1991-05-11,38,56,salvado
 1995-96,Arsenal,1,1995-08-20,1,1,salvado
 1995-96,Arsenal,2,1995-08-23,2,4,salvado
 1995-96,Arsenal,3,1995-08-26,3,5,salvado

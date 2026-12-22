@@ -28,7 +28,8 @@ def season_label(start_year):
 
 
 def all_season_labels():
-    return [season_label(year) for year in range(FIRST_START_YEAR, LAST_START_YEAR + 1)]
+    years = list(leagues.ACTIVE.earlier_start_years) + list(range(FIRST_START_YEAR, LAST_START_YEAR + 1))
+    return [season_label(year) for year in years]
 
 
 def load_aliases():
