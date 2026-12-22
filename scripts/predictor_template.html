@@ -61,13 +61,13 @@ const TEXT = {
     picks_help: "Pulsa G (ganar), E (empatar) o P (perder) en cada partido; vuelve a pulsar para quitarlo. La proyección avanza partido a partido y se detiene en el primero que no hayas elegido. Solo la próxima jornada tiene fecha real; de las demás se indica solo la jornada.",
     all_won: "Ganar todos", all_drawn: "Empatar todos", all_lost: "Perder todos", reset: "Reiniciar", share: "Copiar enlace",
     link_copied: "Enlace copiado.", link_failed: "No se pudo copiar: copia la dirección del navegador.",
-    fixture_line: (matchday, dateLabel, opponent, isHome) => "<b>J" + matchday + "</b> " + dateLabel + "· " + (isHome ? "vs " : "en ") + opponent,
+    fixture_line: (matchday, dateLabel, opponent, isHome, opponentName) => "<b>J" + matchday + "</b> " + dateLabel + "· " + (isHome ? "vs " + opponent : opponent + " · " + awayVenue(opponentName)),
     no_fixtures: "A este equipo no le quedan partidos por jugar.",
     projection_none: (team, points, played) => team + " lleva " + points + " puntos tras " + played + " partidos. Elige resultados para ver la proyección.",
     projection: (team, points, game, picked, total) => team + " tendría " + points + " puntos tras " + game + " partidos (" + picked + " de " + total + " resultados elegidos).",
     projection_gap: "Hay resultados elegidos después de un partido sin elegir: no se tienen en cuenta.",
     chart_aria: "Puntos acumulados del equipo y su proyección frente a las zonas históricas, por partidos jugados",
-    tip_match: (game, opponent, isHome, goalsFor, goalsAgainst) => "Partido " + game + " · " + (isHome ? "vs " : "en ") + opponent + " " + goalsFor + "-" + goalsAgainst,
+    tip_match: (game, opponent, isHome, goalsFor, goalsAgainst) => "Partido " + game + " · " + (isHome ? "vs " : "") + opponent + " " + goalsFor + "-" + goalsAgainst + (isHome ? "" : " · " + awayVenue(opponent)),
     tip_projected: (game, points) => "Partido " + game + " (proyección): " + points,
     tip_future: game => "Partido " + game,
     tip_team: points => "<b>" + points + "</b> acumulados",
@@ -208,7 +208,7 @@ function drawPicker(team) {
     const buttons = ["W", "D", "L"].map(pick =>
       '<button type="button" class="opcion-resultado ' + PICK_CLASS[pick] + '" data-index="' + index + '" data-pick="' + pick + '" aria-pressed="' + (picks[index] === pick) + '">' +
       t({ W: "result_won", D: "result_drawn", L: "result_lost" }[pick]) + "</button>").join("");
-    return '<div class="fila-pronostico"><span class="descripcion">' + t("fixture_line", matchday, dateLabel, teamName(opponent), home === team) + '</span><span class="opciones">' + buttons + "</span></div>";
+    return '<div class="fila-pronostico"><span class="descripcion">' + t("fixture_line", matchday, dateLabel, teamName(opponent), home === team, opponent) + '</span><span class="opciones">' + buttons + "</span></div>";
   }).join("");
   container.querySelectorAll(".opcion-resultado").forEach(button => {
     button.addEventListener("click", () => {

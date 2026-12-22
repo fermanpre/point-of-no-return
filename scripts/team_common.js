@@ -301,3 +301,32 @@ function longDateText(isoDate) {
 function nextFixtureOf(team) {
   return DATA.fixtures.find(fixture => fixture[3] === team || fixture[4] === team) || null;
 }
+
+// Estadio de cada equipo en la 2026-27, sin nombres publicitarios (tabla de estadios de Wikipedia).
+// Hay que revisarlo cada temporada; si falta un equipo, se escribe «(fuera)».
+const AWAY_VENUES = {
+  "Alavés": "en Mendizorroza",
+  "Athletic Club": "en San Mamés",
+  "Atlético de Madrid": "en el Metropolitano",
+  "Celta de Vigo": "en Balaídos",
+  "Deportivo de La Coruña": "en Riazor",
+  "Elche": "en el Martínez Valero",
+  "Espanyol": "en Cornellà-El Prat",
+  "FC Barcelona": "en el Camp Nou",
+  "Getafe": "en el Coliseum",
+  "Levante": "en el Ciudad de Valencia",
+  "Málaga": "en La Rosaleda",
+  "Osasuna": "en El Sadar",
+  "Racing de Santander": "en El Sardinero",
+  "Rayo Vallecano": "en Vallecas",
+  "Real Betis": "en La Cartuja",
+  "Real Madrid": "en el Bernabéu",
+  "Real Sociedad": "en Anoeta",
+  "Sevilla": "en el Sánchez-Pizjuán",
+  "Valencia": "en Mestalla",
+  "Villarreal": "en La Cerámica"
+};
+
+function awayVenue(opponent) {
+  return AWAY_VENUES[opponent] || "(fuera)";
+}

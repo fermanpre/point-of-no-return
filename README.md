@@ -148,3 +148,5 @@ Cada mitad de la temporada es una liga completa y cada equipo juega una vez por 
 - **Errores de Wikipedia detectados:** en 2000-01 su tabla da al Espanyol 15 victorias y 7 empates (los resultados dan 14 y 8) y en 2006-07 difiere en goles de cuatro equipos, sin efecto en puntos ni en el orden. Los resultados se contrastaron entre football-data y BDFutbol.
 - **Jornada inferida:** 13 temporadas (1997-98 a 2010-11) tienen jornada inferida y confirmada por BDFutbol, pero la comprobación no es oficial.
 - **Fechas:** algunas fechas difieren en un día entre fuentes; no afectan a la jornada.
+
+**Cambio de temporada:** revisar `AWAY_VENUES` en `scripts/team_common.js` (estadio de cada equipo, sin nombres publicitarios; en español se usa en los partidos fuera de casa).

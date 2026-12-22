@@ -36,7 +36,7 @@ const TEXT = {
     summary: (team, points, played, zone) => team + " lleva " + points + " tras " + played + " partidos. " + zone,
     chart_title: "Puntos acumulados frente a la historia",
     chart_aria: "Puntos acumulados del equipo frente a las zonas históricas, por partidos jugados",
-    tip_match: (game, opponent, isHome, goalsFor, goalsAgainst) => "Partido " + game + " · " + (isHome ? "vs " : "en ") + opponent + " " + goalsFor + "-" + goalsAgainst,
+    tip_match: (game, opponent, isHome, goalsFor, goalsAgainst) => "Partido " + game + " · " + (isHome ? "vs " : "") + opponent + " " + goalsFor + "-" + goalsAgainst + (isHome ? "" : " · " + awayVenue(opponent)),
     tip_future: game => "Partido " + game,
     tip_team: points => "<b>" + points + "</b> acumulados",
     tip_max: points => "máximo de un descendido: " + points,

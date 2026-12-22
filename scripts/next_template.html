@@ -62,7 +62,7 @@ const TEXT = {
     of_total: (count, total) => count + " de " + total,
     chart_title: "Puntos acumulados y los tres posibles resultados",
     chart_aria: "Puntos acumulados del equipo frente a las zonas históricas, con los puntos que tendría tras ganar, empatar o perder el próximo partido",
-    tip_match: (game, opponent, isHome, goalsFor, goalsAgainst) => "Partido " + game + " · " + (isHome ? "vs " : "en ") + opponent + " " + goalsFor + "-" + goalsAgainst,
+    tip_match: (game, opponent, isHome, goalsFor, goalsAgainst) => "Partido " + game + " · " + (isHome ? "vs " : "") + opponent + " " + goalsFor + "-" + goalsAgainst + (isHome ? "" : " · " + awayVenue(opponent)),
     tip_future: game => "Partido " + game,
     tip_team: points => "<b>" + points + "</b> acumulados",
     tip_max: points => "máximo de un descendido: " + points,
