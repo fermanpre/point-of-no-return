@@ -11,12 +11,12 @@ const TEAM_TEXT = {
     result_won: "G", result_drawn: "E", result_lost: "P",
     home: "L", away: "V",
     none: "—",
-    zone_safe: range => "Con esos puntos está en la zona segura: nadie ha descendido con más de " + range + ".",
+    zone_safe: range => "Con esos puntos está en la zona segura: nadie ha descendido con " + range + " o más.",
     zone_danger: (minimum, maximum) => "Está en la zona de peligro histórica, que iba de " + minimum + " a " + maximum + ".",
     zone_danger_early: maximum => "Está en la zona de peligro histórica: algún equipo ha descendido con hasta " + maximum + ".",
-    zone_down: minimum => "Está por debajo de la zona de peligro: nadie se ha salvado con menos de " + minimum + ".",
+    zone_down: minimum => "Está por debajo de la zona de peligro: nadie se ha salvado con " + minimum + " o menos.",
     zone_name_safe: "Zona segura", zone_name_danger: "Zona de peligro", zone_name_down: "Nadie se ha salvado",
-    legend_max: "Máximo con el que alguien ha descendido", legend_min: "Mínimo con el que alguien se ha salvado",
+    legend_max: "Con esto o más, nadie ha descendido", legend_min: "Con esto o menos, nadie se ha salvado",
     outcome_salvado: "salvado", outcome_campo: "descendido", outcome_administrativo: "descendido administrativamente",
     outcome_salvado_administrativo: "salvado por vía administrativa", "outcome_play-off": "descendido en la promoción",
     league_title: "Clasificación de la temporada en curso",
@@ -35,12 +35,12 @@ const TEAM_TEXT = {
     result_won: "W", result_drawn: "D", result_lost: "L",
     home: "H", away: "A",
     none: "—",
-    zone_safe: range => "With those points it is in the safe zone: no team has been relegated with more than " + range + ".",
+    zone_safe: range => "With those points it is in the safe zone: no team has been relegated with " + range + " or more.",
     zone_danger: (minimum, maximum) => "It is in the historical danger zone, which ran from " + minimum + " to " + maximum + ".",
     zone_danger_early: maximum => "It is in the historical danger zone: some team has been relegated with up to " + maximum + ".",
-    zone_down: minimum => "It is below the danger zone: no team has survived with fewer than " + minimum + ".",
+    zone_down: minimum => "It is below the danger zone: no team has survived with " + minimum + " or fewer.",
     zone_name_safe: "Safe zone", zone_name_danger: "Danger zone", zone_name_down: "No one has survived",
-    legend_max: "Maximum with which anyone has been relegated", legend_min: "Minimum with which anyone has survived",
+    legend_max: "With this or more, nobody has been relegated", legend_min: "With this or fewer, nobody has survived",
     outcome_salvado: "survived", outcome_campo: "relegated", outcome_administrativo: "relegated administratively",
     outcome_salvado_administrativo: "saved administratively", "outcome_play-off": "relegated in the play-off",
     league_title: "Current season standings",
@@ -84,7 +84,8 @@ const flagged = (text, season) => text + (PROMOTION_SEASONS.includes(season) ? "
 const outcomeLabel = outcome => TEXT[language]["outcome_" + outcome] || outcome.replaceAll("_", " ");
 const percentOf = (count, total) => Math.round(100 * count / total);
 
-// Mínimo de los salvados y máximo de los descendidos tras «game» partidos.
+// Línea roja (con esto o menos nadie se ha salvado; -1 si no la hay) y verde (con esto o más
+// nadie ha descendido) tras «game» partidos.
 function lineAt(game) {
   const [minimum, maximum] = DATA.line[criterion()][game - 1];
   return { minimum, maximum };
@@ -93,8 +94,8 @@ function lineAt(game) {
 // Zona de unos puntos tras «game» partidos: "safe", "danger" o "down".
 function zoneOf(game, points) {
   const { minimum, maximum } = lineAt(game);
-  if (points > maximum) return "safe";
-  if (game >= FIRST_POSITION_SHOWN && points < minimum) return "down";
+  if (points >= maximum) return "safe";
+  if (game >= FIRST_POSITION_SHOWN && points <= minimum) return "down";
   return "danger";
 }
 
@@ -103,8 +104,8 @@ function zoneSentence(game, points) {
   const zone = zoneOf(game, points);
   if (zone === "safe") return t("zone_safe", t("pointsText", maximum));
   if (zone === "down") return t("zone_down", t("pointsText", minimum));
-  if (game >= FIRST_POSITION_SHOWN) return t("zone_danger", minimum, t("pointsText", maximum));
-  return t("zone_danger_early", t("pointsText", maximum));
+  if (game >= FIRST_POSITION_SHOWN) return t("zone_danger", minimum + 1, t("pointsText", maximum - 1));
+  return t("zone_danger_early", t("pointsText", maximum - 1));
 }
 
 // Partidos jugados de un equipo en orden y sus puntos acumulados.
@@ -164,7 +165,7 @@ function drawZoneChart(options) {
   const yMax = Math.ceil((highest + 2) / 10) * 10;
   const xOf = game => LEFT + (game - 1) * (WIDTH - LEFT - RIGHT) / (SEASON_GAMES - 1);
   const yOf = points => HEIGHT - BOTTOM - points * (HEIGHT - TOP - BOTTOM) / yMax;
-  const lowerBound = game => game >= FIRST_POSITION_SHOWN ? line[game - 1][0] : 0;
+  const lowerBound = game => game >= FIRST_POSITION_SHOWN ? Math.max(0, line[game - 1][0]) : 0;
   const color = teamColor(team);
 
   svg.setAttribute("viewBox", "0 0 " + WIDTH + " " + HEIGHT);
@@ -184,8 +185,8 @@ function drawZoneChart(options) {
                        fill:"color-mix(in srgb, var(--maximum-line) 13%, transparent)" });
   svgElement("path", { d:"M" + topEdge.join("L") + "L" + bottomEdgeReversed.join("L") + "Z",
                        fill:"color-mix(in srgb, var(--maximum) 16%, transparent)" });
-  const downGames = games.filter(game => game >= FIRST_POSITION_SHOWN);
-  svgElement("path", { d:"M" + downGames.map(game => xOf(game) + " " + yOf(line[game - 1][0])).join("L") + "L" + xOf(SEASON_GAMES) + " " + yOf(0) + "L" + xOf(FIRST_POSITION_SHOWN) + " " + yOf(0) + "Z",
+  const downGames = games.filter(game => game >= FIRST_POSITION_SHOWN && line[game - 1][0] >= 0);
+  svgElement("path", { d:"M" + downGames.map(game => xOf(game) + " " + yOf(line[game - 1][0])).join("L") + "L" + xOf(SEASON_GAMES) + " " + yOf(0) + "L" + xOf(downGames[0]) + " " + yOf(0) + "Z",
                        fill:"color-mix(in srgb, var(--minimum-line) 12%, transparent)" });
   svgElement("path", { d:"M" + games.map(game => xOf(game) + " " + yOf(line[game - 1][1])).join("L"), fill:"none", stroke:"var(--maximum-line)", "stroke-width":2 });
   svgElement("path", { d:"M" + downGames.map(game => xOf(game) + " " + yOf(line[game - 1][0])).join("L"), fill:"none", stroke:"var(--minimum-line)", "stroke-width":2, "stroke-dasharray":"7 5" });

@@ -156,25 +156,25 @@ const TEXT = {
     theme_button: "Claro / oscuro",
     min_title: "El punto de no retorno",
     min_doc_title: "El punto de no retorno · Primera División",
-    min_intro: "Mínimo de puntos, tras cada jornada, con el que algún equipo acabó salvándose del descenso (línea clásica), frente al «verdadero punto de no retorno»: el mínimo con el que algún equipo estuvo entre los tres últimos y logró salir de ellos en alguna jornada posterior, aunque después volviera a caer. Primera División, de 1997-98 a 2025-26 (29 temporadas).",
-    min_classic: "Mínimo con el que alguien se ha salvado",
-    min_true: "Verdadero punto de no retorno: mínimo con el que alguien ha salido del pozo",
+    min_intro: "Tras cada jornada, la línea clásica marca los puntos con los que (o con menos) nadie se ha salvado. El «verdadero punto de no retorno» marca los puntos con los que (o con menos) nadie que estuviera entre los tres últimos ha logrado salir de ellos, ni siquiera para volver a caer después. Primera División, de 1997-98 a 2025-26 (29 temporadas).",
+    min_classic: "Con esto o menos, nadie se ha salvado",
+    min_true: "Verdadero punto de no retorno: con esto o menos, nadie ha salido del pozo",
     min_band: "Solo salieron del pozo equipos que después descendieron",
-    min_holder_classic: "mínimo de un salvado", min_holder_true: "verdadero punto de no retorno",
+    min_holder_classic: points => "con " + points + " o menos, nadie se ha salvado", min_holder_true: points => "con " + points + " o menos, nadie ha salido del pozo",
     min_vs_true: "respecto al verdadero punto de no retorno",
-    min_col_classic: "Mínimo salvado", min_col_true: "Verdadero punto de no retorno",
+    min_col_classic: "Nadie salvado con ≤", min_col_true: "Nadie ha salido con ≤",
     min_rec_h: "Recuperaron mucho y no salieron",
     min_rec_p: "Entre los equipos que estaban entre los tres últimos tras cada jornada y no llegaron a salir de ellos en ninguna jornada posterior, la mayor distancia al 17.º que consiguieron recuperar (déficit en esa jornada menos el mejor déficit posterior).",
     min_rec_name: "Máxima recuperación sin salir del pozo", min_rec_col: "Puntos recuperados",
     max_title: "El punto de máximo retorno",
     max_doc_title: "El punto de máximo retorno · Primera División",
-    max_intro: "Máximo de puntos, tras cada jornada, con el que algún equipo acabó descendiendo (línea clásica), frente al «verdadero punto de máximo retorno»: el máximo con el que algún equipo estaba fuera de los tres últimos y acabó entrando en ellos en alguna jornada posterior, aunque después se salvara. Primera División, de 1997-98 a 2025-26 (29 temporadas).",
-    max_classic: "Máximo con el que alguien ha descendido",
-    max_true: "Verdadero punto de máximo retorno: máximo con el que alguien ha caído al pozo",
+    max_intro: "Tras cada jornada, la línea clásica marca los puntos con los que (o con más) nadie ha descendido. El «verdadero punto de máximo retorno» marca los puntos con los que (o con más) nadie que estuviera fuera de los tres últimos ha acabado entrando en ellos, ni siquiera para salvarse después. Primera División, de 1997-98 a 2025-26 (29 temporadas).",
+    max_classic: "Con esto o más, nadie ha descendido",
+    max_true: "Verdadero punto de máximo retorno: con esto o más, nadie ha caído al pozo",
     max_band: "Solo cayeron al pozo equipos que después se salvaron",
-    max_holder_classic: "máximo de un descendido", max_holder_true: "verdadero punto de máximo retorno",
+    max_holder_classic: points => "con " + points + " o más, nadie ha descendido", max_holder_true: points => "con " + points + " o más, nadie ha caído al pozo",
     max_vs_true: "respecto al verdadero punto de máximo retorno",
-    max_col_classic: "Máximo descendido", max_col_true: "Verdadero punto de máximo retorno",
+    max_col_classic: "Nadie descendido con ≥", max_col_true: "Nadie ha caído con ≥",
     max_rec_h: "Perdieron mucho y no entraron",
     max_rec_p: "Entre los equipos que estaban fuera de los tres últimos tras cada jornada y no llegaron a entrar en ellos en ninguna jornada posterior, la mayor ventaja sobre el 18.º que llegaron a perder (margen en esa jornada menos el peor margen posterior).",
     max_rec_name: "Máxima ventaja perdida sin entrar en el pozo", max_rec_col: "Puntos perdidos",
@@ -194,7 +194,7 @@ const TEXT = {
     idx_line: "La línea",
     criterion_label: "Salvarse", criterion_pitch: "Deportivo (en el campo)", criterion_actual: "Real (no bajar de categoría)",
     compare_label: "Comparar con", compare_season_none: "— temporada —", compare_none: "— equipo —",
-    view_table: "Ver como tabla",
+    view_table: "Ver como tabla", seen: points => "con " + points + ", sí:",
     matchday: "Jornada", who: "Quién", point: "punto", points: "puntos",
     no_later: "Sin jornadas posteriores",
     and_more: count => "y " + count + " más",
@@ -209,25 +209,25 @@ const TEXT = {
     theme_button: "Light / Dark",
     min_title: "The point of no return",
     min_doc_title: "The point of no return · Primera División",
-    min_intro: "The minimum number of points, after each matchday, with which some team went on to avoid relegation (classic line), against the “true point of no return”: the minimum with which some team was in the bottom three and managed to climb out of it on a later matchday, even if it fell back afterwards. Spain's Primera División, from 1997-98 to 2025-26 (29 seasons).",
-    min_classic: "Minimum with which anyone has survived",
-    min_true: "True point of no return: minimum with which anyone has climbed out of the bottom three",
+    min_intro: "After each matchday, the classic line marks the total with which (or with fewer) nobody has avoided relegation. The “true point of no return” marks the total with which (or with fewer) nobody in the bottom three has ever climbed out of it, not even to fall back later. Spain's Primera División, from 1997-98 to 2025-26 (29 seasons).",
+    min_classic: "With this or fewer, nobody has survived",
+    min_true: "True point of no return: with this or fewer, nobody has climbed out of the bottom three",
     min_band: "Only teams that were later relegated climbed out here",
-    min_holder_classic: "minimum of a surviving team", min_holder_true: "true point of no return",
+    min_holder_classic: points => "with " + points + " or fewer, nobody has survived", min_holder_true: points => "with " + points + " or fewer, nobody has climbed out",
     min_vs_true: "relative to the true point of no return",
-    min_col_classic: "Minimum (survived)", min_col_true: "True point of no return",
+    min_col_classic: "Nobody survived with ≤", min_col_true: "Nobody climbed out with ≤",
     min_rec_h: "Recovered a lot and never got out",
     min_rec_p: "Among the teams that were in the bottom three after each matchday and never climbed out of it on a later matchday, the biggest distance to 17th place they managed to recover (the deficit on that matchday minus the best later deficit).",
     min_rec_name: "Maximum recovery without leaving the bottom three", min_rec_col: "Points recovered",
     max_title: "The point of maximum return",
     max_doc_title: "The point of maximum return · Primera División",
-    max_intro: "The maximum number of points, after each matchday, with which some team went on to be relegated (classic line), against the “true point of maximum return”: the maximum with which some team was outside the bottom three and ended up in it on a later matchday, even if it was saved afterwards. Spain's Primera División, from 1997-98 to 2025-26 (29 seasons).",
-    max_classic: "Maximum with which anyone has been relegated",
-    max_true: "True point of maximum return: maximum with which anyone has dropped into the bottom three",
+    max_intro: "After each matchday, the classic line marks the total with which (or with more) nobody has been relegated. The “true point of maximum return” marks the total with which (or with more) nobody outside the bottom three has ever ended up in it, not even to be saved later. Spain's Primera División, from 1997-98 to 2025-26 (29 seasons).",
+    max_classic: "With this or more, nobody has been relegated",
+    max_true: "True point of maximum return: with this or more, nobody has dropped into the bottom three",
     max_band: "Only teams that were later saved dropped in here",
-    max_holder_classic: "maximum of a relegated team", max_holder_true: "true point of maximum return",
+    max_holder_classic: points => "with " + points + " or more, nobody has been relegated", max_holder_true: points => "with " + points + " or more, nobody has dropped in",
     max_vs_true: "relative to the true point of maximum return",
-    max_col_classic: "Maximum (relegated)", max_col_true: "True point of maximum return",
+    max_col_classic: "Nobody relegated with ≥", max_col_true: "Nobody dropped in with ≥",
     max_rec_h: "Lost a lot and never fell in",
     max_rec_p: "Among the teams that were outside the bottom three after each matchday and never dropped into it on a later matchday, the biggest lead over 18th place they lost (the margin on that matchday minus the worst later margin).",
     max_rec_name: "Maximum lead lost without entering the bottom three", max_rec_col: "Points lost",
@@ -247,7 +247,7 @@ const TEXT = {
     idx_line: "The line",
     criterion_label: "Avoiding relegation", criterion_pitch: "On the pitch", criterion_actual: "Actual (not dropping a division)",
     compare_label: "Compare with", compare_season_none: "— season —", compare_none: "— team —",
-    view_table: "View as table",
+    view_table: "View as table", seen: points => "with " + points + ", someone has:",
     matchday: "Matchday", who: "Who", point: "point", points: "points",
     no_later: "No later matchdays",
     and_more: count => "and " + count + " more",
@@ -371,9 +371,10 @@ function drawMain() {
   const compareKey = selectors.compare.value;
   const compare = compareKey ? DATA.trajectories.jornada[compareKey] : null;
   const shown = index => !IS_MIN || index + 1 >= FIRST_POSITION_SHOWN;
-  const classic = line.map((item, index) => shown(index) ? (IS_MIN ? item.points : item.maximum) : null);
+  const visible = value => value !== null && value >= 0 ? value : null;
+  const classic = line.map((item, index) => shown(index) ? visible(IS_MIN ? item.points : item.maximum) : null);
   const classicHolders = line.map(item => IS_MIN ? item.holders : item.maximumHolders);
-  const truth = exact.map((item, index) => shown(index) ? (IS_MIN ? item.trueMin : item.trueMax) : null);
+  const truth = exact.map((item, index) => shown(index) ? visible(IS_MIN ? item.trueMin : item.trueMax) : null);
   const truthHolders = exact.map(item => IS_MIN ? item.trueMinHolders : item.trueMaxHolders);
   const color = IS_MIN ? "var(--minimum-line)" : "var(--maximum-line)";
 
@@ -438,9 +439,10 @@ function drawMain() {
 
   bindTooltip(canvas, panel, height, line.length, x, index => {
     let html = t("matchday") + " " + (index + 1);
-    if (classic[index] !== null) html += "<br><br><b>" + t("page_holder_classic") + ": " + pointsText(classic[index]) + "</b><br>" + shorten(classicHolders[index], index + 1);
+    const observed = value => value + (IS_MIN ? 1 : -1);
+    if (classic[index] !== null) html += "<br><br><b>" + t("page_holder_classic", pointsText(classic[index])) + "</b><br>" + t("seen", observed(classic[index])) + "<br>" + shorten(classicHolders[index], index + 1);
     html += truth[index] !== null
-      ? "<br><br><b>" + t("page_holder_true") + ": " + pointsText(truth[index]) + "</b><br>" + shorten(truthHolders[index], index + 1)
+      ? "<br><br><b>" + t("page_holder_true", pointsText(truth[index])) + "</b><br>" + t("seen", observed(truth[index])) + "<br>" + shorten(truthHolders[index], index + 1)
       : (shown(index) ? "<br><br>" + t("no_later") : "");
     if (compare && index < compare.points.length) {
       html += "<br><br><b>" + pointsText(compare.points[index]) + "</b> · " + flagged(compareKey);

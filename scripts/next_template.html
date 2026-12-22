@@ -65,8 +65,8 @@ const TEXT = {
     tip_match: (game, opponent, isHome, goalsFor, goalsAgainst) => "Partido " + game + " · " + (isHome ? "vs " : "") + opponent + " " + goalsFor + "-" + goalsAgainst + (isHome ? "" : " · " + awayVenue(opponent)),
     tip_future: game => "Partido " + game,
     tip_team: points => "<b>" + points + "</b> acumulados",
-    tip_max: points => "máximo de un descendido: " + points,
-    tip_min: points => "mínimo de un salvado: " + points,
+    tip_max: points => "con " + points + " o más, nadie ha descendido",
+    tip_min: points => "con " + points + " o menos, nadie se ha salvado",
     results_title: "¿Qué supondría cada resultado?",
     results_intro: (team, points, game) => sentenceStart(team) + " tiene " + points + " tras " + (game - 1) + " partidos. Con cada resultado del próximo partido tendría, tras " + game + " partidos:",
     result_win: "Victoria", result_draw: "Empate", result_loss: "Derrota",
@@ -99,8 +99,8 @@ const TEXT = {
     tip_match: (game, opponent, isHome, goalsFor, goalsAgainst) => "Match " + game + " · " + (isHome ? "vs " : "at ") + opponent + " " + goalsFor + "-" + goalsAgainst,
     tip_future: game => "Match " + game,
     tip_team: points => "<b>" + points + "</b> accumulated",
-    tip_max: points => "maximum of a relegated team: " + points,
-    tip_min: points => "minimum of a surviving team: " + points,
+    tip_max: points => "with " + points + " or more, nobody has been relegated",
+    tip_min: points => "with " + points + " or fewer, nobody has survived",
     results_title: "What would each result mean?",
     results_intro: (team, points, game) => team + " has " + points + " after " + (game - 1) + " matches. With each result of the next match it would have, after " + game + " matches:",
     result_win: "Win", result_draw: "Draw", result_loss: "Loss",
@@ -176,7 +176,7 @@ function drawChart(team, info) {
       html += t("tip_future", game) + "<br><br>";
     }
     html += t("tip_max", t("pointsText", maximum));
-    if (game >= FIRST_POSITION_SHOWN) html += "<br>" + t("tip_min", t("pointsText", minimum));
+    if (game >= FIRST_POSITION_SHOWN && minimum >= 0) html += "<br>" + t("tip_min", t("pointsText", minimum));
     chart.placeTooltip(tooltip, game, html);
   };
   chart.hitArea.addEventListener("pointermove", showTooltip);

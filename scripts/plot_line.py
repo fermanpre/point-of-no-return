@@ -40,16 +40,22 @@ def read_rows(file_name):
 
 
 def load_line():
-    """Devuelve {orden: {criterio: [{points, holders}, ...]}}."""
+    """Devuelve {orden: {criterio: [{points, holders, maximum, maximumHolders}, ...]}}.
+
+    Las líneas van un punto más allá del último caso observado: «points» es el mayor total con el
+    que nadie se ha salvado (mínimo de un salvado menos uno; -1 si alguien se salvó con cero) y
+    «maximum» el menor total con el que nadie ha descendido (máximo de un descendido más uno).
+    Los CSV conservan los valores observados y «holders» son los equipos que los marcan.
+    """
     line = {}
     for row in read_rows("line_of_no_return.csv"):
         by_criterion = line.setdefault(row["order"], {"deportivo": [], "real": []})
         for criterion in ("deportivo", "real"):
             by_criterion[criterion].append(
                 {
-                    "points": int(row["min_points_" + criterion]),
+                    "points": int(row["min_points_" + criterion]) - 1,
                     "holders": row["holders_" + criterion].split(" | "),
-                    "maximum": int(row["max_relegated_" + criterion]),
+                    "maximum": int(row["max_relegated_" + criterion]) + 1,
                     "maximumHolders": row["holders_relegated_" + criterion].split(" | "),
                 }
             )
@@ -90,6 +96,9 @@ def load_true_line():
     def number(text):
         return int(text) if text else None
 
+    def shifted(text, offset):
+        return int(text) + offset if text else None
+
     def names(text):
         return text.split(" | ") if text else []
 
@@ -97,8 +106,8 @@ def load_true_line():
     for row in read_rows("true_line.csv"):
         true_line.append(
             {
-                "trueMin": number(row["true_min"]), "trueMinHolders": names(row["holders_true_min"]),
-                "trueMax": number(row["true_max"]), "trueMaxHolders": names(row["holders_true_max"]),
+                "trueMin": shifted(row["true_min"], -1), "trueMinHolders": names(row["holders_true_min"]),
+                "trueMax": shifted(row["true_max"], 1), "trueMaxHolders": names(row["holders_true_max"]),
                 "recovery": number(row["recovery_stuck"]), "recoveryHolders": names(row["holders_recovery_stuck"]),
                 "slip": number(row["slip_without_entering"]),
                 "slipHolders": names(row["holders_slip_without_entering"]),
@@ -178,7 +187,7 @@ def build_team_seasons(trajectories_by_games, finals):
 
 
 def compact_line_by_games(line_by_games):
-    """Mínimo de los salvados y máximo de los descendidos tras cada partido, por criterio."""
+    """Línea roja (nadie salvado) y verde (nadie descendido) tras cada partido, por criterio."""
     compact = {}
     for criterion in ("deportivo", "real"):
         compact[criterion] = []

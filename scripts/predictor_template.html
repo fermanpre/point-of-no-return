@@ -71,8 +71,8 @@ const TEXT = {
     tip_projected: (game, points) => "Partido " + game + " (proyección): " + points,
     tip_future: game => "Partido " + game,
     tip_team: points => "<b>" + points + "</b> acumulados",
-    tip_max: points => "máximo de un descendido: " + points,
-    tip_min: points => "mínimo de un salvado: " + points,
+    tip_max: points => "con " + points + " o más, nadie ha descendido",
+    tip_min: points => "con " + points + " o menos, nadie se ha salvado",
     legend_projection: "Proyección",
     outlook_title: "Qué pasó con equipos como este",
     outlook_exact: (total, points, game, saved, relegated) => total === 0
@@ -116,8 +116,8 @@ const TEXT = {
     tip_projected: (game, points) => "Match " + game + " (projection): " + points,
     tip_future: game => "Match " + game,
     tip_team: points => "<b>" + points + "</b> accumulated",
-    tip_max: points => "maximum of a relegated team: " + points,
-    tip_min: points => "minimum of a surviving team: " + points,
+    tip_max: points => "with " + points + " or more, nobody has been relegated",
+    tip_min: points => "with " + points + " or fewer, nobody has survived",
     legend_projection: "Projection",
     outlook_title: "What happened to teams like this",
     outlook_exact: (total, points, game, saved, relegated) => total === 0
@@ -239,7 +239,7 @@ function drawChart(team, info, projected) {
       html = t("tip_future", game) + "<br><br>";
     }
     html += t("tip_max", t("pointsText", maximum));
-    if (game >= FIRST_POSITION_SHOWN) html += "<br>" + t("tip_min", t("pointsText", minimum));
+    if (game >= FIRST_POSITION_SHOWN && minimum >= 0) html += "<br>" + t("tip_min", t("pointsText", minimum));
     chart.placeTooltip(tooltip, game, html);
   };
   chart.hitArea.addEventListener("pointermove", showTooltip);

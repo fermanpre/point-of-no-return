@@ -39,11 +39,11 @@ const TEXT = {
     tip_match: (game, opponent, isHome, goalsFor, goalsAgainst) => "Partido " + game + " · " + (isHome ? "vs " : "") + opponent + " " + goalsFor + "-" + goalsAgainst + (isHome ? "" : " · " + awayVenue(opponent)),
     tip_future: game => "Partido " + game,
     tip_team: points => "<b>" + points + "</b> acumulados",
-    tip_max: points => "máximo de un descendido: " + points,
-    tip_min: points => "mínimo de un salvado: " + points,
+    tip_max: points => "con " + points + " o más, nadie ha descendido",
+    tip_min: points => "con " + points + " o menos, nadie se ha salvado",
     step: (game, played) => "Partido " + game + " de " + played + " jugados (de " + SEASON_GAMES + ")",
     previous_match: "Partido anterior", next_match: "Partido siguiente",
-    view_table: "Ver como tabla", col_match: "Partido", col_points: "Puntos del equipo", col_max: "Máximo descendido", col_min: "Mínimo salvado",
+    view_table: "Ver como tabla", col_match: "Partido", col_points: "Puntos del equipo", col_max: "Nadie descendido con ≥", col_min: "Nadie salvado con ≤",
     outlook_title: "Perspectiva histórica",
     outlook_exact: (total, points, game, saved, relegated) => total === 0
       ? "Ningún equipo de las 29 temporadas tenía exactamente " + points + " tras " + game + " partidos."
@@ -68,11 +68,11 @@ const TEXT = {
     tip_match: (game, opponent, isHome, goalsFor, goalsAgainst) => "Match " + game + " · " + (isHome ? "vs " : "at ") + opponent + " " + goalsFor + "-" + goalsAgainst,
     tip_future: game => "Match " + game,
     tip_team: points => "<b>" + points + "</b> accumulated",
-    tip_max: points => "maximum of a relegated team: " + points,
-    tip_min: points => "minimum of a surviving team: " + points,
+    tip_max: points => "with " + points + " or more, nobody has been relegated",
+    tip_min: points => "with " + points + " or fewer, nobody has survived",
     step: (game, played) => "Match " + game + " of " + played + " played (out of " + SEASON_GAMES + ")",
     previous_match: "Previous match", next_match: "Next match",
-    view_table: "View as table", col_match: "Match", col_points: "Team points", col_max: "Maximum (relegated)", col_min: "Minimum (survived)",
+    view_table: "View as table", col_match: "Match", col_points: "Team points", col_max: "Nobody relegated with ≥", col_min: "Nobody survived with ≤",
     outlook_title: "Historical outlook",
     outlook_exact: (total, points, game, saved, relegated) => total === 0
       ? "No team in the 29 seasons had exactly " + points + " after " + game + " matches."
@@ -125,7 +125,7 @@ function drawChart(team, info, shownGame) {
       html += t("tip_future", game) + "<br><br>";
     }
     html += t("tip_max", t("pointsText", maximum));
-    if (game >= FIRST_POSITION_SHOWN) html += "<br>" + t("tip_min", t("pointsText", minimum));
+    if (game >= FIRST_POSITION_SHOWN && minimum >= 0) html += "<br>" + t("tip_min", t("pointsText", minimum));
     chart.placeTooltip(tooltip, game, html);
   };
   chart.hitArea.addEventListener("pointermove", showTooltip);
@@ -139,7 +139,7 @@ function drawChart(team, info, shownGame) {
   const line = DATA.line[criterion()];
   document.getElementById("chartTable").innerHTML =
     "<tr><th>" + t("col_match") + "</th><th>" + t("col_points") + "</th><th>" + t("col_max") + "</th><th>" + t("col_min") + "</th></tr>" +
-    games.map(game => "<tr><td>" + game + "</td><td>" + (info.cumulative[game - 1] ?? "") + "</td><td>" + line[game - 1][1] + "</td><td>" + (game >= FIRST_POSITION_SHOWN ? line[game - 1][0] : "") + "</td></tr>").join("");
+    games.map(game => "<tr><td>" + game + "</td><td>" + (info.cumulative[game - 1] ?? "") + "</td><td>" + line[game - 1][1] + "</td><td>" + (game >= FIRST_POSITION_SHOWN && line[game - 1][0] >= 0 ? line[game - 1][0] : "") + "</td></tr>").join("");
 }
 
 function drawOutlook(team, info, shownGame) {

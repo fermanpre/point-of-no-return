@@ -150,3 +150,5 @@ Cada mitad de la temporada es una liga completa y cada equipo juega una vez por 
 - **Fechas:** algunas fechas difieren en un día entre fuentes; no afectan a la jornada.
 
 **Cambio de temporada:** revisar en `scripts/team_common.js` las listas `AWAY_VENUES` (estadio de cada equipo, sin nombres publicitarios; en español se usa en los partidos fuera de casa) y `SPOKEN_NAMES` (cómo se nombra cada equipo en una frase: «el Betis», «la Real Sociedad»).
+
+**Corte de las líneas en las páginas:** se dibujan un punto más allá del último caso observado. La roja es el mínimo de un salvado menos uno (con esto o menos, nadie se ha salvado) y la verde el máximo de un descendido más uno (con esto o más, nadie ha descendido); igual las líneas «verdaderas». Los CSV de `output/laliga/` conservan los valores observados: el desplazamiento se aplica al cargarlos en `scripts/plot_line.py`.

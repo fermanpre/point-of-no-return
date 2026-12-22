@@ -117,7 +117,7 @@ const TEXT = {
     breadcrumb: "Primera División, de 1997-98 a hoy",
     nav_main: "Principal", nav_track: "Seguimiento", nav_next: "Próximo partido", nav_pred: "Predictor", nav_hist: "Historial", nav_min: "Punto de no retorno", nav_max: "Punto de máximo retorno",
     theme_button: "Claro / oscuro",
-    intro: "Mínimo de puntos en cada momento de la temporada con el que algún equipo acabó salvándose del descenso, y máximo con el que algún equipo acabó descendiendo. Primera División, de 1997-98 a 2025-26 (29 temporadas).",
+    intro: "La línea roja marca, en cada momento de la temporada, los puntos con los que (o con menos) nadie se ha salvado del descenso; la verde, los puntos con los que (o con más) nadie ha descendido. Entre ambas ha habido de todo. Primera División, de 1997-98 a 2025-26 (29 temporadas).",
     order_label: "Orden", order_matchday: "Por jornada oficial", order_played: "Por partidos jugados",
     criterion_label: "Salvarse", criterion_pitch: "Deportivo (en el campo)", criterion_actual: "Real (no bajar de categoría)",
     compare_label: "Comparar con", compare_season_none: "— temporada —", compare_none: "— equipo —",
@@ -125,9 +125,9 @@ const TEXT = {
     matchday: "Jornada", match: "Partido", who: "Quién", point: "punto", points: "puntos",
     no_later: "Sin jornadas posteriores",
     and_more: count => "y " + count + " más",
-    max_holder: "máximo de un descendido", min_holder: "mínimo de un salvado", over_min: "sobre el mínimo",
-    min_name: "Mínimo con el que alguien se ha salvado", max_name: "Máximo con el que alguien ha descendido",
-    col_min: "Mínimo salvado", col_max: "Máximo descendido",
+    max_holder: points => "con " + points + " o más, nadie ha descendido", min_holder: points => "con " + points + " o menos, nadie se ha salvado", over_min: "sobre la línea roja", seen: points => "con " + points + ", sí:",
+    min_name: "Con esto o menos, nadie se ha salvado", max_name: "Con esto o más, nadie ha descendido",
+    col_min: "Nadie salvado con ≤", col_max: "Nadie descendido con ≥",
     advanced: (items) => "Aparte, partido adelantado: " + items,
     advanced_item: (matchday, pointsText) => "jornada " + matchday + " (" + pointsText + ")",
     outcome_salvado: "salvado", outcome_campo: "descendido", outcome_administrativo: "descendido administrativamente",
@@ -135,8 +135,8 @@ const TEXT = {
     season_title: season => "Temporada " + season,
     season_intro: date => "Resultados hasta el " + date + ". Cada equipo se compara con las curvas tras el mismo número de partidos jugados.",
     col_team: "Equipo", col_played: "PJ", col_points: "Puntos", col_zone: "Situación",
-    zone_above: "Por encima: nadie ha descendido así", zone_below: "Por debajo: nadie se ha salvado así", zone_middle: "Zona intermedia",
-    short_min: "Mín.", short_max: "Máx.", short_above: "Segura", short_below: "Crítica", short_middle: "Intermedia",
+    zone_above: "En la verde o por encima: nadie ha descendido así", zone_below: "En la roja o por debajo: nadie se ha salvado así", zone_middle: "Zona intermedia",
+    short_min: "Roja", short_max: "Verde", short_above: "Segura", short_below: "Crítica", short_middle: "Intermedia",
     promotion_tip: "† 1997-98 y 1998-99: el 17.º podía descender por promoción y el 18.º salvarse; no lo hemos tenido en cuenta (descendidos = los tres últimos).",
     promotion_note: "† En 1997-98 y 1998-99 el 17.º clasificado también jugaba una promoción de descenso y podía bajar (y el 18.º podía salvarse), pero no lo hemos tenido en cuenta: contamos como descendidos solo a los tres últimos (del 18.º al 20.º) y como salvados a todos los demás."
   },
@@ -146,7 +146,7 @@ const TEXT = {
     breadcrumb: "Primera División, from 1997-98 to date",
     nav_main: "Main", nav_track: "Tracker", nav_next: "Next match", nav_pred: "Predictor", nav_hist: "History", nav_min: "Point of no return", nav_max: "Point of maximum return",
     theme_button: "Light / Dark",
-    intro: "The minimum number of points, at each moment of the season, with which some team went on to avoid relegation, and the maximum with which some team went on to be relegated. Spain's Primera División, from 1997-98 to 2025-26 (29 seasons).",
+    intro: "The red line marks, at each moment of the season, the points total with which (or with fewer) nobody has avoided relegation; the green one, the total with which (or with more) nobody has been relegated. In between, anything has happened. Spain's Primera División, from 1997-98 to 2025-26 (29 seasons).",
     order_label: "Order", order_matchday: "By official matchday", order_played: "By matches played",
     criterion_label: "Avoiding relegation", criterion_pitch: "On the pitch", criterion_actual: "Actual (not dropping a division)",
     compare_label: "Compare with", compare_season_none: "— season —", compare_none: "— team —",
@@ -154,9 +154,9 @@ const TEXT = {
     matchday: "Matchday", match: "Match", who: "Who", point: "point", points: "points",
     no_later: "No later matchdays",
     and_more: count => "and " + count + " more",
-    max_holder: "maximum of a relegated team", min_holder: "minimum of a surviving team", over_min: "above the minimum",
-    min_name: "Minimum with which anyone has survived", max_name: "Maximum with which anyone has been relegated",
-    col_min: "Minimum (survived)", col_max: "Maximum (relegated)",
+    max_holder: points => "with " + points + " or more, nobody has been relegated", min_holder: points => "with " + points + " or fewer, nobody has survived", over_min: "above the red line", seen: points => "with " + points + ", someone has:",
+    min_name: "With this or fewer, nobody has survived", max_name: "With this or more, nobody has been relegated",
+    col_min: "Nobody survived with ≤", col_max: "Nobody relegated with ≥",
     advanced: (items) => "Separately, match played ahead of schedule: " + items,
     advanced_item: (matchday, pointsText) => "matchday " + matchday + " (" + pointsText + ")",
     outcome_salvado: "survived", outcome_campo: "relegated", outcome_administrativo: "relegated administratively",
@@ -164,8 +164,8 @@ const TEXT = {
     season_title: season => season + " season",
     season_intro: date => "Results up to " + date + ". Each team is compared with the curves after the same number of matches played.",
     col_team: "Team", col_played: "MP", col_points: "Points", col_zone: "Status",
-    zone_above: "Above: no one has been relegated like this", zone_below: "Below: no one has survived like this", zone_middle: "Middle zone",
-    short_min: "Min", short_max: "Max", short_above: "Safe", short_below: "Critical", short_middle: "Middle",
+    zone_above: "On or above the green line: no one has been relegated like this", zone_below: "On or below the red line: no one has survived like this", zone_middle: "Middle zone",
+    short_min: "Red", short_max: "Green", short_above: "Safe", short_below: "Critical", short_middle: "Middle",
     promotion_tip: "† 1997-98 and 1998-99: the 17th could go down via play-off and the 18th survive; we have not taken that into account (relegated = the bottom three).",
     promotion_note: "† In 1997-98 and 1998-99 the team finishing 17th also played a relegation play-off and could go down (and the 18th could survive), but we have not taken that into account: we count only the bottom three (18th to 20th) as relegated and everyone else as survivors."
   }
@@ -256,7 +256,7 @@ function draw() {
   element("text", { x:(LEFT + WIDTH - RIGHT) / 2, y:HEIGHT - 4, "text-anchor":"middle" }, unit);
 
   const series = [
-    { points:line.map((item, index) => index + 1 >= FIRST_POSITION_SHOWN ? item.points : null), color:"var(--minimum-line)", square:false, width:2, name:t("min_name") },
+    { points:line.map((item, index) => index + 1 >= FIRST_POSITION_SHOWN && item.points >= 0 ? item.points : null), color:"var(--minimum-line)", square:false, width:2, name:t("min_name") },
     { points:line.map(item => item.maximum), color:"var(--maximum-line)", square:true, width:2, name:t("max_name") }
   ];
   if (compare) series.push({ points:compare.points, color:teamColor(compareKey), square:false, width:3, label:compareKey.slice(0, -8), name:flagged(compareKey) + " (" + outcomeLabel(compare.outcome) + ")" });
@@ -288,7 +288,7 @@ function draw() {
         const previous = line[start][holdersName];
         const current = index < line.length ? line[index][holdersName] : [];
         if (previous.length === 1 && current.length === 1 && current[0] === previous[0]) continue;
-        if (!narrowScreen.matches && previous.length === 1 && index - start >= 3 && (value === "maximum" || start + 1 >= FIRST_POSITION_SHOWN)) {
+        if (!narrowScreen.matches && previous.length === 1 && index - start >= 3 && (value === "maximum" || (start + 1 >= FIRST_POSITION_SHOWN && line[Math.floor((start + index - 1) / 2)][value] >= 0))) {
           const middle = Math.floor((start + index - 1) / 2);
           element("text", { x:(x(start + 1) + x(index)) / 2, y:y(line[middle][value]) + offset > HEIGHT - BOTTOM - 4 ? y(line[middle][value]) - 16 : y(line[middle][value]) + offset, "text-anchor":"middle", class:"label" }, flagged(previous[0]));
         }
@@ -309,11 +309,11 @@ function draw() {
     crosshair.setAttribute("visibility", "visible");
     const shorten = holders => holders.slice(0, 5).map(name => teamLink(name, order === "jornada" ? index + 1 : null)).join("<br>") + (holders.length > 5 ? "<br>" + t("and_more", holders.length - 5) : "");
     let html = unit + " " + (index + 1) +
-      "<br><br><b>" + t("max_holder") + ": " + pointsText(line[index].maximum) + "</b><br>" + shorten(line[index].maximumHolders) +
-      (index + 1 >= FIRST_POSITION_SHOWN ? "<br><br><b>" + t("min_holder") + ": " + pointsText(line[index].points) + "</b><br>" + shorten(line[index].holders) : "");
+      "<br><br><b>" + t("max_holder", pointsText(line[index].maximum)) + "</b><br>" + t("seen", line[index].maximum - 1) + "<br>" + shorten(line[index].maximumHolders) +
+      (index + 1 >= FIRST_POSITION_SHOWN && line[index].points >= 0 ? "<br><br><b>" + t("min_holder", pointsText(line[index].points)) + "</b><br>" + t("seen", line[index].points + 1) + "<br>" + shorten(line[index].holders) : "");
     if (compare && index < compare.points.length) {
       html += "<br><br><b>" + pointsText(compare.points[index]) + "</b> · " + flagged(compareKey);
-      if (index + 1 >= FIRST_POSITION_SHOWN) {
+      if (index + 1 >= FIRST_POSITION_SHOWN && line[index].points >= 0) {
         const margin = compare.points[index] - line[index].points;
         html += "<br>" + (margin >= 0 ? "+" : "−") + Math.abs(margin) + " " + t("over_min");
       }
@@ -333,7 +333,7 @@ function draw() {
       t("advanced", compare.advanced.map(item => t("advanced_item", item.matchday, pointsText(item.points))).join(", ")) + "</span>";
   }
   document.getElementById("table").innerHTML = "<tr><th>" + unit + "</th><th>" + t("col_min") + "</th>" + (compare ? "<th>" + flagged(compareKey) + "</th>" : "") + "<th>" + t("who") + "</th><th>" + t("col_max") + "</th><th>" + t("who") + "</th></tr>" +
-    line.map((item, index) => "<tr><td>" + (index + 1) + "</td><td>" + (index + 1 >= FIRST_POSITION_SHOWN ? item.points : "") + "</td>" + (compare ? "<td>" + (compare.points[index] ?? "") + "</td>" : "") + "<td>" + (index + 1 >= FIRST_POSITION_SHOWN ? item.holders.map(flagged).join(", ") : "") + "</td><td>" + item.maximum + "</td><td>" + item.maximumHolders.map(flagged).join(", ") + "</td></tr>").join("");
+    line.map((item, index) => "<tr><td>" + (index + 1) + "</td><td>" + (index + 1 >= FIRST_POSITION_SHOWN && item.points >= 0 ? item.points : "") + "</td>" + (compare ? "<td>" + (compare.points[index] ?? "") + "</td>" : "") + "<td>" + (index + 1 >= FIRST_POSITION_SHOWN ? item.holders.map(flagged).join(", ") : "") + "</td><td>" + item.maximum + "</td><td>" + item.maximumHolders.map(flagged).join(", ") + "</td></tr>").join("");
   toggleNote("note", svg, document.getElementById("legend"), document.getElementById("table"));
 }
 
@@ -347,9 +347,9 @@ function drawCurrent() {
       const played = trajectory.points.length;
       const points = trajectory.points[played - 1];
       const reference = line[played - 1];
-      const zoneKey = points > reference.maximum ? "above" : points < reference.points ? "below" : "middle";
+      const zoneKey = points >= reference.maximum ? "above" : points <= reference.points ? "below" : "middle";
       const zone = responsive(t("zone_" + zoneKey), t("short_" + zoneKey));
-      return { team:key.slice(0, -8), played, points, minimum:reference.points, maximum:reference.maximum, zone };
+      return { team:key.slice(0, -8), played, points, minimum:reference.points >= 0 ? reference.points : "—", maximum:reference.maximum, zone };
     })
     .sort((first, second) => first.points - second.points || second.played - first.played || first.team.localeCompare(second.team, "es"));
   const lastDate = DATA.current.lastDate.split("-").reverse().join("/");
