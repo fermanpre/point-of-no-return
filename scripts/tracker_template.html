@@ -33,7 +33,7 @@ const TEXT = {
     intro_track: "Cómo va cada equipo de la temporada en curso frente a la historia: en qué zona caen sus puntos tras el mismo número de partidos y cuántos equipos con exactamente esos puntos acabaron descendiendo. La referencia son las 29 temporadas de 1997-98 a 2025-26. Es un análisis histórico, no una predicción.",
     stat_points: "Puntos", stat_played: "Jugados", stat_per_game: "Puntos por partido", stat_last: "Últimos cinco", stat_position: "Puesto", stat_relegated: "Históricamente descendieron",
     of_total: (count, total) => count + " de " + total,
-    summary: (team, points, played, zone) => team + " lleva " + points + " tras " + played + " partidos. " + zone,
+    summary: (team, points, played, zone) => sentenceStart(team) + " lleva " + points + " tras " + played + " partidos. " + zone,
     chart_title: "Puntos acumulados frente a la historia",
     chart_aria: "Puntos acumulados del equipo frente a las zonas históricas, por partidos jugados",
     tip_match: (game, opponent, isHome, goalsFor, goalsAgainst) => "Partido " + game + " · " + (isHome ? "vs " : "") + opponent + " " + goalsFor + "-" + goalsAgainst + (isHome ? "" : " · " + awayVenue(opponent)),

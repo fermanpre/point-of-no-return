@@ -68,7 +68,7 @@ const TEXT = {
     tip_max: points => "máximo de un descendido: " + points,
     tip_min: points => "mínimo de un salvado: " + points,
     results_title: "¿Qué supondría cada resultado?",
-    results_intro: (team, points, game) => team + " tiene " + points + " tras " + (game - 1) + " partidos. Con cada resultado del próximo partido tendría, tras " + game + " partidos:",
+    results_intro: (team, points, game) => sentenceStart(team) + " tiene " + points + " tras " + (game - 1) + " partidos. Con cada resultado del próximo partido tendría, tras " + game + " partidos:",
     result_win: "Victoria", result_draw: "Empate", result_loss: "Derrota",
     col_result: "Resultado", col_points_after: "Puntos", col_zone: "Zona", col_comparable: "Equipos con esos puntos", col_relegated_count: "Descendieron", col_percent: "% descenso",
     col_band: "Con ±1 punto",
@@ -76,7 +76,7 @@ const TEXT = {
     band_text: (total, relegated, percent) => total === 0 ? "ninguno" : relegated + " de " + total + " (" + percent + "%)",
     h2h_title: "Historial entre ambos",
     h2h_record: (team, total, wins, draws, losses) => total === 0 ? "No se han enfrentado en Primera División desde 1997-98."
-      : "Desde 1997-98, " + total + " partidos de Primera División: " + wins + (wins === 1 ? " victoria" : " victorias") + " de " + team + ", " + draws + (draws === 1 ? " empate" : " empates") + " y " + losses + (losses === 1 ? " derrota" : " derrotas") + ".",
+      : "Desde 1997-98, " + total + " partidos de Primera División: " + wins + (wins === 1 ? " victoria" : " victorias") + " " + ofTeam(team) + ", " + draws + (draws === 1 ? " empate" : " empates") + " y " + losses + (losses === 1 ? " derrota" : " derrotas") + ".",
     h2h_last: "Últimos enfrentamientos",
     col_date: "Fecha", col_season: "Temporada", col_match: "Partido", col_outcome: "Para",
     played_label: "ya jugado"

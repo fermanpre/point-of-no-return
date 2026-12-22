@@ -149,4 +149,4 @@ Cada mitad de la temporada es una liga completa y cada equipo juega una vez por 
 - **Jornada inferida:** 13 temporadas (1997-98 a 2010-11) tienen jornada inferida y confirmada por BDFutbol, pero la comprobación no es oficial.
 - **Fechas:** algunas fechas difieren en un día entre fuentes; no afectan a la jornada.
 
-**Cambio de temporada:** revisar `AWAY_VENUES` en `scripts/team_common.js` (estadio de cada equipo, sin nombres publicitarios; en español se usa en los partidos fuera de casa).
+**Cambio de temporada:** revisar en `scripts/team_common.js` las listas `AWAY_VENUES` (estadio de cada equipo, sin nombres publicitarios; en español se usa en los partidos fuera de casa) y `SPOKEN_NAMES` (cómo se nombra cada equipo en una frase: «el Betis», «la Real Sociedad»).

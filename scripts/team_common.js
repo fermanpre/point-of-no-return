@@ -330,3 +330,44 @@ const AWAY_VENUES = {
 function awayVenue(opponent) {
   return AWAY_VENUES[opponent] || "(fuera)";
 }
+
+// Cómo se nombra cada equipo dentro de una frase en español (temporada 2026-27).
+const SPOKEN_NAMES = {
+  "Alavés": "el Alavés",
+  "Athletic Club": "el Athletic",
+  "Atlético de Madrid": "el Atlético",
+  "Celta de Vigo": "el Celta",
+  "Deportivo de La Coruña": "el Deportivo",
+  "Elche": "el Elche",
+  "Espanyol": "el Espanyol",
+  "FC Barcelona": "el Barcelona",
+  "Getafe": "el Getafe",
+  "Levante": "el Levante",
+  "Málaga": "el Málaga",
+  "Osasuna": "el Osasuna",
+  "Racing de Santander": "el Racing",
+  "Rayo Vallecano": "el Rayo",
+  "Real Betis": "el Betis",
+  "Real Madrid": "el Real Madrid",
+  "Real Sociedad": "la Real Sociedad",
+  "Sevilla": "el Sevilla",
+  "Valencia": "el Valencia",
+  "Villarreal": "el Villarreal"
+};
+
+// «el Betis», para el interior de una frase.
+function spokenName(team) {
+  return SPOKEN_NAMES[team] || team;
+}
+
+// «El Betis», para el principio de una frase.
+function sentenceStart(team) {
+  const spoken = spokenName(team);
+  return spoken.charAt(0).toUpperCase() + spoken.slice(1);
+}
+
+// «del Betis», «de la Real Sociedad».
+function ofTeam(team) {
+  const spoken = spokenName(team);
+  return spoken.startsWith("el ") ? "del " + spoken.slice(3) : "de " + spoken;
+}

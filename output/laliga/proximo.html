@@ -188,7 +188,7 @@ const TEXT = {
     tip_max: points => "máximo de un descendido: " + points,
     tip_min: points => "mínimo de un salvado: " + points,
     results_title: "¿Qué supondría cada resultado?",
-    results_intro: (team, points, game) => team + " tiene " + points + " tras " + (game - 1) + " partidos. Con cada resultado del próximo partido tendría, tras " + game + " partidos:",
+    results_intro: (team, points, game) => sentenceStart(team) + " tiene " + points + " tras " + (game - 1) + " partidos. Con cada resultado del próximo partido tendría, tras " + game + " partidos:",
     result_win: "Victoria", result_draw: "Empate", result_loss: "Derrota",
     col_result: "Resultado", col_points_after: "Puntos", col_zone: "Zona", col_comparable: "Equipos con esos puntos", col_relegated_count: "Descendieron", col_percent: "% descenso",
     col_band: "Con ±1 punto",
@@ -196,7 +196,7 @@ const TEXT = {
     band_text: (total, relegated, percent) => total === 0 ? "ninguno" : relegated + " de " + total + " (" + percent + "%)",
     h2h_title: "Historial entre ambos",
     h2h_record: (team, total, wins, draws, losses) => total === 0 ? "No se han enfrentado en Primera División desde 1997-98."
-      : "Desde 1997-98, " + total + " partidos de Primera División: " + wins + (wins === 1 ? " victoria" : " victorias") + " de " + team + ", " + draws + (draws === 1 ? " empate" : " empates") + " y " + losses + (losses === 1 ? " derrota" : " derrotas") + ".",
+      : "Desde 1997-98, " + total + " partidos de Primera División: " + wins + (wins === 1 ? " victoria" : " victorias") + " " + ofTeam(team) + ", " + draws + (draws === 1 ? " empate" : " empates") + " y " + losses + (losses === 1 ? " derrota" : " derrotas") + ".",
     h2h_last: "Últimos enfrentamientos",
     col_date: "Fecha", col_season: "Temporada", col_match: "Partido", col_outcome: "Para",
     played_label: "ya jugado"
@@ -691,6 +691,47 @@ const AWAY_VENUES = {
 
 function awayVenue(opponent) {
   return AWAY_VENUES[opponent] || "(fuera)";
+}
+
+// Cómo se nombra cada equipo dentro de una frase en español (temporada 2026-27).
+const SPOKEN_NAMES = {
+  "Alavés": "el Alavés",
+  "Athletic Club": "el Athletic",
+  "Atlético de Madrid": "el Atlético",
+  "Celta de Vigo": "el Celta",
+  "Deportivo de La Coruña": "el Deportivo",
+  "Elche": "el Elche",
+  "Espanyol": "el Espanyol",
+  "FC Barcelona": "el Barcelona",
+  "Getafe": "el Getafe",
+  "Levante": "el Levante",
+  "Málaga": "el Málaga",
+  "Osasuna": "el Osasuna",
+  "Racing de Santander": "el Racing",
+  "Rayo Vallecano": "el Rayo",
+  "Real Betis": "el Betis",
+  "Real Madrid": "el Real Madrid",
+  "Real Sociedad": "la Real Sociedad",
+  "Sevilla": "el Sevilla",
+  "Valencia": "el Valencia",
+  "Villarreal": "el Villarreal"
+};
+
+// «el Betis», para el interior de una frase.
+function spokenName(team) {
+  return SPOKEN_NAMES[team] || team;
+}
+
+// «El Betis», para el principio de una frase.
+function sentenceStart(team) {
+  const spoken = spokenName(team);
+  return spoken.charAt(0).toUpperCase() + spoken.slice(1);
+}
+
+// «del Betis», «de la Real Sociedad».
+function ofTeam(team) {
+  const spoken = spokenName(team);
+  return spoken.startsWith("el ") ? "del " + spoken.slice(3) : "de " + spoken;
 }
 
 
