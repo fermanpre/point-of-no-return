@@ -1,4 +1,4 @@
-"""Carga de las fuentes crudas de Primera División con nombres de equipo normalizados.
+"""Carga de las fuentes crudas de la liga activa (ver leagues.py) con nombres de equipo normalizados.
 
 Cada partido se devuelve como un diccionario con las claves:
 season, matchday (None si la fuente no la trae), date (datetime.date),
@@ -10,12 +10,14 @@ import re
 from datetime import date, datetime
 from pathlib import Path
 
-REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
-RAW_DIRECTORY = REPOSITORY_ROOT / "data" / "raw"
-ALIASES_PATH = REPOSITORY_ROOT / "data" / "laliga" / "team_aliases.csv"
+import leagues
 
-FIRST_START_YEAR = 1997
-LAST_START_YEAR = 2025
+REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
+RAW_DIRECTORY = leagues.ACTIVE.raw_directory
+ALIASES_PATH = leagues.ACTIVE.data_directory / "team_aliases.csv"
+
+FIRST_START_YEAR = leagues.ACTIVE.first_start_year
+LAST_START_YEAR = leagues.ACTIVE.last_start_year
 MATCHES_PER_SEASON = 380
 TEAMS_PER_SEASON = 20
 

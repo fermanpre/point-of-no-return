@@ -14,8 +14,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import laliga_sources as sources
+import leagues
 
-MATCHES_PATH = sources.REPOSITORY_ROOT / "data" / "laliga" / "matches.csv"
+MATCHES_PATH = leagues.ACTIVE.data_directory / "matches.csv"
 POINTS_FOR_WIN = 3
 POINTS_FOR_DRAW = 1
 
@@ -73,7 +74,7 @@ def final_standings(season_matches, adjustments=None):
     for points in sorted(teams_by_points, reverse=True):
         tied_teams = teams_by_points[points]
         if len(tied_teams) > 1:
-            head_to_head = accumulate(season_matches, set(tied_teams))
+            head_to_head = accumulate(season_matches, set(tied_teams)) if leagues.ACTIVE.uses_head_to_head else {}
 
             def tie_break_key(team):
                 direct = head_to_head.get(team, {"points": 0, "goals_for": 0, "goals_against": 0})

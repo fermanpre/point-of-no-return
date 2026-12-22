@@ -1,0 +1,148 @@
+source,source_name,canonical_name
+football-data,Arsenal,Arsenal
+football-data,Aston Villa,Aston Villa
+football-data,Barnsley,Barnsley
+football-data,Birmingham,Birmingham City
+football-data,Blackburn,Blackburn Rovers
+football-data,Blackpool,Blackpool
+football-data,Bolton,Bolton Wanderers
+football-data,Bournemouth,Bournemouth
+football-data,Bradford,Bradford City
+football-data,Brentford,Brentford
+football-data,Brighton,Brighton
+football-data,Burnley,Burnley
+football-data,Cardiff,Cardiff City
+football-data,Charlton,Charlton Athletic
+football-data,Chelsea,Chelsea
+football-data,Coventry,Coventry City
+football-data,Crystal Palace,Crystal Palace
+football-data,Derby,Derby County
+football-data,Everton,Everton
+football-data,Fulham,Fulham
+football-data,Huddersfield,Huddersfield Town
+football-data,Hull,Hull City
+football-data,Ipswich,Ipswich Town
+football-data,Leeds,Leeds United
+football-data,Leicester,Leicester City
+football-data,Liverpool,Liverpool
+football-data,Luton,Luton Town
+football-data,Man City,Manchester City
+football-data,Man United,Manchester United
+football-data,Middlesbrough,Middlesbrough
+football-data,Newcastle,Newcastle United
+football-data,Norwich,Norwich City
+football-data,Nott'm Forest,Nottingham Forest
+football-data,Portsmouth,Portsmouth
+football-data,QPR,Queens Park Rangers
+football-data,Reading,Reading
+football-data,Sheffield United,Sheffield United
+football-data,Sheffield Weds,Sheffield Wednesday
+football-data,Southampton,Southampton
+football-data,Stoke,Stoke City
+football-data,Sunderland,Sunderland
+football-data,Swansea,Swansea City
+football-data,Tottenham,Tottenham Hotspur
+football-data,Watford,Watford
+football-data,West Brom,West Bromwich Albion
+football-data,West Ham,West Ham United
+football-data,Wigan,Wigan Athletic
+football-data,Wimbledon,Wimbledon
+football-data,Wolves,Wolverhampton Wanderers
+footballcsv,Arsenal FC,Arsenal
+footballcsv,Aston Villa FC,Aston Villa
+footballcsv,Barnsley FC,Barnsley
+footballcsv,Blackburn Rovers FC,Blackburn Rovers
+footballcsv,Bolton Wanderers FC,Bolton Wanderers
+footballcsv,Bradford City AFC,Bradford City
+footballcsv,Charlton Athletic FC,Charlton Athletic
+footballcsv,Chelsea FC,Chelsea
+footballcsv,Coventry City FC,Coventry City
+footballcsv,Crystal Palace FC,Crystal Palace
+footballcsv,Derby County FC,Derby County
+footballcsv,Everton FC,Everton
+footballcsv,Leeds United FC,Leeds United
+footballcsv,Leicester City FC,Leicester City
+footballcsv,Liverpool FC,Liverpool
+footballcsv,Manchester City FC,Manchester City
+footballcsv,Manchester United FC,Manchester United
+footballcsv,Middlesbrough FC,Middlesbrough
+footballcsv,Newcastle United FC,Newcastle United
+footballcsv,Nottingham Forest FC,Nottingham Forest
+footballcsv,Queens Park Rangers FC,Queens Park Rangers
+footballcsv,Sheffield Wednesday FC,Sheffield Wednesday
+footballcsv,Southampton FC,Southampton
+footballcsv,Sunderland AFC,Sunderland
+footballcsv,Tottenham Hotspur FC,Tottenham Hotspur
+footballcsv,Watford FC,Watford
+footballcsv,West Ham United FC,West Ham United
+footballcsv,Wimbledon FC,Wimbledon
+openfootball,AFC Bournemouth,Bournemouth
+openfootball,Arsenal,Arsenal
+openfootball,Arsenal FC,Arsenal
+openfootball,Aston Villa,Aston Villa
+openfootball,Aston Villa FC,Aston Villa
+openfootball,Birmingham City,Birmingham City
+openfootball,Blackburn Rovers,Blackburn Rovers
+openfootball,Blackpool FC,Blackpool
+openfootball,Bolton Wanderers,Bolton Wanderers
+openfootball,Bournemouth,Bournemouth
+openfootball,Bradford City,Bradford City
+openfootball,Brentford,Brentford
+openfootball,Brentford FC,Brentford
+openfootball,Brighton & Hove Albion,Brighton
+openfootball,Brighton & Hove Albion FC,Brighton
+openfootball,Burnley,Burnley
+openfootball,Burnley FC,Burnley
+openfootball,Cardiff City,Cardiff City
+openfootball,Charlton Athletic,Charlton Athletic
+openfootball,Chelsea FC,Chelsea
+openfootball,Coventry City,Coventry City
+openfootball,Crystal Palace,Crystal Palace
+openfootball,Crystal Palace FC,Crystal Palace
+openfootball,Derby County,Derby County
+openfootball,Everton,Everton
+openfootball,Everton FC,Everton
+openfootball,Fulham,Fulham
+openfootball,Fulham FC,Fulham
+openfootball,Huddersfield Town,Huddersfield Town
+openfootball,Hull City,Hull City
+openfootball,Ipswich Town,Ipswich Town
+openfootball,Ipswich Town FC,Ipswich Town
+openfootball,Leeds United,Leeds United
+openfootball,Leeds United FC,Leeds United
+openfootball,Leicester City,Leicester City
+openfootball,Leicester City FC,Leicester City
+openfootball,Liverpool,Liverpool
+openfootball,Liverpool FC,Liverpool
+openfootball,Luton Town FC,Luton Town
+openfootball,Manchester City,Manchester City
+openfootball,Manchester City FC,Manchester City
+openfootball,Manchester United,Manchester United
+openfootball,Manchester United FC,Manchester United
+openfootball,Middlesbrough FC,Middlesbrough
+openfootball,Newcastle United,Newcastle United
+openfootball,Newcastle United FC,Newcastle United
+openfootball,Norwich City,Norwich City
+openfootball,Norwich City FC,Norwich City
+openfootball,Nottingham Forest,Nottingham Forest
+openfootball,Nottingham Forest FC,Nottingham Forest
+openfootball,Portsmouth FC,Portsmouth
+openfootball,Queens Park Rangers,Queens Park Rangers
+openfootball,Reading FC,Reading
+openfootball,Sheffield United,Sheffield United
+openfootball,Sheffield United FC,Sheffield United
+openfootball,Southampton FC,Southampton
+openfootball,Stoke City,Stoke City
+openfootball,Sunderland,Sunderland
+openfootball,Sunderland AFC,Sunderland
+openfootball,Swansea City,Swansea City
+openfootball,Tottenham Hotspur,Tottenham Hotspur
+openfootball,Tottenham Hotspur FC,Tottenham Hotspur
+openfootball,Watford FC,Watford
+openfootball,West Bromwich Albion,West Bromwich Albion
+openfootball,West Bromwich Albion FC,West Bromwich Albion
+openfootball,West Ham United,West Ham United
+openfootball,West Ham United FC,West Ham United
+openfootball,Wigan Athletic,Wigan Athletic
+openfootball,Wolverhampton Wanderers,Wolverhampton Wanderers
+openfootball,Wolverhampton Wanderers FC,Wolverhampton Wanderers

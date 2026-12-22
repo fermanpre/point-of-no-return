@@ -35,10 +35,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import laliga_sources as sources
+import leagues
 import standings
 
-DATA_DIRECTORY = sources.REPOSITORY_ROOT / "data" / "laliga"
-OUTPUT_DIRECTORY = sources.REPOSITORY_ROOT / "output" / "laliga"
+DATA_DIRECTORY = leagues.ACTIVE.data_directory
+OUTPUT_DIRECTORY = leagues.ACTIVE.output_directory
 RELEGATED_PATH = DATA_DIRECTORY / "relegated.csv"
 ADJUSTMENTS_PATH = DATA_DIRECTORY / "adjustments.csv"
 
@@ -51,7 +52,7 @@ SAFE_POSITION_COUNT = 17
 STANDINGS_FINAL_PATH = DATA_DIRECTORY / "standings_final.csv"
 
 # Temporadas con promoción de descenso para el 17.º (y la salvación posible del 18.º).
-PROMOTION_PLAYOFF_SEASONS = {"1997-98", "1998-99"}
+PROMOTION_PLAYOFF_SEASONS = leagues.ACTIVE.promotion_playoff_seasons
 FIRST_RELEGATED_POSITION = 18
 
 
@@ -193,7 +194,7 @@ def provisional_ranking(played_matches):
         tied_teams = set(teams_by_points[points])
         direct_matches = [match for match in played_matches
                           if match["home_team"] in tied_teams and match["away_team"] in tied_teams]
-        all_legs_played = len(direct_matches) == len(tied_teams) * (len(tied_teams) - 1)
+        all_legs_played = leagues.ACTIVE.uses_head_to_head and len(direct_matches) == len(tied_teams) * (len(tied_teams) - 1)
         direct = standings.accumulate(direct_matches) if all_legs_played else {}
 
         def tie_break_key(team):

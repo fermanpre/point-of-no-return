@@ -1,0 +1,62 @@
+"""Configuración de cada liga. La liga activa se elige con la variable de entorno PONR_LEAGUE.
+
+Sin la variable, todo corresponde a la Primera División, como antes de que hubiera más ligas.
+
+    python scripts/plot_line.py                      -> Primera División
+    PONR_LEAGUE=premier python scripts/plot_line.py  -> Premier League
+"""
+
+import os
+from dataclasses import dataclass
+from pathlib import Path
+
+REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
+
+
+@dataclass(frozen=True)
+class League:
+    key: str
+    name: str
+    data_directory: Path
+    raw_directory: Path
+    output_directory: Path
+    site_directory: Path
+    first_start_year: int
+    last_start_year: int
+    football_data_division: str
+    # Desempate por enfrentamientos directos (España) o solo por goles (Inglaterra).
+    uses_head_to_head: bool
+    # Temporadas en las que el 17.º podía descender por una promoción.
+    promotion_playoff_seasons: frozenset
+
+
+LEAGUES = {
+    "laliga": League(
+        key="laliga",
+        name="Primera División",
+        data_directory=REPOSITORY_ROOT / "data" / "laliga",
+        raw_directory=REPOSITORY_ROOT / "data" / "raw",
+        output_directory=REPOSITORY_ROOT / "output" / "laliga",
+        site_directory=REPOSITORY_ROOT / "docs",
+        first_start_year=1997,
+        last_start_year=2025,
+        football_data_division="SP1",
+        uses_head_to_head=True,
+        promotion_playoff_seasons=frozenset({"1997-98", "1998-99"}),
+    ),
+    "premier": League(
+        key="premier",
+        name="Premier League",
+        data_directory=REPOSITORY_ROOT / "data" / "premier",
+        raw_directory=REPOSITORY_ROOT / "data" / "raw" / "premier",
+        output_directory=REPOSITORY_ROOT / "output" / "premier",
+        site_directory=REPOSITORY_ROOT / "docs" / "premier",
+        first_start_year=1995,
+        last_start_year=2025,
+        football_data_division="E0",
+        uses_head_to_head=False,
+        promotion_playoff_seasons=frozenset(),
+    ),
+}
+
+ACTIVE = LEAGUES[os.environ.get("PONR_LEAGUE", "laliga")]

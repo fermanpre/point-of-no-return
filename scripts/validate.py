@@ -25,16 +25,18 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_tables
 import laliga_sources as sources
+import leagues
 import plot_line
 import standings
 
-DATA_DIRECTORY = sources.REPOSITORY_ROOT / "data" / "laliga"
-OUTPUT_DIRECTORY = sources.REPOSITORY_ROOT / "output" / "laliga"
+DATA_DIRECTORY = leagues.ACTIVE.data_directory
+OUTPUT_DIRECTORY = leagues.ACTIVE.output_directory
 STANDINGS_PATH = DATA_DIRECTORY / "standings_final.csv"
 
 MATCHDAYS_PER_SEASON = 38
 MATCHES_PER_MATCHDAY = 10
 LOWEST_POSITION_OF_A_PITCH_RELEGATION = 17
+SEASON_COUNT = len(sources.all_season_labels())
 
 # Errores de la fuente de la clasificación oficial (Wikipedia), comprobados: en su tabla
 # de 2000-01 hay 282 victorias y 281 derrotas, así que alguna cifra es errónea, mientras
@@ -142,14 +144,16 @@ def validate_outputs(computed_by_season, adjustments):
             points = int(row["points"])
             allowed_drop = (
                 int(row[position_column]) == MATCHDAYS_PER_SEASON
-                and previous.get(key, 0) + adjustments.get(key, 0) == points
+                # Una sanción se aplica al final: como mucho baja lo que quita la sanción.
+                and adjustments.get(key, 0) < 0
+                and points >= previous.get(key, 0) + adjustments.get(key, 0)
             )
             if key in previous and points < previous[key] and not allowed_drop:
                 fail(f"{file_name}: {key} baja de {previous[key]} a {points} en {row[position_column]}")
             previous[key] = points
             if int(row[position_column]) == MATCHDAYS_PER_SEASON and points != final_points[key]:
                 fail(f"{file_name}: {key} termina con {points} y debería tener {final_points[key]}")
-        if len(rows) != 29 * 20 * MATCHDAYS_PER_SEASON:
+        if len(rows) != SEASON_COUNT * 20 * MATCHDAYS_PER_SEASON:
             fail(f"{file_name}: {len(rows)} filas")
 
 
@@ -205,7 +209,7 @@ def validate_standings_by_matchday():
     tables = {}
     for row in read_output(OUTPUT_DIRECTORY / "standings_by_matchday.csv"):
         tables.setdefault((row["season"], int(row["matchday"])), []).append(row)
-    if len(tables) != 29 * MATCHDAYS_PER_SEASON:
+    if len(tables) != SEASON_COUNT * MATCHDAYS_PER_SEASON:
         fail(f"standings_by_matchday.csv: {len(tables)} tablas")
     for (season, matchday), table in tables.items():
         positions = [int(row["position"]) for row in table]
@@ -234,8 +238,8 @@ def validate_tracker_data():
             fail(f"standings_final.csv: {season}: la clasificación final no está ordenada por puntos")
     trajectories = plot_line.load_trajectories("points_by_games_played.csv", "games_played")
     team_seasons = plot_line.build_team_seasons(trajectories, finals)
-    if len(team_seasons) != 29 * 20:
-        fail(f"seguimiento: {len(team_seasons)} equipos y temporadas, deberían ser {29 * 20}")
+    if len(team_seasons) != SEASON_COUNT * 20:
+        fail(f"seguimiento: {len(team_seasons)} equipos y temporadas, deberían ser {SEASON_COUNT * 20}")
     for season, team, outcome, position, points in team_seasons:
         if len(points) != MATCHDAYS_PER_SEASON:
             fail(f"seguimiento: {season} {team}: {len(points)} partidos")
@@ -293,7 +297,7 @@ def main():
     if failures:
         print(f"\n{len(failures)} fallos")
         sys.exit(1)
-    print("\nValidación correcta: 29 temporadas sin fallos")
+    print(f"\nValidación correcta ({leagues.ACTIVE.name}): {SEASON_COUNT} temporadas sin fallos")
 
 
 if __name__ == "__main__":

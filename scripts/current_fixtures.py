@@ -15,8 +15,9 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import laliga_sources as sources
+import leagues
 
-FIXTURES_PATH = sources.REPOSITORY_ROOT / "data" / "laliga" / "fixtures_current.csv"
+FIXTURES_PATH = leagues.ACTIVE.data_directory / "fixtures_current.csv"
 FIXTURE_COLUMNS = ["matchday", "date", "time", "home_team", "away_team", "exact"]
 SPAIN_AHEAD_OF_UK = timedelta(hours=1)
 

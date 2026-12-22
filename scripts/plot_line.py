@@ -18,11 +18,12 @@ import build_tables
 import current_fixtures
 import fetch_crests
 import info_pages
+import leagues
 import standings
 import tracker_pages
 
 REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
-OUTPUT_DIRECTORY = REPOSITORY_ROOT / "output" / "laliga"
+OUTPUT_DIRECTORY = leagues.ACTIVE.output_directory
 TEMPLATE_PATH = Path(__file__).resolve().parent / "plot_line_template.html"
 PAGES_TEMPLATE_PATH = Path(__file__).resolve().parent / "plot_pages_template.html"
 STANDINGS_JS_PATH = Path(__file__).resolve().parent / "standings_dialog.js"
@@ -30,7 +31,7 @@ FOOTER_PATH = Path(__file__).resolve().parent / "footer_fragment.html"
 STANDINGS_CSS_PATH = Path(__file__).resolve().parent / "standings_dialog.css"
 CHART_PATH = OUTPUT_DIRECTORY / "line_of_no_return.html"
 # Copia que sirve GitHub Pages (origen: rama main, carpeta /docs).
-SITE_PATH = REPOSITORY_ROOT / "docs" / "index.html"
+SITE_PATH = leagues.ACTIVE.site_directory / "index.html"
 MATCHES_TO_REACH_A_MATCHDAY = 5
 
 
@@ -149,7 +150,7 @@ def load_standings():
 
 def load_final_standings():
     """Clasificación final de cada temporada histórica: {temporada: [[equipo, puntos], ...]}, del 1.º al 20.º."""
-    path = REPOSITORY_ROOT / "data" / "laliga" / "standings_final.csv"
+    path = leagues.ACTIVE.data_directory / "standings_final.csv"
     entries_by_season = {}
     with open(path, encoding="utf-8", newline="") as handle:
         for row in csv.DictReader(handle):
@@ -198,7 +199,7 @@ def compact_line_by_games(line_by_games):
 
 def load_current_tracker():
     """Datos de la temporada en curso para el seguimiento: partidos de cada equipo y clasificación actual."""
-    path = REPOSITORY_ROOT / "data" / "laliga" / "current_season.csv"
+    path = leagues.ACTIVE.data_directory / "current_season.csv"
     if not path.exists():
         return None
     with open(path, encoding="utf-8", newline="") as handle:
@@ -258,7 +259,7 @@ def build_head_to_head(current_teams):
     all_matches = []
     for season_matches in standings.load_matches_by_season().values():
         all_matches.extend(season_matches)
-    current_path = REPOSITORY_ROOT / "data" / "laliga" / "current_season.csv"
+    current_path = leagues.ACTIVE.data_directory / "current_season.csv"
     if current_path.exists():
         with open(current_path, encoding="utf-8", newline="") as handle:
             for row in csv.DictReader(handle):
@@ -326,7 +327,7 @@ def load_trajectories(file_name, position_column):
 
 def add_current_season(trajectories):
     """Añade a las trayectorias los equipos de la temporada en curso. Devuelve su etiqueta."""
-    path = REPOSITORY_ROOT / "data" / "laliga" / "current_season.csv"
+    path = leagues.ACTIVE.data_directory / "current_season.csv"
     if not path.exists():
         return None
     with open(path, encoding="utf-8", newline="") as handle:
