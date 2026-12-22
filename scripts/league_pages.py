@@ -19,8 +19,8 @@ PREMIER_TEXTS = [
     ("en Primera División", "en la Premier League"),
     ("de Primera División", "de la Premier League"),
     ("Primera División", "Premier League"),
-    ("salen de football-data.co.uk y de Wikipedia", "salen de football-data.co.uk"),
-    ("come from football-data.co.uk and Wikipedia", "come from football-data.co.uk"),
+    ("salen de football-data.co.uk y de Wikipedia", "salen de openfootball y de football-data.co.uk"),
+    ("come from football-data.co.uk and Wikipedia", "come from openfootball and football-data.co.uk"),
     ("de 1997-98 a hoy", "de 1995-96 a hoy"),
     ("from 1997-98 to date", "from 1995-96 to date"),
     ("de 1997-98 a 2025-26", "de 1995-96 a 2025-26"),
@@ -30,7 +30,7 @@ PREMIER_TEXTS = [
     ("29 temporadas", "31 temporadas"),
     ("29 seasons", "31 seasons"),
     ('["1997-98", "1998-99"]', "[]"),
-    ("(hora peninsular)", "(hora británica)"),
+    ("const SPANISH_SHIFT_HOURS = 0;", "const SPANISH_SHIFT_HOURS = 1;"),
     ("(Spanish mainland time)", "(UK time)"),
     ("con la clasificación final en el campo", "con la clasificación final oficial"),
     ("with the final table on the pitch", "with the official final table"),
@@ -46,7 +46,7 @@ PREMIER_TEXTS = [
 
 # Restos que no pueden quedar en una página de la Premier.
 SPANISH_LEFTOVERS = ["Primera División", "de 1997-98", "from 1997-98", "29 temporadas", "29 seasons",
-                     "hora peninsular", "mainland", "enfrentamientos directos solo", "head-to-head only",
+                     "mainland", "enfrentamientos directos solo", "head-to-head only",
                      "head-to-head results"]
 
 # Colores de los 49 equipos, con contraste suficiente en fondo claro y oscuro.

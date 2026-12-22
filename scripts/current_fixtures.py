@@ -6,7 +6,8 @@ reales de la próxima jornada salen de fixtures.csv de football-data.co.uk, cuya
 Reino Unido: España peninsular va una hora por delante todo el año (los dos cambian de hora el
 mismo día).
 
-Cada fila lleva «exact» = 1 cuando la fecha y la hora proceden de football-data.
+Cada fila lleva «exact» = 1 cuando la fecha y la hora están anunciadas (football-data o, en la
+Premier, las jornadas del calendario que ya tienen horario de televisión).
 """
 
 import csv
@@ -34,6 +35,7 @@ def parse_calendar(text, aliases, season):
     calendar = []
     matchday = None
     match_date = None
+    kickoff_time = ""
     for line in text.splitlines():
         header = sources.MATCHDAY_HEADER_PATTERN.match(line.strip())
         if header:
@@ -50,20 +52,36 @@ def parse_calendar(text, aliases, season):
             else:
                 year = start_year
             match_date = date(year, month, int(date_line["day"]))
+            kickoff_time = ""
             continue
         match_line = CALENDAR_LINE_PATTERN.match(line)
         if match_line and matchday is not None and match_date is not None:
+            kickoff_time = match_line["time"] or kickoff_time
             calendar.append({
                 "matchday": matchday,
                 "date": match_date.isoformat(),
-                "time": match_line["time"] or "",
+                "time": kickoff_time,
                 "home_team": aliases[("openfootball", match_line["home"].strip())],
                 "away_team": aliases[("openfootball", match_line["away"].strip())],
                 "exact": 0,
             })
     if len(calendar) != sources.MATCHES_PER_SEASON:
         raise ValueError(f"El calendario tiene {len(calendar)} partidos y no {sources.MATCHES_PER_SEASON}")
+    if leagues.ACTIVE.calendar_times_are_announced:
+        mark_announced_times(calendar)
     return calendar
+
+
+def mark_announced_times(calendar):
+    """Una jornada con varias horas distintas ya tiene horario; si todas coinciden, es un relleno."""
+    times_by_matchday = {}
+    for fixture in calendar:
+        times_by_matchday.setdefault(fixture["matchday"], set()).add(fixture["time"])
+    for fixture in calendar:
+        if len(times_by_matchday[fixture["matchday"]] - {""}) > 1 and fixture["time"]:
+            fixture["exact"] = 1
+        else:
+            fixture["time"] = ""
 
 
 def parse_football_data_fixtures(text, aliases):
@@ -94,7 +112,7 @@ def remaining_fixtures(calendar, played_pairs, exact_by_pair, previous_rows):
         if pair in played_pairs:
             continue
         row = dict(fixture)
-        exact = exact_by_pair.get(pair) or previous_exact.get(pair)
+        exact = exact_by_pair.get(pair) or (None if row["exact"] else previous_exact.get(pair))
         if exact:
             row["date"], row["time"], row["exact"] = exact[0], exact[1], 1
         remaining.append(row)

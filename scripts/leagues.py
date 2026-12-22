@@ -34,6 +34,8 @@ class League:
     hours_ahead_of_uk: int
     # En España, lo que football-data aún no trae sale de Wikipedia; en Inglaterra, de openfootball.
     supplements_from_wikipedia: bool
+    # El calendario de openfootball de Inglaterra trae los horarios anunciados; el de España, no.
+    calendar_times_are_announced: bool
 
 
 LEAGUES = {
@@ -52,6 +54,7 @@ LEAGUES = {
         openfootball_url="https://raw.githubusercontent.com/openfootball/espana/master/{season}/1-liga.txt",
         hours_ahead_of_uk=1,
         supplements_from_wikipedia=True,
+        calendar_times_are_announced=False,
     ),
     "premier": League(
         key="premier",
@@ -68,6 +71,7 @@ LEAGUES = {
         openfootball_url="https://raw.githubusercontent.com/openfootball/england/master/{season}/1-premierleague.txt",
         hours_ahead_of_uk=0,
         supplements_from_wikipedia=False,
+        calendar_times_are_announced=True,
     ),
 }
 

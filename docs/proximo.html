@@ -748,6 +748,8 @@ function ofTeam(team) {
 const tooltip = document.getElementById("tooltip");
 
 // Estadísticas de un equipo para la tabla «frente a frente».
+// Horas que hay que sumar a la hora de la liga para tener la peninsular.
+const SPANISH_SHIFT_HOURS = 0;
 function summaryOf(team) {
   const info = teamData(team);
   const played = info.matches.length;
@@ -761,7 +763,13 @@ function drawFixture(team, fixture) {
   if (!fixture) { container.innerHTML = '<div class="partido">' + t("no_fixture") + "</div>"; return; }
   const [matchday, date, time, home, away, exact] = fixture;
   const rival = home === team ? away : home;
-  const dateLine = exact ? t("date_exact", longDateText(date), time) : t("date_provisional", longDateText(date));
+  // La versión española enseña siempre la hora peninsular; la inglesa, la de la liga.
+  const shiftHours = language === "es" ? SPANISH_SHIFT_HOURS : 0;
+  const shown = new Date(date + "T" + (time || "12:00") + ":00Z");
+  shown.setUTCHours(shown.getUTCHours() + (time ? shiftHours : 0));
+  const shownDate = shown.toISOString().slice(0, 10);
+  const shownTime = shown.toISOString().slice(11, 16);
+  const dateLine = exact ? t("date_exact", longDateText(shownDate), shownTime) : t("date_provisional", longDateText(date));
   container.innerHTML = '<div class="partido"><div class="jornada">' + t("matchday_label", matchday) + " · " + t(home === team ? "at_home" : "away_from_home") + "</div>" +
     '<div class="enfrentamiento"><span class="bando">' + crest(home, "grande") + teamName(home) + '</span><span class="contra">' + t("versus_word") + '</span><span class="bando">' + crest(away, "grande") + teamName(away) + "</span></div>" +
     '<div class="fecha">' + dateLine + "</div>" + (exact ? "" : '<div class="aviso">' + t("date_note") + "</div>") + "</div>";

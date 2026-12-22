@@ -717,7 +717,7 @@ function drawFixture(team, fixture) {
   const [matchday, date, time, home, away, exact] = fixture;
   const rival = home === team ? away : home;
   // La versión española enseña siempre la hora peninsular; la inglesa, la de la liga.
-  const shiftHours = lang === "es" ? SPANISH_SHIFT_HOURS : 0;
+  const shiftHours = language === "es" ? SPANISH_SHIFT_HOURS : 0;
   const shown = new Date(date + "T" + (time || "12:00") + ":00Z");
   shown.setUTCHours(shown.getUTCHours() + (time ? shiftHours : 0));
   const shownDate = shown.toISOString().slice(0, 10);
