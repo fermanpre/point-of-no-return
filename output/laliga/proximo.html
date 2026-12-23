@@ -524,6 +524,20 @@ function svgElement(name, attributes, text) {
   return node;
 }
 
+// Mueve el nombre de cada zona al primer hueco de su lista en el que no tape el rótulo del equipo,
+// las alternativas del partido siguiente ni los puntos de su línea. Si en todos choca, se queda el primero.
+function placeZoneNames(svg, zoneNames, xOf) {
+  const zoneNodes = zoneNames.map(zone => zone.node);
+  const obstacles = [...svg.querySelectorAll("text.label, circle")].filter(node => !zoneNodes.includes(node)).map(node => node.getBBox());
+  const overlaps = (first, second) => first.x < second.x + second.width && second.x < first.x + first.width &&
+                                      first.y < second.y + second.height && second.y < first.y + first.height;
+  zoneNames.forEach(zone => {
+    const moveTo = position => { zone.node.setAttribute("x", xOf(position.game)); zone.node.setAttribute("y", position.y); };
+    const free = zone.positions.find(position => { moveTo(position); const box = zone.node.getBBox(); return !obstacles.some(other => overlaps(box, other)); });
+    moveTo(free || zone.positions[0]);
+  });
+}
+
 // Dibuja el gráfico de zonas con la línea de un equipo. Opciones:
 //   team, cumulative (puntos tras cada partido jugado), shownGame (partido destacado),
 //   projection (puntos tras los partidos siguientes, en trazo discontinuo; opcional),
@@ -566,9 +580,19 @@ function drawZoneChart(options) {
   svgElement("path", { d:"M" + games.map(game => xOf(game) + " " + yOf(line[game - 1][1])).join("L"), fill:"none", stroke:"var(--maximum-line)", "stroke-width":2 });
   svgElement("path", { d:"M" + downGames.map(game => xOf(game) + " " + yOf(line[game - 1][0])).join("L"), fill:"none", stroke:"var(--minimum-line)", "stroke-width":2, "stroke-dasharray":"7 5" });
 
-  svgElement("text", { x:xOf(33), y:Math.max(TOP + 14, yOf(line[32][1]) - 22), "text-anchor":"middle", class:"label" }, t("zone_name_safe"));
-  svgElement("text", { x:xOf(25), y:yOf((line[24][1] + lowerBound(25)) / 2) + 4, "text-anchor":"middle", class:"label" }, t("zone_name_danger"));
-  if (line[29][0] >= 6) svgElement("text", { x:xOf(30), y:yOf(line[29][0] / 2) + 4, "text-anchor":"middle", class:"label" }, t("zone_name_down"));
+  // Los nombres de las zonas se crean aquí, para quedar por debajo de la línea del equipo, y se colocan
+  // al final, cuando ya se sabe dónde caen el equipo y sus rótulos. Cada uno prueba varios partidos, en orden.
+  // Cada candidato es [partido, altura]. En la zona de peligro la altura es la fracción entre sus dos líneas.
+  const dangerY = (game, fraction) => yOf(lowerBound(game) + (line[game - 1][1] - lowerBound(game)) * fraction) + 4;
+  const candidates = (games, heights, yAt) => heights.flatMap(height => games.map(game => ({ game, y: yAt(game, height) })));
+  const zoneNames = [
+    { key: "zone_name_safe", positions: candidates([33, 26, 19, 12, 6, 30, 23, 16], [22, 44, 66, 9], (game, above) => Math.max(TOP + 14, yOf(line[game - 1][1]) - above)) },
+    { key: "zone_name_danger", positions: candidates([25, 31, 34, 19, 13], [0.5, 0.75, 0.25, 0.85, 0.15], dangerY) }
+  ];
+  if (line[29][0] >= 6) zoneNames.push({ key: "zone_name_down", positions: candidates([30, 35, 25, 20], [0.5, 0.25], (game, fraction) => yOf(Math.max(0, line[game - 1][0]) * fraction) + 4) });
+  zoneNames.forEach(zone => {
+    zone.node = svgElement("text", { x:xOf(zone.positions[0].game), y:zone.positions[0].y, "text-anchor":"middle", class:"label" }, t(zone.key));
+  });
 
   // Línea del equipo, con un borde del color del fondo para separarla de las curvas.
   const teamPath = "M" + cumulative.map((points, index) => xOf(index + 1) + " " + yOf(points)).join("L");
@@ -603,6 +627,8 @@ function drawZoneChart(options) {
   // Con alternativas a la derecha, el nombre va a la izquierda del punto para no pisarlas.
   const labelAnchor = branches.length ? "end" : (labelX < 120 ? "start" : (labelX > WIDTH - 150 ? "end" : "middle"));
   svgElement("text", { x:branches.length ? labelX - 12 : labelX, y:yOf(shownPoints) - (branches.length ? 8 : 16), "text-anchor":labelAnchor, class:"label", style:"font-weight:700" }, team + " " + shownPoints);
+
+  placeZoneNames(svg, zoneNames, xOf);
 
   const crosshair = svgElement("line", { y1:TOP, y2:HEIGHT - BOTTOM, stroke:"var(--axis)", visibility:"hidden" });
   const hitArea = svgElement("rect", { x:LEFT - 10, y:TOP, width:WIDTH - LEFT - RIGHT + 20, height:HEIGHT - TOP - BOTTOM, fill:"transparent", style:"touch-action:pan-y" });
