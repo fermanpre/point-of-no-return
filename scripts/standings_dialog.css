@@ -1,7 +1,7 @@
   #tooltip.pinned, .tooltip.pinned, #tooltip.touch, .tooltip.touch { pointer-events:auto; }
   .team-link { color:var(--line); text-decoration:underline dotted; cursor:pointer; }
   .team-link:hover { text-decoration:underline; }
-  dialog.standings { width:min(560px, 94vw); box-sizing:border-box; border:1px solid var(--axis); border-radius:10px; background:var(--surface); color:var(--ink); padding:14px 16px; }
+  dialog.standings { width:min(720px, 96vw); box-sizing:border-box; border:1px solid var(--axis); border-radius:10px; background:var(--surface); color:var(--ink); padding:14px 16px; }
   dialog.standings::backdrop { background:#0009; }
   .standings-head { display:flex; align-items:center; justify-content:space-between; gap:8px; }
   .standings-head h3 { margin:0; font-size:15px; }
@@ -14,3 +14,20 @@
   dialog.standings tr.relegation td { background:color-mix(in srgb, var(--minimum-line) 12%, transparent); }
   dialog.standings tr.cut td { border-top:2px solid var(--minimum-line); }
   dialog.standings tr.selected td { font-weight:700; outline:0; box-shadow:inset 0 0 0 9999px color-mix(in srgb, var(--line) 18%, transparent); }
+  dialog.standings td.equipo button { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; text-align:left; }
+  dialog.standings tr[data-team] { cursor:pointer; }
+  dialog.standings td.racha { white-space:nowrap; }
+  .result { display:inline-block; width:15px; height:15px; line-height:15px; margin-left:2px; border-radius:3px; font-size:10px; font-weight:700; text-align:center; }
+  .result.won { background:var(--maximum-line); color:var(--surface); }
+  .result.drawn { background:var(--axis); color:var(--ink); }
+  .result.lost { background:var(--minimum-line); color:var(--surface); }
+  dialog.standings h4 { margin:12px 0 4px; font-size:13px; }
+  dialog.standings ul.ultimos { list-style:none; margin:0; padding:0; font-size:13px; }
+  dialog.standings ul.ultimos li { padding:2px 0; }
+  @media (max-width:600px) {
+    dialog.standings { width:98vw; max-width:98vw; padding:10px 6px; }
+    dialog.standings .opcional { display:none; }
+    dialog.standings table { font-size:11.5px; }
+    dialog.standings th, dialog.standings td { padding:3px 2px; }
+    .result { width:12px; height:14px; line-height:14px; margin-left:1px; font-size:9px; }
+  }

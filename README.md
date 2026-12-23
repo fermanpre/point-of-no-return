@@ -46,7 +46,7 @@ La web usa siempre el criterio deportivo: cuenta lo que pasó en el campo (desce
 
 ## Clasificación de cada jornada
 
-En los recuadros de datos de las tres páginas, los equipos son enlaces: con el ratón, un clic fija el recuadro y luego se pulsa el equipo; con el dedo basta tocarlo. Se abre un diálogo con la clasificación completa de esa temporada tras esa jornada oficial, con el 18.º al 20.º sombreados, botones para pasar de jornada y el aviso del desempate provisional. BDFutbol no admite enlazar una jornada concreta, así que la clasificación se calcula aquí (`build_standings_rows`) y viaja dentro de cada HTML (`scripts/standings_dialog.js` y `.css`, compartidos por las tres plantillas). Los enlaces solo existen con el orden «por jornada oficial» y para las temporadas históricas.
+En los recuadros de datos de las tres páginas, los equipos son enlaces: con el ratón, un clic fija el recuadro y luego se pulsa el equipo; con el dedo basta tocarlo. Se abre un diálogo con la clasificación completa de esa temporada tras esa jornada oficial, con el 18.º al 20.º sombreados, botones para pasar de jornada y el aviso del desempate provisional. BDFutbol no admite enlazar una jornada concreta, así que la clasificación se calcula aquí (`build_standings_rows`) y viaja dentro de cada HTML (`scripts/standings_dialog.js` y `.css`, compartidos por las tres plantillas). Los enlaces solo existen con el orden «por jornada oficial» y para las temporadas históricas. La clasificación incluye victorias, empates, derrotas y la racha de los cinco últimos partidos por orden de jornada; al pulsar un equipo se detallan debajo. En el móvil se ocultan PJ, GF y GC.
 
 ## Las líneas «true»
 

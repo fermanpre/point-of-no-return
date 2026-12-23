@@ -121,13 +121,16 @@ def load_true_line():
 def load_standings():
     """Clasificación de cada temporada tras cada jornada oficial, en forma compacta.
 
-    Devuelve {temporada: {teams, order, played, goalsFor, goalsAgainst}}: «teams» son los
+    Devuelve {temporada: {teams, order, played, goalsFor, goalsAgainst, matches}}: «teams» son los
     equipos por orden alfabético; «order[j]» son sus índices del primero al último tras la
-    jornada j + 1; el resto son listas por equipo y jornada. Los puntos salen de las trayectorias.
+    jornada j + 1; «played», «goalsFor» y «goalsAgainst» son listas por equipo y jornada. Los puntos
+    salen de las trayectorias. «matches» son los partidos, para las victorias, empates, derrotas y
+    la racha: [local, visitante, goles local, goles visitante, jornada local, jornada visitante].
     """
     rows_by_season = {}
     for row in read_rows("standings_by_matchday.csv"):
         rows_by_season.setdefault(row["season"], []).append(row)
+    matches_by_season = standings.load_matches_by_season()
     standings_by_season = {}
     for season, rows in rows_by_season.items():
         teams = sorted({row["team"] for row in rows})
@@ -145,7 +148,11 @@ def load_standings():
             goals_for[team_index][matchday_index] = int(row["goals_for"])
             goals_against[team_index][matchday_index] = int(row["goals_against"])
         standings_by_season[season] = {"teams": teams, "order": order, "played": played,
-                                       "goalsFor": goals_for, "goalsAgainst": goals_against}
+                                       "goalsFor": goals_for, "goalsAgainst": goals_against,
+                                       "matches": [[index_of[match["home_team"]], index_of[match["away_team"]],
+                                                    match["home_goals"], match["away_goals"],
+                                                    match["matchday"], match["away_matchday"]]
+                                                   for match in matches_by_season[season]]}
     return standings_by_season
 
 

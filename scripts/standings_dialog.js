@@ -8,6 +8,9 @@ const STANDINGS_TEXT = {
   es: {
     title: (matchday, season) => "Clasificación tras la jornada " + matchday + " · " + season,
     position: "Pos.", team: "Equipo", played: "PJ", points: "Pts", goals_for: "GF", goals_against: "GC", difference: "DG",
+    won: "G", drawn: "E", lost: "P", form: "Últimos 5", form_of: team => "Últimos 5 partidos: " + team,
+    form_note: "Racha por orden de jornada, del más antiguo (izquierda) al más reciente. Pulsa un equipo para ver sus partidos.",
+    matchday_short: "J",
     previous: "Jornada anterior", next: "Jornada siguiente", close: "Cerrar",
     counted: "Sin jornada oficial: la «jornada N» es la tabla con cada equipo tras su N-ésimo partido.",
     cut: (seventeenth, eighteenth) => "El 17.º tiene " + seventeenth + " puntos y el 18.º, " + eighteenth + ".",
@@ -21,6 +24,9 @@ const STANDINGS_TEXT = {
   en: {
     title: (matchday, season) => "Standings after matchday " + matchday + " · " + season,
     position: "Pos", team: "Team", played: "MP", points: "Pts", goals_for: "GF", goals_against: "GA", difference: "GD",
+    won: "W", drawn: "D", lost: "L", form: "Last 5", form_of: team => "Last 5 matches: " + team,
+    form_note: "Form in matchday order, oldest on the left. Press a team to see its matches.",
+    matchday_short: "MD",
     previous: "Previous matchday", next: "Next matchday", close: "Close",
     counted: "No official matchdays: “matchday N” is the table with every team after its Nth match.",
     cut: (seventeenth, eighteenth) => "17th place has " + seventeenth + " points and 18th, " + eighteenth + ".",
@@ -69,6 +75,26 @@ function wireTooltip(hitArea, panel, show) {
   });
 }
 
+// Partidos de cada equipo que cuentan tras la jornada dada, en orden de jornada.
+function resultsByTeam(data, matchday) {
+  const results = data.teams.map(() => []);
+  data.matches.forEach(([home, away, homeGoals, awayGoals, homeMatchday, awayMatchday]) => {
+    const match = { home, away, homeGoals, awayGoals };
+    if (homeMatchday <= matchday) {
+      results[home].push({ ...match, matchday: homeMatchday, outcome: homeGoals > awayGoals ? "won" : homeGoals === awayGoals ? "drawn" : "lost" });
+    }
+    if (awayMatchday <= matchday) {
+      results[away].push({ ...match, matchday: awayMatchday, outcome: awayGoals > homeGoals ? "won" : homeGoals === awayGoals ? "drawn" : "lost" });
+    }
+  });
+  results.forEach(list => list.sort((first, second) => first.matchday - second.matchday));
+  return results;
+}
+
+const scoreText = (data, match) => data.teams[match.home] + " " + match.homeGoals + "-" + match.awayGoals + " " + data.teams[match.away];
+const resultChip = (data, match) => '<span class="result ' + match.outcome + '" title="' + standingsText("matchday_short") + match.matchday +
+  ": " + scoreText(data, match) + '">' + standingsText(match.outcome) + "</span>";
+
 let standingsDialog = null;
 let standingsState = null;
 
@@ -78,6 +104,13 @@ function ensureStandingsDialog() {
   standingsDialog.className = "standings";
   standingsDialog.addEventListener("click", event => {
     if (event.target === standingsDialog) standingsDialog.close();
+  });
+  // Pulsar una fila cambia el equipo cuyos últimos partidos se detallan debajo de la tabla.
+  standingsDialog.addEventListener("click", event => {
+    const row = event.target.closest("tr[data-team]");
+    if (!row) return;
+    standingsState.team = row.getAttribute("data-team");
+    renderStandings();
   });
   standingsDialog.addEventListener("click", event => {
     const button = event.target.closest("button[data-step]");
@@ -96,30 +129,40 @@ function renderStandings() {
   const order = data.order[matchday - 1];
   const pointsOf = teamIndex => DATA.trajectories.jornada[data.teams[teamIndex] + " " + season].points[matchday - 1];
   const firstDown = 18;
+  const results = resultsByTeam(data, matchday);
   const rows = order.map((teamIndex, index) => {
     const name = data.teams[teamIndex];
     const goalsFor = data.goalsFor[teamIndex][matchday - 1];
     const goalsAgainst = data.goalsAgainst[teamIndex][matchday - 1];
     const difference = goalsFor - goalsAgainst;
     const classes = (name === team ? "selected " : "") + (index + 1 >= firstDown ? "relegation " : "") + (index + 1 === firstDown ? "cut" : "");
-    return '<tr class="' + classes + '"><td>' + (index + 1) + '</td><td class="equipo">' + crest(name) + teamName(name) + "</td><td>" + data.played[teamIndex][matchday - 1] +
-      "</td><td><b>" + pointsOf(teamIndex) + "</b></td><td>" + goalsFor + "</td><td>" + goalsAgainst + "</td><td>" +
-      (difference > 0 ? "+" : "") + difference + "</td></tr>";
+    const count = outcome => results[teamIndex].filter(match => match.outcome === outcome).length;
+    return '<tr class="' + classes + '" data-team="' + name + '"><td>' + (index + 1) + '</td><td class="equipo"><button type="button">' + crest(name) + teamName(name) + "</button></td>" +
+      '<td class="opcional">' + data.played[teamIndex][matchday - 1] + "</td><td><b>" + pointsOf(teamIndex) + "</b></td>" +
+      "<td>" + count("won") + "</td><td>" + count("drawn") + "</td><td>" + count("lost") + "</td>" +
+      '<td class="opcional">' + goalsFor + '</td><td class="opcional">' + goalsAgainst + "</td><td>" +
+      (difference > 0 ? "+" : "") + difference + '</td><td class="racha">' +
+      results[teamIndex].slice(-5).map(match => resultChip(data, match)).join("") + "</td></tr>";
   });
   const seventeenth = pointsOf(order[firstDown - 2]);
   const eighteenth = pointsOf(order[firstDown - 1]);
   const counted = ["1988-89", "1989-90", "1990-91"].includes(season) ? "<p class=\"footnote\">" + standingsText("counted") + "</p>" : "";
   const promotion = ["1997-98", "1998-99"].includes(season) ? "<p class=\"footnote\">" + standingsText("promotion") + "</p>" : "";
   const administrative = season === "2014-15" && data.teams && /Eibar/.test(data.teams.join()) ? "<p class=\"footnote\">" + standingsText("admin") + "</p>" : "";
+  const chosen = data.teams.indexOf(team);
+  const recent = chosen < 0 ? "" : '<h4>' + standingsText("form_of", team) + '</h4><ul class="ultimos">' +
+    results[chosen].slice(-5).reverse().map(match => "<li>" + resultChip(data, match) + " <span>" +
+      standingsText("matchday_short") + match.matchday + "</span> " + scoreText(data, match) + "</li>").join("") + "</ul>";
+  const headings = ["position", "team", "played", "points", "won", "drawn", "lost", "goals_for", "goals_against", "difference", "form"];
+  const optional = ["played", "goals_for", "goals_against"];
   standingsDialog.innerHTML =
     '<div class="standings-head"><h3>' + standingsText("title", matchday, season) + "</h3>" +
     '<span class="standings-buttons">' +
     '<button type="button" data-step="-1" aria-label="' + standingsText("previous") + '"' + (matchday === 1 ? " disabled" : "") + ">‹</button>" +
     '<button type="button" data-step="1" aria-label="' + standingsText("next") + '"' + (matchday === 38 ? " disabled" : "") + ">›</button>" +
     '<button type="button" data-step="0" aria-label="' + standingsText("close") + '">✕</button></span></div>' +
-    '<table class="clasificacion"><tr><th>' + [standingsText("position"), standingsText("team"), standingsText("played"), standingsText("points"),
-      standingsText("goals_for"), standingsText("goals_against"), standingsText("difference")].join("</th><th>") + "</th></tr>" +
-    rows.join("") + "</table>" +
+    '<table class="clasificacion"><tr>' + headings.map(key => "<th" + (optional.includes(key) ? ' class="opcional"' : "") + ">" + standingsText(key) + "</th>").join("") + "</tr>" +
+    rows.join("") + "</table>" + '<p class="footnote">' + standingsText("form_note") + "</p>" + recent +
     '<p class="footnote">' + standingsText("cut", seventeenth, eighteenth) + " " + standingsText(matchday === 38 ? "final" : "provisional") + "</p>" + promotion + administrative + counted;
 }
 
