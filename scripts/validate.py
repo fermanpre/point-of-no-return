@@ -123,7 +123,7 @@ def validate_relegations(season, computed, kinds):
         if kind in ("campo", "salvado_administrativo") and position_by_team[team] < LOWEST_POSITION_OF_A_PITCH_RELEGATION:
             fail(f"{season}: {team} ({kind}) quedó {position_by_team[team]}.º")
     actual = [team for team, kind in season_kinds.items() if kind in build_tables.KINDS_RELEGATED_IN_REALITY]
-    if len(actual) not in ((3, 4) if leagues.relegated_places(season) == 3 else (2,)):
+    if len(actual) not in (3, 4):
         fail(f"{season}: {len(actual)} descendidos reales")
 
 

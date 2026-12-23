@@ -157,7 +157,7 @@ def build_margin_rows(matchday_rows):
     deficits = {}
     for (matchday, season), table in tables.items():
         ranked_points = sorted((row["points"] for row in table), reverse=True)
-        last_safe = SAFE_POSITION_COUNT + (3 - leagues.relegated_places(season)) - 1
+        last_safe = SAFE_POSITION_COUNT - 1
         points_of_17th = ranked_points[last_safe]
         points_of_18th = ranked_points[last_safe + 1]
         for row in table:
@@ -217,7 +217,7 @@ def provisional_ranking(played_matches):
 def bottom_three_by_matchday(season_matches, adjustments):
     """Lista de 38 conjuntos: los equipos en los tres últimos puestos tras cada jornada."""
     bottom_three = []
-    places = leagues.relegated_places(season_matches[0]["season"])
+    places = 3
     for matchday in range(1, MATCHES_PER_TEAM):
         played = standings.played_up_to(season_matches, matchday)
         bottom_three.append(set(provisional_ranking(played)[-places:]))
@@ -243,7 +243,7 @@ def build_movement_rows(matchday_rows, matches_by_season, adjustments, relegatio
                               if adjusted_season == season}
         bottom_three = bottom_three_by_matchday(season_matches, season_adjustments)
         teams = sorted({match["home_team"] for match in season_matches})
-        last_safe = SAFE_POSITION_COUNT + (3 - leagues.relegated_places(season)) - 1
+        last_safe = SAFE_POSITION_COUNT - 1
         for matchday in range(1, MATCHES_PER_TEAM + 1):
             ranked_points = sorted((points[(season, team, matchday)] for team in teams), reverse=True)
             later = bottom_three[matchday:]
@@ -372,7 +372,7 @@ def build_true_line_rows(matchday_rows, matches_by_season, adjustments):
         points_of_18th = {}
         for matchday in range(1, MATCHES_PER_TEAM + 1):
             ranked_points = sorted((points[(season, team, matchday)] for team in teams), reverse=True)
-            safe_count = SAFE_POSITION_COUNT + (3 - leagues.relegated_places(season))
+            safe_count = SAFE_POSITION_COUNT
             points_of_17th[matchday] = ranked_points[safe_count - 1]
             points_of_18th[matchday] = ranked_points[safe_count]
 

@@ -38,8 +38,6 @@ class League:
     calendar_times_are_announced: bool
     # Temporadas sueltas anteriores al tramo continuo (en Inglaterra, la First Division de 20 equipos).
     earlier_start_years: tuple = ()
-    # Temporadas en las que solo descendieron dos.
-    two_relegated_seasons: frozenset = frozenset()
 
 
 LEAGUES = {
@@ -77,13 +75,8 @@ LEAGUES = {
         supplements_from_wikipedia=False,
         calendar_times_are_announced=True,
         earlier_start_years=(1988, 1989, 1990),
-        two_relegated_seasons=frozenset({"1990-91"}),
     ),
 }
-
-def relegated_places(season):
-    """Cuántos equipos descienden esa temporada en la liga activa."""
-    return 2 if season in ACTIVE.two_relegated_seasons else 3
 
 
 ACTIVE = LEAGUES[os.environ.get("PONR_LEAGUE", "laliga")]

@@ -97,6 +97,10 @@ def is_earlier_season(season):
     return int(season[:4]) in leagues.ACTIVE.earlier_start_years
 
 
+# Se cuentan siempre los tres últimos. En 1990-91 solo bajaron dos (la liga pasaba a 22 equipos):
+# el 18.º se salvó en la realidad, pero aquí cuenta como descendido.
+RELEGATION_PLACES = 3
+
 def build_earlier_matches(season):
     """Partidos de 1988-89 a 1990-91 (engsoccerdata). No hay jornada oficial.
 
@@ -202,7 +206,7 @@ def main():
         table = read_wikipedia_table(season)
         standings_rows.extend(table)
         for row in table:
-            if row["position"] > sources.TEAMS_PER_SEASON - leagues.relegated_places(season):
+            if row["position"] > sources.TEAMS_PER_SEASON - RELEGATION_PLACES:
                 relegated_rows.append({"season": season, "team": row["team"], "kind": "campo",
                                        "note": "Descenso deportivo"})
             if row["adjustment"]:
