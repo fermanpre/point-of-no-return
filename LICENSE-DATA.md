@@ -36,6 +36,10 @@ Suggested attribution: "Point of no return", `fermanpre/point-of-no-return`,
 | openfootball/italy | Serie A: resultados y jornada desde 2013-14 y calendario / results and matchday from 2013-14, fixtures | CC0 |
 | footballcsv/france (ficheros `it.csv` / `it.csv` files) | Serie A: resultados de 2004-05 a 2012-13 / results | CC0 |
 | Wikipedia (it, en) | Serie A: jornada hasta 2012-13, resultados de la temporada en curso, clasificaciones finales y sanciones / matchday up to 2012-13, current results, final standings, deductions | CC BY-SA 4.0 |
+| footballcsv/france | Ligue 1: resultados hasta 2013-14 / results up to 2013-14 | CC0 |
+| openfootball/europe | Ligue 1: resultados y jornada desde 2014-15 / results and matchday from 2014-15 | CC0 |
+| RSSSF (rsssf.org) | Ligue 1: jornada de 2002-03 a 2013-14 / matchday | Copia permitida citando a los autores / copying allowed with acknowledgement. © Sébastien Duret (2002-03, 2003-04), Daniel Dalence (2004-05, 2006-07), Denis Polsinelli (2006-07 a/to 2010-11), Karel Stokkermans (2005-06, 2012-13, 2013-14), Jan Schoenmakers (2005-06) y/and RSSSF |
+| Wikipedia (en) | Ligue 1: clasificaciones finales, sanciones y partidos dados por ganados / final standings, deductions, awarded matches | CC BY-SA 4.0 |
 | elmundo.es, as.com | Solo el número de jornada de cada partido de 2005-06 y 2011-12 / only the matchday number of each match | Calendarios públicos; no se redistribuye su contenido / public calendars; their content is not redistributed |
 
 ## Escudos / Club crests

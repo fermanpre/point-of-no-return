@@ -12,6 +12,7 @@ from pathlib import Path
 
 import fetch_crests
 import league_pages
+import leagues
 
 SCRIPTS_DIRECTORY = Path(__file__).resolve().parent
 COMMON_SCRIPT_PATH = SCRIPTS_DIRECTORY / "page_common.js"
@@ -75,6 +76,8 @@ def write_pages(directory, main_template, footer_html, main_href, tracker_data, 
                     "predictor.html": without(tracker_data, "headToHead"),
                     "historial.html": history_data}
     for file_name, template_name, navigation_key, page_title in PAGES:
+        if not leagues.ACTIVE.has_current_season and file_name in league_pages.SEASON_PAGES:
+            continue
         page_template = (SCRIPTS_DIRECTORY / template_name).read_text(encoding="utf-8")
         serialized = json.dumps(data_by_page[file_name], ensure_ascii=False, separators=(",", ":"))
         html = build_page(main_template, footer_html, main_href, page_template,

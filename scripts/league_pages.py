@@ -179,6 +179,55 @@ SERIE_A_AWAY_VENUES = {
 }
 
 
+# --- Ligue 1 ---------------------------------------------------------------------------------
+
+# Los desempates franceses son como los ingleses: diferencia de goles y goles a favor.
+TIE_BREAK_TEXTS = [(spanish, other) for spanish, other in PREMIER_TEXTS
+                   if "head-to-head" in spanish or "enfrentamientos directos" in spanish]
+
+LIGUE_1_TEXTS = [
+    ("No se han enfrentado en Primera División desde 1997-98.", "No se han enfrentado en la Ligue 1 en las temporadas analizadas."),
+    ("Spain's Primera División", "France's Ligue 1"),
+    ("in the Primera División", "in Ligue 1"),
+    ("en Primera División", "en la Ligue 1"),
+    ("de Primera División", "de la Ligue 1"),
+    ("Primera División", "Ligue 1"),
+    ("de 1997-98 a hoy", "de 2002-03 a 2022-23"),
+    ("from 1997-98 to date", "from 2002-03 to 2022-23"),
+    ("de 1997-98 a 2025-26", "de 2002-03 a 2022-23, sin 2011-12 ni 2019-20"),
+    ("from 1997-98 to 2025-26", "from 2002-03 to 2022-23, without 2011-12 and 2019-20"),
+    ("esde 1997-98", "esde 2002-03"),
+    ("ince 1997-98", "ince 2002-03"),
+    ("29 temporadas", "19 temporadas"),
+    ("29 seasons", "19 seasons"),
+    # La nota † marca las temporadas en las que no bajaron exactamente los tres últimos.
+    ('["1997-98", "1998-99"]', '["2017-18", "2018-19", "2020-21", "2022-23"]'),
+    ('const ADMIN_SEASON = "2014-15";', 'const ADMIN_SEASON = "";'),
+    ('season === "2014-15" && data.teams && /Eibar/', 'season === "" && data.teams && /Eibar/'),
+] + TIE_BREAK_TEXTS
+
+LIGUE_1_NOTE_ES = ('"† En 2017-18, 2018-19 y 2020-21 el 18.º ganó una promoción y se salvó; en 2022-23 bajaron '
+                   'cuatro. Aquí descienden siempre los tres últimos."')
+LIGUE_1_NOTE_EN = ('"† In 2017-18, 2018-19 and 2020-21 the 18th won a play-off and survived; in 2022-23 four went '
+                   'down. Here the bottom three are always the relegated teams."')
+
+LIGUE_1_TEAM_COLORS = {
+    "Ajaccio": "#cf3540", "Amiens": "#6e6e76", "Angers": "#8a8f99", "Arles-Avignon": "#3f7fd0",
+    "Auxerre": "#2a66c3", "Bastia": "#2f6fd0", "Bordeaux": "#3a4f9a", "Boulogne": "#c8323a",
+    "Brest": "#d5404a", "Caen": "#2a62c9", "Clermont": "#a3293f", "Dijon": "#b02a3a",
+    "Evian": "#d45d86", "Gazélec Ajaccio": "#b4323c", "Grenoble": "#3468c8", "Guingamp": "#c4454f",
+    "Istres": "#7b4fc0", "Le Havre": "#4a9fd8", "Le Mans": "#d98a00", "Lens": "#c9a20f",
+    "Lille": "#d42a1f", "Lorient": "#cf8a0c", "Lyon": "#2b5cc4", "Marseille": "#2e8fd0",
+    "Metz": "#9c3a55", "Monaco": "#d63a3a", "Montpellier": "#3b7cc4", "Nancy": "#b94a48",
+    "Nantes": "#b59410", "Nice": "#99394a", "Nîmes": "#c0392b", "Paris SG": "#3b4a8c",
+    "Reims": "#dc3b32", "Rennes": "#c9242f", "Saint-Étienne": "#2b9a54", "Sedan": "#4f8a3c",
+    "Sochaux": "#b59210", "Strasbourg": "#2f86c9", "Toulouse": "#7a4fb0", "Troyes": "#3f9bd6",
+    "Valenciennes": "#a85a3c",
+}
+
+SEASON_PAGES = ("seguimiento.html", "proximo.html", "predictor.html")
+
+
 def javascript_object(values):
     return json.dumps(values, ensure_ascii=False)
 
@@ -199,6 +248,9 @@ class Profile:
     spoken_names: dict
     away_venues: dict
     hours_to_spain: int
+    # Si la liga tiene sus propias notas al pie, sustituyen a las de la promoción española.
+    note_es: str = ""
+    note_en: str = ""
 
 
 def spoken_names(teams, exceptions, feminine=frozenset()):
@@ -211,7 +263,17 @@ PROFILES = {
     "serie-a": Profile(SERIE_A_TEXTS, SERIE_A_TEAM_COLORS, SERIE_A_SHORT_NAMES,
                        spoken_names(SERIE_A_TEAM_COLORS, {"Hellas Verona": "el Verona"}, SERIE_A_FEMININE),
                        SERIE_A_AWAY_VENUES, 0),
+    "ligue-1": Profile(LIGUE_1_TEXTS, LIGUE_1_TEAM_COLORS, {"Gazélec Ajaccio": "Gazélec"},
+                       spoken_names(LIGUE_1_TEAM_COLORS, {}), {}, 0, LIGUE_1_NOTE_ES, LIGUE_1_NOTE_EN),
 }
+
+
+def without_season_pages(html):
+    """Quita del menú y de los textos lo que solo existe cuando hay temporada en curso."""
+    html = re.sub(r' · <a href="(?:seguimiento|proximo|predictor)\.html"[^>]*></a>', "", html)
+    html = re.sub(r'Para un equipo de esta temporada, mira su <a href="seguimiento\.html">seguimiento</a>; el ', "El ", html)
+    html = re.sub(r'For a team of this season, see its <a href="seguimiento\.html">tracker</a>; the ', "The ", html)
+    return html
 
 
 def adapt(html, profile):
@@ -221,6 +283,11 @@ def adapt(html, profile):
     html = replace_constant(html, "SHORT_NAMES", profile.short_names)
     html = replace_constant(html, "SPOKEN_NAMES", profile.spoken_names)
     html = replace_constant(html, "AWAY_VENUES", profile.away_venues)
+    if profile.note_es:
+        html = re.sub(r'"† (?:En )?1997-98 y 1998-99[^"]*"', lambda match: profile.note_es, html)
+        html = re.sub(r'"† (?:In )?1997-98 and 1998-99[^"]*"', lambda match: profile.note_en, html)
+    if not leagues.ACTIVE.has_current_season:
+        html = without_season_pages(html)
     html = html.replace("const SPANISH_SHIFT_HOURS = 0;", f"const SPANISH_SHIFT_HOURS = {profile.hours_to_spain};")
     forbidden = SPANISH_LEFTOVERS + ([] if leagues.ACTIVE.uses_head_to_head else HEAD_TO_HEAD_LEFTOVERS)
     leftovers = [text for text in forbidden if text in html]
@@ -237,14 +304,18 @@ def league_selector(file_name, directory):
         if key == leagues.ACTIVE.key:
             links.append(f"<strong>{league.name}</strong>")
             continue
+        # Las páginas de temporada en curso no existen en todas las ligas: se enlaza la principal.
+        target = file_name
+        if not league.has_current_season and file_name in SEASON_PAGES:
+            target = "index.html" if in_site else "line_of_no_return.html"
         if not in_site:
-            href = f"../{key}/{file_name}"
+            href = f"../{key}/{target}"
         elif leagues.ACTIVE.key == "laliga":
-            href = f"{key}/{file_name}"
+            href = f"{key}/{target}"
         elif key == "laliga":
-            href = f"../{file_name}"
+            href = f"../{target}"
         else:
-            href = f"../{key}/{file_name}"
+            href = f"../{key}/{target}"
         links.append(f'<a href="{href}">{league.name}</a>')
     return '\n    <div class="paginas ligas">' + " · ".join(links) + "</div>"
 

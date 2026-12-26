@@ -408,7 +408,9 @@ function drawMain() {
     }
     band = [];
   };
-  classic.forEach((value, index) => { if (value !== null && truth[index] !== null) band.push(index); else closeBand(); });
+  // En las últimas jornadas las dos líneas pueden cruzarse: ahí no hay banda.
+  const inBand = (value, index) => value !== null && truth[index] !== null && (IS_MIN ? truth[index] <= value : truth[index] >= value);
+  classic.forEach((value, index) => { if (inBand(value, index)) band.push(index); else closeBand(); });
   closeBand();
 
   const series = [

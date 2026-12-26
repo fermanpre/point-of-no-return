@@ -36,6 +36,7 @@ STANDINGS_PATH = DATA_DIRECTORY / "standings_final.csv"
 MATCHDAYS_PER_SEASON = 38
 MATCHES_PER_MATCHDAY = 10
 LOWEST_POSITION_OF_A_PITCH_RELEGATION = 17
+LAST_SAFE_POSITION = 17
 SEASON_COUNT = len(sources.all_season_labels())
 
 # Errores de la fuente de la clasificación oficial (Wikipedia), comprobados: en su tabla
@@ -176,26 +177,31 @@ def validate_true_line():
     true_rows = read_output(OUTPUT_DIRECTORY / "true_line.csv")
     if len(true_rows) != MATCHDAYS_PER_SEASON:
         fail(f"true_line.csv: {len(true_rows)} filas")
-    line_by_matchday = {
-        int(row["position"]): row
-        for row in read_output(OUTPUT_DIRECTORY / "line_of_no_return.csv")
-        if row["order"] == "jornada"
-    }
     known_teams = {
         row["team"] + " " + row["season"]
         for row in read_output(OUTPUT_DIRECTORY / "points_by_matchday.csv")
     }
+    # Quién estaba entre los tres últimos en cada jornada, según las clasificaciones publicadas.
+    standing = {}
+    for row in read_output(OUTPUT_DIRECTORY / "standings_by_matchday.csv"):
+        standing[(row["season"], row["team"], int(row["matchday"]))] = (int(row["position"]), int(row["points"]))
+    last_position = {(season, team): position for (season, team, matchday), (position, _) in standing.items()
+                     if matchday == MATCHDAYS_PER_SEASON}
     for row in true_rows:
         matchday = int(row["matchday"])
-        line = line_by_matchday[matchday]
         if matchday == MATCHDAYS_PER_SEASON:
             if any(row[name] for name in ("true_min", "true_max", "recovery_stuck", "slip_without_entering")):
                 fail("true_line.csv: la jornada 38 no puede tener valores")
             continue
-        if row["true_min"] and int(row["true_min"]) > int(line["min_points_deportivo"]):
-            fail(f"true_line.csv: jornada {matchday}: el true mínimo supera al clásico")
-        if row["true_max"] and int(row["true_max"]) < int(line["max_relegated_deportivo"]):
-            fail(f"true_line.csv: jornada {matchday}: el true máximo es menor que el clásico")
+        # Quien cambió de lado entre esta jornada y la última no puede quedar más allá de la línea.
+        for (season, team), final_position in last_position.items():
+            position, points = standing[(season, team, matchday)]
+            escaped = position > LAST_SAFE_POSITION and final_position <= LAST_SAFE_POSITION
+            fell = position <= LAST_SAFE_POSITION and final_position > LAST_SAFE_POSITION
+            if escaped and row["true_min"] and points < int(row["true_min"]):
+                fail(f"true_line.csv: jornada {matchday}: {team} {season} salió con menos que el true mínimo")
+            if fell and row["true_max"] and points > int(row["true_max"]):
+                fail(f"true_line.csv: jornada {matchday}: {team} {season} cayó con más que el true máximo")
         for column in ("holders_true_min", "holders_true_max", "holders_recovery_stuck",
                        "holders_slip_without_entering"):
             for holder in filter(None, row[column].split(" | ")):

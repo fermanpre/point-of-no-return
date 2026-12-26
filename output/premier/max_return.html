@@ -97,7 +97,7 @@
   <div>
     <div class="marca" data-i18n="title"></div>
     <div class="migas" data-i18n="breadcrumb"></div>
-    <div class="paginas ligas"><a href="../laliga/max_return.html">Primera División</a> · <strong>Premier League</strong> · <a href="../serie-a/max_return.html">Serie A</a></div>
+    <div class="paginas ligas"><a href="../laliga/max_return.html">Primera División</a> · <strong>Premier League</strong> · <a href="../serie-a/max_return.html">Serie A</a> · <a href="../ligue-1/max_return.html">Ligue 1</a></div>
     <div class="paginas"><a href="line_of_no_return.html" data-i18n="nav_main"></a> · <a href="seguimiento.html" data-i18n="nav_track"></a> · <a href="proximo.html" data-i18n="nav_next"></a> · <a href="predictor.html" data-i18n="nav_pred"></a> · <a href="historial.html" data-i18n="nav_hist"></a> · <a href="no_return.html" data-i18n="nav_min" data-page="min"></a> · <a href="max_return.html" data-i18n="nav_max" data-page="max"></a></div>
   </div>
   <div class="acciones">
@@ -685,7 +685,9 @@ function drawMain() {
     }
     band = [];
   };
-  classic.forEach((value, index) => { if (value !== null && truth[index] !== null) band.push(index); else closeBand(); });
+  // En las últimas jornadas las dos líneas pueden cruzarse: ahí no hay banda.
+  const inBand = (value, index) => value !== null && truth[index] !== null && (IS_MIN ? truth[index] <= value : truth[index] >= value);
+  classic.forEach((value, index) => { if (inBand(value, index)) band.push(index); else closeBand(); });
   closeBand();
 
   const series = [

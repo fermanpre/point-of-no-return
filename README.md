@@ -177,3 +177,19 @@ PONR_LEAGUE=serie-a python scripts/plot_line.py
 - 2005-06: clasificación del campo, sin las sanciones del Calciopoli.
 - 2004-05 y 2022-23: cuentan los desempates a partido por la salvación.
 - Los 8.360 resultados de 2004-05 a 2025-26 se contrastaron con football-data.co.uk: solo difiere Hellas Verona–Roma 2020-21, dado por perdido a la Roma (3-0).
+
+## Ligue 1
+
+19 temporadas de 20 equipos y 3 puntos entre 2002-03 y 2022-23. Sin temporada en curso (ahora juegan 18).
+
+```
+python scripts/build_ligue_1.py
+PONR_LEAGUE=ligue-1 python scripts/build_tables.py
+PONR_LEAGUE=ligue-1 python scripts/validate.py
+PONR_LEAGUE=ligue-1 python scripts/plot_line.py
+```
+
+- Jornada: RSSSF hasta 2013-14 (4 partidos que omite se deducen de la única jornada libre de ambos equipos) y openfootball desde 2014-15.
+- Fuera: 2011-12 (sin jornada en fuentes compartibles) y 2019-20 (suspendida en la jornada 28). Pendientes de decidir: 1988-89 y 1994-95 a 1996-97, cuya jornada solo se puede inferir; contra las 11 temporadas conocidas, `infer_matchday.py` acierta el 96% (entre el 81% y el 100% según la temporada).
+- Tres partidos dados por ganados en los despachos cuentan con sus puntos oficiales y el marcador del campo.
+- Los 7.220 resultados se contrastaron con football-data.co.uk: solo difieren dos de esos partidos.

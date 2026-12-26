@@ -37,7 +37,7 @@ CURRENT_START_YEAR = 2026
 CURRENT_SEASON = sources.season_label(CURRENT_START_YEAR)
 
 CURRENT_PATH = leagues.ACTIVE.data_directory / "current_season.csv"
-OTHER_LEAGUES = [key for key in leagues.LEAGUES if key != "laliga"]
+OTHER_LEAGUES = [key for key, league in leagues.LEAGUES.items() if key != "laliga" and league.has_current_season]
 LOG_PATH = sources.REPOSITORY_ROOT.parent / "_point_of_no_return_update.log"
 SYNC_TOOL_PATH = Path(r"P:\Claude Code\Trabajo_Local\sincronizar_proyecto.py")
 COLUMNS = ["season", "matchday", "date", "home_team", "away_team", "home_goals", "away_goals"]

@@ -43,6 +43,10 @@ class League:
     playoff_losers: frozenset = frozenset()
     # La Serie A solo publica datos compartibles: nada de football-data en la temporada en curso.
     current_from_football_data: bool = True
+    # Temporadas sueltas cuando no forman un tramo continuo; si está, sustituye a first/last_start_year.
+    season_start_years: tuple = ()
+    # La Ligue 1 juega ahora con 18 equipos: solo historia, sin páginas de la temporada en curso.
+    has_current_season: bool = True
 
 
 LEAGUES = {
@@ -99,6 +103,26 @@ LEAGUES = {
         calendar_times_are_announced=True,
         current_from_football_data=False,
         playoff_losers=frozenset({("2004-05", "Bologna"), ("2022-23", "Spezia")}),
+    ),
+    "ligue-1": League(
+        key="ligue-1",
+        name="Ligue 1",
+        data_directory=REPOSITORY_ROOT / "data" / "ligue-1",
+        raw_directory=REPOSITORY_ROOT / "data" / "raw" / "ligue-1",
+        output_directory=REPOSITORY_ROOT / "output" / "ligue-1",
+        site_directory=REPOSITORY_ROOT / "docs" / "ligue-1",
+        first_start_year=2002,
+        last_start_year=2022,
+        # 2011-12 no tiene jornada en ninguna fuente compartible y 2019-20 se suspendió en la 28.
+        season_start_years=tuple(year for year in range(2002, 2023) if year not in (2011, 2019)),
+        has_current_season=False,
+        football_data_division="F1",
+        uses_head_to_head=False,
+        promotion_playoff_seasons=frozenset(),
+        openfootball_url="https://raw.githubusercontent.com/openfootball/europe/master/france/{season}_fr1.txt",
+        hours_ahead_of_uk=1,
+        supplements_from_wikipedia=False,
+        calendar_times_are_announced=True,
     ),
 }
 
