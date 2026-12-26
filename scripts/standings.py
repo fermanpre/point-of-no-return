@@ -19,6 +19,7 @@ import leagues
 MATCHES_PATH = leagues.ACTIVE.data_directory / "matches.csv"
 POINTS_FOR_WIN = 3
 POINTS_FOR_DRAW = 1
+MATCHES_PER_SEASON = 380
 
 
 def load_matches_by_season():
@@ -74,6 +75,13 @@ def accumulate(matches, teams=None):
     return table
 
 
+def lost_playoff(season_matches, team):
+    """Cierto si, con la temporada completa, este equipo perdió un desempate por la salvación."""
+    if len(season_matches) < MATCHES_PER_SEASON:
+        return False
+    return (season_matches[0].get("season"), team) in leagues.ACTIVE.playoff_losers
+
+
 def final_standings(season_matches, adjustments=None):
     """Lista de (equipo, puntos, diferencia, goles a favor) ordenada con los desempates."""
     adjustments = adjustments or {}
@@ -95,6 +103,7 @@ def final_standings(season_matches, adjustments=None):
                 direct = head_to_head.get(team, {"points": 0, "goals_for": 0, "goals_against": 0})
                 total = overall[team]
                 return (
+                    not lost_playoff(season_matches, team),
                     direct["points"],
                     direct["goals_for"] - direct["goals_against"],
                     total["goals_for"] - total["goals_against"],

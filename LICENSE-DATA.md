@@ -33,10 +33,13 @@ Suggested attribution: "Point of no return", `fermanpre/point-of-no-return`,
 | openfootball/england | Premier: jornada oficial desde 2000-01, calendario y resultados recientes / official matchday, fixtures and latest results | Dominio público / public domain |
 | footballcsv/england | Premier: jornada 1995-96 a 1999-00 / matchday | CC0 |
 | jalapic/engsoccerdata | Premier: resultados 1988-89 a 1990-91 / results | Paquete con licencia GPL (>= 2); se usan solo resultados (hechos) / package under GPL (>= 2); only results (facts) are used |
+| openfootball/italy | Serie A: resultados y jornada desde 2013-14 y calendario / results and matchday from 2013-14, fixtures | CC0 |
+| footballcsv/france (ficheros `it.csv` / `it.csv` files) | Serie A: resultados de 2004-05 a 2012-13 / results | CC0 |
+| Wikipedia (it, en) | Serie A: jornada hasta 2012-13, resultados de la temporada en curso, clasificaciones finales y sanciones / matchday up to 2012-13, current results, final standings, deductions | CC BY-SA 4.0 |
 | elmundo.es, as.com | Solo el número de jornada de cada partido de 2005-06 y 2011-12 / only the matchday number of each match | Calendarios públicos; no se redistribuye su contenido / public calendars; their content is not redistributed |
 
 ## Escudos / Club crests
 
-Los escudos son marcas de sus clubes y quedan fuera de esta licencia. No se copian al repositorio: las páginas los enlazan desde TheSportsDB (`data/laliga/crests.csv` y `data/premier/crests.csv` guardan solo sus direcciones).
+Los escudos son marcas de sus clubes y quedan fuera de esta licencia. No se copian al repositorio: las páginas los enlazan desde TheSportsDB (`data/*/crests.csv` guarda solo sus direcciones).
 
-The crests are trademarks of their clubs and are not covered by this licence. They are not copied into the repository: the pages link to them on TheSportsDB (`data/laliga/crests.csv` and `data/premier/crests.csv` hold their addresses only).
+The crests are trademarks of their clubs and are not covered by this licence. They are not copied into the repository: the pages link to them on TheSportsDB (`data/*/crests.csv` holds their addresses only).

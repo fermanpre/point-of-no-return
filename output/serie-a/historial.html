@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historial · Serie A</title>
+<style>
+  :root { --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781; --grid:#e1e0d9; --axis:#c3c2b7; --line:#2a78d6; --maximum:#eb6834; --compare:#4a3aa7; --minimum-line:#a31515; --maximum-line:#2fa866; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --surface:#1a1a19; --ink:#ffffff; --ink-2:#c3c2b7; --muted:#898781; --grid:#2c2c2a; --axis:#383835; --line:#3987e5; --maximum:#d95926; --compare:#9085e9; --minimum-line:#c9282d; --maximum-line:#3fb872; }
+  }
+  :root[data-theme="dark"] { --surface:#1a1a19; --ink:#ffffff; --ink-2:#c3c2b7; --muted:#898781; --grid:#2c2c2a; --axis:#383835; --line:#3987e5; --maximum:#d95926; --compare:#9085e9; --minimum-line:#c9282d; --maximum-line:#3fb872; }
+  body { margin:0; padding:0; background:var(--surface); color:var(--ink); font:14px system-ui, "Segoe UI", sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:24px; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  p { color:var(--ink-2); margin:0 0 16px; }
+  .filters { display:flex; flex-wrap:wrap; gap:16px; margin-bottom:12px; color:var(--ink-2); }
+  select { font:inherit; color:var(--ink); background:var(--surface); border:1px solid var(--axis); border-radius:6px; padding:4px 8px; }
+  .legend { display:flex; flex-wrap:wrap; gap:6px 20px; color:var(--ink-2); min-height:20px; }
+  .key { display:inline-block; width:18px; height:2px; vertical-align:middle; margin-right:6px; }
+  #chart, .chart { position:relative; }
+  svg { display:block; width:100%; height:auto; overflow:visible; }
+  svg text { fill:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; }
+  svg text.label { fill:var(--ink-2); }
+  #tooltip, .tooltip { position:absolute; display:none; pointer-events:none; background:var(--surface); border:1px solid var(--axis); border-radius:8px; padding:8px 10px; max-width:280px; box-shadow:0 4px 14px #0002; color:var(--ink-2); }
+  #tooltip b, .tooltip b { color:var(--ink); }
+  details { margin-top:20px; }
+  table { border-collapse:collapse; margin-top:8px; display:block; max-width:100%; overflow-x:auto; }
+  h2 { font-size:17px; margin:24px 0 4px; }
+  th, td { text-align:left; padding:3px 14px 3px 0; border-bottom:1px solid var(--grid); vertical-align:top; }
+  td { font-variant-numeric:tabular-nums; }
+
+  header.sitio { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:10px 20px; border-bottom:1px solid var(--axis); background:var(--surface); }
+  header.sitio .marca { font-weight:700; font-size:16px; color:var(--ink); }
+  header.sitio .migas { color:var(--ink-2); font-size:13px; }
+  header.sitio .paginas { margin-top:2px; font-size:13px; }
+  header.sitio .paginas a { color:var(--line); text-decoration:none; }
+  header.sitio .paginas a:hover { text-decoration:underline; }
+  header.sitio .paginas a[aria-current="page"] { color:var(--ink); font-weight:700; }
+  header.sitio .acciones { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+  .enlace-autor { display:inline-flex; align-items:center; justify-content:center; min-width:40px; min-height:40px; color:var(--line); }
+  .enlace-autor:hover { color:var(--ink); }
+  .enlace-autor svg { width:18px; height:18px; display:block; }
+  .boton-tema, .opcion-idioma { min-height:40px; font:inherit; font-size:12px; border:1px solid var(--axis); background:var(--surface); color:var(--ink-2); border-radius:6px; padding:6px 10px; cursor:pointer; }
+  .boton-tema { color:var(--ink); }
+  .selector-idioma { display:flex; gap:4px; }
+  .opcion-idioma { display:flex; align-items:center; gap:4px; }
+  .opcion-idioma.activa { background:var(--grid); color:var(--ink); font-weight:700; }
+  .bandera-boton { width:14px; height:10px; object-fit:cover; border-radius:1px; box-shadow:0 0 0 1px var(--axis); }
+  .boton-tema:hover, .opcion-idioma:hover { border-color:var(--muted); }
+  .tipnote { display:block; margin-top:8px; padding-top:6px; border-top:1px solid var(--grid); font-size:11px; color:var(--muted); }
+  .footnote { font-size:12px; color:var(--muted); max-width:900px; }
+  .footnote a { color:var(--line); }
+  [data-lang="es"] .i18n-en, [data-lang="en"] .i18n-es { display:none; }
+
+</style>
+<script>try{var savedTheme=localStorage.getItem('ponr-tema');if(savedTheme==='light'||savedTheme==='dark'){document.documentElement.setAttribute('data-theme',savedTheme);}}catch(e){}</script>
+</head>
+<body>
+<header class="sitio">
+  <div>
+    <div class="marca" data-i18n="title"></div>
+    <div class="migas" data-i18n="breadcrumb"></div>
+    <div class="paginas ligas"><a href="../laliga/historial.html">Primera División</a> · <a href="../premier/historial.html">Premier League</a> · <strong>Serie A</strong></div>
+    <div class="paginas"><a href="line_of_no_return.html" data-i18n="nav_main"></a> · <a href="seguimiento.html" data-i18n="nav_track"></a> · <a href="proximo.html" data-i18n="nav_next"></a> · <a href="predictor.html" data-i18n="nav_pred"></a> · <a href="historial.html" aria-current="page" data-i18n="nav_hist"></a> · <a href="no_return.html" data-i18n="nav_min"></a> · <a href="max_return.html" data-i18n="nav_max"></a></div>
+  </div>
+  <div class="acciones">
+    <a class="enlace-autor" href="https://github.com/fermanpre" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    <a class="enlace-autor" href="https://www.linkedin.com/in/fernandomanzanarespreciado/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg></a>
+    <a class="enlace-autor" href="https://github.com/sponsors/fermanpre" target="_blank" rel="noopener" aria-label="GitHub Sponsors" title="GitHub Sponsors"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4.25 2.5c-1.336 0-2.75 1.164-2.75 3 0 2.15 1.58 4.144 3.365 5.682A20.565 20.565 0 008 13.393a20.561 20.561 0 003.135-2.211C12.92 9.644 14.5 7.65 14.5 5.5c0-1.836-1.414-3-2.75-3 -1.373 0-2.609.986-3.029 2.456a.75.75 0 01-1.442 0C6.859 3.486 5.623 2.5 4.25 2.5z"/></svg></a>
+    <div class="selector-idioma">
+      <button class="opcion-idioma" data-lang-opcion="es" type="button"><img class="bandera-boton" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NDAgNDgwJz48cGF0aCBmaWxsPScjQUExNTFCJyBkPSdNMCAwaDY0MHY0ODBIMHonLz48cGF0aCBmaWxsPScjRjFCRjAwJyBkPSdNMCAxMjBoNjQwdjI0MEgweicvPjwvc3ZnPg==" alt="ES"> ESP</button>
+      <button class="opcion-idioma" data-lang-opcion="en" type="button"><img class="bandera-boton" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJmbGFnLWljb25zLWdiIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCI+IDxwYXRoIGZpbGw9IiMwMTIxNjkiIGQ9Ik0wIDBoNjQwdjQ4MEgweiIvPiA8cGF0aCBmaWxsPSIjRkZGIiBkPSJtNzUgMCAyNDQgMTgxTDU2MiAwaDc4djYyTDQwMCAyNDFsMjQwIDE3OHY2MWgtODBMMzIwIDMwMSA4MSA0ODBIMHYtNjBsMjM5LTE3OEwwIDY0VjB6Ii8+IDxwYXRoIGZpbGw9IiNDODEwMkUiIGQ9Im00MjQgMjgxIDIxNiAxNTl2NDBMMzY5IDI4MXptLTE4NCAyMCA2IDM1TDU0IDQ4MEgwek02NDAgMHYzTDM5MSAxOTFsMi00NEw1OTAgMHpNMCAwbDIzOSAxNzZoLTYwTDAgNDJ6Ii8+IDxwYXRoIGZpbGw9IiNGRkYiIGQ9Ik0yNDEgMHY0ODBoMTYwVjB6TTAgMTYwdjE2MGg2NDBWMTYweiIvPiA8cGF0aCBmaWxsPSIjQzgxMDJFIiBkPSJNMCAxOTN2OTZoNjQwdi05NnpNMjczIDB2NDgwaDk2VjB6Ii8+IDwvc3ZnPg==" alt="EN"> ENG</button>
+    </div>
+    <button class="boton-tema" type="button" data-i18n="theme_button"></button>
+  </div>
+</header>
+<style>
+  .registros { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; margin:12px 0 8px; padding:0; list-style:none; }
+  .registros li { border:1px solid var(--axis); border-radius:8px; padding:10px 12px; background:var(--surface); }
+  .registros .rotulo { color:var(--muted); font-size:12px; }
+  .registros .valor { font-size:22px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .registros .detalle { color:var(--ink-2); font-size:13px; margin-top:2px; }
+  .legend { flex-wrap:wrap; }
+  .tabla-ancha { overflow-x:auto; }
+  tr.igualada td { background:color-mix(in srgb, var(--maximum) 10%, transparent); }
+</style>
+<main>
+  <h1 data-i18n="title_hist"></h1>
+  <p data-i18n="intro_hist"></p>
+  <div class="legend" id="legend"></div>
+  <div id="chart" class="chart"><svg id="svg" viewBox="0 0 1100 480" role="img" data-i18n-aria="chart_aria"></svg><div id="tooltip" class="tooltip"></div></div>
+  <h2 data-i18n="records_title"></h2>
+  <ul class="registros" id="records"></ul>
+  <h2 data-i18n="table_title"></h2>
+  <p class="footnote" data-i18n="table_note"></p>
+  <div class="tabla-ancha"><table id="table"></table></div>
+  <p class="footnote" id="promotionNote" hidden data-i18n="promotion_note"></p><p class="footnote" id="promotionNote-admin" data-i18n="admin_tip" hidden></p>
+</main>
+<style>
+  footer.pie { max-width:1100px; margin:8px auto 0; padding:16px 24px 32px; border-top:1px solid var(--axis); font-size:12px; color:var(--muted); }
+  footer.pie p { margin:0 0 8px; max-width:900px; }
+  footer.pie nav { display:flex; flex-wrap:wrap; gap:6px 16px; }
+  footer.pie a { color:var(--line); text-decoration:none; }
+  footer.pie a:hover { text-decoration:underline; }
+</style>
+<footer class="pie">
+  <p><span class="i18n-es">Proyecto personal, no asociado a ninguna liga, club ni medio. Resultados: football-data.co.uk; jornadas: openfootball y footballcsv; clasificaciones y descensos: Wikipedia (CC BY-SA 4.0).</span><span class="i18n-en">Personal project, not affiliated with any league, club or media outlet. Results: football-data.co.uk; matchdays: openfootball and footballcsv; standings and relegations: Wikipedia (CC BY-SA 4.0).</span></p>
+  <nav aria-label="Footer">
+    <a href="../laliga/licencia.html"><span class="i18n-es">Licencia</span><span class="i18n-en">Licence</span></a>
+    <a href="../laliga/privacidad.html"><span class="i18n-es">Privacidad</span><span class="i18n-en">Privacy</span></a>
+    <a href="../laliga/acerca.html"><span class="i18n-es">Acerca de</span><span class="i18n-en">About</span></a>
+    <a href="../laliga/autor.html"><span class="i18n-es">Sobre el autor</span><span class="i18n-en">About the author</span></a>
+    <a href="../laliga/enlaces.html"><span class="i18n-es">Enlaces</span><span class="i18n-en">Links</span></a>
+    <a href="../laliga/cerveza.html"><span class="i18n-es">Invítame a una cerveza</span><span class="i18n-en">Buy me a beer</span></a>
+    <a href="https://github.com/fermanpre/point-of-no-return" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</footer>
+<script data-goatcounter="https://fermanpre.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+
+<script>
+const DATA = {"finals":{"2004-05":[["Juventus",86],["Milan",79],["Inter",72],["Udinese",62],["Sampdoria",61],["Palermo",53],["Messina",48],["Roma",45],["Livorno",45],["Reggina",44],["Lecce",44],["Cagliari",44],["Lazio",44],["Siena",43],["Chievo",43],["Fiorentina",42],["Parma",42],["Bologna",42],["Brescia",41],["Atalanta",35]],"2005-06":[["Juventus",91],["Milan",88],["Inter",76],["Fiorentina",74],["Roma",69],["Lazio",62],["Chievo",54],["Palermo",52],["Livorno",49],["Parma",45],["Empoli",45],["Ascoli",43],["Udinese",43],["Sampdoria",41],["Reggina",41],["Cagliari",39],["Siena",39],["Messina",31],["Lecce",29],["Treviso",21]],"2006-07":[["Inter",97],["Roma",75],["Lazio",62],["Milan",61],["Palermo",58],["Fiorentina",58],["Empoli",54],["Atalanta",50],["Sampdoria",49],["Udinese",46],["Livorno",43],["Parma",42],["Catania",41],["Reggina",40],["Siena",40],["Torino",40],["Cagliari",40],["Chievo",39],["Ascoli",27],["Messina",26]],"2007-08":[["Inter",85],["Roma",82],["Juventus",72],["Fiorentina",66],["Milan",64],["Sampdoria",60],["Udinese",57],["Napoli",50],["Atalanta",48],["Genoa",48],["Palermo",47],["Lazio",46],["Siena",44],["Cagliari",42],["Torino",40],["Reggina",40],["Catania",37],["Empoli",36],["Parma",34],["Livorno",30]],"2008-09":[["Inter",84],["Juventus",74],["Milan",74],["Fiorentina",68],["Genoa",68],["Roma",63],["Udinese",58],["Palermo",57],["Cagliari",53],["Lazio",50],["Atalanta",47],["Napoli",46],["Sampdoria",46],["Siena",44],["Catania",43],["Chievo",38],["Bologna",37],["Torino",34],["Reggina",31],["Lecce",30]],"2009-10":[["Inter",82],["Roma",80],["Milan",70],["Sampdoria",67],["Palermo",65],["Napoli",59],["Juventus",55],["Parma",52],["Genoa",51],["Bari",50],["Fiorentina",47],["Lazio",46],["Catania",45],["Chievo",44],["Udinese",44],["Cagliari",44],["Bologna",42],["Atalanta",35],["Siena",31],["Livorno",29]],"2010-11":[["Milan",82],["Inter",76],["Napoli",70],["Udinese",66],["Lazio",66],["Roma",63],["Juventus",58],["Palermo",56],["Fiorentina",51],["Genoa",51],["Chievo",46],["Parma",46],["Catania",46],["Cagliari",45],["Cesena",43],["Bologna",42],["Lecce",41],["Sampdoria",36],["Brescia",32],["Bari",24]],"2011-12":[["Juventus",84],["Milan",80],["Udinese",64],["Lazio",62],["Napoli",61],["Inter",58],["Roma",56],["Parma",56],["Bologna",51],["Chievo",49],["Catania",48],["Atalanta",46],["Fiorentina",46],["Siena",44],["Cagliari",43],["Palermo",43],["Genoa",42],["Lecce",36],["Novara",32],["Cesena",22]],"2012-13":[["Juventus",87],["Napoli",78],["Milan",72],["Fiorentina",70],["Udinese",66],["Roma",62],["Lazio",61],["Catania",56],["Inter",54],["Parma",49],["Cagliari",47],["Chievo",45],["Bologna",44],["Sampdoria",42],["Atalanta",40],["Torino",39],["Genoa",38],["Palermo",32],["Siena",30],["Pescara",22]],"2013-14":[["Juventus",102],["Roma",85],["Napoli",78],["Fiorentina",65],["Inter",60],["Parma",58],["Torino",57],["Milan",57],["Lazio",56],["Hellas Verona",54],["Atalanta",50],["Sampdoria",45],["Udinese",44],["Genoa",44],["Cagliari",39],["Chievo",36],["Sassuolo",34],["Catania",32],["Bologna",29],["Livorno",25]],"2014-15":[["Juventus",87],["Roma",70],["Lazio",69],["Fiorentina",64],["Napoli",63],["Genoa",59],["Sampdoria",56],["Inter",55],["Torino",54],["Milan",52],["Palermo",49],["Sassuolo",49],["Hellas Verona",46],["Chievo",43],["Empoli",42],["Udinese",41],["Atalanta",37],["Cagliari",34],["Cesena",24],["Parma",19]],"2015-16":[["Juventus",91],["Napoli",82],["Roma",80],["Inter",67],["Fiorentina",64],["Sassuolo",61],["Milan",57],["Lazio",54],["Chievo",50],["Empoli",46],["Genoa",46],["Torino",45],["Atalanta",45],["Bologna",42],["Sampdoria",40],["Palermo",39],["Udinese",39],["Carpi",38],["Frosinone",31],["Hellas Verona",28]],"2016-17":[["Juventus",91],["Roma",87],["Napoli",86],["Atalanta",72],["Lazio",70],["Milan",63],["Inter",62],["Fiorentina",60],["Torino",53],["Sampdoria",48],["Cagliari",47],["Sassuolo",46],["Udinese",45],["Chievo",43],["Bologna",41],["Genoa",36],["Crotone",34],["Empoli",32],["Palermo",26],["Pescara",18]],"2017-18":[["Juventus",95],["Napoli",91],["Roma",77],["Inter",72],["Lazio",72],["Milan",64],["Atalanta",60],["Fiorentina",57],["Torino",54],["Sampdoria",54],["Sassuolo",43],["Genoa",41],["Chievo",40],["Udinese",40],["Bologna",39],["Cagliari",39],["SPAL",38],["Crotone",35],["Hellas Verona",25],["Benevento",21]],"2018-19":[["Juventus",90],["Napoli",79],["Atalanta",69],["Inter",69],["Milan",68],["Roma",66],["Torino",63],["Lazio",59],["Sampdoria",53],["Bologna",44],["Sassuolo",43],["Udinese",43],["SPAL",42],["Parma",41],["Cagliari",41],["Fiorentina",41],["Genoa",38],["Empoli",38],["Frosinone",25],["Chievo",17]],"2019-20":[["Juventus",83],["Inter",82],["Atalanta",78],["Lazio",78],["Roma",70],["Milan",66],["Napoli",62],["Sassuolo",51],["Hellas Verona",49],["Fiorentina",49],["Parma",49],["Bologna",47],["Udinese",45],["Cagliari",45],["Sampdoria",42],["Torino",40],["Genoa",39],["Lecce",35],["Brescia",25],["SPAL",20]],"2020-21":[["Inter",91],["Milan",79],["Atalanta",78],["Juventus",78],["Napoli",77],["Lazio",68],["Roma",62],["Sassuolo",62],["Sampdoria",52],["Hellas Verona",45],["Genoa",42],["Bologna",41],["Fiorentina",40],["Udinese",40],["Spezia",39],["Cagliari",37],["Torino",37],["Benevento",33],["Crotone",23],["Parma",20]],"2021-22":[["Milan",86],["Inter",84],["Napoli",79],["Juventus",70],["Lazio",64],["Roma",63],["Fiorentina",62],["Atalanta",59],["Hellas Verona",53],["Torino",50],["Sassuolo",50],["Udinese",47],["Bologna",46],["Empoli",41],["Sampdoria",36],["Spezia",36],["Salernitana",31],["Cagliari",30],["Genoa",28],["Venezia",27]],"2022-23":[["Napoli",90],["Lazio",74],["Inter",72],["Milan",70],["Atalanta",64],["Roma",63],["Juventus",62],["Fiorentina",56],["Bologna",54],["Torino",53],["Monza",52],["Udinese",46],["Sassuolo",45],["Empoli",43],["Salernitana",42],["Lecce",36],["Hellas Verona",31],["Spezia",31],["Cremonese",27],["Sampdoria",19]],"2023-24":[["Inter",94],["Milan",75],["Juventus",71],["Atalanta",69],["Bologna",68],["Roma",63],["Lazio",61],["Fiorentina",60],["Torino",53],["Napoli",53],["Genoa",49],["Monza",45],["Hellas Verona",38],["Lecce",38],["Udinese",37],["Cagliari",36],["Empoli",36],["Frosinone",35],["Sassuolo",30],["Salernitana",17]],"2024-25":[["Napoli",82],["Inter",81],["Atalanta",74],["Juventus",70],["Roma",69],["Fiorentina",65],["Lazio",65],["Milan",63],["Bologna",62],["Como",49],["Torino",44],["Udinese",44],["Genoa",43],["Hellas Verona",37],["Cagliari",36],["Parma",36],["Lecce",34],["Empoli",31],["Venezia",29],["Monza",18]],"2025-26":[["Inter",87],["Napoli",76],["Roma",73],["Como",71],["Milan",70],["Juventus",69],["Atalanta",59],["Bologna",56],["Lazio",54],["Udinese",50],["Sassuolo",49],["Torino",45],["Parma",45],["Cagliari",43],["Fiorentina",42],["Genoa",41],["Lecce",38],["Cremonese",34],["Hellas Verona",21],["Pisa",18]]}};
+// En el móvil el dibujo se hace casi a tamaño real (340 unidades de ancho), para que se lea.
+const narrowScreen = window.matchMedia("(max-width:600px)");
+let WIDTH, HEIGHT, LEFT, RIGHT, BOTTOM;
+function setChartSize() {
+  [WIDTH, HEIGHT, LEFT, RIGHT, BOTTOM] = narrowScreen.matches ? [340, 390, 36, 12, 60] : [1100, 480, 40, 30, 44];
+}
+setChartSize();
+// En pantalla estrecha solo se rotulan algunas marcas del eje horizontal.
+const showTick = (number, total) => !narrowScreen.matches || number === 1 || number === total || (number % 5 === 0 && total - number >= 3);
+narrowScreen.addEventListener("change", () => { setChartSize(); render(); });
+const TOP = 16;
+// Posiciones (empezando en 0): el 17.º es el último que se salva y el 18.º el primero que desciende.
+const LAST_SAFE_INDEX = 16;
+const FIRST_RELEGATED_INDEX = 17;
+const RELEGATED_COUNT = 3;
+const PROMOTION_SEASONS = [];
+const TEXT = {
+  es: {
+    doc_title: "Historial del 17.º y el 18.º · Serie A",
+    title_hist: "Historial: el 17.º frente al 18.º",
+    intro_hist: "Cada temporada, los puntos del último equipo que se salvó (el 17.º) y del primero que descendió (el 18.º). La diferencia entre ambos es el margen entre salvarse y no. Serie A, 22 temporadas de 2004-05 a 2025-26, con la clasificación final en el campo.",
+    chart_aria: "Puntos finales del 17.º y del 18.º en cada temporada",
+    legend_stayed: "17.º: último que se salvó", legend_down: "18.º: primero que descendió",
+    pointsText: count => count + (count === 1 ? " punto" : " puntos"),
+    tip_stayed: "17.º (se salvó)", tip_down: "18.º (descendió)", tip_gap: "diferencia", tip_all_down: "Descendidos",
+    tip_level: "Igualados a puntos: decidió el desempate",
+    records_title: "Récords",
+    record_most_down: "Más puntos de un descendido", record_fewest_up: "Menos puntos de un salvado",
+    record_largest_gap: "Mayor diferencia entre el 17.º y el 18.º", record_level: "Temporadas con el 17.º y el 18.º igualados a puntos",
+    record_average: "Puntos medios del 17.º",
+    average_detail: down => "Puntos medios del 18.º: " + down,
+    seasons_count: count => count + (count === 1 ? " temporada" : " temporadas"),
+    table_title: "Temporada a temporada",
+    table_note: "Clasificación final en el campo. En las temporadas con igualdad a puntos entre el 17.º y el 18.º (sombreadas) decidió el desempate.",
+    col_season: "Temporada", col_stayed: "17.º (se salvó)", col_down: "18.º (descendió)", col_gap: "Diferencia", col_relegated: "Descendidos", col_points: "Pts",
+    admin_tip: "‡ 2005-06: el Messina, 18.º en el campo, cuenta aquí como descendido, aunque se salvó porque la Juventus fue enviada al último puesto por el Calciopoli.",
+    promotion_note: "† En 1997-98 y 1998-99 el 17.º clasificado también jugaba una promoción de descenso y podía bajar (y el 18.º podía salvarse), pero no lo hemos tenido en cuenta: contamos como descendidos solo a los tres últimos."
+  },
+  en: {
+    doc_title: "History of the 17th and 18th places · Serie A",
+    title_hist: "History: the 17th against the 18th",
+    intro_hist: "Each season, the points of the last team that stayed up (the 17th) and of the first team that went down (the 18th). The difference between the two is the margin between staying up and going down. Italy's Serie A, 22 seasons from 2004-05 to 2025-26, with the final table on the pitch.",
+    chart_aria: "Final points of the 17th and the 18th in each season",
+    legend_stayed: "17th: last team to stay up", legend_down: "18th: first team to go down",
+    pointsText: count => count + (count === 1 ? " point" : " points"),
+    tip_stayed: "17th (stayed up)", tip_down: "18th (went down)", tip_gap: "gap", tip_all_down: "Relegated",
+    tip_level: "Level on points: decided on tie-break",
+    records_title: "Records",
+    record_most_down: "Most points by a relegated team", record_fewest_up: "Fewest points by a surviving team",
+    record_largest_gap: "Largest gap between the 17th and the 18th", record_level: "Seasons with the 17th and the 18th level on points",
+    record_average: "Average points of the 17th",
+    average_detail: down => "Average points of the 18th: " + down,
+    seasons_count: count => count + (count === 1 ? " season" : " seasons"),
+    table_title: "Season by season",
+    table_note: "Final table on the pitch. In the seasons where the 17th and the 18th finished level on points (shaded), the tie-break decided.",
+    col_season: "Season", col_stayed: "17th (stayed up)", col_down: "18th (went down)", col_gap: "Gap", col_relegated: "Relegated", col_points: "Pts",
+    admin_tip: "‡ 2005-06: Messina, 18th on the pitch, counts here as relegated, although it survived because Juventus was moved to last place over Calciopoli.",
+    promotion_note: "† In 1997-98 and 1998-99 the team finishing 17th also played a relegation play-off and could go down (and the 18th could survive), but we have not taken that into account: we count only the bottom three as relegated."
+  }
+};
+// Escudos enlazados desde TheSportsDB (no se copian al repositorio). plot_line.py rellena
+// {"Atalanta":"https://r2.thesportsdb.com/images/media/team/badge/qix5ku1780561327.png","Benevento":"https://r2.thesportsdb.com/images/media/team/badge/rvwtpt1426870819.png","Bologna":"https://r2.thesportsdb.com/images/media/team/badge/2qi1u31655592366.png","Brescia":"https://r2.thesportsdb.com/images/media/team/badge/k0qhbd1566756266.png","Cagliari":"https://r2.thesportsdb.com/images/media/team/badge/wvsvxt1447534471.png","Carpi":"https://r2.thesportsdb.com/images/media/team/badge/pl4bzg1679343841.png","Catania":"https://r2.thesportsdb.com/images/media/team/badge/mov8wk1677499346.png","Cesena":"https://r2.thesportsdb.com/images/media/team/badge/9l00zr1677256723.png","Chievo":"https://r2.thesportsdb.com/images/media/team/badge/d5tnpu1603170103.png","Como":"https://r2.thesportsdb.com/images/media/team/badge/02x81t1627405841.png","Cremonese":"https://r2.thesportsdb.com/images/media/team/badge/6ng2vy1579708291.png","Crotone":"https://r2.thesportsdb.com/images/media/team/badge/u7d49h1677257238.png","Empoli":"https://r2.thesportsdb.com/images/media/team/badge/c1ie6b1622561483.png","Fiorentina":"https://r2.thesportsdb.com/images/media/team/badge/hc8nhu1656098030.png","Frosinone":"https://r2.thesportsdb.com/images/media/team/badge/a7xa151603170120.png","Genoa":"https://r2.thesportsdb.com/images/media/team/badge/52s8dn1655553600.png","Hellas Verona":"https://r2.thesportsdb.com/images/media/team/badge/p6camf1593457737.png","Inter":"https://r2.thesportsdb.com/images/media/team/badge/ryhu6d1617113103.png","Juventus":"https://r2.thesportsdb.com/images/media/team/badge/uxf0gr1742983727.png","Lazio":"https://r2.thesportsdb.com/images/media/team/badge/rwqyvs1448806608.png","Lecce":"https://r2.thesportsdb.com/images/media/team/badge/j4vznr1567365249.png","Livorno":"https://r2.thesportsdb.com/images/media/team/badge/2t0q851754609465.png","Milan":"https://r2.thesportsdb.com/images/media/team/badge/wvspur1448806617.png","Monza":"https://r2.thesportsdb.com/images/media/team/badge/bxearg1603170113.png","Napoli":"https://r2.thesportsdb.com/images/media/team/badge/l8qyxv1742982541.png","Palermo":"https://r2.thesportsdb.com/images/media/team/badge/zi1tb01579708939.png","Parma":"https://r2.thesportsdb.com/images/media/team/badge/6yiaxs1627406063.png","Pescara":"https://r2.thesportsdb.com/images/media/team/badge/uywyxr1426869739.png","Pisa":"https://r2.thesportsdb.com/images/media/team/badge/2eso9w1579708309.png","Roma":"https://r2.thesportsdb.com/images/media/team/badge/jwro2s1760820674.png","SPAL":"https://r2.thesportsdb.com/images/media/team/badge/wttptv1426703169.png","Salernitana":"https://r2.thesportsdb.com/images/media/team/badge/nmi7mk1603170517.png","Sampdoria":"https://r2.thesportsdb.com/images/media/team/badge/pr6co21655592769.png","Sassuolo":"https://r2.thesportsdb.com/images/media/team/badge/xystvp1448806138.png","Spezia":"https://r2.thesportsdb.com/images/media/team/badge/3wgebp1749146364.png","Torino":"https://r2.thesportsdb.com/images/media/team/badge/xxprty1448806802.png","Udinese":"https://r2.thesportsdb.com/images/media/team/badge/vwvstr1448806811.png","Venezia":"https://r2.thesportsdb.com/images/media/team/badge/vbiget1781026964.png"} con data/laliga/crests.csv e inserta este código en todas las páginas con equipos.
+const CRESTS = {"Atalanta":"https://r2.thesportsdb.com/images/media/team/badge/qix5ku1780561327.png","Benevento":"https://r2.thesportsdb.com/images/media/team/badge/rvwtpt1426870819.png","Bologna":"https://r2.thesportsdb.com/images/media/team/badge/2qi1u31655592366.png","Brescia":"https://r2.thesportsdb.com/images/media/team/badge/k0qhbd1566756266.png","Cagliari":"https://r2.thesportsdb.com/images/media/team/badge/wvsvxt1447534471.png","Carpi":"https://r2.thesportsdb.com/images/media/team/badge/pl4bzg1679343841.png","Catania":"https://r2.thesportsdb.com/images/media/team/badge/mov8wk1677499346.png","Cesena":"https://r2.thesportsdb.com/images/media/team/badge/9l00zr1677256723.png","Chievo":"https://r2.thesportsdb.com/images/media/team/badge/d5tnpu1603170103.png","Como":"https://r2.thesportsdb.com/images/media/team/badge/02x81t1627405841.png","Cremonese":"https://r2.thesportsdb.com/images/media/team/badge/6ng2vy1579708291.png","Crotone":"https://r2.thesportsdb.com/images/media/team/badge/u7d49h1677257238.png","Empoli":"https://r2.thesportsdb.com/images/media/team/badge/c1ie6b1622561483.png","Fiorentina":"https://r2.thesportsdb.com/images/media/team/badge/hc8nhu1656098030.png","Frosinone":"https://r2.thesportsdb.com/images/media/team/badge/a7xa151603170120.png","Genoa":"https://r2.thesportsdb.com/images/media/team/badge/52s8dn1655553600.png","Hellas Verona":"https://r2.thesportsdb.com/images/media/team/badge/p6camf1593457737.png","Inter":"https://r2.thesportsdb.com/images/media/team/badge/ryhu6d1617113103.png","Juventus":"https://r2.thesportsdb.com/images/media/team/badge/uxf0gr1742983727.png","Lazio":"https://r2.thesportsdb.com/images/media/team/badge/rwqyvs1448806608.png","Lecce":"https://r2.thesportsdb.com/images/media/team/badge/j4vznr1567365249.png","Livorno":"https://r2.thesportsdb.com/images/media/team/badge/2t0q851754609465.png","Milan":"https://r2.thesportsdb.com/images/media/team/badge/wvspur1448806617.png","Monza":"https://r2.thesportsdb.com/images/media/team/badge/bxearg1603170113.png","Napoli":"https://r2.thesportsdb.com/images/media/team/badge/l8qyxv1742982541.png","Palermo":"https://r2.thesportsdb.com/images/media/team/badge/zi1tb01579708939.png","Parma":"https://r2.thesportsdb.com/images/media/team/badge/6yiaxs1627406063.png","Pescara":"https://r2.thesportsdb.com/images/media/team/badge/uywyxr1426869739.png","Pisa":"https://r2.thesportsdb.com/images/media/team/badge/2eso9w1579708309.png","Roma":"https://r2.thesportsdb.com/images/media/team/badge/jwro2s1760820674.png","SPAL":"https://r2.thesportsdb.com/images/media/team/badge/wttptv1426703169.png","Salernitana":"https://r2.thesportsdb.com/images/media/team/badge/nmi7mk1603170517.png","Sampdoria":"https://r2.thesportsdb.com/images/media/team/badge/pr6co21655592769.png","Sassuolo":"https://r2.thesportsdb.com/images/media/team/badge/xystvp1448806138.png","Spezia":"https://r2.thesportsdb.com/images/media/team/badge/3wgebp1749146364.png","Torino":"https://r2.thesportsdb.com/images/media/team/badge/xxprty1448806802.png","Udinese":"https://r2.thesportsdb.com/images/media/team/badge/vwvstr1448806811.png","Venezia":"https://r2.thesportsdb.com/images/media/team/badge/vbiget1781026964.png"};
+document.head.insertAdjacentHTML("beforeend", "<style>" +
+  ".escudo { width:18px; height:18px; object-fit:contain; vertical-align:-4px; margin-right:6px; }" +
+  ".escudo.grande { display:block; width:52px; height:52px; margin:0 auto 4px; }" +
+  ".escudo.del-selector { width:32px; height:32px; vertical-align:middle; }" +
+  // Clasificaciones en el móvil: nombre corto, en una línea, y columnas más juntas.
+  ".solo-estrecho { display:none; }" +
+  "td.equipo, .boton-equipo { white-space:nowrap; }" +
+  "@media (max-width:600px) {" +
+  " .solo-ancho { display:none; }" +
+  " .solo-estrecho { display:inline; }" +
+  " table.clasificacion th, table.clasificacion td, dialog table.clasificacion th, dialog table.clasificacion td { padding-left:2px; padding-right:4px; font-size:13px; }" +
+  " table.clasificacion .escudo { width:16px; height:16px; margin-right:4px; }" +
+  "}" +
+  "</style>");
+
+// Nombres para las pantallas estrechas; los equipos que no están aquí ya son cortos.
+const SHORT_NAMES = {"Hellas Verona": "Verona", "Salernitana": "Salernit."};
+
+// Texto que cambia según el ancho de la pantalla.
+function responsive(long, short) {
+  return '<span class="solo-ancho">' + long + '</span><span class="solo-estrecho">' + short + "</span>";
+}
+
+function teamName(team) {
+  return SHORT_NAMES[team] ? responsive(team, SHORT_NAMES[team]) : team;
+}
+
+// Imagen del escudo de un equipo; cadena vacía si no lo tenemos. Si no carga, desaparece.
+function crest(team, className) {
+  const address = CRESTS[team];
+  if (!address) return "";
+  return '<img class="escudo ' + (className || "") + '" src="' + address + (className ? "/small" : "/tiny") +
+    '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">';
+}
+// Código común de las páginas de seguimiento e historial: idioma, tema y cabecera.
+// Cada página define antes su constante TEXT ({es: {...}, en: {...}}) y una función render()
+// que dibuja el contenido; al final de su script llama a initPage().
+const HEADER_TEXT = {
+  es: {
+    title: "La línea de no retorno",
+    breadcrumb: "Serie A, de 2004-05 a hoy",
+    nav_main: "Principal", nav_track: "Seguimiento", nav_next: "Próximo partido", nav_pred: "Predictor", nav_hist: "Historial",
+    nav_min: "Punto de no retorno", nav_max: "Punto máximo de retorno",
+    theme_button: "Claro / oscuro"
+  },
+  en: {
+    title: "The point of no return",
+    breadcrumb: "Serie A, from 2004-05 to date",
+    nav_main: "Main", nav_track: "Tracker", nav_next: "Next match", nav_pred: "Predictor", nav_hist: "History",
+    nav_min: "Point of no return", nav_max: "Point of maximum return",
+    theme_button: "Light / Dark"
+  }
+};
+Object.keys(HEADER_TEXT).forEach(code => Object.assign(TEXT[code], HEADER_TEXT[code]));
+
+let language = "es";
+const t = (key, ...args) => {
+  const value = TEXT[language][key];
+  return typeof value === "function" ? value(...args) : value;
+};
+
+// Ordinal de un puesto: «14.º» en español y «14th» en inglés.
+function ordinal(position) {
+  if (language === "es") return position + ".º";
+  const lastTwo = position % 100;
+  if (lastTwo >= 11 && lastTwo <= 13) return position + "th";
+  const suffix = { 1: "st", 2: "nd", 3: "rd" }[position % 10] || "th";
+  return position + suffix;
+}
+
+// Un decimal con coma en español y con punto en inglés.
+function decimalText(value, digits) {
+  const text = value.toFixed(digits);
+  return language === "es" ? text.replace(".", ",") : text;
+}
+
+// 2026-12-14 → 14/12/2026
+function dateText(isoDate) {
+  return isoDate.split("-").reverse().join("/");
+}
+
+function applyLanguage(newLanguage) {
+  language = newLanguage;
+  document.documentElement.setAttribute("lang", language);
+  document.documentElement.setAttribute("data-lang", language);
+  document.title = t("doc_title");
+  document.querySelectorAll("[data-i18n]").forEach(node => { node.textContent = t(node.getAttribute("data-i18n")); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(node => { node.setAttribute("aria-label", t(node.getAttribute("data-i18n-aria"))); });
+  document.querySelectorAll(".opcion-idioma").forEach(button => {
+    button.classList.toggle("activa", button.getAttribute("data-lang-opcion") === language);
+  });
+  render();
+}
+
+function initPage() {
+  document.querySelectorAll(".opcion-idioma").forEach(button => {
+    button.addEventListener("click", () => {
+      const chosen = button.getAttribute("data-lang-opcion");
+      try { localStorage.setItem("ponr-idioma", chosen); } catch (error) { /* sin almacenamiento */ }
+      applyLanguage(chosen);
+    });
+  });
+  document.querySelector(".boton-tema").addEventListener("click", () => {
+    const explicit = document.documentElement.getAttribute("data-theme");
+    const isDark = explicit ? explicit === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const next = isDark ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("ponr-tema", next); } catch (error) { /* sin almacenamiento */ }
+  });
+  let savedLanguage = null;
+  try { savedLanguage = localStorage.getItem("ponr-idioma"); } catch (error) { /* sin almacenamiento */ }
+  const browserIsSpanish = (navigator.language || "es").toLowerCase().startsWith("es");
+  applyLanguage(savedLanguage === "es" || savedLanguage === "en" ? savedLanguage : (browserIsSpanish ? "es" : "en"));
+}
+
+
+const svg = document.getElementById("svg");
+const tooltip = document.getElementById("tooltip");
+const seasons = Object.keys(DATA.finals).sort();
+// En la 2014-15 bajó el Elche por decisión administrativa; aquí cuenta lo del campo (bajaba el Eibar).
+const ADMIN_SEASON = "2005-06";
+const flagged = (text, season) => text + (PROMOTION_SEASONS.includes(season) ? " †" : "") +
+  (season === ADMIN_SEASON && /Messina/.test(text) ? " ‡" : "");
+
+// Resumen de cada temporada: el 17.º, el 18.º, su diferencia y los tres descendidos.
+const summaries = seasons.map(season => {
+  const table = DATA.finals[season];
+  const first = FIRST_RELEGATED_INDEX;
+  const stayed = table[first - 1];
+  const down = table[first];
+  return { season, stayed, down, gap: stayed[1] - down[1], relegated: table.slice(first, LAST_SAFE_INDEX + 1 + RELEGATED_COUNT) };
+});
+
+function element(name, attributes, text) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const [attribute, value] of Object.entries(attributes)) node.setAttribute(attribute, value);
+  if (text !== undefined) node.textContent = text;
+  svg.appendChild(node);
+  return node;
+}
+
+// Temporadas (y equipos) que tienen el valor más alto o más bajo de una lista de candidatos.
+function holders(candidates, pick) {
+  const best = pick(...candidates.map(candidate => candidate.value));
+  return { value: best, items: candidates.filter(candidate => candidate.value === best) };
+}
+const holderText = items => items.map(item => flagged(item.team, item.season) + " " + item.season).join(" · ");
+
+function drawChart() {
+  const allPoints = summaries.flatMap(summary => [summary.stayed[1], summary.down[1]]);
+  const yMin = Math.floor((Math.min(...allPoints) - 2) / 5) * 5;
+  const yMax = Math.ceil((Math.max(...allPoints) + 2) / 5) * 5;
+  const xOf = index => LEFT + index * (WIDTH - LEFT - RIGHT) / (seasons.length - 1);
+  const yOf = points => HEIGHT - BOTTOM - (points - yMin) * (HEIGHT - TOP - BOTTOM) / (yMax - yMin);
+  svg.setAttribute("viewBox", "0 0 " + WIDTH + " " + HEIGHT);
+  svg.textContent = "";
+  for (let points = yMin; points <= yMax; points += 5) {
+    element("line", { x1:LEFT, x2:WIDTH - RIGHT, y1:yOf(points), y2:yOf(points), stroke:"var(--grid)" });
+    element("text", { x:LEFT - 8, y:yOf(points) + 4, "text-anchor":"end" }, points);
+  }
+  summaries.forEach((summary, index) => {
+    if (!narrowScreen.matches || index % 4 === 0) element("text", { x:xOf(index), y:HEIGHT - BOTTOM + 16, "text-anchor":"end", transform:"rotate(-55 " + xOf(index) + " " + (HEIGHT - BOTTOM + 16) + ")" }, summary.season);
+    // El tramo entre el 17.º y el 18.º representa la diferencia de esa temporada.
+    element("line", { x1:xOf(index), x2:xOf(index), y1:yOf(summary.stayed[1]), y2:yOf(summary.down[1]), stroke:"var(--axis)", "stroke-width":2 });
+  });
+  [["stayed", "var(--line)", false], ["down", "var(--maximum)", true]].forEach(([name, color, square]) => {
+    const path = "M" + summaries.map((summary, index) => xOf(index) + " " + yOf(summary[name][1])).join("L");
+    element("path", { d:path, fill:"none", stroke:color, "stroke-width":2, "stroke-linejoin":"round" });
+    summaries.forEach((summary, index) => {
+      if (square) element("rect", { x:xOf(index) - 4, y:yOf(summary[name][1]) - 4, width:8, height:8, fill:color, stroke:"var(--surface)", "stroke-width":2 });
+      else element("circle", { cx:xOf(index), cy:yOf(summary[name][1]), r:4.5, fill:color, stroke:"var(--surface)", "stroke-width":2 });
+    });
+  });
+  // Temporadas con el 17.º y el 18.º igualados a puntos: un aro alrededor del punto.
+  summaries.forEach((summary, index) => {
+    if (summary.gap === 0) element("circle", { cx:xOf(index), cy:yOf(summary.stayed[1]), r:9, fill:"none", stroke:"var(--ink-2)", "stroke-width":1.5 });
+  });
+
+  const crosshair = element("line", { y1:TOP, y2:HEIGHT - BOTTOM, stroke:"var(--axis)", visibility:"hidden" });
+  const hitArea = element("rect", { x:LEFT - 10, y:TOP, width:WIDTH - LEFT - RIGHT + 20, height:HEIGHT - TOP - BOTTOM, fill:"transparent", style:"touch-action:pan-y" });
+  const showTooltip = event => {
+    const box = svg.getBoundingClientRect();
+    const scale = box.width / WIDTH;
+    const step = (WIDTH - LEFT - RIGHT) / (seasons.length - 1);
+    const index = Math.max(0, Math.min(seasons.length - 1, Math.round(((event.clientX - box.left) / scale - LEFT) / step)));
+    const summary = summaries[index];
+    crosshair.setAttribute("x1", xOf(index));
+    crosshair.setAttribute("x2", xOf(index));
+    crosshair.setAttribute("visibility", "visible");
+    tooltip.innerHTML = "<b>" + summary.season + "</b><br><br>" +
+      t("tip_stayed") + ": " + crest(summary.stayed[0]) + flagged(summary.stayed[0], summary.season) + " · " + t("pointsText", summary.stayed[1]) + "<br>" +
+      t("tip_down") + ": " + crest(summary.down[0]) + flagged(summary.down[0], summary.season) + " · " + t("pointsText", summary.down[1]) + "<br>" +
+      t("tip_gap") + ": " + t("pointsText", summary.gap) + (summary.gap === 0 ? "<br>" + t("tip_level") : "") + "<br><br>" +
+      t("tip_all_down") + ": " + summary.relegated.map(entry => entry[0]).join(", ");
+    tooltip.style.display = "block";
+    const left = xOf(index) * scale;
+    tooltip.style.left = Math.max(0, Math.min(box.width - tooltip.offsetWidth, left > box.width / 2 ? left - tooltip.offsetWidth - 12 : left + 12)) + "px";
+    tooltip.style.top = "12px";
+  };
+  hitArea.addEventListener("pointermove", showTooltip);
+  hitArea.addEventListener("pointerdown", showTooltip);
+  hitArea.addEventListener("pointerleave", () => { tooltip.style.display = "none"; crosshair.setAttribute("visibility", "hidden"); });
+  document.getElementById("legend").innerHTML =
+    '<span><span class="key" style="background:var(--line)"></span>' + t("legend_stayed") + "</span>" +
+    '<span><span class="key" style="background:var(--maximum)"></span>' + t("legend_down") + "</span>";
+}
+
+function drawRecords() {
+  const downPoints = [];
+  const stayedPoints = [];
+  seasons.forEach(season => {
+    DATA.finals[season].forEach((entry, index) => {
+      const candidate = { value: entry[1], team: entry[0], season };
+      if (index >= FIRST_RELEGATED_INDEX) downPoints.push(candidate); else stayedPoints.push(candidate);
+    });
+  });
+  const mostDown = holders(downPoints, Math.max);
+  const fewestUp = holders(stayedPoints, Math.min);
+  const largestGap = holders(summaries.map(summary => ({ value: summary.gap, team: summary.stayed[0] + " / " + summary.down[0], season: summary.season })), Math.max);
+  const levelSeasons = summaries.filter(summary => summary.gap === 0).map(summary => summary.season);
+  const averageStayed = summaries.reduce((total, summary) => total + summary.stayed[1], 0) / summaries.length;
+  const averageDown = summaries.reduce((total, summary) => total + summary.down[1], 0) / summaries.length;
+  const card = (label, value, detail) => '<li><div class="rotulo">' + label + '</div><div class="valor">' + value + '</div><div class="detalle">' + detail + "</div></li>";
+  document.getElementById("records").innerHTML =
+    card(t("record_most_down"), t("pointsText", mostDown.value), holderText(mostDown.items)) +
+    card(t("record_fewest_up"), t("pointsText", fewestUp.value), holderText(fewestUp.items)) +
+    card(t("record_largest_gap"), t("pointsText", largestGap.value), largestGap.items.map(item => item.season + " (" + item.team + ")").join(" · ")) +
+    card(t("record_level"), t("seasons_count", levelSeasons.length), levelSeasons.join(" · ")) +
+    card(t("record_average"), decimalText(averageStayed, 1), t("average_detail", decimalText(averageDown, 1)));
+}
+
+function drawTable() {
+  const header = "<tr><th>" + [t("col_season"), t("col_stayed"), t("col_points"), t("col_down"), t("col_points"), t("col_gap"), t("col_relegated")].join("</th><th>") + "</th></tr>";
+  const rows = summaries.slice().reverse().map(summary =>
+    '<tr class="' + (summary.gap === 0 ? "igualada" : "") + '"><td>' + summary.season + "</td><td>" + crest(summary.stayed[0]) + flagged(teamName(summary.stayed[0]), summary.season) + "</td><td>" + summary.stayed[1] +
+    "</td><td>" + crest(summary.down[0]) + flagged(teamName(summary.down[0]), summary.season) + "</td><td>" + summary.down[1] + "</td><td>" + summary.gap + "</td><td>" + summary.relegated.map(entry => '<span style="white-space:nowrap">' + crest(entry[0]) + teamName(entry[0]) + "</span>").join(", ") + "</td></tr>");
+  document.getElementById("table").innerHTML = header + rows.join("");
+  document.getElementById("promotionNote").hidden = false;
+  document.getElementById("promotionNote-admin").hidden = ADMIN_SEASON === "";
+}
+
+function render() {
+  drawChart();
+  drawRecords();
+  drawTable();
+}
+
+document.addEventListener("pointerdown", event => {
+  if (!event.target.closest("#chart")) tooltip.style.display = "none";
+});
+initPage();
+</script>
+
+</body>
+</html>

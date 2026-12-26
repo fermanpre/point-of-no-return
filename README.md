@@ -162,3 +162,18 @@ Web en `docs/premier/`, con las 34 temporadas de 20 equipos y tres puntos: 1988-
 - **Cambio de temporada:** revisar `PREMIER_TEAM_COLORS`, `PREMIER_SHORT_NAMES`, `PREMIER_AWAY_VENUES` y los escudos (`fetch_crests.py`).
 - **Actualización:** `update_current_season.py` recorre las dos ligas y hace un único commit.
 
+## Serie A
+
+Temporadas de 20 equipos y 3 puntos: 2004-05 a 2025-26, más la 2026-27 en curso. Solo fuentes que permiten compartir los datos (ver `LICENSE-DATA.md`).
+
+```
+python scripts/build_serie_a.py
+PONR_LEAGUE=serie-a python scripts/build_tables.py
+PONR_LEAGUE=serie-a python scripts/validate.py
+PONR_LEAGUE=serie-a python scripts/plot_line.py
+```
+
+- Jornada: calendario de la Wikipedia en italiano hasta 2012-13 y openfootball desde 2013-14.
+- 2005-06: clasificación del campo, sin las sanciones del Calciopoli.
+- 2004-05 y 2022-23: cuentan los desempates a partido por la salvación.
+- Los 8.360 resultados de 2004-05 a 2025-26 se contrastaron con football-data.co.uk: solo difiere Hellas Verona–Roma 2020-21, dado por perdido a la Roma (3-0).

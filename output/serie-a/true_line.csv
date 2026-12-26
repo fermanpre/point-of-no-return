@@ -1,0 +1,39 @@
+matchday,true_min,holders_true_min,true_max,holders_true_max,recovery_stuck,holders_recovery_stuck,slip_without_entering,holders_slip_without_entering
+1,0,Brescia 2004-05 | Sampdoria 2004-05 | Siena 2004-05 | Messina 2005-06 | Reggina 2005-06 | Ascoli 2006-07 | Livorno 2006-07 | Udinese 2006-07 | Genoa 2007-08 | Livorno 2007-08 | Palermo 2007-08 | Cagliari 2008-09 | Lecce 2008-09 | Palermo 2008-09 | Atalanta 2009-10 | Chievo 2009-10 | Siena 2009-10 | Brescia 2010-11 | Lazio 2010-11 | Lecce 2010-11 | Genoa 2011-12 | Lecce 2011-12 | Palermo 2012-13 | Parma 2012-13 | Pescara 2012-13 | Bologna 2013-14 | Livorno 2013-14 | Sassuolo 2013-14 | Empoli 2014-15 | Fiorentina 2014-15 | Lazio 2014-15 | Carpi 2015-16 | Empoli 2015-16 | Milan 2015-16 | Cagliari 2016-17 | Inter 2016-17 | Udinese 2016-17 | Cagliari 2017-18 | Crotone 2017-18 | Fiorentina 2017-18 | Cagliari 2018-19 | Torino 2018-19 | Lecce 2019-20 | Parma 2019-20 | Sampdoria 2019-20 | Lazio 2020-21 | Roma 2020-21 | Sampdoria 2020-21 | Fiorentina 2021-22 | Genoa 2021-22 | Venezia 2021-22 | Hellas Verona 2022-23 | Sampdoria 2022-23 | Sassuolo 2022-23 | Genoa 2023-24 | Sassuolo 2023-24 | Udinese 2023-24 | Como 2024-25 | Lecce 2024-25 | Napoli 2024-25 | Parma 2025-26 | Sassuolo 2025-26 | Torino 2025-26,3,Catania 2006-07 | Messina 2006-07 | Cagliari 2007-08 | Bologna 2008-09 | Chievo 2008-09 | Torino 2008-09 | Lazio 2009-10 | Bari 2010-11 | Parma 2010-11 | Sampdoria 2010-11 | Chievo 2012-13 | Genoa 2012-13 | Cesena 2014-15 | Palermo 2015-16 | Udinese 2015-16 | Chievo 2017-18 | Empoli 2018-19 | Brescia 2019-20 | Udinese 2019-20 | Genoa 2020-21 | Spezia 2020-21 | Spezia 2022-23 | Hellas Verona 2023-24 | Hellas Verona 2024-25 | Cremonese 2025-26,0,Treviso 2005-06 | Cesena 2011-12 | Frosinone 2018-19,3,Siena 2006-07 | Genoa 2010-11 | Sampdoria 2012-13
+2,0,Bologna 2004-05 | Brescia 2004-05 | Sampdoria 2004-05 | Empoli 2005-06 | Reggina 2005-06 | Cagliari 2006-07 | Fiorentina 2006-07 | Lazio 2006-07 | Empoli 2007-08 | Livorno 2007-08 | Siena 2007-08 | Cagliari 2008-09 | Milan 2008-09 | Atalanta 2009-10 | Chievo 2009-10 | Roma 2009-10 | Udinese 2010-11 | Bologna 2011-12 | Lecce 2011-12 | Bologna 2012-13 | Palermo 2012-13 | Pescara 2012-13 | Catania 2013-14 | Genoa 2013-14 | Sassuolo 2013-14 | Empoli 2014-15 | Parma 2014-15 | Carpi 2015-16 | Empoli 2015-16 | Frosinone 2015-16 | Atalanta 2016-17 | Crotone 2016-17 | Empoli 2016-17 | Atalanta 2017-18 | Cagliari 2017-18 | Fiorentina 2017-18 | Lazio 2018-19 | Cagliari 2019-20 | Lecce 2019-20 | Sampdoria 2019-20 | Parma 2020-21 | Sampdoria 2020-21 | Genoa 2021-22 | Salernitana 2021-22 | Venezia 2021-22 | Lecce 2022-23 | Monza 2022-23 | Empoli 2023-24 | Lazio 2023-24 | Sassuolo 2023-24 | Lecce 2024-25 | Sassuolo 2025-26,6,Lazio 2009-10 | Palermo 2015-16 | Hellas Verona 2023-24 | Cremonese 2025-26,1,Treviso 2005-06 | Chievo 2018-19,6,Sampdoria 2012-13
+3,0,Brescia 2004-05 | Sampdoria 2004-05 | Empoli 2005-06 | Reggina 2005-06 | Cagliari 2008-09 | Atalanta 2009-10 | Catania 2009-10 | Udinese 2010-11 | Bologna 2011-12 | Pescara 2012-13 | Catania 2013-14 | Sassuolo 2013-14 | Bologna 2015-16 | Frosinone 2015-16 | Crotone 2016-17 | Sampdoria 2019-20 | Udinese 2020-21 | Hellas Verona 2021-22 | Salernitana 2021-22 | Monza 2022-23 | Empoli 2023-24,7,Messina 2006-07 | Cesena 2010-11 | Palermo 2015-16 | Cremonese 2025-26,2,Reggina 2008-09,8,Sampdoria 2012-13
+4,0,Reggina 2005-06 | Cagliari 2008-09 | Atalanta 2009-10 | Udinese 2010-11 | Sassuolo 2013-14 | Frosinone 2015-16 | Salernitana 2021-22 | Monza 2022-23 | Empoli 2023-24,9,Brescia 2010-11,2,Treviso 2005-06 | Reggina 2008-09,8,Sampdoria 2012-13
+5,0,Cagliari 2008-09 | Monza 2022-23 | Empoli 2023-24,9,Chievo 2004-05 | Brescia 2010-11 | Empoli 2024-25 | Cremonese 2025-26,3,Treviso 2005-06 | Reggina 2008-09,8,Sampdoria 2012-13
+6,1,Chievo 2006-07 | Parma 2006-07 | Cagliari 2008-09 | Bologna 2011-12 | Crotone 2016-17 | Salernitana 2021-22 | Monza 2022-23,12,Chievo 2004-05,3,Cesena 2011-12,8,Siena 2006-07
+7,1,Crotone 2016-17,13,Chievo 2004-05,3,Reggina 2008-09 | Frosinone 2018-19,8,Udinese 2005-06 | Siena 2006-07
+8,1,Crotone 2016-17,13,Chievo 2004-05 | Empoli 2005-06,3,Frosinone 2018-19,9,Siena 2006-07
+9,1,Crotone 2016-17,15,Chievo 2017-18,4,Frosinone 2018-19 | Crotone 2020-21,9,Siena 2006-07
+10,2,Crotone 2016-17,15,Sampdoria 2010-11 | Chievo 2017-18,5,Cesena 2011-12 | Crotone 2020-21,10,Genoa 2016-17
+11,3,Chievo 2006-07,17,Empoli 2005-06,5,Reggina 2008-09 | Cesena 2011-12,9,Siena 2006-07 | Genoa 2016-17
+12,4,Chievo 2006-07,17,Chievo 2004-05 | Empoli 2005-06,3,Reggina 2008-09 | Salernitana 2023-24,10,Livorno 2006-07 | Genoa 2016-17
+13,5,Crotone 2016-17 | Hellas Verona 2022-23,19,Catania 2006-07 | Sampdoria 2010-11,3,Atalanta 2004-05 | Siena 2009-10 | Hellas Verona 2017-18 | Chievo 2018-19 | Frosinone 2018-19 | Brescia 2019-20 | Crotone 2020-21 | Hellas Verona 2025-26,11,Udinese 2005-06 | Livorno 2006-07
+14,5,Hellas Verona 2022-23,20,Catania 2006-07 | Sampdoria 2010-11 | Chievo 2017-18 | Cremonese 2025-26,5,Lecce 2011-12,13,Genoa 2016-17
+15,5,Hellas Verona 2022-23,23,Catania 2006-07 | Sampdoria 2010-11,6,Lecce 2011-12,13,Genoa 2016-17
+16,6,Hellas Verona 2022-23,26,Catania 2006-07,6,Atalanta 2004-05,12,Genoa 2016-17
+17,8,Salernitana 2021-22,26,Catania 2006-07,8,Lecce 2011-12,12,Genoa 2016-17
+18,8,Salernitana 2021-22,29,Catania 2006-07,6,Benevento 2017-18,11,Genoa 2016-17
+19,9,Crotone 2016-17,29,Catania 2006-07,5,Atalanta 2004-05 | Lecce 2011-12 | Cesena 2014-15 | Hellas Verona 2015-16 | Cremonese 2022-23,11,Genoa 2016-17 | Udinese 2017-18
+20,9,Crotone 2016-17,29,Catania 2006-07,6,Hellas Verona 2015-16 | Cremonese 2022-23,12,Udinese 2017-18
+21,10,Crotone 2016-17,30,Catania 2006-07,8,Atalanta 2004-05,13,Fiorentina 2018-19
+22,13,Crotone 2016-17,30,Bologna 2004-05 | Catania 2006-07,8,Atalanta 2004-05,14,Udinese 2017-18
+23,13,Crotone 2016-17,31,Bologna 2004-05 | Catania 2006-07,6,Atalanta 2004-05 | Siena 2009-10 | Cremonese 2022-23,15,Udinese 2017-18
+24,13,Crotone 2016-17,32,Bologna 2004-05,6,Atalanta 2004-05,15,Reggina 2006-07 | Udinese 2017-18
+25,13,Crotone 2016-17,32,Bologna 2004-05,6,Atalanta 2004-05,15,Udinese 2017-18 | Fiorentina 2018-19
+26,13,Crotone 2016-17,33,Bologna 2004-05,8,Cremonese 2022-23,15,Fiorentina 2018-19
+27,14,Crotone 2016-17,36,Bologna 2004-05,7,Atalanta 2004-05 | Cremonese 2022-23,13,Fiorentina 2018-19
+28,14,Crotone 2016-17,37,Bologna 2004-05,8,Cremonese 2022-23,12,Chievo 2016-17 | Genoa 2016-17
+29,14,Crotone 2016-17,38,Bologna 2004-05,6,Palermo 2012-13 | Cremonese 2022-23,13,Reggina 2006-07
+30,17,Crotone 2016-17,38,Bologna 2004-05,5,Cagliari 2014-15,13,Reggina 2006-07
+31,20,Crotone 2016-17,38,Bologna 2004-05,6,Cagliari 2014-15,11,Reggina 2006-07
+32,21,Crotone 2016-17,39,Bologna 2004-05,5,Catania 2013-14,11,Reggina 2006-07
+33,24,Crotone 2016-17,40,Bologna 2004-05,6,Catania 2013-14,9,Reggina 2006-07
+34,25,Crotone 2016-17 | Venezia 2024-25,40,Bologna 2004-05,3,Catania 2013-14 | Cagliari 2014-15 | Lecce 2019-20,8,Cagliari 2018-19 | Fiorentina 2018-19
+35,26,Venezia 2024-25,41,Bologna 2004-05,5,Cagliari 2014-15,6,Sampdoria 2015-16
+36,28,Lecce 2024-25,41,Bologna 2004-05,3,Lecce 2019-20,3,Cagliari 2004-05 | Sampdoria 2015-16 | Genoa 2019-20
+37,31,Crotone 2016-17 | Hellas Verona 2022-23,41,Bologna 2004-05 | Brescia 2004-05,2,Empoli 2007-08,2,Cagliari 2023-24
+38,,,,,,,,

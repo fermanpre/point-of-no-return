@@ -38,6 +38,11 @@ class League:
     calendar_times_are_announced: bool
     # Temporadas sueltas anteriores al tramo continuo (en Inglaterra, la First Division de 20 equipos).
     earlier_start_years: tuple = ()
+    # Perdedores de un desempate a partido por la salvación: (temporada, equipo). Los criterios de
+    # la liga regular no los reproducen, y en la clasificación final quedan por detrás del empatado.
+    playoff_losers: frozenset = frozenset()
+    # La Serie A solo publica datos compartibles: nada de football-data en la temporada en curso.
+    current_from_football_data: bool = True
 
 
 LEAGUES = {
@@ -75,6 +80,25 @@ LEAGUES = {
         supplements_from_wikipedia=False,
         calendar_times_are_announced=True,
         earlier_start_years=(1988, 1989, 1990),
+    ),
+    "serie-a": League(
+        key="serie-a",
+        name="Serie A",
+        data_directory=REPOSITORY_ROOT / "data" / "serie-a",
+        raw_directory=REPOSITORY_ROOT / "data" / "raw" / "serie-a",
+        output_directory=REPOSITORY_ROOT / "output" / "serie-a",
+        site_directory=REPOSITORY_ROOT / "docs" / "serie-a",
+        first_start_year=2004,
+        last_start_year=2025,
+        football_data_division="I1",
+        uses_head_to_head=True,
+        promotion_playoff_seasons=frozenset(),
+        openfootball_url="https://raw.githubusercontent.com/openfootball/italy/master/{season}/1-seriea.txt",
+        hours_ahead_of_uk=1,
+        supplements_from_wikipedia=False,
+        calendar_times_are_announced=True,
+        current_from_football_data=False,
+        playoff_losers=frozenset({("2004-05", "Bologna"), ("2022-23", "Spezia")}),
     ),
 }
 

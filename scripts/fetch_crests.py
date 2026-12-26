@@ -22,7 +22,7 @@ import leagues
 
 CRESTS_PATH = leagues.ACTIVE.data_directory / "crests.csv"
 # País (o países) de los clubes de cada liga en TheSportsDB.
-COUNTRIES = {"laliga": ("Spain",), "premier": ("England", "Wales")}
+COUNTRIES = {"laliga": ("Spain",), "premier": ("England", "Wales"), "serie-a": ("Italy",)}
 SCRIPT_PATH = sources.REPOSITORY_ROOT / "scripts" / "crests.js"
 SEARCH_URL = "https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t={name}"
 COLUMNS = ["team", "thesportsdb_id", "thesportsdb_name", "crest_url"]
@@ -37,6 +37,8 @@ SEARCH_NAMES = {
     "Deportivo de La Coruña": "Deportivo La Coruna",
     "FC Barcelona": "Barcelona",
     "Brighton": "Brighton and Hove Albion",
+    "Inter": "Inter Milan",
+    "Milan": "AC Milan",
 }
 
 

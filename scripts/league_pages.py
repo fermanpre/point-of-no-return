@@ -1,6 +1,6 @@
 """Adapta a cada liga las páginas generadas y les pone el selector de liga.
 
-Las plantillas están escritas para la Primera División. Para la Premier League no se duplican:
+Las plantillas están escritas para la Primera División. Para las demás ligas no se duplican:
 al escribir cada página se cambian los textos propios de la liga, los colores, los nombres y los
 estadios de los equipos. Si queda algún resto de la Primera División, la generación falla.
 
@@ -9,6 +9,7 @@ ClaudIA
 
 import json
 import re
+from dataclasses import dataclass
 
 import leagues
 
@@ -43,7 +44,6 @@ PREMIER_TEXTS = [
      "‡ 1990-91: el Luton Town, 18.º, cuenta aquí como descendido, aunque en realidad se salvó: solo bajaron dos porque la liga pasaba a 22 equipos."),
     ("‡ 2014-15: the 18th-placed reference is Eibar, which finished in the relegation places on the pitch, although Elche was the team sent down by administrative decision.",
      "‡ 1990-91: Luton Town, 18th, counts here as relegated, although it actually survived: only two went down because the league was expanding to 22."),
-    ("const SPANISH_SHIFT_HOURS = 0;", "const SPANISH_SHIFT_HOURS = 1;"),
     ("(Spanish mainland time)", "(UK time)"),
     ("con la clasificación final en el campo", "con la clasificación final oficial"),
     ("with the final table on the pitch", "with the official final table"),
@@ -59,8 +59,9 @@ PREMIER_TEXTS = [
 
 # Restos que no pueden quedar en una página de la Premier.
 SPANISH_LEFTOVERS = ["Primera División", "de 1997-98", "from 1997-98", "29 temporadas", "29 seasons",
-                     "mainland", "enfrentamientos directos solo", "head-to-head only",
-                     "head-to-head results"]
+                     "mainland"]
+# En Italia los desempates son como en España; en Inglaterra no puede quedar ni rastro.
+HEAD_TO_HEAD_LEFTOVERS = ["enfrentamientos directos solo", "head-to-head only", "head-to-head results"]
 
 # Colores de los 49 equipos, con contraste suficiente en fondo claro y oscuro.
 PREMIER_TEAM_COLORS = {
@@ -115,6 +116,69 @@ PREMIER_AWAY_VENUES = {
 SELECTOR_ANCHOR = '<div class="migas" data-i18n="breadcrumb"></div>'
 
 
+# --- Serie A ---------------------------------------------------------------------------------
+
+SERIE_A_TEXTS = [
+    ("Spain's Primera División", "Italy's Serie A"),
+    ("in the Primera División", "in Serie A"),
+    ("en Primera División", "en la Serie A"),
+    ("de Primera División", "de la Serie A"),
+    ("Primera División", "Serie A"),
+    ("salen de football-data.co.uk y de Wikipedia", "salen de openfootball, footballcsv y Wikipedia"),
+    ("come from football-data.co.uk and Wikipedia", "come from openfootball, footballcsv and Wikipedia"),
+    ("de 1997-98 a hoy", "de 2004-05 a hoy"),
+    ("from 1997-98 to date", "from 2004-05 to date"),
+    ("de 1997-98 a 2025-26", "de 2004-05 a 2025-26"),
+    ("from 1997-98 to 2025-26", "from 2004-05 to 2025-26"),
+    ("esde 1997-98", "esde 2004-05"),
+    ("ince 1997-98", "ince 2004-05"),
+    ("29 temporadas", "22 temporadas"),
+    ("29 seasons", "22 seasons"),
+    ('["1997-98", "1998-99"]', "[]"),
+    # La nota ‡: en 2005-06 el Calciopoli cambió después quién bajaba.
+    ('const ADMIN_SEASON = "2014-15";', 'const ADMIN_SEASON = "2005-06";'),
+    ("/Eibar|Elche/", "/Messina/"),
+    ('season === "2014-15" && data.teams && /Eibar/', 'season === "2005-06" && data.teams && /Messina/'),
+    ("‡ 2014-15: la referencia del 18.º es el Eibar, que acabó en puesto de descenso en el campo, aunque quien bajó fue el Elche, por decisión administrativa.",
+     "‡ 2005-06: el Messina, 18.º en el campo, cuenta aquí como descendido, aunque se salvó porque la Juventus fue enviada al último puesto por el Calciopoli."),
+    ("‡ 2014-15: the 18th-placed reference is Eibar, which finished in the relegation places on the pitch, although Elche was the team sent down by administrative decision.",
+     "‡ 2005-06: Messina, 18th on the pitch, counts here as relegated, although it survived because Juventus was moved to last place over Calciopoli."),
+    ("(Spanish mainland time)", "(Italian time)"),
+]
+
+SERIE_A_TEAM_COLORS = {
+    "Ascoli": "#71717a", "Atalanta": "#2a62c9", "Bari": "#cf3540", "Benevento": "#c9a20f",
+    "Bologna": "#a3293f", "Brescia": "#2f6fd0", "Cagliari": "#b02a3a", "Carpi": "#c8323a",
+    "Catania": "#2f86c9", "Cesena": "#6e6e76", "Chievo": "#c9a20f", "Como": "#2a66c3",
+    "Cremonese": "#c4454f", "Crotone": "#3a63b8", "Empoli": "#2a6fbf", "Fiorentina": "#7b4fc0",
+    "Frosinone": "#c9a20f", "Genoa": "#b4323c", "Hellas Verona": "#b59410", "Inter": "#2a62c9",
+    "Juventus": "#77777f", "Lazio": "#4a9fd8", "Lecce": "#cf8a0c", "Livorno": "#9c3a55",
+    "Messina": "#b59210", "Milan": "#d42a1f", "Monza": "#d5404a", "Napoli": "#2e8fd0",
+    "Novara": "#3f7fd0", "Palermo": "#d45d86", "Parma": "#d98a00", "Pescara": "#3f9bd6",
+    "Pisa": "#3468c8", "Reggina": "#8c3a5c", "Roma": "#c0392b", "SPAL": "#4a8fd0",
+    "Salernitana": "#99394a", "Sampdoria": "#2b5cc4", "Sassuolo": "#2b9a54", "Siena": "#7a7a82",
+    "Spezia": "#8a8f99", "Torino": "#96303f", "Treviso": "#3b7cc4", "Udinese": "#6d7480",
+    "Venezia": "#c8741a",
+}
+
+SERIE_A_SHORT_NAMES = {"Hellas Verona": "Verona", "Salernitana": "Salernit."}
+
+# Cómo se nombra cada equipo dentro de una frase en español; los demás van con «el».
+SERIE_A_FEMININE = {"Atalanta", "Cremonese", "Fiorentina", "Juventus", "Lazio", "Reggina", "Roma",
+                    "SPAL", "Salernitana", "Sampdoria"}
+
+# Estadios de la 2026-27 sin nombres publicitarios. Hay que revisarlo cada temporada.
+SERIE_A_AWAY_VENUES = {
+    "Atalanta": "en el Stadio di Bergamo", "Bologna": "en el Renato Dall'Ara", "Cagliari": "en Cagliari",
+    "Como": "en el Giuseppe Sinigaglia", "Fiorentina": "en el Artemio Franchi", "Frosinone": "en el Benito Stirpe",
+    "Genoa": "en el Luigi Ferraris", "Inter": "en San Siro", "Juventus": "en Turín", "Lazio": "en el Olímpico de Roma",
+    "Lecce": "en Via del Mare", "Milan": "en San Siro", "Monza": "en el Brianteo",
+    "Napoli": "en el Diego Armando Maradona", "Parma": "en el Ennio Tardini", "Roma": "en el Olímpico de Roma",
+    "Sassuolo": "en Reggio Emilia", "Torino": "en el Olímpico Grande Torino", "Udinese": "en el Friuli",
+    "Venezia": "en el Pier Luigi Penzo",
+}
+
+
 def javascript_object(values):
     return json.dumps(values, ensure_ascii=False)
 
@@ -125,43 +189,70 @@ def replace_constant(html, name, values):
     return re.sub(r"const " + name + r" = \{.*?\};", lambda match: replacement, html, flags=re.DOTALL)
 
 
-def adapt_to_premier(html):
-    for spanish, english in PREMIER_TEXTS:
-        html = html.replace(spanish, english)
-    team_names = sorted(PREMIER_TEAM_COLORS)
-    spoken_names = {team: PREMIER_SPOKEN_EXCEPTIONS.get(team, "el " + team) for team in team_names}
-    html = replace_constant(html, "TEAM_COLORS", PREMIER_TEAM_COLORS)
-    html = replace_constant(html, "SHORT_NAMES", PREMIER_SHORT_NAMES)
-    html = replace_constant(html, "SPOKEN_NAMES", spoken_names)
-    html = replace_constant(html, "AWAY_VENUES", PREMIER_AWAY_VENUES)
-    # En Inglaterra no hay descensos administrativos ni promociones que distinguir.
-    leftovers = [text for text in SPANISH_LEFTOVERS if text in html]
+@dataclass(frozen=True)
+class Profile:
+    """Lo que cambia en las páginas de una liga respecto a las de la Primera División."""
+
+    texts: list
+    team_colors: dict
+    short_names: dict
+    spoken_names: dict
+    away_venues: dict
+    hours_to_spain: int
+
+
+def spoken_names(teams, exceptions, feminine=frozenset()):
+    return {team: exceptions.get(team, ("la " if team in feminine else "el ") + team) for team in sorted(teams)}
+
+
+PROFILES = {
+    "premier": Profile(PREMIER_TEXTS, PREMIER_TEAM_COLORS, PREMIER_SHORT_NAMES,
+                       spoken_names(PREMIER_TEAM_COLORS, PREMIER_SPOKEN_EXCEPTIONS), PREMIER_AWAY_VENUES, 1),
+    "serie-a": Profile(SERIE_A_TEXTS, SERIE_A_TEAM_COLORS, SERIE_A_SHORT_NAMES,
+                       spoken_names(SERIE_A_TEAM_COLORS, {"Hellas Verona": "el Verona"}, SERIE_A_FEMININE),
+                       SERIE_A_AWAY_VENUES, 0),
+}
+
+
+def adapt(html, profile):
+    for spanish, other in profile.texts:
+        html = html.replace(spanish, other)
+    html = replace_constant(html, "TEAM_COLORS", profile.team_colors)
+    html = replace_constant(html, "SHORT_NAMES", profile.short_names)
+    html = replace_constant(html, "SPOKEN_NAMES", profile.spoken_names)
+    html = replace_constant(html, "AWAY_VENUES", profile.away_venues)
+    html = html.replace("const SPANISH_SHIFT_HOURS = 0;", f"const SPANISH_SHIFT_HOURS = {profile.hours_to_spain};")
+    forbidden = SPANISH_LEFTOVERS + ([] if leagues.ACTIVE.uses_head_to_head else HEAD_TO_HEAD_LEFTOVERS)
+    leftovers = [text for text in forbidden if text in html]
     if leftovers:
-        raise ValueError(f"Quedan restos de la Primera División en una página de la Premier: {leftovers}")
+        raise ValueError(f"Quedan restos de la Primera División en una página de {leagues.ACTIVE.name}: {leftovers}")
     return html
 
 
 def league_selector(file_name, directory):
-    """Línea con las dos ligas; enlaza la misma página de la otra liga."""
+    """Línea con las ligas; enlaza la misma página de cada una."""
     in_site = "docs" in directory.parts
-    premier = leagues.ACTIVE.key == "premier"
-    if in_site:
-        other_href = ("../" if premier else "premier/") + file_name
-    else:
-        other_href = ("../laliga/" if premier else "../premier/") + file_name
     links = []
     for key, league in leagues.LEAGUES.items():
         if key == leagues.ACTIVE.key:
             links.append(f"<strong>{league.name}</strong>")
+            continue
+        if not in_site:
+            href = f"../{key}/{file_name}"
+        elif leagues.ACTIVE.key == "laliga":
+            href = f"{key}/{file_name}"
+        elif key == "laliga":
+            href = f"../{file_name}"
         else:
-            links.append(f'<a href="{other_href}">{league.name}</a>')
+            href = f"../{key}/{file_name}"
+        links.append(f'<a href="{href}">{league.name}</a>')
     return '\n    <div class="paginas ligas">' + " · ".join(links) + "</div>"
 
 
 def write_page(path, html):
     """Escribe una página de la liga activa, adaptada y con el selector de liga."""
-    if leagues.ACTIVE.key == "premier":
-        html = adapt_to_premier(html)
+    if leagues.ACTIVE.key != "laliga":
+        html = adapt(html, PROFILES[leagues.ACTIVE.key])
         # Las páginas informativas son comunes y están junto a las de la Primera División.
         information = "../" if "docs" in path.parent.parts else "../laliga/"
         for name in ("licencia", "privacidad", "acerca", "autor", "enlaces", "cerveza"):

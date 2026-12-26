@@ -27,6 +27,7 @@ from urllib.request import Request, urlopen
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import current_fixtures
 import fetch_sources
+import italian
 import laliga_sources as sources
 import leagues
 import plot_line
@@ -159,6 +160,31 @@ def add_wikipedia_results(wikitext, matches, fixtures, previous, calendar, previ
     return matches + added
 
 
+def add_italian_results(matches, fixtures, previous, calendar):
+    """Añade los resultados del calendario de la temporada en la Wikipedia en italiano."""
+    title = f"Serie_A_{CURRENT_START_YEAR}-{CURRENT_START_YEAR + 1}"
+    try:
+        wikitext = download(f"https://it.wikipedia.org/w/index.php?title={title}&action=raw").decode("utf-8")
+        results = italian.parse_current_results(wikitext)
+    except Exception as error:
+        log(f"AVISO: no se pudo leer la Wikipedia en italiano ({type(error).__name__}: {error})")
+        return matches
+    dates = {(row["home_team"], row["away_team"]): row["date"] for row in calendar}
+    dates.update({(row["home_team"], row["away_team"]): row["date"] for row in previous})
+    today = datetime.now().date().isoformat()
+    added = []
+    for pair, (home_goals, away_goals) in results.items():
+        if pair not in fixtures:
+            log(f"AVISO: {pair[0]} - {pair[1]} no está en el calendario; se ignora")
+            continue
+        # La fecha del calendario es la del sábado o domingo de la jornada: se admite jugar antes.
+        date_played = min(dates[pair], today)
+        added.append({"season": CURRENT_SEASON, "matchday": fixtures[pair], "date": date_played,
+                      "home_team": pair[0], "away_team": pair[1],
+                      "home_goals": home_goals, "away_goals": away_goals})
+    return matches + added
+
+
 def add_openfootball_results(calendar_text, matches, fixtures, previous, calendar, aliases):
     """Añade los resultados que openfootball ya tiene y football-data todavía no ha publicado."""
     known_pairs = {(match["home_team"], match["away_team"]) for match in matches}
@@ -224,10 +250,14 @@ def publish():
 
 def update():
     aliases = sources.load_aliases()
+    if not leagues.ACTIVE.current_from_football_data:
+        aliases = italian.AliasesByKeyword(aliases)
     calendar_text = download(leagues.ACTIVE.openfootball_url.format(season=CURRENT_SEASON)).decode("utf-8")
-    results_url = ("https://www.football-data.co.uk/mmz4281/"
-                   f"{fetch_sources.football_data_code(CURRENT_START_YEAR)}/{leagues.ACTIVE.football_data_division}.csv")
-    results_text = download(results_url).decode("utf-8-sig", errors="replace")
+    results_text = ""
+    if leagues.ACTIVE.current_from_football_data:
+        results_url = ("https://www.football-data.co.uk/mmz4281/"
+                       f"{fetch_sources.football_data_code(CURRENT_START_YEAR)}/{leagues.ACTIVE.football_data_division}.csv")
+        results_text = download(results_url).decode("utf-8-sig", errors="replace")
     fixtures = load_fixtures(calendar_text, aliases)
     matches = load_results(results_text, fixtures, aliases)
 
@@ -244,6 +274,8 @@ def update():
         schedule = wikipedia_results.parse_schedule(wikitext, aliases, CURRENT_START_YEAR)
         matches = add_wikipedia_results(wikitext, matches, fixtures, previous, calendar, previous_fixtures, schedule, aliases)
     else:
+        if not leagues.ACTIVE.current_from_football_data:
+            matches = add_italian_results(matches, fixtures, previous, calendar)
         matches = add_openfootball_results(calendar_text, matches, fixtures, previous, calendar, aliases)
     matches.sort(key=lambda match: (int(match["matchday"]), match["date"], match["home_team"]))
     if len(matches) < len(previous):
@@ -252,7 +284,9 @@ def update():
 
     # Partidos que faltan: calendario de openfootball con la fecha y la hora reales de la próxima jornada.
     try:
-        fixtures_text = download(fetch_sources.FOOTBALL_DATA_FIXTURES_URL).decode("utf-8-sig", errors="replace")
+        fixtures_text = ""
+        if leagues.ACTIVE.current_from_football_data:
+            fixtures_text = download(fetch_sources.FOOTBALL_DATA_FIXTURES_URL).decode("utf-8-sig", errors="replace")
         exact_by_pair = current_fixtures.parse_football_data_fixtures(fixtures_text, aliases)
     except Exception as error:
         log(f"AVISO: no se pudo leer fixtures.csv de football-data ({type(error).__name__}: {error}); se conservan las horas ya conocidas")

@@ -203,7 +203,8 @@ def provisional_ranking(played_matches):
         def tie_break_key(team):
             head_to_head = direct.get(team, {"points": 0, "goals_for": 0, "goals_against": 0})
             total = overall[team]
-            return (head_to_head["points"],
+            return (not standings.lost_playoff(played_matches, team),
+                    head_to_head["points"],
                     head_to_head["goals_for"] - head_to_head["goals_against"],
                     total["goals_for"] - total["goals_against"],
                     total["goals_for"])
