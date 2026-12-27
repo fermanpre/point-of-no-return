@@ -306,7 +306,7 @@ function ensureStandingsDialog() {
     const step = Number(button.getAttribute("data-step"));
     if (step === 0) { standingsDialog.close(); return; }
     const next = standingsState.matchday + step;
-    if (next >= 1 && next <= 38) { standingsState.matchday = next; renderStandings(); }
+    if (next >= 1 && next <= DATA.standings[standingsState.season].order.length) { standingsState.matchday = next; renderStandings(); }
   });
   document.body.appendChild(standingsDialog);
 }
@@ -347,7 +347,7 @@ function renderStandings() {
     '<div class="standings-head"><h3>' + standingsText("title", matchday, season) + "</h3>" +
     '<span class="standings-buttons">' +
     '<button type="button" data-step="-1" aria-label="' + standingsText("previous") + '"' + (matchday === 1 ? " disabled" : "") + ">‹</button>" +
-    '<button type="button" data-step="1" aria-label="' + standingsText("next") + '"' + (matchday === 38 ? " disabled" : "") + ">›</button>" +
+    '<button type="button" data-step="1" aria-label="' + standingsText("next") + '"' + (matchday === data.order.length ? " disabled" : "") + ">›</button>" +
     '<button type="button" data-step="0" aria-label="' + standingsText("close") + '">✕</button></span></div>' +
     '<table class="clasificacion"><tr>' + headings.map(key => "<th" + (optional.includes(key) ? ' class="opcional"' : "") + ">" + standingsText(key) + "</th>").join("") + "</tr>" +
     rows.join("") + "</table>" + '<p class="footnote">' + standingsText("form_note") + "</p>" + recent +
@@ -601,7 +601,7 @@ function draw() {
       "<br><br><b>" + t("max_holder", pointsText(line[index].maximum)) + "</b><br>" + t("seen", line[index].maximum - 1) + "<br>" + shorten(line[index].maximumHolders) +
       (index + 1 >= FIRST_POSITION_SHOWN && line[index].points >= 0 ? "<br><br><b>" + t("min_holder", pointsText(line[index].points)) + "</b><br>" + t("seen", line[index].points + 1) + "<br>" + shorten(line[index].holders) : "");
     if (compare && index < compare.points.length) {
-      html += "<br><br><b>" + pointsText(compare.points[index]) + "</b> · " + flagged(compareKey);
+      html += "<br><br><b>" + pointsText(compare.points[index]) + "</b> · " + teamLink(compareKey, order === "jornada" ? index + 1 : null);
       if (index + 1 >= FIRST_POSITION_SHOWN && line[index].points >= 0) {
         const margin = compare.points[index] - line[index].points;
         html += "<br>" + (margin >= 0 ? "+" : "−") + Math.abs(margin) + " " + t("over_min");

@@ -119,7 +119,47 @@ def load_true_line():
     return true_line
 
 
-def load_standings():
+def current_standings_rows():
+    """Partidos y clasificación tras cada jornada de la temporada en curso: (temporada, partidos, filas).
+
+    Llega hasta la misma jornada que las trayectorias de «add_current_season». Devuelve None si no
+    hay partidos jugados.
+    """
+    path = leagues.ACTIVE.data_directory / "current_season.csv"
+    if not path.exists():
+        return None
+    with open(path, encoding="utf-8", newline="") as handle:
+        matches = list(csv.DictReader(handle))
+    if not matches:
+        return None
+    for match in matches:
+        match["matchday"] = match["away_matchday"] = int(match["matchday"])
+        match["home_goals"] = int(match["home_goals"])
+        match["away_goals"] = int(match["away_goals"])
+    played_by_matchday = Counter(match["matchday"] for match in matches)
+    current_matchday = max(matchday for matchday, played in played_by_matchday.items()
+                           if played >= MATCHES_TO_REACH_A_MATCHDAY)
+    season = matches[0]["season"]
+    all_teams = sorted({match[side] for match in matches for side in ("home_team", "away_team")})
+    rows = []
+    for matchday in range(1, current_matchday + 1):
+        played_matches = standings.played_up_to(matches, matchday)
+        overall = standings.accumulate(played_matches)
+        matches_played = Counter()
+        for match in played_matches:
+            matches_played.update(match[side] for side, counts in
+                                  (("home_team", match["counts_home"]), ("away_team", match["counts_away"])) if counts)
+        ranking = build_tables.provisional_ranking(played_matches)
+        ranking += [team for team in all_teams if team not in ranking]
+        for position, team in enumerate(ranking, start=1):
+            entry = overall.get(team, {"goals_for": 0, "goals_against": 0})
+            rows.append({"season": season, "matchday": matchday, "position": position, "team": team,
+                         "played": matches_played[team], "goals_for": entry["goals_for"],
+                         "goals_against": entry["goals_against"]})
+    return season, matches, rows
+
+
+def load_standings(include_current=False):
     """Clasificación de cada temporada tras cada jornada oficial, en forma compacta.
 
     Devuelve {temporada: {teams, order, played, goalsFor, goalsAgainst, matches}}: «teams» son los
@@ -132,6 +172,9 @@ def load_standings():
     for row in read_rows("standings_by_matchday.csv"):
         rows_by_season.setdefault(row["season"], []).append(row)
     matches_by_season = standings.load_matches_by_season()
+    current = current_standings_rows() if include_current else None
+    if current:
+        season, matches_by_season[season], rows_by_season[season] = current
     standings_by_season = {}
     for season, rows in rows_by_season.items():
         teams = sorted({row["team"] for row in rows})
@@ -434,7 +477,7 @@ def main():
         "margins": load_margins(),
         "movements": load_movements(),
         "trueLine": load_true_line(),
-        "standings": load_standings(),
+        "standings": load_standings(include_current=True),
         "trajectories": {
             "jornada": load_trajectories("points_by_matchday.csv", "matchday"),
             "partidos": load_trajectories("points_by_games_played.csv", games_column),

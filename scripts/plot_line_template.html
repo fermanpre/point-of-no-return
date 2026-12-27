@@ -318,7 +318,7 @@ function draw() {
       "<br><br><b>" + t("max_holder", pointsText(line[index].maximum)) + "</b><br>" + t("seen", line[index].maximum - 1) + "<br>" + shorten(line[index].maximumHolders) +
       (index + 1 >= FIRST_POSITION_SHOWN && line[index].points >= 0 ? "<br><br><b>" + t("min_holder", pointsText(line[index].points)) + "</b><br>" + t("seen", line[index].points + 1) + "<br>" + shorten(line[index].holders) : "");
     if (compare && index < compare.points.length) {
-      html += "<br><br><b>" + pointsText(compare.points[index]) + "</b> · " + flagged(compareKey);
+      html += "<br><br><b>" + pointsText(compare.points[index]) + "</b> · " + teamLink(compareKey, order === "jornada" ? index + 1 : null);
       if (index + 1 >= FIRST_POSITION_SHOWN && line[index].points >= 0) {
         const margin = compare.points[index] - line[index].points;
         html += "<br>" + (margin >= 0 ? "+" : "−") + Math.abs(margin) + " " + t("over_min");
