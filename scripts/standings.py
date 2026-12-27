@@ -18,8 +18,6 @@ import leagues
 import two_points
 
 MATCHES_PATH = leagues.ACTIVE.history_directory / "matches.csv"
-# Temporadas de 2 puntos por victoria; solo en la copia del sitio que las incluye.
-TWO_POINT_SEASONS = two_points.SEASONS[leagues.ACTIVE.key] if leagues.TWO_POINTS else frozenset()
 POINTS_FOR_WIN = 3
 POINTS_FOR_DRAW = 1
 MATCHES_PER_SEASON = 380
@@ -38,22 +36,9 @@ def load_matches_by_season():
     return matches_by_season
 
 
-def official_positions():
-    """{(temporada, equipo): puesto} de las temporadas de 2 puntos, para sus desempates."""
-    global _official_positions
-    if _official_positions is None:
-        with open(leagues.ACTIVE.history_directory / "standings_final.csv", encoding="utf-8", newline="") as handle:
-            _official_positions = {(row["season"], row["team"]): int(row["position"])
-                                   for row in csv.DictReader(handle) if row["season"] in TWO_POINT_SEASONS}
-    return _official_positions
-
-
-_official_positions = None
-
-
-def match_points(goals_for, goals_against, season=None):
+def match_points(goals_for, goals_against):
     if goals_for > goals_against:
-        return 2 if season in TWO_POINT_SEASONS else POINTS_FOR_WIN
+        return POINTS_FOR_WIN
     if goals_for == goals_against:
         return POINTS_FOR_DRAW
     return 0
@@ -85,7 +70,7 @@ def accumulate(matches, teams=None):
             if not counts:
                 continue
             entry = table.setdefault(team, {"points": 0, "goals_for": 0, "goals_against": 0})
-            entry["points"] += match_points(goals_for, goals_against, match.get("season"))
+            entry["points"] += match_points(goals_for, goals_against)
             entry["goals_for"] += goals_for
             entry["goals_against"] += goals_against
     return table
@@ -109,14 +94,10 @@ def final_standings(season_matches, adjustments=None):
     for team, entry in overall.items():
         teams_by_points.setdefault(entry["points"], []).append(team)
 
-    # En las temporadas de 2 puntos los desempates variaban: manda el puesto de la clasificación publicada.
-    season = season_matches[0].get("season")
     ordered = []
     for points in sorted(teams_by_points, reverse=True):
         tied_teams = teams_by_points[points]
-        if len(tied_teams) > 1 and season in TWO_POINT_SEASONS:
-            tied_teams = sorted(tied_teams, key=lambda team: official_positions()[(season, team)])
-        elif len(tied_teams) > 1:
+        if len(tied_teams) > 1:
             head_to_head = accumulate(season_matches, set(tied_teams)) if leagues.ACTIVE.uses_head_to_head else {}
 
             def tie_break_key(team):

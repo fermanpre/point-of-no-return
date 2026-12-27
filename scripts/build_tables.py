@@ -92,8 +92,8 @@ def team_matches(season_matches):
     """Devuelve {equipo: [(partido, puntos_del_equipo)]} para la temporada."""
     by_team = {}
     for match in season_matches:
-        home_points = standings.match_points(match["home_goals"], match["away_goals"], match.get("season"))
-        away_points = standings.match_points(match["away_goals"], match["home_goals"], match.get("season"))
+        home_points = standings.match_points(match["home_goals"], match["away_goals"])
+        away_points = standings.match_points(match["away_goals"], match["home_goals"])
         by_team.setdefault(match["home_team"], []).append((match, home_points))
         # Sin jornada oficial, el visitante lleva su propio número de partido.
         away_view = dict(match, matchday=match.get("away_matchday", match["matchday"]))
@@ -188,12 +188,6 @@ def provisional_ranking(played_matches):
     ellos ya han jugado ida y vuelta; si no, decide la diferencia de goles general.
     """
     overall = standings.accumulate(played_matches)
-    season = played_matches[0].get("season")
-    # Con la temporada de 2 puntos completa, el puesto publicado.
-    if season in standings.TWO_POINT_SEASONS and len(played_matches) == standings.MATCHES_PER_SEASON \
-            and all(match.get("counts_home", True) and match.get("counts_away", True) for match in played_matches):
-        positions = standings.official_positions()
-        return sorted(overall, key=lambda team: positions[(season, team)])
     teams_by_points = {}
     for team, entry in overall.items():
         teams_by_points.setdefault(entry["points"], []).append(team)

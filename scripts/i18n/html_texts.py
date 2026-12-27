@@ -7,9 +7,9 @@ si encuentra un texto inglés que no esté aquí.
 
 # (inglés, francés, italiano)
 TEXTS = [
-    ("The switch in the header adds the seasons with 20 teams and 2 points for a win, from 1905-06 on. They are not comparable like for like: a different points system changes the teams' incentives.",
-     "L'interrupteur de l'en-tête ajoute les saisons à 20 équipes et 2 points par victoire, depuis 1905-06. Elles ne sont pas homogènes avec les autres : un barème différent change les incitations des équipes.",
-     "L'interruttore nell'intestazione aggiunge le stagioni con 20 squadre e 2 punti a vittoria, dal 1905-06. Non sono omogenee con le altre: un diverso sistema di punteggio cambia gli incentivi delle squadre."),
+    ("The switch in the header adds the seasons with 20 teams and 2 points for a win, from 1905-06 on. They are not comparable like for like: a different points system changes the teams' incentives. So that they can be compared, their points and relegations are recalculated with 3 points for a win.",
+     "L'interrupteur de l'en-tête ajoute les saisons à 20 équipes et 2 points par victoire, depuis 1905-06. Elles ne sont pas homogènes avec les autres : un barème différent change les incitations des équipes. Pour les comparer, leurs points et relégations sont recalculés avec 3 points par victoire.",
+     "L'interruttore nell'intestazione aggiunge le stagioni con 20 squadre e 2 punti a vittoria, dal 1905-06. Non sono omogenee con le altre: un diverso sistema di punteggio cambia gli incentivi delle squadre. Per poterle confrontare, punti e retrocessioni sono ricalcolati con 3 punti a vittoria."),
     ("About", "À propos", "Informazioni"),
     ("What this site is and how it is maintained.", "Ce qu'est ce site et comment il est tenu à jour.", "Che cos'è questo sito e come viene aggiornato."),
     ("What it is", "Ce que c'est", "Che cos'è"),

@@ -226,5 +226,7 @@ PONR_TWO_POINTS=1 PONR_LEAGUE=premier python scripts/plot_line.py
 PONR_TWO_POINTS=1 python scripts/build_combined.py
 ```
 
-Los resultados salen de `jalapic/engsoccerdata` y el puesto final, de las tablas de la Wikipedia en inglés. Difieren en 10 filas (algún gol y tres resultados); `build_two_points.py` las lista. Francia 1991-92 no tiene tabla legible y se ordena por puntos y diferencia de goles. `engsoccerdata` no se descarga solo: los CSV `england`, `spain`, `italy` y `france` de `data-raw/` van en `data/raw/two-points/`, y los artículos de cada temporada en su subcarpeta `wiki/`.
+Para que sean comparables, sus puntos, clasificaciones y descensos se **recalculan con 3 puntos por victoria** y los desempates actuales de cada liga: descienden los tres últimos de esa tabla, aunque entonces bajaran otros. Las temporadas en las que cambia algún equipo están en `data/con-2-puntos/cambios.csv` y la copia del sitio las enseña en un desplegable.
+
+Los resultados salen de `jalapic/engsoccerdata`; las sanciones y el contraste, de las tablas de la Wikipedia en inglés. Difieren en 10 filas (algún gol y tres resultados); `build_two_points.py` las lista. Francia 1991-92 no tiene una tabla legible para contrastar. `engsoccerdata` no se descarga solo: los CSV `england`, `spain`, `italy` y `france` de `data-raw/` van en `data/raw/two-points/`, y los artículos de cada temporada en su subcarpeta `wiki/`.
 

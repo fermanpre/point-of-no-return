@@ -1,7 +1,9 @@
 """Genera data/con-2-puntos/<liga>/: los datos de cada liga más sus temporadas de 2 puntos.
 
 - Resultados y fechas: engsoccerdata (GPL), en data/raw/two-points/.
-- Puesto final y sanciones: tablas de la Wikipedia en inglés, en data/raw/two-points/wiki/.
+- Sanciones y contraste de resultados: tablas de la Wikipedia en inglés, en data/raw/two-points/wiki/.
+- Puntos y puesto final: recalculados con 3 puntos por victoria y los desempates del resto del sitio.
+  Los equipos que así entran o salen de los tres últimos quedan en data/con-2-puntos/cambios.csv.
 - Ninguna fuente dice la jornada: la de cada equipo es el número de partido que ha jugado.
 
 Uso:
@@ -15,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import leagues
+import standings
 import two_points
 from season_tables import write_csv
 
@@ -82,49 +85,52 @@ def wikipedia_rows(key, season):
     return rows
 
 
-def final_table(key, season, matches, warnings):
+def penalties(key, season, matches, warnings):
+    """{equipo: sanción de puntos} según Wikipedia, que además sirve para contrastar los resultados."""
     records = records_from_matches(matches)
-
-    def computed_key(team):
-        won, drawn, lost, scored, conceded = records[team]
-        return (2 * won + drawn, scored - conceded, scored)
-
-    ordered, adjustments = [], {}
     rows = wikipedia_rows(key, season)
     if rows is None or len(rows) != 20:
-        warnings.append(f"{key} {season}: sin tabla de Wikipedia; orden por puntos y diferencia de goles")
-        ordered = sorted(records, key=computed_key, reverse=True)
-    else:
-        pending = dict(records)
-        matched = []
-        for record, adjustment in rows:
-            # El equipo cuyo récord se parece más: cero diferencias salvo errores de una de las fuentes.
-            team = min(pending, key=lambda name: sum(abs(a - b) for a, b in zip(pending[name], record)))
-            difference = sum(abs(a - b) for a, b in zip(pending[team], record))
-            matched.append((team, difference, record))
-            del pending[team]
-            if adjustment:
-                adjustments[team] = adjustment
-        for team, difference, record in matched:
-            if difference:
-                warnings.append(f"{key} {season} {team}: resultados {records[team]}, Wikipedia {record}")
-        ordered = [team for team, _, _ in matched]
-        points = [computed_key(team)[0] + adjustments.get(team, 0) for team in ordered]
-        if points != sorted(points, reverse=True):
-            warnings.append(f"{key} {season}: el orden de Wikipedia no cuadra con los puntos; se ordena por puntos")
-            ordered.sort(key=lambda team: -(computed_key(team)[0] + adjustments.get(team, 0)))
+        warnings.append(f"{key} {season}: sin tabla de Wikipedia para contrastar")
+        return {}
+    pending = dict(records)
+    adjustments = {}
+    for record, adjustment in rows:
+        # El equipo cuyo récord se parece más: cero diferencias salvo errores de una de las fuentes.
+        team = min(pending, key=lambda name: sum(abs(a - b) for a, b in zip(pending[name], record)))
+        if pending[team] != record:
+            warnings.append(f"{key} {season} {team}: resultados {records[team]}, Wikipedia {record}")
+        del pending[team]
+        if adjustment:
+            adjustments[team] = adjustment
+    return adjustments
+
+
+def final_table(key, season, matches, adjustments):
+    """Clasificación final con 3 puntos por victoria y los desempates actuales de la liga."""
+    records = records_from_matches(matches)
+    # Los desempates dependen de la liga activa.
+    leagues.ACTIVE = leagues.LEAGUES[key]
     table = []
-    for position, team in enumerate(ordered, start=1):
+    for position, row in enumerate(standings.final_standings(matches, adjustments), start=1):
+        team = row[0]
         won, drawn, lost, scored, conceded = records[team]
         table.append({"season": season, "position": position, "team": team, "played": 38, "won": won, "drawn": drawn,
                       "lost": lost, "goals_for": scored, "goals_against": conceded,
-                      "adjustment": adjustments.get(team, 0), "points": 2 * won + drawn + adjustments.get(team, 0),
+                      "adjustment": adjustments.get(team, 0), "points": 3 * won + drawn + adjustments.get(team, 0),
                       "status": ""})
     return table
 
 
+def bottom_three_with_two_points(table):
+    """Los tres últimos con el recuento original, para señalar qué cambia."""
+    def original_key(row):
+        return (2 * row["won"] + row["drawn"] + row["adjustment"], row["goals_for"] - row["goals_against"], row["goals_for"])
+    return {row["team"] for row in sorted(table, key=original_key)[:3]}
+
+
 def main():
     warnings = []
+    changes = []
     for key, start_years in two_points.START_YEARS.items():
         base_directory = leagues.LEAGUES[key].data_directory
         target_directory = leagues.REPOSITORY_ROOT / "data" / two_points.SITE_FOLDER / key
@@ -134,7 +140,12 @@ def main():
         for year in start_years:
             season = f"{year}-{(year + 1) % 100:02d}"
             matches = build_matches(key, season, source_rows)
-            table = final_table(key, season, matches, warnings)
+            table = final_table(key, season, matches, penalties(key, season, matches, warnings))
+            original = bottom_three_with_two_points(table)
+            recalculated = {row["team"] for row in table[-3:]}
+            if original != recalculated:
+                changes.append({"league": key, "season": season, "before": " / ".join(sorted(original - recalculated)),
+                                "after": " / ".join(sorted(recalculated - original))})
             rows["matches.csv"].extend(matches)
             rows["standings_final.csv"].extend(table)
             # Como en el resto del sitio: descienden siempre los tres últimos.
@@ -149,6 +160,9 @@ def main():
                 columns.insert(columns.index("matchday") + 1, "away_matchday")
             write_csv(target_directory / name, columns, rows[name])
         print(f"{key}: {len(start_years)} temporadas añadidas")
+    write_csv(leagues.REPOSITORY_ROOT / "data" / two_points.SITE_FOLDER / "cambios.csv",
+              ["league", "season", "before", "after"], changes)
+    print(f"temporadas en las que cambia algún descenso: {len(changes)}")
     for warning in warnings:
         print("aviso:", warning)
 
