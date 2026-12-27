@@ -314,12 +314,13 @@ def adapt(html, profile):
     return html
 
 
-def league_selector(file_name, directory):
+def league_selector(file_name, directory, current=None):
     """Línea con las ligas; enlaza la misma página de cada una."""
     in_site = "docs" in directory.parts
+    current = current or leagues.ACTIVE.key
     links = []
     for key, league in leagues.LEAGUES.items():
-        if key == leagues.ACTIVE.key:
+        if key == current:
             links.append(f"<strong>{league.name}</strong>")
             continue
         # Las páginas de temporada en curso no existen en todas las ligas: se enlaza la principal.
@@ -328,13 +329,22 @@ def league_selector(file_name, directory):
             target = "index.html" if in_site else "line_of_no_return.html"
         if not in_site:
             href = f"../{key}/{target}"
-        elif leagues.ACTIVE.key == "laliga":
+        elif current == "laliga":
             href = f"{key}/{target}"
         elif key == "laliga":
             href = f"../{target}"
         else:
             href = f"../{key}/{target}"
         links.append(f'<a href="{href}">{league.name}</a>')
+    # Las cuatro juntas: sin páginas de temporada en curso.
+    target = file_name
+    if file_name in SEASON_PAGES:
+        target = "index.html" if in_site else "line_of_no_return.html"
+    if current == leagues.COMBINED_KEY:
+        links.append(f"<strong>{leagues.COMBINED_NAME}</strong>")
+    else:
+        prefix = "" if in_site and current == "laliga" else "../"
+        links.append(f'<a href="{prefix}{leagues.COMBINED_KEY}/{target}">{leagues.COMBINED_NAME}</a>')
     return '\n    <div class="paginas ligas">' + " · ".join(links) + "</div>"
 
 

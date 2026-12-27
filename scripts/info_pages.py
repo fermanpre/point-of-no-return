@@ -100,7 +100,7 @@ def page_beer():
 def page_links():
     body = [
         block("h2", "Fuentes de los datos", "Data sources"),
-        block("p", "Las dos ligas usan football-data.co.uk y TheSportsDB.", "Both leagues use football-data.co.uk and TheSportsDB."),
+        block("p", "La Primera División y la Premier League usan football-data.co.uk; todas las ligas, TheSportsDB.", "The Primera División and the Premier League use football-data.co.uk; all leagues use TheSportsDB."),
         '<ul class="lista-enlaces">',
         link_item("https://www.football-data.co.uk/data.php", "football-data.co.uk", "football-data.co.uk",
                   "Resultados y fechas de los partidos.", "Match results and dates."),
@@ -234,8 +234,8 @@ EXTRA_CSS = """
 PAGE_SCRIPT = """
 <script>
 const SITE_TEXT = {
-  es: { title: "La línea de no retorno", breadcrumb: "Primera División y Premier League", nav_main: "Principal", nav_track: "Seguimiento", nav_next: "Próximo partido", nav_pred: "Predictor", nav_hist: "Historial", nav_min: "Punto de no retorno", nav_max: "Punto máximo de retorno", theme_button: "Claro / oscuro" },
-  en: { title: "The point of no return", breadcrumb: "Primera División and Premier League", nav_main: "Main", nav_track: "Tracker", nav_next: "Next match", nav_pred: "Predictor", nav_hist: "History", nav_min: "Point of no return", nav_max: "Point of maximum return", theme_button: "Light / Dark" }
+  es: { title: "La línea de no retorno", breadcrumb: "Primera División, Premier League, Serie A y Ligue 1", nav_main: "Principal", nav_track: "Seguimiento", nav_next: "Próximo partido", nav_pred: "Predictor", nav_hist: "Historial", nav_min: "Punto de no retorno", nav_max: "Punto máximo de retorno", theme_button: "Claro / oscuro" },
+  en: { title: "The point of no return", breadcrumb: "Primera División, Premier League, Serie A and Ligue 1", nav_main: "Main", nav_track: "Tracker", nav_next: "Next match", nav_pred: "Predictor", nav_hist: "History", nav_min: "Point of no return", nav_max: "Point of maximum return", theme_button: "Light / Dark" }
 };
 function applyLanguage(language) {
   document.documentElement.setAttribute("lang", language);

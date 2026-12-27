@@ -127,4 +127,9 @@ LEAGUES = {
 }
 
 
+# Página agregada de las cuatro ligas (build_combined.py): carpeta y nombre en el selector.
+COMBINED_KEY = "europa"
+COMBINED_NAME = '<span class="i18n-es">Las cuatro</span><span class="i18n-en">All four</span>'
+
+
 ACTIVE = LEAGUES[os.environ.get("PONR_LEAGUE", "laliga")]

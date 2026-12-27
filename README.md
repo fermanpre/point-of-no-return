@@ -194,3 +194,11 @@ PONR_LEAGUE=ligue-1 python scripts/plot_line.py
 - Fuera: 1995-96 (13 partidos dudosos) y 2019-20 (suspendida en la jornada 28).
 - Tres partidos dados por ganados en los despachos cuentan con sus puntos oficiales y el marcador del campo.
 - Los 7.220 resultados se contrastaron con football-data.co.uk: solo difieren dos de esos partidos.
+
+## Las cuatro ligas juntas
+
+```
+python scripts/build_combined.py
+```
+
+Escribe en `docs/europa/` el gráfico principal, las dos páginas de retorno y el historial de las cuatro ligas. No recalcula nada: toma, jornada a jornada, el valor más extremo de los de cada liga, con sus equipos (108 temporadas de 1988-89 a 2025-26, sin temporada en curso). Hay que volver a ejecutarlo si cambian los datos históricos o las plantillas; la tarea programada no lo necesita.

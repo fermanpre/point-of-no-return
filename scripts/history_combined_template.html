@@ -1,0 +1,171 @@
+<style>
+  :root { --esp:#2a78d6; --eng:#eb6834; --ita:#1baf7a; --fra:#b88a00; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --esp:#3987e5; --eng:#d95926; --ita:#199e70; --fra:#c98500; } }
+  :root[data-theme="dark"] { --esp:#3987e5; --eng:#d95926; --ita:#199e70; --fra:#c98500; }
+  .legend { flex-wrap:wrap; }
+  .legend .marker { display:inline-block; margin-right:4px; }
+  .tabla-ancha { overflow-x:auto; }
+</style>
+<main>
+  <h1 data-i18n="title_hist"></h1>
+  <p data-i18n="intro_hist"></p>
+  <div class="filters">
+    <label><span data-i18n="place_label"></span> <select id="place"><option value="17" data-i18n="place_17"></option><option value="16" data-i18n="place_16"></option></select></label>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div id="chart" class="chart"><svg id="svg" viewBox="0 0 1100 480" role="img" data-i18n-aria="chart_aria"></svg><div id="tooltip" class="tooltip"></div></div>
+  <h2 data-i18n="summary_title"></h2>
+  <div class="tabla-ancha"><table id="summary"></table></div>
+  <h2 data-i18n="table_title"></h2>
+  <p class="footnote" data-i18n="table_note"></p>
+  <div class="tabla-ancha"><table id="table"></table></div>
+</main>
+<script>
+const DATA = __DATA__;
+const narrowScreen = window.matchMedia("(max-width:600px)");
+let WIDTH, HEIGHT, LEFT, RIGHT, BOTTOM;
+function setChartSize() {
+  [WIDTH, HEIGHT, LEFT, RIGHT, BOTTOM] = narrowScreen.matches ? [340, 390, 36, 12, 60] : [1100, 480, 40, 30, 44];
+}
+setChartSize();
+narrowScreen.addEventListener("change", () => { setChartSize(); render(); });
+const TOP = 16;
+const LEAGUES = Object.keys(DATA.names);
+const color = league => "var(--" + DATA.codes[league].toLowerCase() + ")";
+// Cada liga lleva además una forma propia, para no depender solo del color.
+const SHAPES = { laliga: "●", premier: "■", "serie-a": "▲", "ligue-1": "◆" };
+const TEXT = {
+  es: {
+    doc_title: "Historial de las cuatro ligas",
+    title_hist: "Historial: las cuatro ligas",
+    intro_hist: "Los puntos que hicieron falta cada temporada, liga por liga: los del primero que descendió (el 18.º) o los del último que se salvó (el 17.º), con la clasificación final en el campo. Solo temporadas de 20 equipos y 3 puntos.",
+    chart_aria: "Puntos finales del 17.º o del 18.º en cada temporada y liga",
+    place_label: "Puesto", place_17: "18.º: primero que descendió", place_16: "17.º: último que se salvó",
+    summary_title: "Resumen por liga", league: "Liga", seasons: "Temporadas", average_17: "Media del 17.º", average_18: "Media del 18.º",
+    most_down: "Más puntos de un descendido", fewest_up: "Menos puntos de un salvado",
+    table_title: "Temporada a temporada", table_note: "En cada celda, puntos del 17.º y del 18.º. † La realidad no fue exactamente «bajan los tres últimos»; el detalle, en la página de su liga.",
+    col_season: "Temporada", points: "puntos"
+  },
+  en: {
+    doc_title: "History of the four leagues",
+    title_hist: "History: the four leagues",
+    intro_hist: "The points it took each season, league by league: those of the first team to go down (18th) or of the last one to stay up (17th), with the final table on the pitch. Only seasons with 20 teams and 3 points.",
+    chart_aria: "Final points of the 17th or 18th in each season and league",
+    place_label: "Position", place_17: "18th: first team to go down", place_16: "17th: last team to stay up",
+    summary_title: "Summary by league", league: "League", seasons: "Seasons", average_17: "17th, average", average_18: "18th, average",
+    most_down: "Most points by a relegated team", fewest_up: "Fewest points by a surviving team",
+    table_title: "Season by season", table_note: "Each cell: points of the 17th and the 18th. † Reality was not exactly “the bottom three go down”; see the league’s own page.",
+    col_season: "Season", points: "points"
+  }
+};
+__COMMON__
+
+const allSeasons = () => {
+  const years = LEAGUES.flatMap(league => Object.keys(DATA.finals[league]).map(season => Number(season.slice(0, 4))));
+  const first = Math.min(...years), last = Math.max(...years);
+  return Array.from({ length: last - first + 1 }, (_, offset) => (first + offset) + "-" + String((first + offset + 1) % 100).padStart(2, "0"));
+};
+const mark = (league, season) => DATA.special[league].includes(season) ? " †" : "";
+const svg = document.getElementById("svg");
+const tooltip = document.getElementById("tooltip");
+const placeSelect = document.getElementById("place");
+
+function node(name, attributes, text) {
+  const item = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const [attribute, value] of Object.entries(attributes)) item.setAttribute(attribute, value);
+  if (text !== undefined) item.textContent = text;
+  svg.appendChild(item);
+  return item;
+}
+
+function drawChart() {
+  const place = Number(placeSelect.value);
+  const seasons = allSeasons();
+  const values = league => seasons.map(season => DATA.finals[league][season] ? DATA.finals[league][season][place][1] : null);
+  const everything = LEAGUES.flatMap(values).filter(value => value !== null);
+  const yMin = Math.floor(Math.min(...everything) / 5) * 5 - 5;
+  const yMax = Math.ceil(Math.max(...everything) / 5) * 5 + 5;
+  const x = index => LEFT + 6 + index * (WIDTH - LEFT - RIGHT - 12) / (seasons.length - 1);
+  const y = points => HEIGHT - BOTTOM - (points - yMin) * (HEIGHT - TOP - BOTTOM) / (yMax - yMin);
+  svg.setAttribute("viewBox", "0 0 " + WIDTH + " " + HEIGHT);
+  svg.textContent = "";
+  for (let points = yMin; points <= yMax; points += 5) {
+    node("line", { x1:LEFT, x2:WIDTH - RIGHT, y1:y(points), y2:y(points), stroke:"var(--grid)" });
+    node("text", { x:LEFT - 8, y:y(points) + 4, "text-anchor":"end" }, points);
+  }
+  const step = narrowScreen.matches ? 6 : 3;
+  seasons.forEach((season, index) => {
+    if (index % step) return;
+    node("text", { x:x(index), y:HEIGHT - BOTTOM + 18, "text-anchor":"middle" }, narrowScreen.matches ? season.slice(2) : season);
+  });
+  LEAGUES.forEach(league => {
+    const series = values(league);
+    let path = "";
+    series.forEach((value, index) => {
+      if (value !== null) path += (path && series[index - 1] !== null ? "L" : "M") + x(index) + " " + y(value);
+    });
+    node("path", { d:path, fill:"none", stroke:color(league), "stroke-width":2, "stroke-linejoin":"round" });
+    series.forEach((value, index) => {
+      if (value !== null) node("text", { x:x(index), y:y(value) + 4, "text-anchor":"middle", style:"fill:" + color(league) + ";font-size:11px" }, SHAPES[league]);
+    });
+  });
+  const crosshair = node("line", { y1:TOP, y2:HEIGHT - BOTTOM, stroke:"var(--axis)", visibility:"hidden" });
+  const hitArea = node("rect", { x:LEFT, y:TOP, width:WIDTH - LEFT - RIGHT, height:HEIGHT - TOP - BOTTOM, fill:"transparent", style:"touch-action:pan-y" });
+  const show = event => {
+    const box = svg.getBoundingClientRect();
+    const scale = box.width / WIDTH;
+    const gap = (WIDTH - LEFT - RIGHT - 12) / (seasons.length - 1);
+    const index = Math.max(0, Math.min(seasons.length - 1, Math.round(((event.clientX - box.left) / scale - LEFT - 6) / gap)));
+    const season = seasons[index];
+    crosshair.setAttribute("x1", x(index));
+    crosshair.setAttribute("x2", x(index));
+    crosshair.setAttribute("visibility", "visible");
+    tooltip.innerHTML = "<b>" + season + "</b><br>" + LEAGUES.filter(league => DATA.finals[league][season]).map(league => {
+      const [team, points] = DATA.finals[league][season][place];
+      return '<span style="color:' + color(league) + '">' + SHAPES[league] + "</span> " + DATA.codes[league] + " · " + crest(team) + teamName(team) + mark(league, season) + " · " + points;
+    }).join("<br>");
+    tooltip.style.display = "block";
+    const left = x(index) * scale;
+    tooltip.style.left = Math.max(0, Math.min(box.width - tooltip.offsetWidth, left > box.width / 2 ? left - tooltip.offsetWidth - 12 : left + 12)) + "px";
+    tooltip.style.top = "12px";
+  };
+  hitArea.addEventListener("pointermove", show);
+  hitArea.addEventListener("pointerdown", show);
+  hitArea.addEventListener("pointerleave", event => {
+    if (event.pointerType !== "mouse") return;
+    tooltip.style.display = "none";
+    crosshair.setAttribute("visibility", "hidden");
+  });
+}
+
+function drawTables() {
+  const rows = LEAGUES.map(league => {
+    const entries = Object.entries(DATA.finals[league]).map(([season, table]) => ({ season, survivor: table[16], relegated: table[17] }));
+    const average = name => decimalText(entries.reduce((sum, item) => sum + item[name][1], 0) / entries.length, 1);
+    const record = (name, better) => entries.reduce((best, item) => better(item[name][1], best[name][1]) ? item : best);
+    const down = record("relegated", (value, current) => value > current);
+    const up = record("survivor", (value, current) => value < current);
+    const describe = (item, name) => item[name][1] + " · " + teamName(item[name][0]) + " " + item.season + mark(league, item.season);
+    return '<tr><td><span style="color:' + color(league) + '">' + SHAPES[league] + "</span> " + DATA.names[league] + "</td><td>" +
+      [entries.length, average("survivor"), average("relegated"), describe(down, "relegated"), describe(up, "survivor")].join("</td><td>") + "</td></tr>";
+  });
+  document.getElementById("summary").innerHTML = "<tr><th>" + ["league", "seasons", "average_17", "average_18", "most_down", "fewest_up"].map(key => t(key)).join("</th><th>") + "</th></tr>" + rows.join("");
+  document.getElementById("table").innerHTML = "<tr><th>" + t("col_season") + "</th>" + LEAGUES.map(league => "<th>" + DATA.codes[league] + "</th>").join("") + "</tr>" +
+    allSeasons().reverse().map(season => "<tr><td>" + season + "</td>" + LEAGUES.map(league => {
+      const table = DATA.finals[league][season];
+      return "<td>" + (table ? table[16][1] + " / " + table[17][1] + mark(league, season) : "—") + "</td>";
+    }).join("") + "</tr>").join("");
+}
+
+function render() {
+  document.getElementById("legend").innerHTML = LEAGUES.map(league =>
+    '<span><span class="marker" style="color:' + color(league) + '">' + SHAPES[league] + "</span>" + DATA.names[league] + "</span>").join("");
+  drawChart();
+  drawTables();
+}
+document.addEventListener("pointerdown", event => {
+  if (!event.target.closest(".chart")) tooltip.style.display = "none";
+});
+placeSelect.addEventListener("change", drawChart);
+initPage();
+</script>
