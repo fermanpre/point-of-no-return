@@ -1,4 +1,1144 @@
 season,matchday,away_matchday,date,home_team,away_team,home_goals,away_goals,matchday_source
+1988-89,1,1,1988-07-15,Nantes,Monaco,1,1,inferida
+1988-89,1,1,1988-07-16,Bordeaux,Auxerre,2,0,inferida
+1988-89,1,1,1988-07-16,Cannes,Caen,2,0,inferida
+1988-89,1,1,1988-07-16,Laval,Lille,1,2,inferida
+1988-89,1,1,1988-07-16,Lens,Toulon,0,1,inferida
+1988-89,1,1,1988-07-16,Marseille,Montpellier,1,1,inferida
+1988-89,1,1,1988-07-16,Metz,Paris SG,0,1,inferida
+1988-89,1,1,1988-07-16,Nice,Saint-Étienne,1,0,inferida
+1988-89,1,1,1988-07-16,Racing Paris,Toulouse,0,1,inferida
+1988-89,1,1,1988-07-16,Strasbourg,Sochaux,0,3,inferida
+1988-89,2,2,1988-07-23,Auxerre,Laval,2,1,inferida
+1988-89,2,2,1988-07-23,Caen,Nantes,2,3,inferida
+1988-89,2,2,1988-07-23,Lille,Marseille,2,1,inferida
+1988-89,2,2,1988-07-23,Monaco,Cannes,2,0,inferida
+1988-89,2,2,1988-07-23,Montpellier,Nice,1,1,inferida
+1988-89,2,2,1988-07-23,Saint-Étienne,Strasbourg,0,0,inferida
+1988-89,2,2,1988-07-23,Sochaux,Racing Paris,2,0,inferida
+1988-89,2,2,1988-07-23,Toulon,Metz,1,0,inferida
+1988-89,2,2,1988-07-23,Toulouse,Lens,2,1,inferida
+1988-89,2,2,1988-09-14,Paris SG,Bordeaux,1,1,inferida
+1988-89,3,3,1988-07-26,Bordeaux,Montpellier,2,1,inferida
+1988-89,3,3,1988-07-27,Cannes,Paris SG,0,3,inferida
+1988-89,3,3,1988-07-27,Laval,Toulouse,2,0,inferida
+1988-89,3,3,1988-07-27,Lens,Auxerre,0,1,inferida
+1988-89,3,3,1988-07-27,Marseille,Sochaux,0,0,inferida
+1988-89,3,3,1988-07-27,Metz,Caen,1,0,inferida
+1988-89,3,3,1988-07-27,Monaco,Lille,1,1,inferida
+1988-89,3,3,1988-07-27,Nantes,Toulon,0,0,inferida
+1988-89,3,3,1988-07-27,Racing Paris,Saint-Étienne,3,1,inferida
+1988-89,3,3,1988-07-27,Strasbourg,Nice,3,0,inferida
+1988-89,4,4,1988-07-30,Auxerre,Metz,2,1,inferida
+1988-89,4,4,1988-07-30,Caen,Monaco,0,3,inferida
+1988-89,4,4,1988-07-30,Lille,Bordeaux,0,1,inferida
+1988-89,4,4,1988-07-30,Montpellier,Strasbourg,1,0,inferida
+1988-89,4,4,1988-07-30,Nice,Racing Paris,3,2,inferida
+1988-89,4,4,1988-07-30,Paris SG,Nantes,1,0,inferida
+1988-89,4,4,1988-07-30,Saint-Étienne,Lens,2,4,inferida
+1988-89,4,4,1988-07-30,Sochaux,Laval,3,0,inferida
+1988-89,4,4,1988-07-30,Toulon,Cannes,3,0,inferida
+1988-89,4,4,1988-07-30,Toulouse,Marseille,0,0,inferida
+1988-89,5,5,1988-08-06,Bordeaux,Toulon,1,1,inferida
+1988-89,5,5,1988-08-06,Caen,Montpellier,0,1,inferida
+1988-89,5,5,1988-08-06,Cannes,Toulouse,5,1,inferida
+1988-89,5,5,1988-08-06,Laval,Saint-Étienne,1,1,inferida
+1988-89,5,5,1988-08-06,Lens,Sochaux,2,2,inferida
+1988-89,5,5,1988-08-06,Marseille,Nice,3,2,inferida
+1988-89,5,5,1988-08-06,Metz,Lille,3,1,inferida
+1988-89,5,5,1988-08-06,Monaco,Paris SG,1,0,inferida
+1988-89,5,5,1988-08-06,Nantes,Auxerre,3,2,inferida
+1988-89,5,5,1988-08-06,Racing Paris,Strasbourg,2,1,inferida
+1988-89,6,6,1988-08-12,Saint-Étienne,Marseille,0,0,inferida
+1988-89,6,6,1988-08-13,Auxerre,Cannes,0,0,inferida
+1988-89,6,6,1988-08-13,Lille,Nantes,0,1,inferida
+1988-89,6,6,1988-08-13,Montpellier,Racing Paris,0,0,inferida
+1988-89,6,6,1988-08-13,Nice,Laval,1,0,inferida
+1988-89,6,6,1988-08-13,Paris SG,Caen,3,0,inferida
+1988-89,6,6,1988-08-13,Sochaux,Bordeaux,1,1,inferida
+1988-89,6,6,1988-08-13,Strasbourg,Lens,4,1,inferida
+1988-89,6,6,1988-08-13,Toulon,Monaco,1,0,inferida
+1988-89,6,6,1988-08-13,Toulouse,Metz,2,1,inferida
+1988-89,7,7,1988-08-17,Bordeaux,Saint-Étienne,5,0,inferida
+1988-89,7,7,1988-08-17,Caen,Toulon,2,1,inferida
+1988-89,7,7,1988-08-17,Cannes,Lille,1,0,inferida
+1988-89,7,7,1988-08-17,Laval,Strasbourg,1,0,inferida
+1988-89,7,7,1988-08-17,Lens,Montpellier,0,0,inferida
+1988-89,7,7,1988-08-17,Marseille,Racing Paris,2,0,inferida
+1988-89,7,7,1988-08-17,Metz,Nice,1,0,inferida
+1988-89,7,7,1988-08-17,Monaco,Auxerre,1,2,inferida
+1988-89,7,7,1988-08-17,Nantes,Toulouse,1,2,inferida
+1988-89,7,7,1988-08-17,Paris SG,Sochaux,1,0,inferida
+1988-89,8,8,1988-08-20,Auxerre,Caen,3,0,inferida
+1988-89,8,8,1988-08-20,Lille,Lens,1,0,inferida
+1988-89,8,8,1988-08-20,Montpellier,Nantes,1,4,inferida
+1988-89,8,8,1988-08-20,Nice,Cannes,2,1,inferida
+1988-89,8,8,1988-08-20,Racing Paris,Laval,2,2,inferida
+1988-89,8,8,1988-08-20,Saint-Étienne,Monaco,0,1,inferida
+1988-89,8,8,1988-08-20,Sochaux,Metz,1,0,inferida
+1988-89,8,8,1988-08-20,Strasbourg,Marseille,2,3,inferida
+1988-89,8,8,1988-08-20,Toulon,Paris SG,0,1,inferida
+1988-89,8,8,1988-08-20,Toulouse,Bordeaux,1,1,inferida
+1988-89,9,9,1988-08-27,Bordeaux,Strasbourg,2,0,inferida
+1988-89,9,9,1988-08-27,Caen,Lille,2,1,inferida
+1988-89,9,9,1988-08-27,Cannes,Sochaux,2,0,inferida
+1988-89,9,9,1988-08-27,Laval,Marseille,0,1,inferida
+1988-89,9,9,1988-08-27,Lens,Racing Paris,1,1,inferida
+1988-89,9,9,1988-08-27,Metz,Montpellier,1,2,inferida
+1988-89,9,9,1988-08-27,Monaco,Toulouse,1,0,inferida
+1988-89,9,9,1988-08-27,Nantes,Saint-Étienne,1,1,inferida
+1988-89,9,9,1988-08-27,Paris SG,Auxerre,2,2,inferida
+1988-89,9,9,1988-08-27,Toulon,Nice,0,0,inferida
+1988-89,10,10,1988-09-02,Racing Paris,Monaco,3,0,inferida
+1988-89,10,10,1988-09-03,Auxerre,Toulon,3,0,inferida
+1988-89,10,10,1988-09-03,Lille,Paris SG,2,1,inferida
+1988-89,10,10,1988-09-03,Marseille,Lens,5,2,inferida
+1988-89,10,10,1988-09-03,Montpellier,Laval,6,2,inferida
+1988-89,10,10,1988-09-03,Nice,Bordeaux,1,0,inferida
+1988-89,10,10,1988-09-03,Saint-Étienne,Metz,0,1,inferida
+1988-89,10,10,1988-09-03,Sochaux,Nantes,0,1,inferida
+1988-89,10,10,1988-09-03,Strasbourg,Cannes,0,0,inferida
+1988-89,10,10,1988-09-03,Toulouse,Caen,0,0,inferida
+1988-89,11,11,1988-09-10,Auxerre,Lille,1,0,inferida
+1988-89,11,11,1988-09-10,Bordeaux,Marseille,0,0,inferida
+1988-89,11,11,1988-09-10,Caen,Sochaux,0,0,inferida
+1988-89,11,11,1988-09-10,Cannes,Saint-Étienne,1,0,inferida
+1988-89,11,11,1988-09-10,Lens,Laval,0,2,inferida
+1988-89,11,11,1988-09-10,Metz,Racing Paris,1,1,inferida
+1988-89,11,11,1988-09-10,Monaco,Nice,1,1,inferida
+1988-89,11,11,1988-09-10,Nantes,Strasbourg,2,2,inferida
+1988-89,11,11,1988-09-10,Paris SG,Toulouse,2,1,inferida
+1988-89,11,11,1988-09-10,Toulon,Montpellier,1,1,inferida
+1988-89,12,12,1988-09-17,Laval,Bordeaux,1,0,inferida
+1988-89,12,12,1988-09-17,Lille,Toulon,0,0,inferida
+1988-89,12,12,1988-09-17,Marseille,Cannes,2,1,inferida
+1988-89,12,12,1988-09-17,Montpellier,Paris SG,0,0,inferida
+1988-89,12,12,1988-09-17,Nice,Lens,3,0,inferida
+1988-89,12,12,1988-09-17,Racing Paris,Nantes,2,0,inferida
+1988-89,12,12,1988-09-17,Saint-Étienne,Caen,1,1,inferida
+1988-89,12,12,1988-09-17,Sochaux,Monaco,0,0,inferida
+1988-89,12,12,1988-09-17,Strasbourg,Metz,1,2,inferida
+1988-89,12,12,1988-09-17,Toulouse,Auxerre,0,0,inferida
+1988-89,13,13,1988-09-20,Toulon,Toulouse,1,1,inferida
+1988-89,13,13,1988-09-21,Auxerre,Montpellier,1,0,inferida
+1988-89,13,13,1988-09-21,Bordeaux,Lens,4,1,inferida
+1988-89,13,13,1988-09-21,Caen,Nice,2,1,inferida
+1988-89,13,13,1988-09-21,Cannes,Racing Paris,2,1,inferida
+1988-89,13,13,1988-09-21,Lille,Sochaux,2,0,inferida
+1988-89,13,13,1988-09-21,Metz,Laval,0,0,inferida
+1988-89,13,13,1988-09-21,Monaco,Strasbourg,4,1,inferida
+1988-89,13,13,1988-09-21,Nantes,Marseille,1,1,inferida
+1988-89,13,13,1988-09-21,Paris SG,Saint-Étienne,3,1,inferida
+1988-89,14,14,1988-10-01,Laval,Nantes,0,2,inferida
+1988-89,14,14,1988-10-01,Lens,Cannes,2,2,inferida
+1988-89,14,14,1988-10-01,Marseille,Metz,3,2,inferida
+1988-89,14,14,1988-10-01,Montpellier,Monaco,4,2,inferida
+1988-89,14,14,1988-10-01,Nice,Paris SG,3,1,inferida
+1988-89,14,14,1988-10-01,Racing Paris,Bordeaux,4,1,inferida
+1988-89,14,14,1988-10-01,Saint-Étienne,Toulon,2,1,inferida
+1988-89,14,14,1988-10-01,Sochaux,Auxerre,3,2,inferida
+1988-89,14,14,1988-10-01,Strasbourg,Caen,1,2,inferida
+1988-89,14,14,1988-10-01,Toulouse,Lille,1,1,inferida
+1988-89,15,15,1988-10-08,Auxerre,Saint-Étienne,2,0,inferida
+1988-89,15,15,1988-10-08,Caen,Racing Paris,1,1,inferida
+1988-89,15,15,1988-10-08,Cannes,Laval,3,2,inferida
+1988-89,15,15,1988-10-08,Lille,Montpellier,3,1,inferida
+1988-89,15,15,1988-10-08,Metz,Bordeaux,3,0,inferida
+1988-89,15,15,1988-10-08,Monaco,Marseille,3,0,inferida
+1988-89,15,15,1988-10-08,Nantes,Lens,3,1,inferida
+1988-89,15,15,1988-10-08,Paris SG,Strasbourg,1,0,inferida
+1988-89,15,15,1988-10-08,Toulon,Sochaux,0,0,inferida
+1988-89,15,15,1988-10-08,Toulouse,Nice,2,1,inferida
+1988-89,16,16,1988-10-14,Racing Paris,Paris SG,0,2,inferida
+1988-89,16,16,1988-10-15,Bordeaux,Nantes,5,0,inferida
+1988-89,16,16,1988-10-15,Laval,Monaco,0,0,inferida
+1988-89,16,16,1988-10-15,Lens,Metz,0,2,inferida
+1988-89,16,16,1988-10-15,Marseille,Caen,4,2,inferida
+1988-89,16,16,1988-10-15,Montpellier,Cannes,0,0,inferida
+1988-89,16,16,1988-10-15,Nice,Auxerre,1,0,inferida
+1988-89,16,16,1988-10-15,Saint-Étienne,Lille,2,0,inferida
+1988-89,16,16,1988-10-15,Sochaux,Toulouse,2,2,inferida
+1988-89,16,16,1988-10-15,Strasbourg,Toulon,2,1,inferida
+1988-89,17,17,1988-10-29,Auxerre,Strasbourg,2,1,inferida
+1988-89,17,17,1988-10-29,Caen,Laval,1,1,inferida
+1988-89,17,17,1988-10-29,Cannes,Bordeaux,1,1,inferida
+1988-89,17,17,1988-10-29,Lille,Nice,2,0,inferida
+1988-89,17,17,1988-10-29,Monaco,Lens,1,0,inferida
+1988-89,17,17,1988-10-29,Nantes,Metz,1,0,inferida
+1988-89,17,17,1988-10-29,Paris SG,Marseille,0,0,inferida
+1988-89,17,17,1988-10-29,Sochaux,Montpellier,2,0,inferida
+1988-89,17,17,1988-10-29,Toulon,Racing Paris,1,0,inferida
+1988-89,17,17,1988-10-29,Toulouse,Saint-Étienne,3,1,inferida
+1988-89,18,18,1988-11-04,Bordeaux,Monaco,1,1,inferida
+1988-89,18,18,1988-11-05,Laval,Paris SG,1,2,inferida
+1988-89,18,18,1988-11-05,Lens,Caen,5,0,inferida
+1988-89,18,18,1988-11-05,Marseille,Toulon,1,0,inferida
+1988-89,18,18,1988-11-05,Metz,Cannes,2,1,inferida
+1988-89,18,18,1988-11-05,Montpellier,Toulouse,1,0,inferida
+1988-89,18,18,1988-11-05,Nice,Nantes,1,0,inferida
+1988-89,18,18,1988-11-05,Racing Paris,Auxerre,1,2,inferida
+1988-89,18,18,1988-11-05,Saint-Étienne,Sochaux,1,2,inferida
+1988-89,18,18,1988-11-05,Strasbourg,Lille,1,3,inferida
+1988-89,19,19,1988-11-12,Auxerre,Marseille,1,0,inferida
+1988-89,19,19,1988-11-12,Caen,Bordeaux,3,0,inferida
+1988-89,19,19,1988-11-12,Cannes,Nantes,1,2,inferida
+1988-89,19,19,1988-11-12,Lille,Racing Paris,3,0,inferida
+1988-89,19,19,1988-11-12,Monaco,Metz,1,1,inferida
+1988-89,19,19,1988-11-12,Montpellier,Saint-Étienne,2,0,inferida
+1988-89,19,19,1988-11-12,Paris SG,Lens,3,2,inferida
+1988-89,19,19,1988-11-12,Sochaux,Nice,1,0,inferida
+1988-89,19,19,1988-11-12,Toulon,Laval,0,0,inferida
+1988-89,19,19,1988-11-12,Toulouse,Strasbourg,4,0,inferida
+1988-89,20,20,1988-11-25,Marseille,Lille,1,1,inferida
+1988-89,20,20,1988-11-26,Bordeaux,Paris SG,0,1,inferida
+1988-89,20,20,1988-11-26,Cannes,Monaco,3,2,inferida
+1988-89,20,20,1988-11-26,Laval,Auxerre,0,1,inferida
+1988-89,20,20,1988-11-26,Lens,Toulouse,1,1,inferida
+1988-89,20,20,1988-11-26,Metz,Toulon,1,2,inferida
+1988-89,20,20,1988-11-26,Nantes,Caen,3,1,inferida
+1988-89,20,20,1988-11-26,Nice,Montpellier,3,3,inferida
+1988-89,20,20,1988-11-26,Racing Paris,Sochaux,0,2,inferida
+1988-89,20,20,1988-11-26,Strasbourg,Saint-Étienne,0,1,inferida
+1988-89,21,21,1988-12-03,Auxerre,Lens,1,0,inferida
+1988-89,21,21,1988-12-03,Caen,Metz,0,0,inferida
+1988-89,21,21,1988-12-03,Lille,Monaco,2,4,inferida
+1988-89,21,21,1988-12-03,Montpellier,Bordeaux,2,2,inferida
+1988-89,21,21,1988-12-03,Nice,Strasbourg,1,0,inferida
+1988-89,21,21,1988-12-03,Paris SG,Cannes,1,0,inferida
+1988-89,21,21,1988-12-03,Saint-Étienne,Racing Paris,4,3,inferida
+1988-89,21,21,1988-12-03,Sochaux,Marseille,0,0,inferida
+1988-89,21,21,1988-12-03,Toulon,Nantes,1,0,inferida
+1988-89,21,21,1988-12-03,Toulouse,Laval,0,0,inferida
+1988-89,22,22,1988-12-10,Bordeaux,Lille,0,0,inferida
+1988-89,22,22,1988-12-10,Cannes,Toulon,1,0,inferida
+1988-89,22,22,1988-12-10,Laval,Sochaux,1,1,inferida
+1988-89,22,22,1988-12-10,Lens,Saint-Étienne,1,3,inferida
+1988-89,22,22,1988-12-10,Marseille,Toulouse,3,1,inferida
+1988-89,22,22,1988-12-10,Metz,Auxerre,2,1,inferida
+1988-89,22,22,1988-12-10,Monaco,Caen,3,1,inferida
+1988-89,22,22,1988-12-10,Nantes,Paris SG,1,1,inferida
+1988-89,22,22,1988-12-10,Racing Paris,Nice,1,1,inferida
+1988-89,22,22,1988-12-10,Strasbourg,Montpellier,3,1,inferida
+1988-89,23,23,1988-12-11,Bordeaux,Toulouse,1,1,inferida
+1988-89,23,23,1988-12-11,Caen,Auxerre,1,0,inferida
+1988-89,23,23,1988-12-11,Cannes,Nice,2,0,inferida
+1988-89,23,23,1988-12-11,Laval,Racing Paris,4,2,inferida
+1988-89,23,23,1988-12-11,Lens,Lille,1,2,inferida
+1988-89,23,23,1988-12-11,Marseille,Strasbourg,3,1,inferida
+1988-89,23,23,1988-12-11,Monaco,Saint-Étienne,2,2,inferida
+1988-89,23,23,1988-12-11,Paris SG,Toulon,0,0,inferida
+1988-89,23,23,1988-12-12,Metz,Sochaux,1,0,inferida
+1988-89,23,23,1989-02-10,Nantes,Montpellier,2,1,inferida
+1988-89,24,24,1988-12-13,Nice,Marseille,2,2,inferida
+1988-89,24,24,1988-12-13,Sochaux,Lens,2,1,inferida
+1988-89,24,24,1988-12-14,Auxerre,Nantes,1,0,inferida
+1988-89,24,24,1988-12-14,Lille,Metz,1,1,inferida
+1988-89,24,24,1988-12-14,Montpellier,Caen,1,0,inferida
+1988-89,24,24,1988-12-14,Paris SG,Monaco,0,2,inferida
+1988-89,24,24,1988-12-14,Saint-Étienne,Laval,1,0,inferida
+1988-89,24,24,1988-12-14,Strasbourg,Racing Paris,1,1,inferida
+1988-89,24,24,1988-12-14,Toulon,Bordeaux,1,0,inferida
+1988-89,24,24,1988-12-14,Toulouse,Cannes,4,1,inferida
+1988-89,25,25,1988-12-17,Bordeaux,Sochaux,1,2,inferida
+1988-89,25,25,1988-12-17,Caen,Paris SG,0,1,inferida
+1988-89,25,25,1988-12-17,Cannes,Auxerre,3,0,inferida
+1988-89,25,25,1988-12-17,Laval,Nice,1,2,inferida
+1988-89,25,25,1988-12-17,Lens,Strasbourg,1,3,inferida
+1988-89,25,25,1988-12-17,Marseille,Saint-Étienne,2,0,inferida
+1988-89,25,25,1988-12-17,Metz,Toulouse,1,1,inferida
+1988-89,25,25,1988-12-17,Monaco,Toulon,2,2,inferida
+1988-89,25,25,1988-12-17,Nantes,Lille,1,0,inferida
+1988-89,25,25,1988-12-17,Racing Paris,Montpellier,4,0,inferida
+1988-89,26,26,1989-02-04,Auxerre,Monaco,0,0,inferida
+1988-89,26,26,1989-02-04,Lille,Cannes,1,0,inferida
+1988-89,26,26,1989-02-04,Montpellier,Lens,2,0,inferida
+1988-89,26,26,1989-02-04,Nice,Metz,1,1,inferida
+1988-89,26,26,1989-02-04,Racing Paris,Marseille,0,2,inferida
+1988-89,26,26,1989-02-04,Saint-Étienne,Bordeaux,1,0,inferida
+1988-89,26,26,1989-02-04,Strasbourg,Laval,3,0,inferida
+1988-89,26,26,1989-02-04,Toulon,Caen,1,0,inferida
+1988-89,26,26,1989-02-04,Toulouse,Nantes,1,2,inferida
+1988-89,26,26,1989-02-05,Sochaux,Paris SG,2,1,inferida
+1988-89,27,27,1989-02-18,Auxerre,Paris SG,0,0,inferida
+1988-89,27,27,1989-02-18,Lille,Caen,1,1,inferida
+1988-89,27,27,1989-02-18,Marseille,Laval,1,0,inferida
+1988-89,27,27,1989-02-18,Montpellier,Metz,5,3,inferida
+1988-89,27,27,1989-02-18,Nice,Toulon,1,0,inferida
+1988-89,27,27,1989-02-18,Saint-Étienne,Nantes,1,1,inferida
+1988-89,27,27,1989-02-18,Sochaux,Cannes,4,0,inferida
+1988-89,27,27,1989-02-18,Toulouse,Monaco,2,0,inferida
+1988-89,27,27,1989-02-19,Strasbourg,Bordeaux,3,2,inferida
+1988-89,27,27,1989-02-28,Racing Paris,Lens,3,0,inferida
+1988-89,28,28,1989-02-21,Caen,Toulouse,3,0,inferida
+1988-89,28,28,1989-02-21,Monaco,Racing Paris,1,0,inferida
+1988-89,28,28,1989-02-22,Bordeaux,Nice,2,0,inferida
+1988-89,28,28,1989-02-22,Cannes,Strasbourg,4,1,inferida
+1988-89,28,28,1989-02-22,Laval,Montpellier,0,1,inferida
+1988-89,28,28,1989-02-22,Lens,Marseille,0,1,inferida
+1988-89,28,28,1989-02-22,Metz,Saint-Étienne,1,2,inferida
+1988-89,28,28,1989-02-22,Nantes,Sochaux,0,0,inferida
+1988-89,28,28,1989-02-22,Paris SG,Lille,1,1,inferida
+1988-89,28,28,1989-02-22,Toulon,Auxerre,1,2,inferida
+1988-89,29,29,1989-03-11,Laval,Lens,2,1,inferida
+1988-89,29,29,1989-03-11,Lille,Auxerre,1,0,inferida
+1988-89,29,29,1989-03-11,Marseille,Bordeaux,2,2,inferida
+1988-89,29,29,1989-03-11,Montpellier,Toulon,0,1,inferida
+1988-89,29,29,1989-03-11,Nice,Monaco,1,1,inferida
+1988-89,29,29,1989-03-11,Racing Paris,Metz,1,4,inferida
+1988-89,29,29,1989-03-11,Saint-Étienne,Cannes,1,0,inferida
+1988-89,29,29,1989-03-11,Sochaux,Caen,1,0,inferida
+1988-89,29,29,1989-03-11,Strasbourg,Nantes,2,0,inferida
+1988-89,29,29,1989-03-11,Toulouse,Paris SG,0,0,inferida
+1988-89,30,30,1989-03-14,Paris SG,Montpellier,3,2,inferida
+1988-89,30,30,1989-03-17,Metz,Strasbourg,1,1,inferida
+1988-89,30,30,1989-03-18,Auxerre,Toulouse,0,0,inferida
+1988-89,30,30,1989-03-18,Bordeaux,Laval,2,1,inferida
+1988-89,30,30,1989-03-18,Caen,Saint-Étienne,2,3,inferida
+1988-89,30,30,1989-03-18,Cannes,Marseille,3,1,inferida
+1988-89,30,30,1989-03-18,Lens,Nice,2,0,inferida
+1988-89,30,30,1989-03-18,Monaco,Sochaux,0,0,inferida
+1988-89,30,30,1989-03-18,Nantes,Racing Paris,1,0,inferida
+1988-89,30,30,1989-03-18,Toulon,Lille,2,1,inferida
+1988-89,31,31,1989-03-25,Laval,Metz,3,0,inferida
+1988-89,31,31,1989-03-25,Lens,Bordeaux,0,2,inferida
+1988-89,31,31,1989-03-25,Montpellier,Auxerre,1,0,inferida
+1988-89,31,31,1989-03-25,Nice,Caen,5,0,inferida
+1988-89,31,31,1989-03-25,Racing Paris,Cannes,1,0,inferida
+1988-89,31,31,1989-03-25,Saint-Étienne,Paris SG,0,0,inferida
+1988-89,31,31,1989-03-25,Sochaux,Lille,2,0,inferida
+1988-89,31,31,1989-03-25,Strasbourg,Monaco,1,2,inferida
+1988-89,31,31,1989-03-25,Toulouse,Toulon,1,0,inferida
+1988-89,31,31,1989-04-04,Marseille,Nantes,1,0,inferida
+1988-89,32,32,1989-04-01,Auxerre,Sochaux,2,1,inferida
+1988-89,32,32,1989-04-01,Bordeaux,Racing Paris,3,2,inferida
+1988-89,32,32,1989-04-01,Caen,Strasbourg,3,3,inferida
+1988-89,32,32,1989-04-01,Cannes,Lens,3,0,inferida
+1988-89,32,32,1989-04-01,Lille,Toulouse,0,0,inferida
+1988-89,32,32,1989-04-01,Metz,Marseille,1,3,inferida
+1988-89,32,32,1989-04-01,Monaco,Montpellier,4,2,inferida
+1988-89,32,32,1989-04-01,Nantes,Laval,1,1,inferida
+1988-89,32,32,1989-04-01,Paris SG,Nice,1,0,inferida
+1988-89,32,32,1989-04-01,Toulon,Saint-Étienne,0,0,inferida
+1988-89,33,33,1989-04-11,Marseille,Monaco,2,2,inferida
+1988-89,33,33,1989-04-12,Bordeaux,Metz,4,1,inferida
+1988-89,33,33,1989-04-12,Laval,Cannes,2,0,inferida
+1988-89,33,33,1989-04-12,Lens,Nantes,0,0,inferida
+1988-89,33,33,1989-04-12,Montpellier,Lille,2,3,inferida
+1988-89,33,33,1989-04-12,Nice,Toulouse,2,0,inferida
+1988-89,33,33,1989-04-12,Racing Paris,Caen,3,1,inferida
+1988-89,33,33,1989-04-12,Saint-Étienne,Auxerre,1,1,inferida
+1988-89,33,33,1989-04-12,Sochaux,Toulon,2,1,inferida
+1988-89,33,33,1989-04-12,Strasbourg,Paris SG,0,0,inferida
+1988-89,34,34,1989-04-21,Nantes,Bordeaux,1,0,inferida
+1988-89,34,34,1989-04-22,Auxerre,Nice,1,0,inferida
+1988-89,34,34,1989-04-22,Caen,Marseille,0,0,inferida
+1988-89,34,34,1989-04-22,Cannes,Montpellier,0,1,inferida
+1988-89,34,34,1989-04-22,Lille,Saint-Étienne,2,2,inferida
+1988-89,34,34,1989-04-22,Metz,Lens,4,0,inferida
+1988-89,34,34,1989-04-22,Monaco,Laval,1,0,inferida
+1988-89,34,34,1989-04-22,Paris SG,Racing Paris,2,1,inferida
+1988-89,34,34,1989-04-22,Toulon,Strasbourg,0,0,inferida
+1988-89,34,34,1989-04-22,Toulouse,Sochaux,2,1,inferida
+1988-89,35,35,1989-05-05,Marseille,Paris SG,1,0,inferida
+1988-89,35,35,1989-05-06,Bordeaux,Cannes,0,0,inferida
+1988-89,35,35,1989-05-06,Laval,Caen,1,1,inferida
+1988-89,35,35,1989-05-06,Lens,Monaco,1,1,inferida
+1988-89,35,35,1989-05-06,Metz,Nantes,0,0,inferida
+1988-89,35,35,1989-05-06,Montpellier,Sochaux,1,2,inferida
+1988-89,35,35,1989-05-06,Nice,Lille,0,1,inferida
+1988-89,35,35,1989-05-06,Racing Paris,Toulon,1,1,inferida
+1988-89,35,35,1989-05-06,Saint-Étienne,Toulouse,3,2,inferida
+1988-89,35,35,1989-05-06,Strasbourg,Auxerre,1,0,inferida
+1988-89,36,36,1989-05-12,Paris SG,Laval,3,0,inferida
+1988-89,36,36,1989-05-13,Auxerre,Racing Paris,1,1,inferida
+1988-89,36,36,1989-05-13,Caen,Lens,1,0,inferida
+1988-89,36,36,1989-05-13,Cannes,Metz,1,1,inferida
+1988-89,36,36,1989-05-13,Lille,Strasbourg,1,1,inferida
+1988-89,36,36,1989-05-13,Monaco,Bordeaux,4,2,inferida
+1988-89,36,36,1989-05-13,Nantes,Nice,0,1,inferida
+1988-89,36,36,1989-05-13,Sochaux,Saint-Étienne,1,0,inferida
+1988-89,36,36,1989-05-13,Toulon,Marseille,1,2,inferida
+1988-89,36,36,1989-05-13,Toulouse,Montpellier,2,2,inferida
+1988-89,37,37,1989-05-20,Bordeaux,Caen,2,3,inferida
+1988-89,37,37,1989-05-20,Laval,Toulon,0,0,inferida
+1988-89,37,37,1989-05-20,Lens,Paris SG,0,0,inferida
+1988-89,37,37,1989-05-20,Marseille,Auxerre,2,1,inferida
+1988-89,37,37,1989-05-20,Metz,Monaco,0,3,inferida
+1988-89,37,37,1989-05-20,Nantes,Cannes,1,1,inferida
+1988-89,37,37,1989-05-20,Nice,Sochaux,3,2,inferida
+1988-89,37,37,1989-05-20,Racing Paris,Lille,1,0,inferida
+1988-89,37,37,1989-05-20,Saint-Étienne,Montpellier,1,0,inferida
+1988-89,37,37,1989-05-20,Strasbourg,Toulouse,4,1,inferida
+1988-89,38,38,1989-05-31,Auxerre,Bordeaux,1,1,inferida
+1988-89,38,38,1989-05-31,Caen,Cannes,3,0,inferida
+1988-89,38,38,1989-05-31,Lille,Laval,8,0,inferida
+1988-89,38,38,1989-05-31,Monaco,Nantes,4,1,inferida
+1988-89,38,38,1989-05-31,Montpellier,Marseille,1,0,inferida
+1988-89,38,38,1989-05-31,Paris SG,Metz,2,2,inferida
+1988-89,38,38,1989-05-31,Saint-Étienne,Nice,0,0,inferida
+1988-89,38,38,1989-05-31,Sochaux,Strasbourg,3,0,inferida
+1988-89,38,38,1989-05-31,Toulon,Lens,3,1,inferida
+1988-89,38,38,1989-05-31,Toulouse,Racing Paris,2,1,inferida
+1994-95,1,1,1994-07-28,Bordeaux,Nice,1,0,inferida
+1994-95,1,1,1994-07-29,Cannes,Bastia,0,0,inferida
+1994-95,1,1,1994-07-29,Le Havre,Paris SG,0,0,inferida
+1994-95,1,1,1994-07-29,Lens,Lille,1,1,inferida
+1994-95,1,1,1994-07-29,Monaco,Metz,0,1,inferida
+1994-95,1,1,1994-07-29,Montpellier,Martigues,0,1,inferida
+1994-95,1,1,1994-07-29,Nantes,Lyon,1,1,inferida
+1994-95,1,1,1994-07-29,Saint-Étienne,Rennes,1,1,inferida
+1994-95,1,1,1994-07-29,Sochaux,Caen,2,0,inferida
+1994-95,1,1,1994-07-29,Strasbourg,Auxerre,1,1,inferida
+1994-95,2,2,1994-08-01,Auxerre,Nantes,1,2,inferida
+1994-95,2,2,1994-08-02,Caen,Cannes,0,1,inferida
+1994-95,2,2,1994-08-02,Lille,Strasbourg,1,0,inferida
+1994-95,2,2,1994-08-02,Lyon,Monaco,3,1,inferida
+1994-95,2,2,1994-08-02,Martigues,Saint-Étienne,1,1,inferida
+1994-95,2,2,1994-08-02,Metz,Bastia,1,2,inferida
+1994-95,2,2,1994-08-02,Montpellier,Bordeaux,0,1,inferida
+1994-95,2,2,1994-08-02,Nice,Sochaux,1,0,inferida
+1994-95,2,2,1994-08-02,Paris SG,Lens,1,0,inferida
+1994-95,2,2,1994-08-02,Rennes,Le Havre,0,0,inferida
+1994-95,3,3,1994-08-05,Bordeaux,Martigues,1,1,inferida
+1994-95,3,3,1994-08-05,Cannes,Metz,1,0,inferida
+1994-95,3,3,1994-08-05,Le Havre,Nice,1,1,inferida
+1994-95,3,3,1994-08-05,Lens,Rennes,5,0,inferida
+1994-95,3,3,1994-08-05,Monaco,Auxerre,0,0,inferida
+1994-95,3,3,1994-08-05,Nantes,Caen,2,1,inferida
+1994-95,3,3,1994-08-05,Saint-Étienne,Montpellier,4,0,inferida
+1994-95,3,3,1994-08-05,Sochaux,Lille,3,0,inferida
+1994-95,3,3,1994-08-05,Strasbourg,Paris SG,2,0,inferida
+1994-95,3,3,1994-08-06,Bastia,Lyon,0,1,inferida
+1994-95,4,4,1994-08-12,Caen,Monaco,0,1,inferida
+1994-95,4,4,1994-08-13,Auxerre,Bastia,2,1,inferida
+1994-95,4,4,1994-08-13,Lille,Nantes,1,2,inferida
+1994-95,4,4,1994-08-13,Lyon,Metz,1,0,inferida
+1994-95,4,4,1994-08-13,Martigues,Le Havre,2,1,inferida
+1994-95,4,4,1994-08-13,Montpellier,Lens,1,2,inferida
+1994-95,4,4,1994-08-13,Nice,Cannes,2,1,inferida
+1994-95,4,4,1994-08-13,Paris SG,Sochaux,1,1,inferida
+1994-95,4,4,1994-08-13,Rennes,Bordeaux,2,0,inferida
+1994-95,4,4,1994-08-13,Saint-Étienne,Strasbourg,2,0,inferida
+1994-95,5,5,1994-08-19,Nantes,Paris SG,1,0,inferida
+1994-95,5,5,1994-08-20,Bastia,Caen,1,0,inferida
+1994-95,5,5,1994-08-20,Bordeaux,Saint-Étienne,2,1,inferida
+1994-95,5,5,1994-08-20,Cannes,Lyon,5,1,inferida
+1994-95,5,5,1994-08-20,Le Havre,Montpellier,1,2,inferida
+1994-95,5,5,1994-08-20,Lens,Martigues,2,1,inferida
+1994-95,5,5,1994-08-20,Metz,Auxerre,1,1,inferida
+1994-95,5,5,1994-08-20,Monaco,Lille,2,0,inferida
+1994-95,5,5,1994-08-20,Sochaux,Rennes,1,3,inferida
+1994-95,5,5,1994-08-20,Strasbourg,Nice,3,2,inferida
+1994-95,6,6,1994-08-26,Rennes,Strasbourg,1,1,inferida
+1994-95,6,6,1994-08-27,Auxerre,Lyon,0,0,inferida
+1994-95,6,6,1994-08-27,Bordeaux,Cannes,0,2,inferida
+1994-95,6,6,1994-08-27,Caen,Metz,2,0,inferida
+1994-95,6,6,1994-08-27,Lille,Bastia,3,0,inferida
+1994-95,6,6,1994-08-27,Martigues,Sochaux,2,0,inferida
+1994-95,6,6,1994-08-27,Montpellier,Nantes,2,2,inferida
+1994-95,6,6,1994-08-27,Nice,Lens,1,1,inferida
+1994-95,6,6,1994-08-27,Paris SG,Monaco,1,0,inferida
+1994-95,6,6,1994-08-27,Saint-Étienne,Le Havre,4,1,inferida
+1994-95,7,7,1994-08-30,Cannes,Auxerre,3,1,inferida
+1994-95,7,7,1994-08-31,Bastia,Paris SG,1,2,inferida
+1994-95,7,7,1994-08-31,Le Havre,Bordeaux,1,1,inferida
+1994-95,7,7,1994-08-31,Lens,Saint-Étienne,0,0,inferida
+1994-95,7,7,1994-08-31,Lyon,Caen,1,0,inferida
+1994-95,7,7,1994-08-31,Metz,Lille,1,1,inferida
+1994-95,7,7,1994-08-31,Monaco,Nice,0,2,inferida
+1994-95,7,7,1994-08-31,Nantes,Rennes,2,0,inferida
+1994-95,7,7,1994-08-31,Sochaux,Montpellier,2,0,inferida
+1994-95,7,7,1994-08-31,Strasbourg,Martigues,5,0,inferida
+1994-95,8,8,1994-09-09,Rennes,Cannes,3,1,inferida
+1994-95,8,8,1994-09-10,Bordeaux,Lens,1,2,inferida
+1994-95,8,8,1994-09-10,Caen,Auxerre,1,5,inferida
+1994-95,8,8,1994-09-10,Le Havre,Monaco,1,0,inferida
+1994-95,8,8,1994-09-10,Lille,Lyon,1,4,inferida
+1994-95,8,8,1994-09-10,Martigues,Nantes,3,3,inferida
+1994-95,8,8,1994-09-10,Montpellier,Strasbourg,1,1,inferida
+1994-95,8,8,1994-09-10,Nice,Bastia,1,2,inferida
+1994-95,8,8,1994-09-10,Paris SG,Metz,3,0,inferida
+1994-95,8,8,1994-09-10,Saint-Étienne,Sochaux,4,0,inferida
+1994-95,9,9,1994-09-17,Bastia,Montpellier,1,1,inferida
+1994-95,9,9,1994-09-17,Cannes,Martigues,0,1,inferida
+1994-95,9,9,1994-09-17,Lens,Le Havre,1,1,inferida
+1994-95,9,9,1994-09-17,Metz,Nice,0,0,inferida
+1994-95,9,9,1994-09-17,Monaco,Rennes,0,0,inferida
+1994-95,9,9,1994-09-17,Nantes,Saint-Étienne,3,0,inferida
+1994-95,9,9,1994-09-17,Sochaux,Bordeaux,1,4,inferida
+1994-95,9,9,1994-09-17,Strasbourg,Caen,1,0,inferida
+1994-95,9,9,1994-09-18,Auxerre,Lille,2,0,inferida
+1994-95,9,9,1994-09-18,Lyon,Paris SG,2,0,inferida
+1994-95,10,10,1994-09-22,Montpellier,Monaco,2,2,inferida
+1994-95,10,10,1994-09-23,Bordeaux,Strasbourg,2,0,inferida
+1994-95,10,10,1994-09-23,Le Havre,Sochaux,2,0,inferida
+1994-95,10,10,1994-09-23,Lens,Cannes,0,2,inferida
+1994-95,10,10,1994-09-23,Lille,Caen,1,1,inferida
+1994-95,10,10,1994-09-23,Martigues,Bastia,5,2,inferida
+1994-95,10,10,1994-09-23,Nice,Nantes,1,3,inferida
+1994-95,10,10,1994-09-23,Paris SG,Auxerre,1,1,inferida
+1994-95,10,10,1994-09-23,Rennes,Metz,1,2,inferida
+1994-95,10,10,1994-09-23,Saint-Étienne,Lyon,1,1,inferida
+1994-95,11,11,1994-10-01,Bastia,Rennes,1,2,inferida
+1994-95,11,11,1994-10-01,Caen,Paris SG,1,2,inferida
+1994-95,11,11,1994-10-01,Cannes,Lille,0,0,inferida
+1994-95,11,11,1994-10-01,Lyon,Nice,1,1,inferida
+1994-95,11,11,1994-10-01,Metz,Montpellier,0,0,inferida
+1994-95,11,11,1994-10-01,Monaco,Martigues,1,0,inferida
+1994-95,11,11,1994-10-01,Nantes,Bordeaux,3,3,inferida
+1994-95,11,11,1994-10-01,Sochaux,Lens,1,1,inferida
+1994-95,11,11,1994-10-01,Strasbourg,Le Havre,3,0,inferida
+1994-95,11,11,1994-10-02,Auxerre,Saint-Étienne,3,0,inferida
+1994-95,12,12,1994-10-10,Lens,Strasbourg,1,0,inferida
+1994-95,12,12,1994-10-11,Bordeaux,Monaco,0,3,inferida
+1994-95,12,12,1994-10-11,Le Havre,Nantes,0,0,inferida
+1994-95,12,12,1994-10-11,Martigues,Metz,1,1,inferida
+1994-95,12,12,1994-10-11,Montpellier,Lyon,2,2,inferida
+1994-95,12,12,1994-10-11,Nice,Caen,0,1,inferida
+1994-95,12,12,1994-10-11,Paris SG,Lille,3,0,inferida
+1994-95,12,12,1994-10-11,Rennes,Auxerre,2,2,inferida
+1994-95,12,12,1994-10-11,Saint-Étienne,Bastia,1,2,inferida
+1994-95,12,12,1994-10-11,Sochaux,Cannes,2,1,inferida
+1994-95,13,13,1994-10-14,Auxerre,Martigues,3,0,inferida
+1994-95,13,13,1994-10-14,Bastia,Bordeaux,0,0,inferida
+1994-95,13,13,1994-10-14,Caen,Montpellier,1,0,inferida
+1994-95,13,13,1994-10-14,Cannes,Paris SG,3,2,inferida
+1994-95,13,13,1994-10-14,Lille,Nice,1,0,inferida
+1994-95,13,13,1994-10-14,Lyon,Rennes,3,0,inferida
+1994-95,13,13,1994-10-14,Metz,Le Havre,2,1,inferida
+1994-95,13,13,1994-10-14,Nantes,Lens,3,0,inferida
+1994-95,13,13,1994-10-14,Strasbourg,Sochaux,3,2,inferida
+1994-95,13,13,1994-10-16,Monaco,Saint-Étienne,0,0,inferida
+1994-95,14,14,1994-10-22,Bordeaux,Metz,4,2,inferida
+1994-95,14,14,1994-10-22,Le Havre,Bastia,2,2,inferida
+1994-95,14,14,1994-10-22,Lens,Lyon,4,0,inferida
+1994-95,14,14,1994-10-22,Martigues,Caen,4,1,inferida
+1994-95,14,14,1994-10-22,Nice,Paris SG,0,4,inferida
+1994-95,14,14,1994-10-22,Rennes,Lille,1,0,inferida
+1994-95,14,14,1994-10-22,Saint-Étienne,Cannes,1,0,inferida
+1994-95,14,14,1994-10-22,Sochaux,Nantes,0,0,inferida
+1994-95,14,14,1994-10-22,Strasbourg,Monaco,1,0,inferida
+1994-95,14,14,1994-10-23,Montpellier,Auxerre,1,1,inferida
+1994-95,15,15,1994-10-27,Lyon,Bordeaux,1,1,inferida
+1994-95,15,15,1994-10-28,Auxerre,Nice,3,0,inferida
+1994-95,15,15,1994-10-28,Bastia,Lens,1,3,inferida
+1994-95,15,15,1994-10-28,Caen,Rennes,5,1,inferida
+1994-95,15,15,1994-10-28,Cannes,Le Havre,2,2,inferida
+1994-95,15,15,1994-10-28,Lille,Martigues,1,0,inferida
+1994-95,15,15,1994-10-28,Metz,Saint-Étienne,1,0,inferida
+1994-95,15,15,1994-10-28,Monaco,Sochaux,3,1,inferida
+1994-95,15,15,1994-10-28,Nantes,Strasbourg,3,0,inferida
+1994-95,15,15,1994-10-28,Paris SG,Montpellier,3,1,inferida
+1994-95,16,16,1994-11-05,Le Havre,Lyon,2,0,inferida
+1994-95,16,16,1994-11-05,Lens,Monaco,0,0,inferida
+1994-95,16,16,1994-11-05,Martigues,Paris SG,1,1,inferida
+1994-95,16,16,1994-11-05,Montpellier,Lille,1,0,inferida
+1994-95,16,16,1994-11-05,Nantes,Metz,3,1,inferida
+1994-95,16,16,1994-11-05,Rennes,Nice,3,1,inferida
+1994-95,16,16,1994-11-05,Saint-Étienne,Caen,2,0,inferida
+1994-95,16,16,1994-11-05,Sochaux,Bastia,1,3,inferida
+1994-95,16,16,1994-11-05,Strasbourg,Cannes,1,2,inferida
+1994-95,16,16,1994-11-06,Bordeaux,Auxerre,3,1,inferida
+1994-95,17,17,1994-11-08,Lille,Saint-Étienne,1,0,inferida
+1994-95,17,17,1994-11-09,Auxerre,Le Havre,1,1,inferida
+1994-95,17,17,1994-11-09,Bastia,Strasbourg,0,1,inferida
+1994-95,17,17,1994-11-09,Caen,Bordeaux,4,2,inferida
+1994-95,17,17,1994-11-09,Lyon,Sochaux,4,0,inferida
+1994-95,17,17,1994-11-09,Metz,Lens,3,1,inferida
+1994-95,17,17,1994-11-09,Paris SG,Rennes,2,1,inferida
+1994-95,17,17,1994-11-10,Cannes,Montpellier,3,0,inferida
+1994-95,17,17,1994-11-10,Monaco,Nantes,2,2,inferida
+1994-95,17,17,1994-11-10,Nice,Martigues,1,1,inferida
+1994-95,18,18,1994-11-19,Bordeaux,Lille,1,0,inferida
+1994-95,18,18,1994-11-19,Le Havre,Caen,1,1,inferida
+1994-95,18,18,1994-11-19,Lens,Auxerre,1,1,inferida
+1994-95,18,18,1994-11-19,Martigues,Rennes,1,0,inferida
+1994-95,18,18,1994-11-19,Monaco,Cannes,0,0,inferida
+1994-95,18,18,1994-11-19,Montpellier,Nice,0,0,inferida
+1994-95,18,18,1994-11-19,Nantes,Bastia,0,0,inferida
+1994-95,18,18,1994-11-19,Saint-Étienne,Paris SG,1,3,inferida
+1994-95,18,18,1994-11-19,Sochaux,Metz,4,2,inferida
+1994-95,18,18,1994-11-20,Strasbourg,Lyon,1,0,inferida
+1994-95,19,19,1994-11-26,Auxerre,Sochaux,4,0,inferida
+1994-95,19,19,1994-11-26,Bastia,Monaco,0,2,inferida
+1994-95,19,19,1994-11-26,Caen,Lens,0,0,inferida
+1994-95,19,19,1994-11-26,Lille,Le Havre,1,1,inferida
+1994-95,19,19,1994-11-26,Lyon,Martigues,3,0,inferida
+1994-95,19,19,1994-11-26,Metz,Strasbourg,3,2,inferida
+1994-95,19,19,1994-11-26,Nice,Saint-Étienne,3,0,inferida
+1994-95,19,19,1994-11-26,Paris SG,Bordeaux,0,0,inferida
+1994-95,19,19,1994-11-26,Rennes,Montpellier,2,2,inferida
+1994-95,19,19,1994-11-27,Cannes,Nantes,0,1,inferida
+1994-95,20,20,1994-12-01,Saint-Étienne,Martigues,3,0,inferida
+1994-95,20,20,1994-12-02,Bordeaux,Montpellier,2,0,inferida
+1994-95,20,20,1994-12-02,Cannes,Caen,1,0,inferida
+1994-95,20,20,1994-12-02,Le Havre,Rennes,4,0,inferida
+1994-95,20,20,1994-12-02,Lens,Paris SG,1,2,inferida
+1994-95,20,20,1994-12-02,Monaco,Lyon,1,1,inferida
+1994-95,20,20,1994-12-02,Nantes,Auxerre,0,0,inferida
+1994-95,20,20,1994-12-02,Sochaux,Nice,0,1,inferida
+1994-95,20,20,1994-12-02,Strasbourg,Lille,1,1,inferida
+1994-95,20,20,1994-12-08,Bastia,Metz,0,3,inferida
+1994-95,21,21,1994-12-17,Auxerre,Monaco,2,2,inferida
+1994-95,21,21,1994-12-17,Caen,Nantes,0,2,inferida
+1994-95,21,21,1994-12-17,Lille,Sochaux,1,0,inferida
+1994-95,21,21,1994-12-17,Lyon,Bastia,0,0,inferida
+1994-95,21,21,1994-12-17,Martigues,Bordeaux,1,0,inferida
+1994-95,21,21,1994-12-17,Metz,Cannes,3,2,inferida
+1994-95,21,21,1994-12-17,Montpellier,Saint-Étienne,3,2,inferida
+1994-95,21,21,1994-12-17,Nice,Le Havre,0,2,inferida
+1994-95,21,21,1994-12-17,Paris SG,Strasbourg,1,0,inferida
+1994-95,21,21,1994-12-17,Rennes,Lens,0,1,inferida
+1994-95,22,22,1995-01-07,Bastia,Auxerre,0,1,inferida
+1994-95,22,22,1995-01-07,Bordeaux,Rennes,2,1,inferida
+1994-95,22,22,1995-01-07,Cannes,Nice,2,0,inferida
+1994-95,22,22,1995-01-07,Le Havre,Martigues,1,0,inferida
+1994-95,22,22,1995-01-07,Lens,Montpellier,1,1,inferida
+1994-95,22,22,1995-01-07,Monaco,Caen,3,0,inferida
+1994-95,22,22,1995-01-07,Nantes,Lille,3,0,inferida
+1994-95,22,22,1995-01-07,Strasbourg,Saint-Étienne,1,1,inferida
+1994-95,22,22,1995-02-01,Sochaux,Paris SG,1,2,inferida
+1994-95,22,22,1995-05-12,Metz,Lyon,2,1,inferida
+1994-95,23,23,1995-01-21,Auxerre,Metz,1,1,inferida
+1994-95,23,23,1995-01-21,Caen,Bastia,2,1,inferida
+1994-95,23,23,1995-01-21,Lille,Monaco,1,0,inferida
+1994-95,23,23,1995-01-21,Lyon,Cannes,3,1,inferida
+1994-95,23,23,1995-01-21,Martigues,Lens,0,0,inferida
+1994-95,23,23,1995-01-21,Montpellier,Le Havre,2,1,inferida
+1994-95,23,23,1995-01-21,Nice,Strasbourg,3,4,inferida
+1994-95,23,23,1995-01-21,Paris SG,Nantes,0,3,inferida
+1994-95,23,23,1995-01-21,Saint-Étienne,Bordeaux,2,1,inferida
+1994-95,23,23,1995-02-04,Rennes,Sochaux,2,1,inferida
+1994-95,24,24,1995-01-28,Bastia,Lille,3,1,inferida
+1994-95,24,24,1995-01-28,Cannes,Bordeaux,2,0,inferida
+1994-95,24,24,1995-01-28,Lens,Nice,2,1,inferida
+1994-95,24,24,1995-01-28,Lyon,Auxerre,3,0,inferida
+1994-95,24,24,1995-01-28,Metz,Caen,4,0,inferida
+1994-95,24,24,1995-01-28,Sochaux,Martigues,1,1,inferida
+1994-95,24,24,1995-01-28,Strasbourg,Rennes,2,2,inferida
+1994-95,24,24,1995-01-29,Monaco,Paris SG,2,1,inferida
+1994-95,24,24,1995-02-01,Le Havre,Saint-Étienne,2,0,inferida
+1994-95,24,24,1995-02-01,Nantes,Montpellier,3,2,inferida
+1994-95,25,25,1995-02-07,Nice,Monaco,3,1,inferida
+1994-95,25,25,1995-02-08,Auxerre,Cannes,3,0,inferida
+1994-95,25,25,1995-02-08,Bordeaux,Le Havre,0,1,inferida
+1994-95,25,25,1995-02-08,Caen,Lyon,0,1,inferida
+1994-95,25,25,1995-02-08,Lille,Metz,1,0,inferida
+1994-95,25,25,1995-02-08,Martigues,Strasbourg,0,0,inferida
+1994-95,25,25,1995-02-08,Montpellier,Sochaux,1,0,inferida
+1994-95,25,25,1995-02-08,Paris SG,Bastia,3,0,inferida
+1994-95,25,25,1995-02-08,Rennes,Nantes,1,1,inferida
+1994-95,25,25,1995-02-08,Saint-Étienne,Lens,1,2,inferida
+1994-95,26,26,1995-02-11,Auxerre,Caen,1,1,inferida
+1994-95,26,26,1995-02-11,Bastia,Nice,1,1,inferida
+1994-95,26,26,1995-02-11,Cannes,Rennes,0,1,inferida
+1994-95,26,26,1995-02-11,Lyon,Lille,3,1,inferida
+1994-95,26,26,1995-02-11,Metz,Paris SG,2,0,inferida
+1994-95,26,26,1995-02-11,Monaco,Le Havre,1,2,inferida
+1994-95,26,26,1995-02-11,Sochaux,Saint-Étienne,2,0,inferida
+1994-95,26,26,1995-02-11,Strasbourg,Montpellier,0,0,inferida
+1994-95,26,26,1995-02-12,Lens,Bordeaux,2,1,inferida
+1994-95,26,26,1995-02-18,Nantes,Martigues,3,0,inferida
+1994-95,27,27,1995-02-23,Paris SG,Lyon,4,1,inferida
+1994-95,27,27,1995-02-23,Saint-Étienne,Nantes,1,1,inferida
+1994-95,27,27,1995-02-24,Bordeaux,Sochaux,2,1,inferida
+1994-95,27,27,1995-02-24,Caen,Strasbourg,4,0,inferida
+1994-95,27,27,1995-02-24,Le Havre,Lens,2,3,inferida
+1994-95,27,27,1995-02-24,Lille,Auxerre,0,0,inferida
+1994-95,27,27,1995-02-24,Martigues,Cannes,0,0,inferida
+1994-95,27,27,1995-02-24,Montpellier,Bastia,0,0,inferida
+1994-95,27,27,1995-02-24,Nice,Metz,1,0,inferida
+1994-95,27,27,1995-02-24,Rennes,Monaco,1,3,inferida
+1994-95,28,28,1995-03-04,Bastia,Martigues,2,0,inferida
+1994-95,28,28,1995-03-04,Caen,Lille,2,0,inferida
+1994-95,28,28,1995-03-04,Cannes,Lens,2,0,inferida
+1994-95,28,28,1995-03-04,Lyon,Saint-Étienne,1,0,inferida
+1994-95,28,28,1995-03-04,Metz,Rennes,1,0,inferida
+1994-95,28,28,1995-03-04,Monaco,Montpellier,2,0,inferida
+1994-95,28,28,1995-03-04,Nantes,Nice,2,1,inferida
+1994-95,28,28,1995-03-04,Sochaux,Le Havre,0,1,inferida
+1994-95,28,28,1995-03-04,Strasbourg,Bordeaux,1,1,inferida
+1994-95,28,28,1995-03-05,Auxerre,Paris SG,1,1,inferida
+1994-95,29,29,1995-03-09,Nice,Lyon,1,2,inferida
+1994-95,29,29,1995-03-10,Bordeaux,Nantes,1,1,inferida
+1994-95,29,29,1995-03-10,Lens,Sochaux,1,0,inferida
+1994-95,29,29,1995-03-10,Lille,Cannes,0,3,inferida
+1994-95,29,29,1995-03-10,Martigues,Monaco,1,1,inferida
+1994-95,29,29,1995-03-10,Montpellier,Metz,2,0,inferida
+1994-95,29,29,1995-03-10,Rennes,Bastia,2,2,inferida
+1994-95,29,29,1995-03-10,Saint-Étienne,Auxerre,1,1,inferida
+1994-95,29,29,1995-03-13,Le Havre,Strasbourg,1,0,inferida
+1994-95,29,29,1995-05-17,Paris SG,Caen,2,0,inferida
+1994-95,30,30,1995-03-22,Auxerre,Rennes,2,2,inferida
+1994-95,30,30,1995-03-22,Bastia,Saint-Étienne,2,1,inferida
+1994-95,30,30,1995-03-22,Caen,Nice,0,0,inferida
+1994-95,30,30,1995-03-22,Cannes,Sochaux,0,0,inferida
+1994-95,30,30,1995-03-22,Lille,Paris SG,1,0,inferida
+1994-95,30,30,1995-03-22,Lyon,Montpellier,2,1,inferida
+1994-95,30,30,1995-03-22,Metz,Martigues,0,0,inferida
+1994-95,30,30,1995-03-22,Monaco,Bordeaux,6,3,inferida
+1994-95,30,30,1995-03-22,Nantes,Le Havre,3,2,inferida
+1994-95,30,30,1995-03-23,Strasbourg,Lens,0,0,inferida
+1994-95,31,31,1995-04-01,Bordeaux,Bastia,1,0,inferida
+1994-95,31,31,1995-04-01,Le Havre,Metz,0,3,inferida
+1994-95,31,31,1995-04-01,Martigues,Auxerre,2,1,inferida
+1994-95,31,31,1995-04-01,Montpellier,Caen,3,2,inferida
+1994-95,31,31,1995-04-01,Nice,Lille,1,0,inferida
+1994-95,31,31,1995-04-01,Paris SG,Cannes,2,1,inferida
+1994-95,31,31,1995-04-01,Rennes,Lyon,1,1,inferida
+1994-95,31,31,1995-04-01,Saint-Étienne,Monaco,1,0,inferida
+1994-95,31,31,1995-04-01,Sochaux,Strasbourg,0,1,inferida
+1994-95,31,31,1995-04-02,Lens,Nantes,1,1,inferida
+1994-95,32,32,1995-04-07,Lyon,Lens,1,1,inferida
+1994-95,32,32,1995-04-08,Auxerre,Montpellier,0,1,inferida
+1994-95,32,32,1995-04-08,Bastia,Le Havre,3,2,inferida
+1994-95,32,32,1995-04-08,Caen,Martigues,0,1,inferida
+1994-95,32,32,1995-04-08,Cannes,Saint-Étienne,4,1,inferida
+1994-95,32,32,1995-04-08,Lille,Rennes,1,0,inferida
+1994-95,32,32,1995-04-08,Metz,Bordeaux,2,3,inferida
+1994-95,32,32,1995-04-08,Monaco,Strasbourg,3,1,inferida
+1994-95,32,32,1995-04-08,Nantes,Sochaux,2,0,inferida
+1994-95,32,32,1995-04-08,Paris SG,Nice,2,3,inferida
+1994-95,33,33,1995-04-14,Le Havre,Cannes,1,0,inferida
+1994-95,33,33,1995-04-15,Bordeaux,Lyon,1,1,inferida
+1994-95,33,33,1995-04-15,Lens,Bastia,3,0,inferida
+1994-95,33,33,1995-04-15,Martigues,Lille,1,0,inferida
+1994-95,33,33,1995-04-15,Montpellier,Paris SG,0,3,inferida
+1994-95,33,33,1995-04-15,Nice,Auxerre,1,3,inferida
+1994-95,33,33,1995-04-15,Rennes,Caen,5,0,inferida
+1994-95,33,33,1995-04-15,Saint-Étienne,Metz,0,1,inferida
+1994-95,33,33,1995-04-15,Sochaux,Monaco,0,5,inferida
+1994-95,33,33,1995-04-15,Strasbourg,Nantes,2,0,inferida
+1994-95,34,34,1995-04-28,Bastia,Sochaux,1,0,inferida
+1994-95,34,34,1995-04-29,Caen,Saint-Étienne,3,0,inferida
+1994-95,34,34,1995-04-29,Cannes,Strasbourg,2,2,inferida
+1994-95,34,34,1995-04-29,Lille,Montpellier,0,0,inferida
+1994-95,34,34,1995-04-29,Lyon,Le Havre,2,0,inferida
+1994-95,34,34,1995-04-29,Metz,Nantes,0,2,inferida
+1994-95,34,34,1995-04-29,Monaco,Lens,6,0,inferida
+1994-95,34,34,1995-04-29,Nice,Rennes,1,0,inferida
+1994-95,34,34,1995-04-29,Paris SG,Martigues,3,0,inferida
+1994-95,34,34,1995-04-30,Auxerre,Bordeaux,1,0,inferida
+1994-95,35,35,1995-05-05,Nantes,Monaco,3,3,inferida
+1994-95,35,35,1995-05-06,Bordeaux,Caen,2,0,inferida
+1994-95,35,35,1995-05-06,Le Havre,Auxerre,1,4,inferida
+1994-95,35,35,1995-05-06,Lens,Metz,2,2,inferida
+1994-95,35,35,1995-05-06,Martigues,Nice,0,1,inferida
+1994-95,35,35,1995-05-06,Montpellier,Cannes,5,3,inferida
+1994-95,35,35,1995-05-06,Rennes,Paris SG,4,0,inferida
+1994-95,35,35,1995-05-06,Saint-Étienne,Lille,3,3,inferida
+1994-95,35,35,1995-05-06,Sochaux,Lyon,1,2,inferida
+1994-95,35,35,1995-05-06,Strasbourg,Bastia,1,1,inferida
+1994-95,36,36,1995-05-19,Bastia,Nantes,2,2,inferida
+1994-95,36,36,1995-05-20,Auxerre,Lens,3,0,inferida
+1994-95,36,36,1995-05-20,Caen,Le Havre,2,2,inferida
+1994-95,36,36,1995-05-20,Cannes,Monaco,2,2,inferida
+1994-95,36,36,1995-05-20,Lille,Bordeaux,1,0,inferida
+1994-95,36,36,1995-05-20,Lyon,Strasbourg,1,0,inferida
+1994-95,36,36,1995-05-20,Metz,Sochaux,3,0,inferida
+1994-95,36,36,1995-05-20,Nice,Montpellier,0,0,inferida
+1994-95,36,36,1995-05-20,Paris SG,Saint-Étienne,1,0,inferida
+1994-95,36,36,1995-05-20,Rennes,Martigues,5,1,inferida
+1994-95,37,37,1995-05-27,Bordeaux,Paris SG,3,0,inferida
+1994-95,37,37,1995-05-27,Le Havre,Lille,0,1,inferida
+1994-95,37,37,1995-05-27,Lens,Caen,2,0,inferida
+1994-95,37,37,1995-05-27,Martigues,Lyon,2,0,inferida
+1994-95,37,37,1995-05-27,Monaco,Bastia,2,1,inferida
+1994-95,37,37,1995-05-27,Montpellier,Rennes,0,1,inferida
+1994-95,37,37,1995-05-27,Nantes,Cannes,2,1,inferida
+1994-95,37,37,1995-05-27,Saint-Étienne,Nice,3,3,inferida
+1994-95,37,37,1995-05-27,Sochaux,Auxerre,0,1,inferida
+1994-95,37,37,1995-05-27,Strasbourg,Metz,1,0,inferida
+1994-95,38,38,1995-05-31,Auxerre,Strasbourg,1,0,inferida
+1994-95,38,38,1995-05-31,Bastia,Cannes,6,3,inferida
+1994-95,38,38,1995-05-31,Caen,Sochaux,3,1,inferida
+1994-95,38,38,1995-05-31,Lille,Lens,3,1,inferida
+1994-95,38,38,1995-05-31,Lyon,Nantes,1,1,inferida
+1994-95,38,38,1995-05-31,Martigues,Montpellier,2,1,inferida
+1994-95,38,38,1995-05-31,Metz,Monaco,2,0,inferida
+1994-95,38,38,1995-05-31,Nice,Bordeaux,0,2,inferida
+1994-95,38,38,1995-05-31,Paris SG,Le Havre,2,2,inferida
+1994-95,38,38,1995-05-31,Rennes,Saint-Étienne,2,2,inferida
+1996-97,1,1,1996-08-11,Bastia,Rennes,2,0,inferida
+1996-97,1,1,1996-08-11,Bordeaux,Le Havre,1,0,inferida
+1996-97,1,1,1996-08-11,Caen,Lens,0,2,inferida
+1996-97,1,1,1996-08-11,Guingamp,Montpellier,0,0,inferida
+1996-97,1,1,1996-08-11,Lille,Metz,1,0,inferida
+1996-97,1,1,1996-08-11,Marseille,Lyon,3,1,inferida
+1996-97,1,1,1996-08-11,Nancy,Cannes,1,2,inferida
+1996-97,1,1,1996-08-11,Nantes,Monaco,1,3,inferida
+1996-97,1,1,1996-08-11,Nice,Auxerre,0,1,inferida
+1996-97,1,1,1996-08-11,Strasbourg,Paris SG,0,1,inferida
+1996-97,2,2,1996-08-17,Auxerre,Lille,2,0,inferida
+1996-97,2,2,1996-08-17,Bastia,Guingamp,1,0,inferida
+1996-97,2,2,1996-08-17,Cannes,Nantes,1,1,inferida
+1996-97,2,2,1996-08-17,Le Havre,Marseille,1,1,inferida
+1996-97,2,2,1996-08-17,Lens,Nancy,3,1,inferida
+1996-97,2,2,1996-08-17,Lyon,Strasbourg,2,0,inferida
+1996-97,2,2,1996-08-17,Metz,Bordeaux,1,1,inferida
+1996-97,2,2,1996-08-17,Monaco,Montpellier,1,1,inferida
+1996-97,2,2,1996-08-17,Paris SG,Caen,2,0,inferida
+1996-97,2,2,1996-08-17,Rennes,Nice,3,1,inferida
+1996-97,3,3,1996-08-23,Nancy,Paris SG,0,0,inferida
+1996-97,3,3,1996-08-24,Bordeaux,Auxerre,0,0,inferida
+1996-97,3,3,1996-08-24,Caen,Lyon,1,1,inferida
+1996-97,3,3,1996-08-24,Guingamp,Monaco,2,1,inferida
+1996-97,3,3,1996-08-24,Lille,Rennes,3,1,inferida
+1996-97,3,3,1996-08-24,Marseille,Metz,1,2,inferida
+1996-97,3,3,1996-08-24,Montpellier,Cannes,0,1,inferida
+1996-97,3,3,1996-08-24,Nantes,Lens,0,1,inferida
+1996-97,3,3,1996-08-24,Nice,Bastia,1,1,inferida
+1996-97,3,3,1996-08-24,Strasbourg,Le Havre,1,0,inferida
+1996-97,4,4,1996-08-27,Auxerre,Marseille,0,0,inferida
+1996-97,4,4,1996-08-28,Bastia,Lille,0,0,inferida
+1996-97,4,4,1996-08-28,Cannes,Monaco,0,2,inferida
+1996-97,4,4,1996-08-28,Le Havre,Caen,1,1,inferida
+1996-97,4,4,1996-08-28,Lens,Montpellier,3,2,inferida
+1996-97,4,4,1996-08-28,Lyon,Nancy,2,0,inferida
+1996-97,4,4,1996-08-28,Metz,Strasbourg,3,1,inferida
+1996-97,4,4,1996-08-28,Nice,Guingamp,1,2,inferida
+1996-97,4,4,1996-08-28,Paris SG,Nantes,1,0,inferida
+1996-97,4,4,1996-08-28,Rennes,Bordeaux,1,1,inferida
+1996-97,5,5,1996-09-02,Nantes,Lyon,2,2,inferida
+1996-97,5,5,1996-09-03,Bordeaux,Bastia,3,1,inferida
+1996-97,5,5,1996-09-03,Caen,Metz,0,0,inferida
+1996-97,5,5,1996-09-03,Guingamp,Cannes,0,1,inferida
+1996-97,5,5,1996-09-03,Lille,Nice,3,2,inferida
+1996-97,5,5,1996-09-03,Marseille,Rennes,3,1,inferida
+1996-97,5,5,1996-09-03,Monaco,Lens,5,1,inferida
+1996-97,5,5,1996-09-03,Montpellier,Paris SG,0,3,inferida
+1996-97,5,5,1996-09-03,Nancy,Le Havre,0,1,inferida
+1996-97,5,5,1996-09-03,Strasbourg,Auxerre,2,1,inferida
+1996-97,6,6,1996-09-06,Auxerre,Caen,2,0,inferida
+1996-97,6,6,1996-09-06,Le Havre,Nantes,3,1,inferida
+1996-97,6,6,1996-09-06,Lens,Cannes,0,0,inferida
+1996-97,6,6,1996-09-06,Lille,Guingamp,1,1,inferida
+1996-97,6,6,1996-09-06,Lyon,Montpellier,1,1,inferida
+1996-97,6,6,1996-09-06,Metz,Nancy,1,0,inferida
+1996-97,6,6,1996-09-06,Paris SG,Monaco,0,0,inferida
+1996-97,6,6,1996-09-06,Rennes,Strasbourg,2,0,inferida
+1996-97,6,6,1996-09-08,Bastia,Marseille,2,0,inferida
+1996-97,6,6,1996-09-09,Nice,Bordeaux,0,1,inferida
+1996-97,7,7,1996-09-14,Bordeaux,Lille,3,0,inferida
+1996-97,7,7,1996-09-14,Caen,Rennes,0,0,inferida
+1996-97,7,7,1996-09-14,Guingamp,Lens,1,0,inferida
+1996-97,7,7,1996-09-14,Marseille,Nice,1,0,inferida
+1996-97,7,7,1996-09-14,Monaco,Lyon,0,0,inferida
+1996-97,7,7,1996-09-14,Montpellier,Le Havre,2,1,inferida
+1996-97,7,7,1996-09-14,Nancy,Auxerre,0,0,inferida
+1996-97,7,7,1996-09-14,Nantes,Metz,0,1,inferida
+1996-97,7,7,1996-09-14,Strasbourg,Bastia,1,3,inferida
+1996-97,7,7,1996-09-15,Cannes,Paris SG,0,1,inferida
+1996-97,8,8,1996-09-19,Auxerre,Nantes,2,2,inferida
+1996-97,8,8,1996-09-20,Bastia,Caen,4,2,inferida
+1996-97,8,8,1996-09-20,Bordeaux,Guingamp,0,0,inferida
+1996-97,8,8,1996-09-20,Le Havre,Monaco,1,2,inferida
+1996-97,8,8,1996-09-20,Lille,Marseille,1,1,inferida
+1996-97,8,8,1996-09-20,Lyon,Cannes,3,1,inferida
+1996-97,8,8,1996-09-20,Metz,Montpellier,1,1,inferida
+1996-97,8,8,1996-09-20,Nice,Strasbourg,1,1,inferida
+1996-97,8,8,1996-09-20,Paris SG,Lens,4,0,inferida
+1996-97,8,8,1996-09-20,Rennes,Nancy,1,0,inferida
+1996-97,9,9,1996-09-28,Caen,Nice,1,2,inferida
+1996-97,9,9,1996-09-28,Cannes,Le Havre,2,0,inferida
+1996-97,9,9,1996-09-28,Lens,Lyon,0,1,inferida
+1996-97,9,9,1996-09-28,Marseille,Bordeaux,0,0,inferida
+1996-97,9,9,1996-09-28,Monaco,Metz,1,1,inferida
+1996-97,9,9,1996-09-28,Montpellier,Auxerre,0,0,inferida
+1996-97,9,9,1996-09-28,Nancy,Bastia,2,2,inferida
+1996-97,9,9,1996-09-28,Nantes,Rennes,3,3,inferida
+1996-97,9,9,1996-09-28,Strasbourg,Lille,3,0,inferida
+1996-97,9,9,1996-09-29,Guingamp,Paris SG,2,2,inferida
+1996-97,10,10,1996-10-01,Le Havre,Lens,0,0,inferida
+1996-97,10,10,1996-10-02,Auxerre,Monaco,2,0,inferida
+1996-97,10,10,1996-10-02,Bastia,Nantes,0,0,inferida
+1996-97,10,10,1996-10-02,Bordeaux,Strasbourg,1,2,inferida
+1996-97,10,10,1996-10-02,Lille,Caen,1,0,inferida
+1996-97,10,10,1996-10-02,Lyon,Paris SG,1,1,inferida
+1996-97,10,10,1996-10-02,Marseille,Guingamp,2,1,inferida
+1996-97,10,10,1996-10-02,Metz,Cannes,0,0,inferida
+1996-97,10,10,1996-10-02,Nice,Nancy,1,0,inferida
+1996-97,10,10,1996-10-02,Rennes,Montpellier,2,0,inferida
+1996-97,11,11,1996-10-05,Caen,Bordeaux,0,0,inferida
+1996-97,11,11,1996-10-05,Cannes,Auxerre,1,1,inferida
+1996-97,11,11,1996-10-05,Guingamp,Lyon,1,0,inferida
+1996-97,11,11,1996-10-05,Lens,Metz,2,2,inferida
+1996-97,11,11,1996-10-05,Monaco,Rennes,3,1,inferida
+1996-97,11,11,1996-10-05,Montpellier,Bastia,3,1,inferida
+1996-97,11,11,1996-10-05,Nancy,Lille,2,2,inferida
+1996-97,11,11,1996-10-05,Nantes,Nice,7,0,inferida
+1996-97,11,11,1996-10-05,Paris SG,Le Havre,2,0,inferida
+1996-97,11,11,1996-10-05,Strasbourg,Marseille,2,1,inferida
+1996-97,12,12,1996-10-12,Auxerre,Lens,1,0,inferida
+1996-97,12,12,1996-10-12,Bastia,Monaco,0,0,inferida
+1996-97,12,12,1996-10-12,Bordeaux,Nancy,0,1,inferida
+1996-97,12,12,1996-10-12,Le Havre,Lyon,4,1,inferida
+1996-97,12,12,1996-10-12,Lille,Nantes,3,3,inferida
+1996-97,12,12,1996-10-12,Marseille,Caen,0,1,inferida
+1996-97,12,12,1996-10-12,Metz,Paris SG,0,1,inferida
+1996-97,12,12,1996-10-12,Nice,Montpellier,1,1,inferida
+1996-97,12,12,1996-10-12,Strasbourg,Guingamp,2,1,inferida
+1996-97,12,12,1996-10-13,Rennes,Cannes,3,0,inferida
+1996-97,13,13,1996-10-19,Caen,Strasbourg,3,0,inferida
+1996-97,13,13,1996-10-19,Cannes,Bastia,1,1,inferida
+1996-97,13,13,1996-10-19,Guingamp,Le Havre,2,2,inferida
+1996-97,13,13,1996-10-19,Lens,Rennes,2,0,inferida
+1996-97,13,13,1996-10-19,Lyon,Metz,0,0,inferida
+1996-97,13,13,1996-10-19,Monaco,Nice,4,1,inferida
+1996-97,13,13,1996-10-19,Montpellier,Lille,0,1,inferida
+1996-97,13,13,1996-10-19,Nancy,Marseille,0,0,inferida
+1996-97,13,13,1996-10-19,Nantes,Bordeaux,3,1,inferida
+1996-97,13,13,1996-10-19,Paris SG,Auxerre,1,1,inferida
+1996-97,14,14,1996-10-25,Bordeaux,Montpellier,3,1,inferida
+1996-97,14,14,1996-10-26,Auxerre,Lyon,7,0,inferida
+1996-97,14,14,1996-10-26,Bastia,Lens,0,1,inferida
+1996-97,14,14,1996-10-26,Caen,Guingamp,0,1,inferida
+1996-97,14,14,1996-10-26,Lille,Monaco,1,4,inferida
+1996-97,14,14,1996-10-26,Marseille,Nantes,0,1,inferida
+1996-97,14,14,1996-10-26,Metz,Le Havre,1,2,inferida
+1996-97,14,14,1996-10-26,Nice,Cannes,0,0,inferida
+1996-97,14,14,1996-10-26,Rennes,Paris SG,2,1,inferida
+1996-97,14,14,1996-10-26,Strasbourg,Nancy,3,1,inferida
+1996-97,15,15,1996-11-02,Cannes,Lille,0,1,inferida
+1996-97,15,15,1996-11-02,Guingamp,Metz,0,1,inferida
+1996-97,15,15,1996-11-02,Le Havre,Auxerre,0,2,inferida
+1996-97,15,15,1996-11-02,Lens,Nice,3,2,inferida
+1996-97,15,15,1996-11-02,Lyon,Rennes,2,0,inferida
+1996-97,15,15,1996-11-02,Monaco,Bordeaux,3,1,inferida
+1996-97,15,15,1996-11-02,Montpellier,Marseille,2,0,inferida
+1996-97,15,15,1996-11-02,Nancy,Caen,1,2,inferida
+1996-97,15,15,1996-11-02,Nantes,Strasbourg,3,0,inferida
+1996-97,15,15,1996-11-03,Paris SG,Bastia,3,0,inferida
+1996-97,16,16,1996-11-05,Marseille,Monaco,3,1,inferida
+1996-97,16,16,1996-11-06,Auxerre,Metz,2,3,inferida
+1996-97,16,16,1996-11-06,Bastia,Lyon,3,1,inferida
+1996-97,16,16,1996-11-06,Bordeaux,Cannes,1,0,inferida
+1996-97,16,16,1996-11-06,Caen,Nantes,0,0,inferida
+1996-97,16,16,1996-11-06,Lille,Lens,2,1,inferida
+1996-97,16,16,1996-11-06,Nancy,Guingamp,2,0,inferida
+1996-97,16,16,1996-11-06,Nice,Paris SG,0,1,inferida
+1996-97,16,16,1996-11-06,Rennes,Le Havre,1,1,inferida
+1996-97,16,16,1996-11-06,Strasbourg,Montpellier,2,1,inferida
+1996-97,17,17,1996-11-12,Nantes,Nancy,2,0,inferida
+1996-97,17,17,1996-11-13,Cannes,Marseille,0,0,inferida
+1996-97,17,17,1996-11-13,Guingamp,Auxerre,0,0,inferida
+1996-97,17,17,1996-11-13,Le Havre,Bastia,0,1,inferida
+1996-97,17,17,1996-11-13,Lens,Bordeaux,3,4,inferida
+1996-97,17,17,1996-11-13,Lyon,Nice,3,1,inferida
+1996-97,17,17,1996-11-13,Metz,Rennes,2,0,inferida
+1996-97,17,17,1996-11-13,Monaco,Strasbourg,2,0,inferida
+1996-97,17,17,1996-11-13,Montpellier,Caen,0,0,inferida
+1996-97,17,17,1996-11-13,Paris SG,Lille,3,1,inferida
+1996-97,18,18,1996-11-16,Bastia,Metz,2,1,inferida
+1996-97,18,18,1996-11-16,Bordeaux,Paris SG,5,3,inferida
+1996-97,18,18,1996-11-16,Caen,Monaco,0,1,inferida
+1996-97,18,18,1996-11-16,Marseille,Lens,2,1,inferida
+1996-97,18,18,1996-11-16,Nancy,Montpellier,0,0,inferida
+1996-97,18,18,1996-11-16,Nantes,Guingamp,1,1,inferida
+1996-97,18,18,1996-11-16,Nice,Le Havre,0,3,inferida
+1996-97,18,18,1996-11-16,Rennes,Auxerre,1,0,inferida
+1996-97,18,18,1996-11-16,Strasbourg,Cannes,2,0,inferida
+1996-97,18,18,1996-11-17,Lille,Lyon,1,1,inferida
+1996-97,19,19,1996-11-22,Paris SG,Marseille,0,0,inferida
+1996-97,19,19,1996-11-23,Auxerre,Bastia,1,2,inferida
+1996-97,19,19,1996-11-23,Cannes,Caen,2,0,inferida
+1996-97,19,19,1996-11-23,Guingamp,Rennes,1,0,inferida
+1996-97,19,19,1996-11-23,Le Havre,Lille,0,0,inferida
+1996-97,19,19,1996-11-23,Lens,Strasbourg,1,2,inferida
+1996-97,19,19,1996-11-23,Lyon,Bordeaux,2,2,inferida
+1996-97,19,19,1996-11-23,Metz,Nice,1,0,inferida
+1996-97,19,19,1996-11-23,Monaco,Nancy,2,0,inferida
+1996-97,19,19,1996-11-23,Montpellier,Nantes,2,2,inferida
+1996-97,20,20,1996-11-28,Bordeaux,Metz,1,0,inferida
+1996-97,20,20,1996-11-28,Montpellier,Monaco,0,1,inferida
+1996-97,20,20,1996-11-29,Caen,Paris SG,1,3,inferida
+1996-97,20,20,1996-11-29,Guingamp,Bastia,2,1,inferida
+1996-97,20,20,1996-11-29,Lille,Auxerre,0,1,inferida
+1996-97,20,20,1996-11-29,Marseille,Le Havre,0,0,inferida
+1996-97,20,20,1996-11-29,Nancy,Lens,1,1,inferida
+1996-97,20,20,1996-11-29,Nantes,Cannes,5,1,inferida
+1996-97,20,20,1996-11-29,Nice,Rennes,3,1,inferida
+1996-97,20,20,1996-11-29,Strasbourg,Lyon,3,0,inferida
+1996-97,21,21,1996-12-06,Lens,Nantes,0,4,inferida
+1996-97,21,21,1996-12-06,Paris SG,Nancy,1,2,inferida
+1996-97,21,21,1996-12-07,Auxerre,Bordeaux,2,1,inferida
+1996-97,21,21,1996-12-07,Bastia,Nice,1,0,inferida
+1996-97,21,21,1996-12-07,Cannes,Montpellier,1,0,inferida
+1996-97,21,21,1996-12-07,Le Havre,Strasbourg,2,0,inferida
+1996-97,21,21,1996-12-07,Lyon,Caen,3,0,inferida
+1996-97,21,21,1996-12-07,Metz,Marseille,1,1,inferida
+1996-97,21,21,1996-12-07,Monaco,Guingamp,0,0,inferida
+1996-97,21,21,1996-12-07,Rennes,Lille,2,0,inferida
+1996-97,22,22,1996-12-14,Bordeaux,Rennes,2,0,inferida
+1996-97,22,22,1996-12-14,Caen,Le Havre,4,0,inferida
+1996-97,22,22,1996-12-14,Guingamp,Nice,0,1,inferida
+1996-97,22,22,1996-12-14,Lille,Bastia,1,2,inferida
+1996-97,22,22,1996-12-14,Monaco,Cannes,1,0,inferida
+1996-97,22,22,1996-12-14,Montpellier,Lens,1,0,inferida
+1996-97,22,22,1996-12-14,Nancy,Lyon,2,3,inferida
+1996-97,22,22,1996-12-14,Nantes,Paris SG,0,0,inferida
+1996-97,22,22,1996-12-14,Strasbourg,Metz,0,1,inferida
+1996-97,22,22,1996-12-15,Marseille,Auxerre,3,0,inferida
+1996-97,23,23,1996-12-19,Bastia,Bordeaux,3,1,inferida
+1996-97,23,23,1996-12-20,Auxerre,Strasbourg,0,1,inferida
+1996-97,23,23,1996-12-20,Cannes,Guingamp,1,0,inferida
+1996-97,23,23,1996-12-20,Le Havre,Nancy,1,3,inferida
+1996-97,23,23,1996-12-20,Lens,Monaco,1,3,inferida
+1996-97,23,23,1996-12-20,Lyon,Nantes,0,1,inferida
+1996-97,23,23,1996-12-20,Metz,Caen,2,2,inferida
+1996-97,23,23,1996-12-20,Nice,Lille,1,1,inferida
+1996-97,23,23,1996-12-20,Paris SG,Montpellier,1,1,inferida
+1996-97,23,23,1996-12-20,Rennes,Marseille,4,2,inferida
+1996-97,24,24,1997-01-25,Bordeaux,Nice,4,1,inferida
+1996-97,24,24,1997-01-25,Cannes,Lens,0,0,inferida
+1996-97,24,24,1997-01-25,Guingamp,Lille,1,0,inferida
+1996-97,24,24,1997-01-25,Marseille,Bastia,1,0,inferida
+1996-97,24,24,1997-01-25,Montpellier,Lyon,2,1,inferida
+1996-97,24,24,1997-01-25,Nancy,Metz,2,3,inferida
+1996-97,24,24,1997-01-25,Nantes,Le Havre,1,1,inferida
+1996-97,24,24,1997-01-25,Strasbourg,Rennes,3,0,inferida
+1996-97,24,24,1997-01-26,Caen,Auxerre,2,3,inferida
+1996-97,24,24,1997-01-26,Monaco,Paris SG,2,0,inferida
+1996-97,25,25,1997-02-01,Auxerre,Nancy,1,0,inferida
+1996-97,25,25,1997-02-01,Le Havre,Montpellier,0,0,inferida
+1996-97,25,25,1997-02-01,Lens,Guingamp,2,1,inferida
+1996-97,25,25,1997-02-01,Lille,Bordeaux,0,0,inferida
+1996-97,25,25,1997-02-01,Metz,Nantes,0,1,inferida
+1996-97,25,25,1997-02-01,Nice,Marseille,0,0,inferida
+1996-97,25,25,1997-02-01,Paris SG,Cannes,1,1,inferida
+1996-97,25,25,1997-02-01,Rennes,Caen,1,1,inferida
+1996-97,25,25,1997-02-02,Bastia,Strasbourg,3,1,inferida
+1996-97,25,25,1997-02-02,Lyon,Monaco,3,3,inferida
+1996-97,26,26,1997-02-13,Lens,Paris SG,1,2,inferida
+1996-97,26,26,1997-02-13,Nantes,Auxerre,0,0,inferida
+1996-97,26,26,1997-02-14,Cannes,Lyon,0,1,inferida
+1996-97,26,26,1997-02-14,Guingamp,Bordeaux,2,2,inferida
+1996-97,26,26,1997-02-14,Marseille,Lille,5,1,inferida
+1996-97,26,26,1997-02-14,Monaco,Le Havre,3,0,inferida
+1996-97,26,26,1997-02-14,Montpellier,Metz,1,0,inferida
+1996-97,26,26,1997-02-14,Nancy,Rennes,1,0,inferida
+1996-97,26,26,1997-02-14,Strasbourg,Nice,3,1,inferida
+1996-97,26,26,1997-04-11,Caen,Bastia,2,2,inferida
+1996-97,27,27,1997-02-21,Lyon,Lens,0,0,inferida
+1996-97,27,27,1997-02-21,Rennes,Nantes,0,1,inferida
+1996-97,27,27,1997-02-22,Auxerre,Montpellier,0,2,inferida
+1996-97,27,27,1997-02-22,Bastia,Nancy,2,0,inferida
+1996-97,27,27,1997-02-22,Bordeaux,Marseille,4,0,inferida
+1996-97,27,27,1997-02-22,Le Havre,Cannes,0,0,inferida
+1996-97,27,27,1997-02-22,Lille,Strasbourg,2,4,inferida
+1996-97,27,27,1997-02-22,Metz,Monaco,2,0,inferida
+1996-97,27,27,1997-02-22,Nice,Caen,1,1,inferida
+1996-97,27,27,1997-02-22,Paris SG,Guingamp,1,1,inferida
+1996-97,28,28,1997-03-08,Caen,Lille,1,0,inferida
+1996-97,28,28,1997-03-08,Cannes,Metz,0,0,inferida
+1996-97,28,28,1997-03-08,Guingamp,Marseille,3,1,inferida
+1996-97,28,28,1997-03-08,Lens,Le Havre,0,1,inferida
+1996-97,28,28,1997-03-08,Montpellier,Rennes,0,0,inferida
+1996-97,28,28,1997-03-08,Nancy,Nice,1,0,inferida
+1996-97,28,28,1997-03-08,Nantes,Bastia,3,0,inferida
+1996-97,28,28,1997-03-08,Strasbourg,Bordeaux,1,1,inferida
+1996-97,28,28,1997-03-09,Monaco,Auxerre,0,0,inferida
+1996-97,28,28,1997-03-09,Paris SG,Lyon,3,1,inferida
+1996-97,29,29,1997-03-14,Auxerre,Cannes,3,1,inferida
+1996-97,29,29,1997-03-14,Bastia,Montpellier,2,2,inferida
+1996-97,29,29,1997-03-14,Le Havre,Paris SG,1,0,inferida
+1996-97,29,29,1997-03-14,Lille,Nancy,2,0,inferida
+1996-97,29,29,1997-03-14,Marseille,Strasbourg,0,1,inferida
+1996-97,29,29,1997-03-14,Nice,Nantes,1,2,inferida
+1996-97,29,29,1997-03-14,Rennes,Monaco,0,3,inferida
+1996-97,29,29,1997-03-15,Bordeaux,Caen,3,1,inferida
+1996-97,29,29,1997-03-15,Lyon,Guingamp,2,1,inferida
+1996-97,29,29,1997-03-15,Metz,Lens,2,0,inferida
+1996-97,30,30,1997-03-22,Cannes,Rennes,1,0,inferida
+1996-97,30,30,1997-03-22,Guingamp,Strasbourg,2,1,inferida
+1996-97,30,30,1997-03-22,Lens,Auxerre,2,1,inferida
+1996-97,30,30,1997-03-22,Lyon,Le Havre,2,1,inferida
+1996-97,30,30,1997-03-22,Monaco,Bastia,3,1,inferida
+1996-97,30,30,1997-03-22,Montpellier,Nice,2,1,inferida
+1996-97,30,30,1997-03-22,Nancy,Bordeaux,1,1,inferida
+1996-97,30,30,1997-03-22,Nantes,Lille,1,0,inferida
+1996-97,30,30,1997-03-23,Caen,Marseille,1,0,inferida
+1996-97,30,30,1997-03-23,Paris SG,Metz,2,0,inferida
+1996-97,31,31,1997-03-25,Bordeaux,Nantes,0,0,inferida
+1996-97,31,31,1997-03-25,Lille,Montpellier,0,4,inferida
+1996-97,31,31,1997-03-26,Auxerre,Paris SG,2,1,inferida
+1996-97,31,31,1997-03-26,Bastia,Cannes,1,0,inferida
+1996-97,31,31,1997-03-26,Le Havre,Guingamp,0,1,inferida
+1996-97,31,31,1997-03-26,Marseille,Nancy,4,1,inferida
+1996-97,31,31,1997-03-26,Metz,Lyon,0,1,inferida
+1996-97,31,31,1997-03-26,Nice,Monaco,0,2,inferida
+1996-97,31,31,1997-03-26,Rennes,Lens,2,2,inferida
+1996-97,31,31,1997-03-26,Strasbourg,Caen,2,0,inferida
+1996-97,32,32,1997-04-04,Monaco,Lille,2,0,inferida
+1996-97,32,32,1997-04-05,Cannes,Nice,1,1,inferida
+1996-97,32,32,1997-04-05,Le Havre,Metz,0,0,inferida
+1996-97,32,32,1997-04-05,Lyon,Auxerre,2,0,inferida
+1996-97,32,32,1997-04-05,Montpellier,Bordeaux,2,0,inferida
+1996-97,32,32,1997-04-05,Nancy,Strasbourg,2,0,inferida
+1996-97,32,32,1997-04-05,Nantes,Marseille,1,1,inferida
+1996-97,32,32,1997-04-05,Paris SG,Rennes,1,1,inferida
+1996-97,32,32,1997-04-06,Guingamp,Caen,1,1,inferida
+1996-97,32,32,1997-04-06,Lens,Bastia,1,1,inferida
+1996-97,33,33,1997-04-15,Bastia,Paris SG,1,1,inferida
+1996-97,33,33,1997-04-16,Auxerre,Le Havre,2,0,inferida
+1996-97,33,33,1997-04-16,Bordeaux,Monaco,2,1,inferida
+1996-97,33,33,1997-04-16,Caen,Nancy,1,1,inferida
+1996-97,33,33,1997-04-16,Marseille,Montpellier,2,2,inferida
+1996-97,33,33,1997-04-16,Metz,Guingamp,2,0,inferida
+1996-97,33,33,1997-04-16,Nice,Lens,1,2,inferida
+1996-97,33,33,1997-04-16,Rennes,Lyon,2,1,inferida
+1996-97,33,33,1997-04-16,Strasbourg,Nantes,0,1,inferida
+1996-97,33,33,1997-04-17,Lille,Cannes,1,2,inferida
+1996-97,34,34,1997-04-26,Cannes,Bordeaux,1,1,inferida
+1996-97,34,34,1997-04-26,Guingamp,Nancy,0,1,inferida
+1996-97,34,34,1997-04-26,Le Havre,Rennes,1,1,inferida
+1996-97,34,34,1997-04-26,Lens,Lille,1,0,inferida
+1996-97,34,34,1997-04-26,Lyon,Bastia,4,2,inferida
+1996-97,34,34,1997-04-26,Metz,Auxerre,1,0,inferida
+1996-97,34,34,1997-04-26,Monaco,Marseille,1,1,inferida
+1996-97,34,34,1997-04-26,Montpellier,Strasbourg,1,4,inferida
+1996-97,34,34,1997-04-26,Nantes,Caen,1,1,inferida
+1996-97,34,34,1997-04-27,Paris SG,Nice,5,0,inferida
+1996-97,35,35,1997-04-29,Caen,Montpellier,0,1,inferida
+1996-97,35,35,1997-04-29,Strasbourg,Monaco,0,2,inferida
+1996-97,35,35,1997-04-30,Auxerre,Guingamp,1,0,inferida
+1996-97,35,35,1997-04-30,Bastia,Le Havre,1,2,inferida
+1996-97,35,35,1997-04-30,Bordeaux,Lens,2,1,inferida
+1996-97,35,35,1997-04-30,Lille,Paris SG,0,1,inferida
+1996-97,35,35,1997-04-30,Marseille,Cannes,3,1,inferida
+1996-97,35,35,1997-04-30,Nancy,Nantes,1,3,inferida
+1996-97,35,35,1997-04-30,Nice,Lyon,0,1,inferida
+1996-97,35,35,1997-04-30,Rennes,Metz,1,3,inferida
+1996-97,36,36,1997-05-03,Auxerre,Rennes,4,1,inferida
+1996-97,36,36,1997-05-03,Guingamp,Nantes,0,0,inferida
+1996-97,36,36,1997-05-03,Le Havre,Nice,1,0,inferida
+1996-97,36,36,1997-05-03,Lens,Marseille,2,0,inferida
+1996-97,36,36,1997-05-03,Lyon,Lille,0,0,inferida
+1996-97,36,36,1997-05-03,Metz,Bastia,1,0,inferida
+1996-97,36,36,1997-05-03,Montpellier,Nancy,1,1,inferida
+1996-97,36,36,1997-05-03,Paris SG,Bordeaux,2,2,inferida
+1996-97,36,36,1997-05-04,Cannes,Strasbourg,2,2,inferida
+1996-97,36,36,1997-05-04,Monaco,Caen,2,2,inferida
+1996-97,37,37,1997-05-17,Bastia,Auxerre,2,1,inferida
+1996-97,37,37,1997-05-17,Bordeaux,Lyon,2,2,inferida
+1996-97,37,37,1997-05-17,Caen,Cannes,3,0,inferida
+1996-97,37,37,1997-05-17,Lille,Le Havre,2,2,inferida
+1996-97,37,37,1997-05-17,Marseille,Paris SG,1,0,inferida
+1996-97,37,37,1997-05-17,Nancy,Monaco,1,3,inferida
+1996-97,37,37,1997-05-17,Nantes,Montpellier,3,0,inferida
+1996-97,37,37,1997-05-17,Nice,Metz,3,0,inferida
+1996-97,37,37,1997-05-17,Rennes,Guingamp,1,1,inferida
+1996-97,37,37,1997-05-17,Strasbourg,Lens,1,0,inferida
+1996-97,38,38,1997-05-24,Auxerre,Nice,3,1,inferida
+1996-97,38,38,1997-05-24,Cannes,Nancy,0,1,inferida
+1996-97,38,38,1997-05-24,Le Havre,Bordeaux,1,2,inferida
+1996-97,38,38,1997-05-24,Lens,Caen,0,0,inferida
+1996-97,38,38,1997-05-24,Lyon,Marseille,8,0,inferida
+1996-97,38,38,1997-05-24,Metz,Lille,1,0,inferida
+1996-97,38,38,1997-05-24,Monaco,Nantes,2,1,inferida
+1996-97,38,38,1997-05-24,Montpellier,Guingamp,1,0,inferida
+1996-97,38,38,1997-05-24,Paris SG,Strasbourg,2,1,inferida
+1996-97,38,38,1997-05-24,Rennes,Bastia,1,3,inferida
 2002-03,1,1,2002-08-02,Guingamp,Lyon,3,3,rsssf
 2002-03,1,1,2002-08-03,Bastia,Lens,1,1,rsssf
 2002-03,1,1,2002-08-03,Lille,Bordeaux,0,3,rsssf
@@ -3419,6 +4559,386 @@ season,matchday,away_matchday,date,home_team,away_team,home_goals,away_goals,mat
 2010-11,38,38,2011-05-29,Nancy,Lens,4,0,rsssf
 2010-11,38,38,2011-05-29,Saint-Étienne,Paris SG,1,1,rsssf
 2010-11,38,38,2011-05-29,Valenciennes,Nice,2,1,rsssf
+2011-12,1,1,2011-08-06,Ajaccio,Toulouse,0,2,inferida
+2011-12,1,1,2011-08-06,Brest,Evian,2,2,inferida
+2011-12,1,1,2011-08-06,Caen,Valenciennes,1,0,inferida
+2011-12,1,1,2011-08-06,Marseille,Sochaux,2,2,inferida
+2011-12,1,1,2011-08-06,Montpellier,Auxerre,3,1,inferida
+2011-12,1,1,2011-08-06,Nancy,Lille,1,1,inferida
+2011-12,1,1,2011-08-06,Nice,Lyon,1,3,inferida
+2011-12,1,1,2011-08-06,Paris SG,Lorient,0,1,inferida
+2011-12,1,1,2011-08-07,Bordeaux,Saint-Étienne,1,2,inferida
+2011-12,1,1,2011-08-07,Dijon,Rennes,1,5,inferida
+2011-12,2,2,2011-08-13,Lorient,Bordeaux,1,1,inferida
+2011-12,2,2,2011-08-13,Lyon,Ajaccio,1,1,inferida
+2011-12,2,2,2011-08-13,Rennes,Paris SG,1,1,inferida
+2011-12,2,2,2011-08-13,Saint-Étienne,Nancy,1,0,inferida
+2011-12,2,2,2011-08-13,Sochaux,Caen,1,2,inferida
+2011-12,2,2,2011-08-13,Toulouse,Dijon,2,0,inferida
+2011-12,2,2,2011-08-13,Valenciennes,Brest,0,0,inferida
+2011-12,2,2,2011-08-14,Auxerre,Marseille,2,2,inferida
+2011-12,2,2,2011-08-14,Evian,Nice,1,0,inferida
+2011-12,2,2,2011-08-14,Lille,Montpellier,0,1,inferida
+2011-12,3,3,2011-08-20,Ajaccio,Evian,1,1,inferida
+2011-12,3,3,2011-08-20,Bordeaux,Auxerre,1,1,inferida
+2011-12,3,3,2011-08-20,Brest,Lyon,1,1,inferida
+2011-12,3,3,2011-08-20,Caen,Lille,1,2,inferida
+2011-12,3,3,2011-08-20,Dijon,Lorient,2,0,inferida
+2011-12,3,3,2011-08-20,Nice,Toulouse,1,1,inferida
+2011-12,3,3,2011-08-21,Marseille,Saint-Étienne,0,0,inferida
+2011-12,3,3,2011-08-21,Montpellier,Rennes,4,0,inferida
+2011-12,3,3,2011-08-21,Nancy,Sochaux,1,2,inferida
+2011-12,3,3,2011-08-21,Paris SG,Valenciennes,2,1,inferida
+2011-12,4,4,2011-08-27,Auxerre,Ajaccio,4,1,inferida
+2011-12,4,4,2011-08-27,Evian,Dijon,0,1,inferida
+2011-12,4,4,2011-08-27,Lorient,Nancy,2,1,inferida
+2011-12,4,4,2011-08-27,Lyon,Montpellier,2,1,inferida
+2011-12,4,4,2011-08-27,Nice,Brest,0,0,inferida
+2011-12,4,4,2011-08-27,Valenciennes,Bordeaux,1,2,inferida
+2011-12,4,4,2011-08-28,Lille,Marseille,3,2,inferida
+2011-12,4,4,2011-08-28,Rennes,Caen,3,2,inferida
+2011-12,4,4,2011-08-28,Sochaux,Saint-Étienne,2,1,inferida
+2011-12,4,4,2011-08-28,Toulouse,Paris SG,1,3,inferida
+2011-12,5,5,2011-09-10,Ajaccio,Valenciennes,3,1,inferida
+2011-12,5,5,2011-09-10,Bordeaux,Evian,0,0,inferida
+2011-12,5,5,2011-09-10,Caen,Toulouse,0,1,inferida
+2011-12,5,5,2011-09-10,Dijon,Lyon,1,2,inferida
+2011-12,5,5,2011-09-10,Marseille,Rennes,0,1,inferida
+2011-12,5,5,2011-09-10,Saint-Étienne,Lille,1,3,inferida
+2011-12,5,5,2011-09-10,Sochaux,Lorient,1,1,inferida
+2011-12,5,5,2011-09-11,Montpellier,Nice,1,0,inferida
+2011-12,5,5,2011-09-11,Nancy,Auxerre,0,0,inferida
+2011-12,5,5,2011-09-11,Paris SG,Brest,1,0,inferida
+2011-12,6,6,2011-09-17,Auxerre,Caen,1,1,inferida
+2011-12,6,6,2011-09-17,Brest,Montpellier,2,2,inferida
+2011-12,6,6,2011-09-17,Lille,Sochaux,2,2,inferida
+2011-12,6,6,2011-09-17,Lorient,Saint-Étienne,3,0,inferida
+2011-12,6,6,2011-09-17,Nice,Ajaccio,3,0,inferida
+2011-12,6,6,2011-09-17,Toulouse,Bordeaux,3,2,inferida
+2011-12,6,6,2011-09-17,Valenciennes,Dijon,4,0,inferida
+2011-12,6,6,2011-09-18,Evian,Paris SG,2,2,inferida
+2011-12,6,6,2011-09-18,Lyon,Marseille,2,0,inferida
+2011-12,6,6,2011-09-18,Rennes,Nancy,1,1,inferida
+2011-12,7,7,2011-09-20,Bordeaux,Lille,1,1,inferida
+2011-12,7,7,2011-09-21,Ajaccio,Montpellier,1,3,inferida
+2011-12,7,7,2011-09-21,Caen,Lyon,1,0,inferida
+2011-12,7,7,2011-09-21,Dijon,Brest,1,0,inferida
+2011-12,7,7,2011-09-21,Lorient,Auxerre,1,1,inferida
+2011-12,7,7,2011-09-21,Marseille,Evian,2,0,inferida
+2011-12,7,7,2011-09-21,Nancy,Valenciennes,1,1,inferida
+2011-12,7,7,2011-09-21,Paris SG,Nice,2,1,inferida
+2011-12,7,7,2011-09-21,Saint-Étienne,Toulouse,1,1,inferida
+2011-12,7,7,2011-09-21,Sochaux,Rennes,2,6,inferida
+2011-12,8,8,2011-09-24,Evian,Caen,2,4,inferida
+2011-12,8,8,2011-09-24,Lille,Lorient,1,1,inferida
+2011-12,8,8,2011-09-24,Lyon,Bordeaux,3,1,inferida
+2011-12,8,8,2011-09-24,Montpellier,Paris SG,0,3,inferida
+2011-12,8,8,2011-09-24,Nice,Dijon,1,1,inferida
+2011-12,8,8,2011-09-24,Toulouse,Nancy,1,0,inferida
+2011-12,8,8,2011-09-24,Valenciennes,Marseille,1,1,inferida
+2011-12,8,8,2011-09-25,Auxerre,Sochaux,4,1,inferida
+2011-12,8,8,2011-09-25,Brest,Ajaccio,1,1,inferida
+2011-12,8,8,2011-09-25,Rennes,Saint-Étienne,1,1,inferida
+2011-12,9,9,2011-10-01,Bordeaux,Montpellier,2,2,inferida
+2011-12,9,9,2011-10-01,Caen,Nice,1,1,inferida
+2011-12,9,9,2011-10-01,Dijon,Ajaccio,1,1,inferida
+2011-12,9,9,2011-10-01,Lorient,Valenciennes,2,0,inferida
+2011-12,9,9,2011-10-01,Nancy,Evian,1,1,inferida
+2011-12,9,9,2011-10-01,Saint-Étienne,Auxerre,1,1,inferida
+2011-12,9,9,2011-10-01,Sochaux,Toulouse,3,0,inferida
+2011-12,9,9,2011-10-02,Lille,Rennes,2,0,inferida
+2011-12,9,9,2011-10-02,Marseille,Brest,1,1,inferida
+2011-12,9,9,2011-10-02,Paris SG,Lyon,2,0,inferida
+2011-12,10,10,2011-10-15,Auxerre,Lille,1,3,inferida
+2011-12,10,10,2011-10-15,Brest,Caen,1,1,inferida
+2011-12,10,10,2011-10-15,Evian,Saint-Étienne,1,2,inferida
+2011-12,10,10,2011-10-15,Lyon,Nancy,3,1,inferida
+2011-12,10,10,2011-10-15,Montpellier,Dijon,5,3,inferida
+2011-12,10,10,2011-10-15,Nice,Bordeaux,3,0,inferida
+2011-12,10,10,2011-10-15,Toulouse,Marseille,0,0,inferida
+2011-12,10,10,2011-10-16,Ajaccio,Paris SG,1,3,inferida
+2011-12,10,10,2011-10-16,Rennes,Lorient,2,0,inferida
+2011-12,10,10,2011-10-16,Valenciennes,Sochaux,3,0,inferida
+2011-12,11,11,2011-10-22,Bordeaux,Brest,1,1,inferida
+2011-12,11,11,2011-10-22,Caen,Montpellier,1,3,inferida
+2011-12,11,11,2011-10-22,Lorient,Toulouse,0,0,inferida
+2011-12,11,11,2011-10-22,Marseille,Ajaccio,2,0,inferida
+2011-12,11,11,2011-10-22,Nancy,Nice,1,0,inferida
+2011-12,11,11,2011-10-22,Saint-Étienne,Valenciennes,1,0,inferida
+2011-12,11,11,2011-10-22,Sochaux,Evian,1,1,inferida
+2011-12,11,11,2011-10-23,Auxerre,Rennes,0,1,inferida
+2011-12,11,11,2011-10-23,Lille,Lyon,3,1,inferida
+2011-12,11,11,2011-10-23,Paris SG,Dijon,2,0,inferida
+2011-12,12,12,2011-10-29,Ajaccio,Bordeaux,0,2,inferida
+2011-12,12,12,2011-10-29,Brest,Lorient,3,1,inferida
+2011-12,12,12,2011-10-29,Dijon,Marseille,2,3,inferida
+2011-12,12,12,2011-10-29,Evian,Auxerre,3,1,inferida
+2011-12,12,12,2011-10-29,Lyon,Saint-Étienne,2,0,inferida
+2011-12,12,12,2011-10-29,Montpellier,Nancy,2,0,inferida
+2011-12,12,12,2011-10-29,Paris SG,Caen,4,2,inferida
+2011-12,12,12,2011-10-30,Nice,Sochaux,1,1,inferida
+2011-12,12,12,2011-10-30,Toulouse,Rennes,1,0,inferida
+2011-12,12,12,2011-10-30,Valenciennes,Lille,0,0,inferida
+2011-12,13,13,2011-11-05,Lille,Evian,1,1,inferida
+2011-12,13,13,2011-11-06,Auxerre,Toulouse,2,0,inferida
+2011-12,13,13,2011-11-06,Bordeaux,Paris SG,1,1,inferida
+2011-12,13,13,2011-11-06,Caen,Dijon,3,0,inferida
+2011-12,13,13,2011-11-06,Lorient,Ajaccio,2,0,inferida
+2011-12,13,13,2011-11-06,Marseille,Nice,2,0,inferida
+2011-12,13,13,2011-11-06,Nancy,Brest,2,1,inferida
+2011-12,13,13,2011-11-06,Rennes,Valenciennes,1,1,inferida
+2011-12,13,13,2011-11-06,Saint-Étienne,Montpellier,1,1,inferida
+2011-12,13,13,2011-11-06,Sochaux,Lyon,2,1,inferida
+2011-12,14,14,2011-11-18,Lyon,Rennes,1,2,inferida
+2011-12,14,14,2011-11-18,Toulouse,Lille,0,0,inferida
+2011-12,14,14,2011-11-19,Ajaccio,Caen,2,2,inferida
+2011-12,14,14,2011-11-19,Dijon,Bordeaux,2,0,inferida
+2011-12,14,14,2011-11-19,Evian,Lorient,2,1,inferida
+2011-12,14,14,2011-11-19,Montpellier,Marseille,1,0,inferida
+2011-12,14,14,2011-11-19,Nice,Saint-Étienne,0,2,inferida
+2011-12,14,14,2011-11-20,Brest,Sochaux,2,0,inferida
+2011-12,14,14,2011-11-20,Paris SG,Nancy,0,1,inferida
+2011-12,14,14,2011-11-20,Valenciennes,Auxerre,2,1,inferida
+2011-12,15,15,2011-11-26,Bordeaux,Caen,2,0,inferida
+2011-12,15,15,2011-11-26,Lille,Brest,2,0,inferida
+2011-12,15,15,2011-11-26,Nancy,Dijon,1,2,inferida
+2011-12,15,15,2011-11-26,Rennes,Evian,3,2,inferida
+2011-12,15,15,2011-11-26,Saint-Étienne,Ajaccio,3,1,inferida
+2011-12,15,15,2011-11-26,Sochaux,Montpellier,1,3,inferida
+2011-12,15,15,2011-11-26,Toulouse,Valenciennes,2,0,inferida
+2011-12,15,15,2011-11-27,Auxerre,Lyon,0,3,inferida
+2011-12,15,15,2011-11-27,Lorient,Nice,1,0,inferida
+2011-12,15,15,2011-11-27,Marseille,Paris SG,3,0,inferida
+2011-12,16,16,2011-12-02,Caen,Marseille,1,2,inferida
+2011-12,16,16,2011-12-03,Ajaccio,Lille,2,3,inferida
+2011-12,16,16,2011-12-03,Brest,Saint-Étienne,2,2,inferida
+2011-12,16,16,2011-12-03,Dijon,Sochaux,0,0,inferida
+2011-12,16,16,2011-12-03,Evian,Valenciennes,2,1,inferida
+2011-12,16,16,2011-12-03,Montpellier,Lorient,4,0,inferida
+2011-12,16,16,2011-12-03,Nice,Rennes,2,0,inferida
+2011-12,16,16,2011-12-04,Bordeaux,Nancy,2,0,inferida
+2011-12,16,16,2011-12-04,Lyon,Toulouse,3,2,inferida
+2011-12,16,16,2011-12-04,Paris SG,Auxerre,3,2,inferida
+2011-12,17,17,2011-12-10,Marseille,Bordeaux,0,0,inferida
+2011-12,17,17,2011-12-10,Nancy,Ajaccio,2,2,inferida
+2011-12,17,17,2011-12-10,Rennes,Brest,1,1,inferida
+2011-12,17,17,2011-12-10,Saint-Étienne,Caen,2,0,inferida
+2011-12,17,17,2011-12-10,Sochaux,Paris SG,0,1,inferida
+2011-12,17,17,2011-12-10,Toulouse,Evian,2,1,inferida
+2011-12,17,17,2011-12-10,Valenciennes,Montpellier,1,0,inferida
+2011-12,17,17,2011-12-11,Auxerre,Nice,2,1,inferida
+2011-12,17,17,2011-12-11,Lille,Dijon,2,0,inferida
+2011-12,17,17,2011-12-11,Lorient,Lyon,0,1,inferida
+2011-12,18,18,2011-12-17,Brest,Auxerre,1,0,inferida
+2011-12,18,18,2011-12-17,Caen,Nancy,1,2,inferida
+2011-12,18,18,2011-12-17,Dijon,Saint-Étienne,1,2,inferida
+2011-12,18,18,2011-12-17,Lyon,Evian,2,1,inferida
+2011-12,18,18,2011-12-17,Marseille,Lorient,2,1,inferida
+2011-12,18,18,2011-12-17,Montpellier,Toulouse,1,1,inferida
+2011-12,18,18,2011-12-17,Nice,Valenciennes,2,0,inferida
+2011-12,18,18,2011-12-18,Ajaccio,Rennes,1,0,inferida
+2011-12,18,18,2011-12-18,Bordeaux,Sochaux,1,0,inferida
+2011-12,18,18,2011-12-18,Paris SG,Lille,0,0,inferida
+2011-12,19,19,2011-12-20,Nancy,Marseille,1,3,inferida
+2011-12,19,19,2011-12-21,Auxerre,Dijon,2,2,inferida
+2011-12,19,19,2011-12-21,Evian,Montpellier,4,2,inferida
+2011-12,19,19,2011-12-21,Lille,Nice,4,4,inferida
+2011-12,19,19,2011-12-21,Lorient,Caen,0,0,inferida
+2011-12,19,19,2011-12-21,Rennes,Bordeaux,1,0,inferida
+2011-12,19,19,2011-12-21,Saint-Étienne,Paris SG,0,1,inferida
+2011-12,19,19,2011-12-21,Sochaux,Ajaccio,0,2,inferida
+2011-12,19,19,2011-12-21,Toulouse,Brest,0,0,inferida
+2011-12,19,19,2011-12-21,Valenciennes,Lyon,1,0,inferida
+2011-12,20,20,2012-01-14,Ajaccio,Auxerre,2,1,inferida
+2011-12,20,20,2012-01-14,Bordeaux,Valenciennes,2,1,inferida
+2011-12,20,20,2012-01-14,Brest,Nice,1,0,inferida
+2011-12,20,20,2012-01-14,Caen,Rennes,0,2,inferida
+2011-12,20,20,2012-01-14,Dijon,Evian,3,1,inferida
+2011-12,20,20,2012-01-14,Montpellier,Lyon,1,0,inferida
+2011-12,20,20,2012-01-14,Nancy,Lorient,2,2,inferida
+2011-12,20,20,2012-01-14,Paris SG,Toulouse,3,1,inferida
+2011-12,20,20,2012-01-14,Saint-Étienne,Sochaux,1,0,inferida
+2011-12,20,20,2012-01-15,Marseille,Lille,2,0,inferida
+2011-12,21,21,2012-01-28,Auxerre,Nancy,1,3,inferida
+2011-12,21,21,2012-01-28,Brest,Paris SG,0,1,inferida
+2011-12,21,21,2012-01-28,Lille,Saint-Étienne,3,0,inferida
+2011-12,21,21,2012-01-28,Lorient,Sochaux,1,1,inferida
+2011-12,21,21,2012-01-28,Lyon,Dijon,3,1,inferida
+2011-12,21,21,2012-01-28,Nice,Montpellier,0,1,inferida
+2011-12,21,21,2012-01-28,Toulouse,Caen,1,0,inferida
+2011-12,21,21,2012-01-29,Evian,Bordeaux,0,0,inferida
+2011-12,21,21,2012-01-29,Rennes,Marseille,1,2,inferida
+2011-12,21,21,2012-01-29,Valenciennes,Ajaccio,1,2,inferida
+2011-12,22,22,2012-02-04,Ajaccio,Nice,1,1,inferida
+2011-12,22,22,2012-02-04,Bordeaux,Toulouse,2,0,inferida
+2011-12,22,22,2012-02-04,Dijon,Valenciennes,1,2,inferida
+2011-12,22,22,2012-02-04,Montpellier,Brest,1,0,inferida
+2011-12,22,22,2012-02-04,Nancy,Rennes,0,0,inferida
+2011-12,22,22,2012-02-04,Paris SG,Evian,3,1,inferida
+2011-12,22,22,2012-02-05,Marseille,Lyon,2,2,inferida
+2011-12,22,22,2012-02-22,Caen,Auxerre,2,1,inferida
+2011-12,22,22,2012-02-22,Saint-Étienne,Lorient,4,2,inferida
+2011-12,22,22,2012-02-22,Sochaux,Lille,0,1,inferida
+2011-12,23,23,2012-02-11,Auxerre,Lorient,1,1,inferida
+2011-12,23,23,2012-02-11,Brest,Dijon,1,1,inferida
+2011-12,23,23,2012-02-11,Lyon,Caen,1,2,inferida
+2011-12,23,23,2012-02-11,Montpellier,Ajaccio,3,0,inferida
+2011-12,23,23,2012-02-11,Rennes,Sochaux,1,0,inferida
+2011-12,23,23,2012-02-11,Valenciennes,Nancy,1,0,inferida
+2011-12,23,23,2012-02-12,Lille,Bordeaux,4,5,inferida
+2011-12,23,23,2012-02-12,Nice,Paris SG,0,0,inferida
+2011-12,23,23,2012-02-12,Toulouse,Saint-Étienne,0,1,inferida
+2011-12,23,23,2012-03-06,Evian,Marseille,2,0,inferida
+2011-12,24,24,2012-02-18,Ajaccio,Brest,0,0,inferida
+2011-12,24,24,2012-02-18,Caen,Evian,2,2,inferida
+2011-12,24,24,2012-02-18,Dijon,Nice,3,0,inferida
+2011-12,24,24,2012-02-18,Lorient,Lille,0,1,inferida
+2011-12,24,24,2012-02-18,Marseille,Valenciennes,1,1,inferida
+2011-12,24,24,2012-02-18,Nancy,Toulouse,0,3,inferida
+2011-12,24,24,2012-02-18,Sochaux,Auxerre,0,0,inferida
+2011-12,24,24,2012-02-19,Bordeaux,Lyon,1,0,inferida
+2011-12,24,24,2012-02-19,Paris SG,Montpellier,2,2,inferida
+2011-12,24,24,2012-02-19,Saint-Étienne,Rennes,4,0,inferida
+2011-12,25,25,2012-02-25,Ajaccio,Dijon,2,1,inferida
+2011-12,25,25,2012-02-25,Auxerre,Saint-Étienne,0,0,inferida
+2011-12,25,25,2012-02-25,Evian,Nancy,2,0,inferida
+2011-12,25,25,2012-02-25,Lyon,Paris SG,4,4,inferida
+2011-12,25,25,2012-02-25,Montpellier,Bordeaux,1,0,inferida
+2011-12,25,25,2012-02-25,Nice,Caen,1,0,inferida
+2011-12,25,25,2012-02-25,Valenciennes,Lorient,2,0,inferida
+2011-12,25,25,2012-02-26,Brest,Marseille,1,0,inferida
+2011-12,25,25,2012-02-26,Rennes,Lille,1,1,inferida
+2011-12,25,25,2012-02-26,Toulouse,Sochaux,2,0,inferida
+2011-12,26,26,2012-03-03,Bordeaux,Nice,1,2,inferida
+2011-12,26,26,2012-03-03,Dijon,Montpellier,1,1,inferida
+2011-12,26,26,2012-03-03,Lille,Auxerre,2,2,inferida
+2011-12,26,26,2012-03-03,Marseille,Toulouse,0,1,inferida
+2011-12,26,26,2012-03-03,Nancy,Lyon,2,0,inferida
+2011-12,26,26,2012-03-03,Saint-Étienne,Evian,0,2,inferida
+2011-12,26,26,2012-03-03,Sochaux,Valenciennes,1,1,inferida
+2011-12,26,26,2012-03-04,Caen,Brest,0,0,inferida
+2011-12,26,26,2012-03-04,Lorient,Rennes,0,2,inferida
+2011-12,26,26,2012-03-04,Paris SG,Ajaccio,4,1,inferida
+2011-12,27,27,2012-03-09,Ajaccio,Marseille,1,0,inferida
+2011-12,27,27,2012-03-10,Brest,Bordeaux,0,2,inferida
+2011-12,27,27,2012-03-10,Evian,Sochaux,2,3,inferida
+2011-12,27,27,2012-03-10,Lyon,Lille,2,1,inferida
+2011-12,27,27,2012-03-10,Nice,Nancy,1,1,inferida
+2011-12,27,27,2012-03-10,Toulouse,Lorient,1,1,inferida
+2011-12,27,27,2012-03-10,Valenciennes,Saint-Étienne,1,2,inferida
+2011-12,27,27,2012-03-11,Dijon,Paris SG,1,2,inferida
+2011-12,27,27,2012-03-11,Montpellier,Caen,3,0,inferida
+2011-12,27,27,2012-03-11,Rennes,Auxerre,1,1,inferida
+2011-12,28,28,2012-03-17,Auxerre,Evian,0,2,inferida
+2011-12,28,28,2012-03-17,Bordeaux,Ajaccio,1,1,inferida
+2011-12,28,28,2012-03-17,Caen,Paris SG,2,2,inferida
+2011-12,28,28,2012-03-17,Lorient,Brest,2,1,inferida
+2011-12,28,28,2012-03-17,Marseille,Dijon,1,2,inferida
+2011-12,28,28,2012-03-17,Nancy,Montpellier,1,0,inferida
+2011-12,28,28,2012-03-17,Saint-Étienne,Lyon,0,1,inferida
+2011-12,28,28,2012-03-18,Lille,Valenciennes,4,0,inferida
+2011-12,28,28,2012-03-18,Rennes,Toulouse,0,1,inferida
+2011-12,28,28,2012-03-18,Sochaux,Nice,2,0,inferida
+2011-12,29,29,2012-03-24,Ajaccio,Lorient,1,1,inferida
+2011-12,29,29,2012-03-24,Brest,Nancy,0,1,inferida
+2011-12,29,29,2012-03-24,Evian,Lille,0,3,inferida
+2011-12,29,29,2012-03-24,Lyon,Sochaux,2,1,inferida
+2011-12,29,29,2012-03-24,Montpellier,Saint-Étienne,1,0,inferida
+2011-12,29,29,2012-03-24,Nice,Marseille,1,1,inferida
+2011-12,29,29,2012-03-24,Valenciennes,Rennes,1,0,inferida
+2011-12,29,29,2012-03-25,Dijon,Caen,2,0,inferida
+2011-12,29,29,2012-03-25,Paris SG,Bordeaux,1,1,inferida
+2011-12,29,29,2012-03-25,Toulouse,Auxerre,1,0,inferida
+2011-12,30,30,2012-03-31,Auxerre,Valenciennes,2,0,inferida
+2011-12,30,30,2012-03-31,Bordeaux,Dijon,1,1,inferida
+2011-12,30,30,2012-03-31,Lorient,Evian,0,1,inferida
+2011-12,30,30,2012-03-31,Nancy,Paris SG,2,1,inferida
+2011-12,30,30,2012-03-31,Saint-Étienne,Nice,2,3,inferida
+2011-12,30,30,2012-03-31,Sochaux,Brest,2,1,inferida
+2011-12,30,30,2012-04-01,Caen,Ajaccio,0,0,inferida
+2011-12,30,30,2012-04-01,Lille,Toulouse,2,1,inferida
+2011-12,30,30,2012-04-01,Rennes,Lyon,1,1,inferida
+2011-12,30,30,2012-04-11,Marseille,Montpellier,1,3,inferida
+2011-12,31,31,2012-04-07,Ajaccio,Saint-Étienne,1,1,inferida
+2011-12,31,31,2012-04-07,Brest,Lille,3,1,inferida
+2011-12,31,31,2012-04-07,Dijon,Nancy,0,2,inferida
+2011-12,31,31,2012-04-07,Evian,Rennes,1,3,inferida
+2011-12,31,31,2012-04-07,Lyon,Auxerre,2,1,inferida
+2011-12,31,31,2012-04-07,Montpellier,Sochaux,2,1,inferida
+2011-12,31,31,2012-04-07,Valenciennes,Toulouse,2,0,inferida
+2011-12,31,31,2012-04-08,Caen,Bordeaux,1,0,inferida
+2011-12,31,31,2012-04-08,Nice,Lorient,2,0,inferida
+2011-12,31,31,2012-04-08,Paris SG,Marseille,2,1,inferida
+2011-12,32,32,2012-04-15,Auxerre,Paris SG,1,1,inferida
+2011-12,32,32,2012-04-15,Lille,Ajaccio,4,1,inferida
+2011-12,32,32,2012-04-15,Lorient,Montpellier,2,1,inferida
+2011-12,32,32,2012-04-15,Nancy,Bordeaux,2,2,inferida
+2011-12,32,32,2012-04-15,Saint-Étienne,Brest,2,1,inferida
+2011-12,32,32,2012-04-15,Sochaux,Dijon,1,0,inferida
+2011-12,32,32,2012-04-15,Valenciennes,Evian,0,3,inferida
+2011-12,32,32,2012-04-16,Rennes,Nice,3,1,inferida
+2011-12,32,32,2012-04-18,Marseille,Caen,1,1,inferida
+2011-12,32,32,2012-04-18,Toulouse,Lyon,3,0,inferida
+2011-12,33,33,2012-04-21,Bordeaux,Marseille,2,1,inferida
+2011-12,33,33,2012-04-21,Brest,Rennes,0,1,inferida
+2011-12,33,33,2012-04-21,Caen,Saint-Étienne,1,4,inferida
+2011-12,33,33,2012-04-21,Dijon,Lille,0,2,inferida
+2011-12,33,33,2012-04-21,Evian,Toulouse,2,1,inferida
+2011-12,33,33,2012-04-21,Montpellier,Valenciennes,1,0,inferida
+2011-12,33,33,2012-04-21,Nice,Auxerre,1,0,inferida
+2011-12,33,33,2012-04-22,Ajaccio,Nancy,0,0,inferida
+2011-12,33,33,2012-04-22,Lyon,Lorient,3,2,inferida
+2011-12,33,33,2012-04-22,Paris SG,Sochaux,6,1,inferida
+2011-12,34,34,2012-04-27,Lorient,Marseille,2,1,inferida
+2011-12,34,34,2012-04-27,Toulouse,Montpellier,0,1,inferida
+2011-12,34,34,2012-04-29,Auxerre,Brest,4,0,inferida
+2011-12,34,34,2012-04-29,Lille,Paris SG,2,1,inferida
+2011-12,34,34,2012-04-29,Nancy,Caen,1,1,inferida
+2011-12,34,34,2012-04-29,Rennes,Ajaccio,3,1,inferida
+2011-12,34,34,2012-04-29,Saint-Étienne,Dijon,1,0,inferida
+2011-12,34,34,2012-04-29,Sochaux,Bordeaux,0,3,inferida
+2011-12,34,34,2012-04-29,Valenciennes,Nice,2,0,inferida
+2011-12,34,34,2012-05-10,Evian,Lyon,1,3,inferida
+2011-12,35,35,2012-05-01,Montpellier,Evian,2,2,inferida
+2011-12,35,35,2012-05-02,Ajaccio,Sochaux,2,1,inferida
+2011-12,35,35,2012-05-02,Bordeaux,Rennes,2,0,inferida
+2011-12,35,35,2012-05-02,Brest,Toulouse,0,0,inferida
+2011-12,35,35,2012-05-02,Caen,Lorient,1,0,inferida
+2011-12,35,35,2012-05-02,Lyon,Valenciennes,4,1,inferida
+2011-12,35,35,2012-05-02,Marseille,Nancy,1,0,inferida
+2011-12,35,35,2012-05-02,Nice,Lille,0,1,inferida
+2011-12,35,35,2012-05-02,Paris SG,Saint-Étienne,2,0,inferida
+2011-12,35,35,2012-05-03,Dijon,Auxerre,0,2,inferida
+2011-12,36,36,2012-05-06,Evian,Ajaccio,2,1,inferida
+2011-12,36,36,2012-05-06,Lyon,Brest,1,1,inferida
+2011-12,36,36,2012-05-06,Valenciennes,Paris SG,3,4,inferida
+2011-12,36,36,2012-05-07,Auxerre,Bordeaux,2,4,inferida
+2011-12,36,36,2012-05-07,Lille,Caen,3,0,inferida
+2011-12,36,36,2012-05-07,Lorient,Dijon,0,0,inferida
+2011-12,36,36,2012-05-07,Rennes,Montpellier,0,2,inferida
+2011-12,36,36,2012-05-07,Saint-Étienne,Marseille,0,0,inferida
+2011-12,36,36,2012-05-07,Sochaux,Nancy,1,0,inferida
+2011-12,36,36,2012-05-07,Toulouse,Nice,0,0,inferida
+2011-12,37,37,2012-05-13,Ajaccio,Lyon,1,1,inferida
+2011-12,37,37,2012-05-13,Bordeaux,Lorient,1,0,inferida
+2011-12,37,37,2012-05-13,Brest,Valenciennes,1,0,inferida
+2011-12,37,37,2012-05-13,Caen,Sochaux,1,3,inferida
+2011-12,37,37,2012-05-13,Dijon,Toulouse,1,1,inferida
+2011-12,37,37,2012-05-13,Marseille,Auxerre,3,0,inferida
+2011-12,37,37,2012-05-13,Montpellier,Lille,1,0,inferida
+2011-12,37,37,2012-05-13,Nancy,Saint-Étienne,3,2,inferida
+2011-12,37,37,2012-05-13,Nice,Evian,1,1,inferida
+2011-12,37,37,2012-05-13,Paris SG,Rennes,3,0,inferida
+2011-12,38,38,2012-05-20,Auxerre,Montpellier,1,2,inferida
+2011-12,38,38,2012-05-20,Evian,Brest,0,1,inferida
+2011-12,38,38,2012-05-20,Lille,Nancy,4,1,inferida
+2011-12,38,38,2012-05-20,Lorient,Paris SG,1,2,inferida
+2011-12,38,38,2012-05-20,Lyon,Nice,3,4,inferida
+2011-12,38,38,2012-05-20,Rennes,Dijon,5,0,inferida
+2011-12,38,38,2012-05-20,Saint-Étienne,Bordeaux,2,3,inferida
+2011-12,38,38,2012-05-20,Sochaux,Marseille,1,0,inferida
+2011-12,38,38,2012-05-20,Toulouse,Ajaccio,0,2,inferida
+2011-12,38,38,2012-05-20,Valenciennes,Caen,3,1,inferida
 2012-13,1,1,2012-08-10,Montpellier,Toulouse,1,1,rsssf
 2012-13,1,1,2012-08-11,Evian,Bordeaux,2,3,rsssf
 2012-13,1,1,2012-08-11,Nancy,Brest,1,0,rsssf

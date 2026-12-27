@@ -185,6 +185,8 @@ SERIE_A_AWAY_VENUES = {
 TIE_BREAK_TEXTS = [(spanish, other) for spanish, other in PREMIER_TEXTS
                    if "head-to-head" in spanish or "enfrentamientos directos" in spanish]
 
+LIGUE_1_INFERRED = '["1988-89", "1994-95", "1996-97", "2011-12"]'
+
 LIGUE_1_TEXTS = [
     ("No se han enfrentado en Primera División desde 1997-98.", "No se han enfrentado en la Ligue 1 en las temporadas analizadas."),
     ("Spain's Primera División", "France's Ligue 1"),
@@ -192,26 +194,35 @@ LIGUE_1_TEXTS = [
     ("en Primera División", "en la Ligue 1"),
     ("de Primera División", "de la Ligue 1"),
     ("Primera División", "Ligue 1"),
-    ("de 1997-98 a hoy", "de 2002-03 a 2022-23"),
-    ("from 1997-98 to date", "from 2002-03 to 2022-23"),
-    ("de 1997-98 a 2025-26", "de 2002-03 a 2022-23, sin 2011-12 ni 2019-20"),
-    ("from 1997-98 to 2025-26", "from 2002-03 to 2022-23, without 2011-12 and 2019-20"),
-    ("esde 1997-98", "esde 2002-03"),
-    ("ince 1997-98", "ince 2002-03"),
-    ("29 temporadas", "19 temporadas"),
-    ("29 seasons", "19 seasons"),
+    ("de 1997-98 a hoy", "de 1988-89 a 2022-23"),
+    ("from 1997-98 to date", "from 1988-89 to 2022-23"),
+    ("de 1997-98 a 2025-26", "entre 1988-89 y 2022-23, con 20 equipos y 3 puntos, sin 1995-96 ni 2019-20"),
+    ("from 1997-98 to 2025-26", "between 1988-89 and 2022-23, with 20 teams and 3 points, without 1995-96 and 2019-20"),
+    ("esde 1997-98", "esde 1988-89"),
+    ("ince 1997-98", "ince 1988-89"),
+    ("29 temporadas", "23 temporadas"),
+    ("29 seasons", "23 seasons"),
     # La nota † marca las temporadas en las que no bajaron exactamente los tres últimos.
-    ('["1997-98", "1998-99"]', '["2017-18", "2018-19", "2020-21", "2022-23"]'),
-    ('const ADMIN_SEASON = "2014-15";', 'const ADMIN_SEASON = "";'),
-    ('season === "2014-15" && data.teams && /Eibar/', 'season === "" && data.teams && /Eibar/'),
+    ('["1997-98", "1998-99"]', '["1994-95", "1996-97", "2017-18", "2018-19", "2020-21", "2022-23"]'),
+    # La marca ‡ señala en la Ligue 1 las temporadas con la jornada inferida.
+    ('const ADMIN_SEASON = "2014-15";',
+     f'const ADMIN_SEASON = "inferida";\nconst INFERRED_SEASONS = {LIGUE_1_INFERRED};'),
+    ('name.slice(-7) === ADMIN_SEASON && /Eibar|Elche/.test(name)', 'INFERRED_SEASONS.includes(name.slice(-7))'),
+    ('season === ADMIN_SEASON && /Eibar|Elche/.test(text)', 'INFERRED_SEASONS.includes(season)'),
+    ('season === "2014-15" && data.teams && /Eibar/.test(data.teams.join())', f'{LIGUE_1_INFERRED}.includes(season)'),
 ] + TIE_BREAK_TEXTS
 
-LIGUE_1_NOTE_ES = ('"† En 2017-18, 2018-19 y 2020-21 el 18.º ganó una promoción y se salvó; en 2022-23 bajaron '
-                   'cuatro. Aquí descienden siempre los tres últimos."')
-LIGUE_1_NOTE_EN = ('"† In 2017-18, 2018-19 and 2020-21 the 18th won a play-off and survived; in 2022-23 four went '
-                   'down. Here the bottom three are always the relegated teams."')
+LIGUE_1_NOTE_ES = ('"† En 1994-95 el 18.º se libró del descenso y en 2017-18, 2018-19 y 2020-21 ganó una promoción; '
+                   'en 1996-97 y 2022-23 bajaron cuatro. Aquí descienden siempre los tres últimos."')
+LIGUE_1_NOTE_EN = ('"† In 1994-95 the 18th was reprieved and in 2017-18, 2018-19 and 2020-21 it won a play-off; '
+                   'four went down in 1996-97 and 2022-23. Here the bottom three are always the relegated teams."')
+LIGUE_1_INFERRED_NOTE_ES = ('"‡ En 1988-89, 1994-95, 1996-97 y 2011-12 ninguna fuente que se pueda compartir da la jornada: '
+                            'está inferida por las fechas y algún partido aplazado puede caer en otra."')
+LIGUE_1_INFERRED_NOTE_EN = ('"‡ No shareable source gives the matchdays of 1988-89, 1994-95, 1996-97 and 2011-12: they are '
+                            'inferred from the dates, and a postponed match may be in the wrong one."')
 
 LIGUE_1_TEAM_COLORS = {
+    "Cannes": "#c8313c", "Laval": "#e06a1f", "Martigues": "#b88a12", "Racing Paris": "#4f9fd6", "Toulon": "#2f5fb5",
     "Ajaccio": "#cf3540", "Amiens": "#6e6e76", "Angers": "#8a8f99", "Arles-Avignon": "#3f7fd0",
     "Auxerre": "#2a66c3", "Bastia": "#2f6fd0", "Bordeaux": "#3a4f9a", "Boulogne": "#c8323a",
     "Brest": "#d5404a", "Caen": "#2a62c9", "Clermont": "#a3293f", "Dijon": "#b02a3a",
@@ -251,6 +262,9 @@ class Profile:
     # Si la liga tiene sus propias notas al pie, sustituyen a las de la promoción española.
     note_es: str = ""
     note_en: str = ""
+    # Nota ‡ de las ligas con temporadas de jornada inferida.
+    inferred_note_es: str = ""
+    inferred_note_en: str = ""
 
 
 def spoken_names(teams, exceptions, feminine=frozenset()):
@@ -264,7 +278,8 @@ PROFILES = {
                        spoken_names(SERIE_A_TEAM_COLORS, {"Hellas Verona": "el Verona"}, SERIE_A_FEMININE),
                        SERIE_A_AWAY_VENUES, 0),
     "ligue-1": Profile(LIGUE_1_TEXTS, LIGUE_1_TEAM_COLORS, {"Gazélec Ajaccio": "Gazélec"},
-                       spoken_names(LIGUE_1_TEAM_COLORS, {}), {}, 0, LIGUE_1_NOTE_ES, LIGUE_1_NOTE_EN),
+                       spoken_names(LIGUE_1_TEAM_COLORS, {}), {}, 0, LIGUE_1_NOTE_ES, LIGUE_1_NOTE_EN,
+                       LIGUE_1_INFERRED_NOTE_ES, LIGUE_1_INFERRED_NOTE_EN),
 }
 
 
@@ -279,6 +294,9 @@ def without_season_pages(html):
 def adapt(html, profile):
     for spanish, other in profile.texts:
         html = html.replace(spanish, other)
+    if profile.inferred_note_es:
+        html = re.sub(r'"‡ 2014-15: la referencia[^"]*"', lambda match: profile.inferred_note_es, html)
+        html = re.sub(r'"‡ 2014-15: the 18th[^"]*"', lambda match: profile.inferred_note_en, html)
     html = replace_constant(html, "TEAM_COLORS", profile.team_colors)
     html = replace_constant(html, "SHORT_NAMES", profile.short_names)
     html = replace_constant(html, "SPOKEN_NAMES", profile.spoken_names)

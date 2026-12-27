@@ -9,6 +9,7 @@ web,Bordeaux,Bordeaux
 web,Boulogne,Boulogne
 web,Brest,Brest
 web,Caen,Caen
+web,Cannes,Cannes
 web,Clermont,Clermont
 web,Dijon,Dijon
 web,Evian,Evian
@@ -16,6 +17,7 @@ web,Gazélec Ajaccio,Gazélec Ajaccio
 web,Grenoble,Grenoble
 web,Guingamp,Guingamp
 web,Istres,Istres
+web,Laval,Laval
 web,Le Havre,Le Havre
 web,Le Mans,Le Mans
 web,Lens,Lens
@@ -23,6 +25,7 @@ web,Lille,Lille
 web,Lorient,Lorient
 web,Lyon,Lyon
 web,Marseille,Marseille
+web,Martigues,Martigues
 web,Metz,Metz
 web,Monaco,Monaco
 web,Montpellier,Montpellier
@@ -31,12 +34,14 @@ web,Nantes,Nantes
 web,Nice,Nice
 web,Nîmes,Nîmes
 web,Paris SG,Paris SG
+web,Racing Paris,Racing Paris
 web,Reims,Reims
 web,Rennes,Rennes
 web,Saint-Étienne,Saint-Étienne
 web,Sedan,Sedan
 web,Sochaux,Sochaux
 web,Strasbourg,Strasbourg
+web,Toulon,Toulon
 web,Toulouse,Toulouse
 web,Troyes,Troyes
 web,Valenciennes,Valenciennes

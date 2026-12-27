@@ -190,6 +190,7 @@ PONR_LEAGUE=ligue-1 python scripts/plot_line.py
 ```
 
 - Jornada: RSSSF hasta 2013-14 (4 partidos que omite se deducen de la única jornada libre de ambos equipos) y openfootball desde 2014-15.
-- Fuera: 2011-12 (sin jornada en fuentes compartibles) y 2019-20 (suspendida en la jornada 28). Pendientes de decidir: 1988-89 y 1994-95 a 1996-97, cuya jornada solo se puede inferir; contra las 11 temporadas conocidas, `infer_matchday.py` acierta el 96% (entre el 81% y el 100% según la temporada).
+- Con la jornada inferida por las fechas (`matchday_source` = `inferida`): 1988-89, 1994-95, 1996-97 y 2011-12. Contra las 11 temporadas conocidas, `infer_matchday.py` acierta el 96% (entre el 81% y el 100%); los 17 partidos más dudosos de esas cuatro están en `data/ligue-1/review_jornadas.csv`. En las páginas llevan la marca ‡.
+- Fuera: 1995-96 (13 partidos dudosos) y 2019-20 (suspendida en la jornada 28).
 - Tres partidos dados por ganados en los despachos cuentan con sus puntos oficiales y el marcador del campo.
 - Los 7.220 resultados se contrastaron con football-data.co.uk: solo difieren dos de esos partidos.

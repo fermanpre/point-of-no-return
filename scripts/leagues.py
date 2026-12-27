@@ -111,10 +111,10 @@ LEAGUES = {
         raw_directory=REPOSITORY_ROOT / "data" / "raw" / "ligue-1",
         output_directory=REPOSITORY_ROOT / "output" / "ligue-1",
         site_directory=REPOSITORY_ROOT / "docs" / "ligue-1",
-        first_start_year=2002,
+        first_start_year=1988,
         last_start_year=2022,
-        # 2011-12 no tiene jornada en ninguna fuente compartible y 2019-20 se suspendió en la 28.
-        season_start_years=tuple(year for year in range(2002, 2023) if year not in (2011, 2019)),
+        # Temporadas de 20 equipos y 3 puntos. Fuera 1995-96 (sin jornada fiable) y 2019-20 (suspendida en la 28).
+        season_start_years=(1988, 1994, 1996) + tuple(year for year in range(2002, 2023) if year != 2019),
         has_current_season=False,
         football_data_division="F1",
         uses_head_to_head=False,

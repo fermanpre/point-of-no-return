@@ -43,6 +43,8 @@ SEARCH_NAMES = {
     "Lille": "Lille OSC",
     "Reims": "Stade de Reims",
     "Arles-Avignon": "Arles Avignon",
+    "Racing Paris": "Racing Club de France", "Toulon": "SC Toulon", "Martigues": "FC Martigues",
+    "Laval": "Stade Lavallois",
     "Saint-Étienne": "St Etienne",
     "Nîmes": "Nimes",
     "Evian": "Evian",

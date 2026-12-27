@@ -1,39 +1,39 @@
 matchday,margin_fell_saved_deportivo,holders_margin_fell_saved_deportivo,margin_fell_saved_real,holders_margin_fell_saved_real,deficit_escaped_relegated_deportivo,holders_deficit_escaped_relegated_deportivo,deficit_escaped_relegated_real,holders_deficit_escaped_relegated_real
-1,3,Montpellier 2002-03 | Ajaccio 2003-04 | Lorient 2008-09 | Valenciennes 2008-09 | Nice 2009-10 | Sochaux 2009-10 | Caen 2010-11 | Nancy 2010-11 | Caen 2014-15 | Lorient 2014-15 | Bastia 2015-16 | Toulouse 2015-16 | Caen 2016-17 | Metz 2016-17 | Nantes 2016-17 | Lille 2017-18 | Monaco 2018-19 | Lorient 2020-21 | Clermont 2021-22,3,Montpellier 2002-03 | Ajaccio 2003-04 | Lorient 2008-09 | Valenciennes 2008-09 | Nice 2009-10 | Sochaux 2009-10 | Caen 2010-11 | Nancy 2010-11 | Caen 2014-15 | Lorient 2014-15 | Bastia 2015-16 | Toulouse 2015-16 | Caen 2016-17 | Metz 2016-17 | Nantes 2016-17 | Lille 2017-18 | Monaco 2018-19 | Lorient 2020-21 | Clermont 2021-22,0,Troyes 2002-03 | Metz 2005-06 | Nantes 2006-07 | Troyes 2006-07 | Boulogne 2009-10 | Evian 2014-15 | Nancy 2016-17 | Caen 2018-19 | Bordeaux 2021-22,0,Troyes 2002-03 | Metz 2005-06 | Nantes 2006-07 | Troyes 2006-07 | Boulogne 2009-10 | Evian 2014-15 | Nancy 2016-17 | Caen 2018-19 | Bordeaux 2021-22
-2,6,Ajaccio 2003-04 | Caen 2010-11,6,Ajaccio 2003-04 | Caen 2010-11,1,Guingamp 2003-04 | Evian 2014-15 | Lens 2014-15 | Troyes 2022-23,1,Guingamp 2003-04 | Evian 2014-15 | Lens 2014-15 | Troyes 2022-23
+1,3,Cannes 1988-89 | Metz 1994-95 | Montpellier 2002-03 | Ajaccio 2003-04 | Lorient 2008-09 | Valenciennes 2008-09 | Nice 2009-10 | Sochaux 2009-10 | Caen 2010-11 | Nancy 2010-11 | Lorient 2011-12 | Caen 2014-15 | Lorient 2014-15 | Bastia 2015-16 | Toulouse 2015-16 | Caen 2016-17 | Metz 2016-17 | Nantes 2016-17 | Lille 2017-18 | Monaco 2018-19 | Lorient 2020-21 | Clermont 2021-22,3,Cannes 1988-89 | Metz 1994-95 | Montpellier 2002-03 | Ajaccio 2003-04 | Lorient 2008-09 | Valenciennes 2008-09 | Nice 2009-10 | Sochaux 2009-10 | Caen 2010-11 | Nancy 2010-11 | Lorient 2011-12 | Caen 2014-15 | Lorient 2014-15 | Bastia 2015-16 | Toulouse 2015-16 | Caen 2016-17 | Metz 2016-17 | Nantes 2016-17 | Lille 2017-18 | Monaco 2018-19 | Lorient 2020-21 | Clermont 2021-22,0,Strasbourg 1988-89 | Caen 1994-95 | Troyes 2002-03 | Metz 2005-06 | Nantes 2006-07 | Troyes 2006-07 | Boulogne 2009-10 | Dijon 2011-12 | Evian 2014-15 | Nancy 2016-17 | Caen 2018-19 | Bordeaux 2021-22,0,Strasbourg 1988-89 | Caen 1994-95 | Troyes 2002-03 | Metz 2005-06 | Nantes 2006-07 | Troyes 2006-07 | Boulogne 2009-10 | Dijon 2011-12 | Evian 2014-15 | Nancy 2016-17 | Caen 2018-19 | Bordeaux 2021-22
+2,6,Ajaccio 2003-04 | Caen 2010-11,6,Ajaccio 2003-04 | Caen 2010-11,1,Caen 1994-95 | Guingamp 2003-04 | Dijon 2011-12 | Evian 2014-15 | Lens 2014-15 | Troyes 2022-23,1,Caen 1994-95 | Guingamp 2003-04 | Dijon 2011-12 | Evian 2014-15 | Lens 2014-15 | Troyes 2022-23
 3,6,Lens 2009-10 | Caen 2010-11 | Bastia 2015-16 | Caen 2016-17 | Metz 2016-17 | Clermont 2021-22,6,Lens 2009-10 | Caen 2010-11 | Bastia 2015-16 | Caen 2016-17 | Metz 2016-17 | Clermont 2021-22,3,Lorient 2016-17 | Nancy 2016-17,3,Lorient 2016-17 | Nancy 2016-17
-4,6,Lens 2009-10 | Metz 2016-17 | Clermont 2021-22,6,Lens 2009-10 | Metz 2016-17 | Clermont 2021-22,3,Lorient 2016-17,3,Lorient 2016-17
-5,6,Metz 2016-17,6,Metz 2016-17,4,Evian 2014-15 | Gazélec Ajaccio 2015-16,4,Evian 2014-15 | Gazélec Ajaccio 2015-16
-6,6,Troyes 2005-06 | Caen 2010-11 | Reims 2012-13 | Guingamp 2015-16 | Metz 2016-17,6,Troyes 2005-06 | Caen 2010-11 | Reims 2012-13 | Guingamp 2015-16 | Metz 2016-17,6,Evian 2014-15,6,Evian 2014-15
+4,6,Lens 2009-10 | Metz 2016-17 | Clermont 2021-22,6,Lens 2009-10 | Metz 2016-17 | Clermont 2021-22,3,Caen 1994-95 | Lorient 2016-17,3,Caen 1994-95 | Lorient 2016-17
+5,6,Lorient 2011-12 | Sochaux 2011-12 | Metz 2016-17,6,Lorient 2011-12 | Sochaux 2011-12 | Metz 2016-17,4,Caen 1994-95 | Evian 2014-15 | Gazélec Ajaccio 2015-16,4,Caen 1994-95 | Evian 2014-15 | Gazélec Ajaccio 2015-16
+6,7,Lorient 2011-12,7,Lorient 2011-12,6,Evian 2014-15,6,Evian 2014-15
 7,8,Metz 2016-17 | Lorient 2021-22,8,Metz 2016-17 | Lorient 2021-22,5,Gazélec Ajaccio 2015-16,5,Gazélec Ajaccio 2015-16
 8,8,Reims 2012-13,8,Reims 2012-13,5,Gazélec Ajaccio 2015-16,5,Gazélec Ajaccio 2015-16
-9,9,Guingamp 2015-16,9,Guingamp 2015-16,5,Gazélec Ajaccio 2015-16,5,Gazélec Ajaccio 2015-16
+9,9,Lorient 2011-12 | Guingamp 2015-16,9,Lorient 2011-12 | Guingamp 2015-16,5,Caen 1994-95 | Gazélec Ajaccio 2015-16,5,Caen 1994-95 | Gazélec Ajaccio 2015-16
 10,9,Guingamp 2015-16,9,Guingamp 2015-16,6,Guingamp 2003-04,6,Guingamp 2003-04
-11,9,Lorient 2021-22,9,Lorient 2021-22,5,Nancy 2012-13,5,Nancy 2012-13
-12,7,Nantes 2004-05 | Guingamp 2015-16 | Angers 2016-17,7,Nantes 2004-05 | Guingamp 2015-16 | Angers 2016-17,6,Nancy 2012-13,6,Nancy 2012-13
-13,6,Nantes 2004-05 | Angers 2016-17,6,Nantes 2004-05 | Angers 2016-17,8,Nancy 2012-13,8,Nancy 2012-13
-14,6,Nantes 2004-05,6,Nantes 2004-05,8,Nancy 2012-13,8,Nancy 2012-13
-15,6,Amiens 2017-18,6,Amiens 2017-18,8,Nancy 2012-13,8,Nancy 2012-13
-16,6,Toulouse 2014-15,6,Toulouse 2014-15,7,Nancy 2012-13,7,Nancy 2012-13
-17,7,Nancy 2010-11,7,Nancy 2010-11,7,Nancy 2012-13,7,Nancy 2012-13
-18,6,Auxerre 2010-11 | Nancy 2010-11,6,Auxerre 2010-11 | Nancy 2010-11,7,Nancy 2012-13,7,Nancy 2012-13
-19,6,Nancy 2010-11,6,Nancy 2010-11,8,Nancy 2012-13,8,Nancy 2012-13
-20,7,Valenciennes 2006-07,7,Valenciennes 2006-07,7,Nancy 2012-13,7,Nancy 2012-13
-21,5,Valenciennes 2006-07,5,Valenciennes 2006-07,8,Nancy 2012-13,8,Nancy 2012-13
-22,5,Valenciennes 2006-07,5,Valenciennes 2006-07,6,Nancy 2012-13,6,Nancy 2012-13
-23,5,Caen 2016-17,5,Caen 2016-17,4,Nancy 2012-13,4,Nancy 2012-13
-24,5,Valenciennes 2006-07,5,Valenciennes 2006-07,5,Nancy 2012-13,5,Nancy 2012-13
-25,6,Clermont 2021-22,6,Clermont 2021-22,6,Nancy 2012-13,6,Nancy 2012-13
-26,6,Caen 2010-11 | Clermont 2021-22,6,Caen 2010-11 | Clermont 2021-22,6,Nancy 2012-13,6,Nancy 2012-13
-27,5,Nantes 2004-05,5,Nantes 2004-05,6,Nancy 2012-13 | Lorient 2016-17,6,Nancy 2012-13 | Lorient 2016-17
+11,9,Lorient 2021-22,9,Lorient 2021-22,6,Caen 1994-95,6,Caen 1994-95
+12,7,Racing Paris 1988-89 | Rennes 1994-95 | Nantes 2004-05 | Lorient 2011-12 | Guingamp 2015-16 | Angers 2016-17,7,Racing Paris 1988-89 | Rennes 1994-95 | Nantes 2004-05 | Lorient 2011-12 | Guingamp 2015-16 | Angers 2016-17,6,Nancy 2012-13,6,Nancy 2012-13
+13,9,Lorient 2011-12,9,Lorient 2011-12,8,Nancy 2012-13,8,Nancy 2012-13
+14,10,Racing Paris 1988-89,10,Racing Paris 1988-89,8,Nancy 2012-13,8,Nancy 2012-13
+15,11,Racing Paris 1988-89,11,Racing Paris 1988-89,8,Nancy 2012-13,8,Nancy 2012-13
+16,10,Rennes 1994-95,10,Rennes 1994-95,7,Nancy 2012-13,7,Nancy 2012-13
+17,8,Racing Paris 1988-89 | Rennes 1994-95 | Lorient 2011-12,8,Racing Paris 1988-89 | Rennes 1994-95 | Lorient 2011-12,7,Nancy 2012-13,7,Nancy 2012-13
+18,8,Racing Paris 1988-89,8,Racing Paris 1988-89,7,Nancy 2012-13,7,Nancy 2012-13
+19,8,Caen 1988-89 | Racing Paris 1988-89,8,Caen 1988-89 | Racing Paris 1988-89,8,Nancy 2012-13,8,Nancy 2012-13
+20,7,Valenciennes 2006-07 | Lorient 2011-12,7,Valenciennes 2006-07 | Lorient 2011-12,7,Nancy 2012-13,7,Nancy 2012-13
+21,7,Lorient 2011-12,7,Lorient 2011-12,8,Nancy 2012-13,8,Nancy 2012-13
+22,7,Lorient 2011-12,7,Lorient 2011-12,6,Nancy 2012-13,6,Nancy 2012-13
+23,7,Lorient 2011-12,7,Lorient 2011-12,6,Strasbourg 1988-89,6,Strasbourg 1988-89
+24,7,Rennes 1994-95,7,Rennes 1994-95,7,Strasbourg 1988-89,7,Strasbourg 1988-89
+25,6,Brest 2011-12 | Clermont 2021-22,6,Brest 2011-12 | Clermont 2021-22,7,Nancy 1996-97,7,Nancy 1996-97
+26,7,Rennes 1994-95,7,Rennes 1994-95,6,Nancy 2012-13,6,Nancy 2012-13
+27,6,Rennes 1994-95,6,Rennes 1994-95,6,Nancy 1996-97 | Nancy 2012-13 | Lorient 2016-17,6,Nancy 1996-97 | Nancy 2012-13 | Lorient 2016-17
 28,6,Caen 2010-11 | Nancy 2010-11,6,Caen 2010-11 | Nancy 2010-11,6,Nancy 2012-13 | Lorient 2016-17,6,Nancy 2012-13 | Lorient 2016-17
-29,5,Nantes 2004-05 | Lorient 2014-15,5,Nantes 2004-05 | Lorient 2014-15,6,Lorient 2016-17,6,Lorient 2016-17
-30,5,Nantes 2004-05,5,Nantes 2004-05,4,Nancy 2012-13,4,Nancy 2012-13
-31,4,Nantes 2004-05 | Caen 2016-17,4,Nantes 2004-05 | Caen 2016-17,2,Sedan 2002-03 | Caen 2004-05,2,Sedan 2002-03 | Caen 2004-05
-32,5,Nantes 2004-05,5,Nantes 2004-05,5,Caen 2004-05,5,Caen 2004-05
-33,5,Nantes 2004-05,5,Nantes 2004-05,5,Caen 2004-05,5,Caen 2004-05
+29,5,Rennes 1994-95 | Nantes 2004-05 | Lorient 2014-15,5,Rennes 1994-95 | Nantes 2004-05 | Lorient 2014-15,6,Lorient 2016-17,6,Lorient 2016-17
+30,5,Rennes 1994-95 | Nantes 2004-05,5,Rennes 1994-95 | Nantes 2004-05,7,Nancy 1996-97,7,Nancy 1996-97
+31,4,Nantes 2004-05 | Caen 2016-17,4,Nantes 2004-05 | Caen 2016-17,7,Nancy 1996-97,7,Nancy 1996-97
+32,5,Nantes 2004-05,5,Nantes 2004-05,5,Caen 2004-05 | Auxerre 2011-12,5,Caen 2004-05 | Auxerre 2011-12
+33,5,Nantes 2004-05,5,Nantes 2004-05,6,Auxerre 2011-12,6,Auxerre 2011-12
 34,4,Nantes 2004-05,4,Nantes 2004-05,5,Caen 2004-05,5,Caen 2004-05
-35,2,Nantes 2004-05 | Saint-Étienne 2008-09 | Sochaux 2008-09,2,Nantes 2004-05 | Saint-Étienne 2008-09 | Sochaux 2008-09,3,Caen 2004-05,3,Caen 2004-05
-36,2,Ajaccio 2003-04,2,Ajaccio 2003-04,0,Caen 2004-05,0,Caen 2004-05
+35,3,Ajaccio 2011-12,3,Ajaccio 2011-12,3,Caen 2004-05,3,Caen 2004-05
+36,2,Ajaccio 2003-04 | Ajaccio 2011-12,2,Ajaccio 2003-04 | Ajaccio 2011-12,0,Caen 2004-05,0,Caen 2004-05
 37,,,,,,,,
 38,,,,,,,,

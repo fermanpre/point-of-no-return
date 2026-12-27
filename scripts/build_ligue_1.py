@@ -4,9 +4,11 @@ Solo usa fuentes que permiten compartir los datos:
 
 - Resultados y fechas: footballcsv (CC0) hasta 2013-14 y openfootball (CC0) desde 2014-15.
 - Jornada: RSSSF (copia permitida citando a los autores) hasta 2013-14 y openfootball después.
+  En 1988-89, 1994-95, 1996-97 y 2011-12 ninguna fuente compartible la da: se infiere por las
+  fechas (infer_matchday.py) y queda marcada como «inferida».
 - Clasificación final y sanciones: Wikipedia en inglés (CC BY-SA 4.0).
 
-Solo entran las temporadas de 20 equipos y 3 puntos cuya jornada consta en alguna de esas fuentes.
+Solo entran temporadas de 20 equipos y 3 puntos. 1995-96 queda fuera: su inferencia no da garantías.
 
 Uso:
     python scripts/build_ligue_1.py
@@ -17,6 +19,7 @@ import os
 import re
 import sys
 import time
+from datetime import date
 from pathlib import Path
 from urllib.parse import quote
 
@@ -24,6 +27,7 @@ os.environ["PONR_LEAGUE"] = "ligue-1"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fetch_sources
 import french
+import infer_matchday
 import laliga_sources as sources
 import leagues
 from season_tables import read_wikipedia_table, write_csv
@@ -32,6 +36,7 @@ DATA_DIRECTORY = leagues.ACTIVE.data_directory
 RAW_DIRECTORY = leagues.ACTIVE.raw_directory
 FIRST_OPENFOOTBALL_START_YEAR = 2014
 RELEGATION_PLACES = 3
+INFERRED_SEASONS = ("1988-89", "1994-95", "1996-97", "2011-12")
 # Partidos dados por ganados en los despachos sin cambiar el marcador del campo: (equipo, puntos).
 AWARDED_MATCHES = [
     ("2006-07", "Nantes-Toulouse, abandonado con 0-0 y dado por ganado al Toulouse", [("Toulouse", 2), ("Nantes", -1)]),
@@ -55,8 +60,9 @@ def download_sources(start_year, season):
     downloads = [(WIKIPEDIA_URL.format(title=quote(english_title)), RAW_DIRECTORY / "wikipedia" / f"{season}.txt")]
     if start_year < FIRST_OPENFOOTBALL_START_YEAR:
         downloads.append((FOOTBALLCSV_URL.format(season=season), RAW_DIRECTORY / "footballcsv" / f"{season}.csv"))
-        downloads.append((RSSSF_URL.format(name=rsssf_name(start_year + 1)),
-                          RAW_DIRECTORY / "rsssf" / f"{start_year + 1}.html"))
+        if f"{start_year}-{(start_year + 1) % 100:02d}" not in INFERRED_SEASONS:
+            downloads.append((RSSSF_URL.format(name=rsssf_name(start_year + 1)),
+                              RAW_DIRECTORY / "rsssf" / f"{start_year + 1}.html"))
     else:
         downloads.append((leagues.ACTIVE.openfootball_url.format(season=season),
                           RAW_DIRECTORY / "openfootball" / f"{season}.txt"))
@@ -115,7 +121,24 @@ def complete_missing_rounds(season, matches, rounds, warnings):
         warnings.append(f"{season} {pair[0]}-{pair[1]}: jornada {rounds[pair]} deducida (falta en RSSSF)")
 
 
-def build_matches(season, warnings):
+def inferred_matches(season, warnings, review_rows):
+    """Jornada inferida por las fechas; los partidos más dudosos quedan anotados para revisión."""
+    matches = footballcsv_matches(season)
+    for match in matches:
+        match["date"] = date.fromisoformat(match["date"])
+    built = infer_matchday.infer_season(matches)
+    for match in built:
+        match.update(date=match["date"].isoformat(), matchday_source="inferida")
+        days_away = match.pop("days_from_reference")
+        if match.pop("needs_review"):
+            review_rows.append({"season": season, "matchday": match["matchday"], "date": match["date"],
+                                "home_team": match["home_team"], "away_team": match["away_team"],
+                                "days_from_reference": round(days_away)})
+    warnings.append(f"{season}: jornada inferida")
+    return built
+
+
+def build_matches(season, warnings, review_rows):
     start_year = int(season[:4])
     if start_year >= FIRST_OPENFOOTBALL_START_YEAR:
         path = RAW_DIRECTORY / "openfootball" / f"{season}.txt"
@@ -126,6 +149,8 @@ def build_matches(season, warnings):
             match.update(home_team=french.canonical(match["home_team"]),
                          away_team=french.canonical(match["away_team"]),
                          date=match["date"].isoformat(), matchday_source="openfootball")
+    elif season in INFERRED_SEASONS:
+        built = inferred_matches(season, warnings, review_rows)
     else:
         built = footballcsv_matches(season)
         rounds = french.parse_rsssf_rounds((RAW_DIRECTORY / "rsssf" / f"{start_year + 1}.html").read_bytes())
@@ -140,10 +165,11 @@ def build_matches(season, warnings):
 
 def main():
     matches, standings_rows, relegated_rows, adjustment_rows, warnings = [], [], [], [], []
+    review_rows = []
     for season in sources.all_season_labels():
         download_sources(int(season[:4]), season)
         follow_table_template(season)
-        matches.extend(build_matches(season, warnings))
+        matches.extend(build_matches(season, warnings, review_rows))
         table = read_wikipedia_table(RAW_DIRECTORY, season, french.canonical)
         standings_rows.extend(table)
         for row in table:
@@ -164,6 +190,8 @@ def main():
     write_csv(DATA_DIRECTORY / "matches.csv",
               ["season", "matchday", "away_matchday", "date", "home_team", "away_team", "home_goals",
                "away_goals", "matchday_source"], matches)
+    write_csv(DATA_DIRECTORY / "review_jornadas.csv",
+              ["season", "matchday", "date", "home_team", "away_team", "days_from_reference"], review_rows)
     write_csv(DATA_DIRECTORY / "standings_final.csv", list(standings_rows[0]), standings_rows)
     write_csv(DATA_DIRECTORY / "relegated.csv", ["season", "team", "kind", "note"], relegated_rows)
     write_csv(DATA_DIRECTORY / "adjustments.csv", ["season", "team", "points", "reason"], adjustment_rows)
