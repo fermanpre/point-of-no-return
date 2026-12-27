@@ -414,6 +414,8 @@ const IS_MIN = PAGE === "min";
 // Las curvas del mínimo no se dibujan antes de esta jornada: hasta entonces las fijan
 // demasiados equipos a cero puntos.
 const FIRST_POSITION_SHOWN = 5;
+// Lo que va en rojo no se enseña antes de la jornada 5, como en la principal.
+const shown = index => PAGE !== "min" || index + 1 >= FIRST_POSITION_SHOWN;
 // Color representativo de cada equipo (tono medio, legible sobre fondo claro y oscuro).
 const TEAM_COLORS = {"Cannes": "#c8313c", "Laval": "#e06a1f", "Martigues": "#b88a12", "Racing Paris": "#4f9fd6", "Toulon": "#2f5fb5", "Ajaccio": "#cf3540", "Amiens": "#6e6e76", "Angers": "#8a8f99", "Arles-Avignon": "#3f7fd0", "Auxerre": "#2a66c3", "Bastia": "#2f6fd0", "Bordeaux": "#3a4f9a", "Boulogne": "#c8323a", "Brest": "#d5404a", "Caen": "#2a62c9", "Clermont": "#a3293f", "Dijon": "#b02a3a", "Evian": "#d45d86", "Gazélec Ajaccio": "#b4323c", "Grenoble": "#3468c8", "Guingamp": "#c4454f", "Istres": "#7b4fc0", "Le Havre": "#4a9fd8", "Le Mans": "#d98a00", "Lens": "#c9a20f", "Lille": "#d42a1f", "Lorient": "#cf8a0c", "Lyon": "#2b5cc4", "Marseille": "#2e8fd0", "Metz": "#9c3a55", "Monaco": "#d63a3a", "Montpellier": "#3b7cc4", "Nancy": "#b94a48", "Nantes": "#b59410", "Nice": "#99394a", "Nîmes": "#c0392b", "Paris SG": "#3b4a8c", "Reims": "#dc3b32", "Rennes": "#c9242f", "Saint-Étienne": "#2b9a54", "Sedan": "#4f8a3c", "Sochaux": "#b59210", "Strasbourg": "#2f86c9", "Toulouse": "#7a4fb0", "Troyes": "#3f9bd6", "Valenciennes": "#a85a3c"};
 const teamColor = key => TEAM_COLORS[key.slice(0, -8)] || "var(--compare)";
@@ -657,7 +659,6 @@ function drawMain() {
   const exact = DATA.trueLine;
   const compareKey = selectors.compare.value;
   const compare = compareKey ? DATA.trajectories.jornada[compareKey] : null;
-  const shown = index => !IS_MIN || index + 1 >= FIRST_POSITION_SHOWN;
   const visible = value => value !== null && value >= 0 ? value : null;
   const classic = line.map((item, index) => shown(index) ? visible(IS_MIN ? item.points : item.maximum) : null);
   const classicHolders = line.map(item => IS_MIN ? item.holders : item.maximumHolders);
@@ -763,8 +764,8 @@ function drawRecovery() {
   canvas.setAttribute("viewBox", "0 0 " + WIDTH + " " + height);
   const color = IS_MIN ? "var(--minimum-line)" : "var(--maximum-line)";
   const exact = DATA.trueLine;
-  const valueOf = item => IS_MIN ? item.recovery : item.slip;
-  const holdersOf = item => IS_MIN ? item.recoveryHolders : item.slipHolders;
+  const valueOf = item => !shown(exact.indexOf(item)) ? null : (IS_MIN ? item.recovery : item.slip);
+  const holdersOf = item => !shown(exact.indexOf(item)) ? [] : (IS_MIN ? item.recoveryHolders : item.slipHolders);
   const yMax = Math.ceil((Math.max(...exact.map(valueOf).filter(value => value !== null)) + 2) / 5) * 5;
   const x = position => LEFT + (position - 1) * (WIDTH - LEFT - RIGHT) / (exact.length - 1);
   const y = points => height - BOTTOM - points * (height - TOP - BOTTOM) / yMax;
@@ -792,6 +793,7 @@ function drawRecovery() {
 
   bindTooltip(canvas, panel, height, exact.length, x, index => {
     const value = valueOf(exact[index]);
+    if (!shown(index)) return t("matchday") + " " + (index + 1);
     return t("matchday") + " " + (index + 1) + "<br><b>" + (value === null ? t("no_later") : pointsText(value)) + "</b><br>" + shorten(holdersOf(exact[index]), index + 1);
   });
 
@@ -829,7 +831,8 @@ const DISTANCE_CHARTS = IS_MIN
 function drawDistance(chart) {
   const canvas = document.getElementById(chart.id + "-svg");
   const panel = document.getElementById(chart.id + "-tooltip");
-  const line = chart.movement ? DATA.movements[CRITERION] : DATA.margins[CRITERION];
+  const source = chart.movement ? DATA.movements[CRITERION] : DATA.margins[CRITERION];
+  const line = source.map((item, index) => shown(index) ? item : { ...item, [chart.value]: null, [chart.holders]: [] });
   const compareKey = selectors.compare.value;
   // null cuando el equipo está en el otro lado del corte: ahí su línea se interrumpe.
   const compare = compareKey
@@ -868,7 +871,8 @@ function drawDistance(chart) {
 
   bindTooltip(canvas, panel, height, line.length, x, index => {
     const value = line[index][chart.value];
-    let html = t("matchday") + " " + (index + 1) + "<br><b>" + (value === null ? t("no_later") : pointsText(value)) + "</b><br>" + shorten(line[index][chart.holders], index + 1);
+    let html = t("matchday") + " " + (index + 1);
+    if (shown(index)) html += "<br><b>" + (value === null ? t("no_later") : pointsText(value)) + "</b><br>" + shorten(line[index][chart.holders], index + 1);
     if (compare && index < compare.length && compare[index] !== null) html += "<br><br><b>" + pointsText(compare[index]) + "</b> · " + flagged(compareKey);
     return html;
   });
