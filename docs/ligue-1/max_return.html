@@ -46,7 +46,8 @@
   .boton-tema:hover, .opcion-idioma:hover { border-color:var(--muted); }
   .tipnote { display:block; margin-top:8px; padding-top:6px; border-top:1px solid var(--grid); font-size:11px; color:var(--muted); }
   .footnote { font-size:12px; color:var(--muted); max-width:900px; }
-  [data-lang="es"] .i18n-en, [data-lang="en"] .i18n-es { display:none; }
+  [data-lang] .i18n-es, [data-lang] .i18n-en, [data-lang] .i18n-fr, [data-lang] .i18n-it { display:none; }
+  [data-lang="es"] .i18n-es, [data-lang="en"] .i18n-en, [data-lang="fr"] .i18n-fr, [data-lang="it"] .i18n-it { display:inline; }
   .indice { font-size:13px; margin:0 0 12px; color:var(--ink-2); }
   .indice a { color:var(--line); text-decoration:none; margin-right:14px; white-space:nowrap; }
   .indice a:hover { text-decoration:underline; }
@@ -97,7 +98,7 @@
   <div>
     <div class="marca" data-i18n="title"></div>
     <div class="migas" data-i18n="breadcrumb"></div>
-    <div class="paginas ligas"><a href="../max_return.html">Primera División</a> · <a href="../premier/max_return.html">Premier League</a> · <a href="../serie-a/max_return.html">Serie A</a> · <strong>Ligue 1</strong> · <a href="../europa/max_return.html"><span class="i18n-es">Las cuatro</span><span class="i18n-en">All four</span></a></div>
+    <div class="paginas ligas"><a href="../max_return.html">Primera División</a> · <a href="../premier/max_return.html">Premier League</a> · <a href="../serie-a/max_return.html">Serie A</a> · <strong>Ligue 1</strong> · <a href="../europa/max_return.html"><span class="i18n-es">Las cuatro</span><span class="i18n-en">All four</span><span class="i18n-fr">Les quatre</span><span class="i18n-it">Tutti e quattro</span></a></div>
     <div class="paginas"><a href="index.html" data-i18n="nav_main"></a> · <a href="historial.html" data-i18n="nav_hist"></a> · <a href="no_return.html" data-i18n="nav_min" data-page="min"></a> · <a href="max_return.html" data-i18n="nav_max" data-page="max"></a></div>
   </div>
   <div class="acciones">
@@ -107,6 +108,8 @@
     <div class="selector-idioma">
       <button class="opcion-idioma" data-lang-opcion="es" type="button"><img class="bandera-boton" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NDAgNDgwJz48cGF0aCBmaWxsPScjQUExNTFCJyBkPSdNMCAwaDY0MHY0ODBIMHonLz48cGF0aCBmaWxsPScjRjFCRjAwJyBkPSdNMCAxMjBoNjQwdjI0MEgweicvPjwvc3ZnPg==" alt="ES"> ESP</button>
       <button class="opcion-idioma" data-lang-opcion="en" type="button"><img class="bandera-boton" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJmbGFnLWljb25zLWdiIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCI+IDxwYXRoIGZpbGw9IiMwMTIxNjkiIGQ9Ik0wIDBoNjQwdjQ4MEgweiIvPiA8cGF0aCBmaWxsPSIjRkZGIiBkPSJtNzUgMCAyNDQgMTgxTDU2MiAwaDc4djYyTDQwMCAyNDFsMjQwIDE3OHY2MWgtODBMMzIwIDMwMSA4MSA0ODBIMHYtNjBsMjM5LTE3OEwwIDY0VjB6Ii8+IDxwYXRoIGZpbGw9IiNDODEwMkUiIGQ9Im00MjQgMjgxIDIxNiAxNTl2NDBMMzY5IDI4MXptLTE4NCAyMCA2IDM1TDU0IDQ4MEgwek02NDAgMHYzTDM5MSAxOTFsMi00NEw1OTAgMHpNMCAwbDIzOSAxNzZoLTYwTDAgNDJ6Ii8+IDxwYXRoIGZpbGw9IiNGRkYiIGQ9Ik0yNDEgMHY0ODBoMTYwVjB6TTAgMTYwdjE2MGg2NDBWMTYweiIvPiA8cGF0aCBmaWxsPSIjQzgxMDJFIiBkPSJNMCAxOTN2OTZoNjQwdi05NnpNMjczIDB2NDgwaDk2VjB6Ii8+IDwvc3ZnPg==" alt="EN"> ENG</button>
+      <button class="opcion-idioma" data-lang-opcion="fr" type="button"><img class="bandera-boton" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzIDIiPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0wIDBoM3YySDB6Ii8+PHBhdGggZmlsbD0iIzAwMjY1NCIgZD0iTTAgMGgxdjJIMHoiLz48cGF0aCBmaWxsPSIjY2UxMTI2IiBkPSJNMiAwaDF2MkgyeiIvPjwvc3ZnPg==" alt="FR"> FRA</button>
+      <button class="opcion-idioma" data-lang-opcion="it" type="button"><img class="bandera-boton" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzIDIiPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0wIDBoM3YySDB6Ii8+PHBhdGggZmlsbD0iIzAwOTI0NiIgZD0iTTAgMGgxdjJIMHoiLz48cGF0aCBmaWxsPSIjY2UyYjM3IiBkPSJNMiAwaDF2MkgyeiIvPjwvc3ZnPg==" alt="IT"> ITA</button>
     </div>
     <button class="boton-tema" type="button" data-i18n="theme_button"></button>
   </div>
@@ -165,14 +168,14 @@
   footer.pie a:hover { text-decoration:underline; }
 </style>
 <footer class="pie">
-  <p><span class="i18n-es">Proyecto personal, no asociado a ninguna liga, club ni medio. Resultados: football-data.co.uk; jornadas: openfootball y footballcsv; clasificaciones y descensos: Wikipedia (CC BY-SA 4.0).</span><span class="i18n-en">Personal project, not affiliated with any league, club or media outlet. Results: football-data.co.uk; matchdays: openfootball and footballcsv; standings and relegations: Wikipedia (CC BY-SA 4.0).</span></p>
+  <p><span class="i18n-es">Proyecto personal, no asociado a ninguna liga, club ni medio. Resultados: football-data.co.uk; jornadas: openfootball y footballcsv; clasificaciones y descensos: Wikipedia (CC BY-SA 4.0).</span><span class="i18n-en">Personal project, not affiliated with any league, club or media outlet. Results: football-data.co.uk; matchdays: openfootball and footballcsv; standings and relegations: Wikipedia (CC BY-SA 4.0).</span><span class="i18n-fr">Projet personnel, sans lien avec aucune ligue, aucun club ni aucun média. Résultats : football-data.co.uk ; journées : openfootball et footballcsv ; classements et relégations : Wikipédia (CC BY-SA 4.0).</span><span class="i18n-it">Progetto personale, non affiliato ad alcuna lega, club o testata. Risultati: football-data.co.uk; giornate: openfootball e footballcsv; classifiche e retrocessioni: Wikipedia (CC BY-SA 4.0).</span></p>
   <nav aria-label="Footer">
-    <a href="../licencia.html"><span class="i18n-es">Licencia</span><span class="i18n-en">Licence</span></a>
-    <a href="../privacidad.html"><span class="i18n-es">Privacidad</span><span class="i18n-en">Privacy</span></a>
-    <a href="../acerca.html"><span class="i18n-es">Acerca de</span><span class="i18n-en">About</span></a>
-    <a href="../autor.html"><span class="i18n-es">Sobre el autor</span><span class="i18n-en">About the author</span></a>
-    <a href="../enlaces.html"><span class="i18n-es">Enlaces</span><span class="i18n-en">Links</span></a>
-    <a href="../cerveza.html"><span class="i18n-es">Invítame a una cerveza</span><span class="i18n-en">Buy me a beer</span></a>
+    <a href="../licencia.html"><span class="i18n-es">Licencia</span><span class="i18n-en">Licence</span><span class="i18n-fr">Licence</span><span class="i18n-it">Licenza</span></a>
+    <a href="../privacidad.html"><span class="i18n-es">Privacidad</span><span class="i18n-en">Privacy</span><span class="i18n-fr">Confidentialité</span><span class="i18n-it">Privacy</span></a>
+    <a href="../acerca.html"><span class="i18n-es">Acerca de</span><span class="i18n-en">About</span><span class="i18n-fr">À propos</span><span class="i18n-it">Informazioni</span></a>
+    <a href="../autor.html"><span class="i18n-es">Sobre el autor</span><span class="i18n-en">About the author</span><span class="i18n-fr">À propos de l'auteur</span><span class="i18n-it">L'autore</span></a>
+    <a href="../enlaces.html"><span class="i18n-es">Enlaces</span><span class="i18n-en">Links</span><span class="i18n-fr">Liens</span><span class="i18n-it">Collegamenti</span></a>
+    <a href="../cerveza.html"><span class="i18n-es">Invítame a una cerveza</span><span class="i18n-en">Buy me a beer</span><span class="i18n-fr">Offrez-moi une bière</span><span class="i18n-it">Offrimi una birra</span></a>
     <a href="https://github.com/fermanpre/point-of-no-return" target="_blank" rel="noopener">GitHub</a>
   </nav>
 </footer>
@@ -937,9 +940,547 @@ document.querySelector(".boton-tema").addEventListener("click", () => {
   try { localStorage.setItem("ponr-tema", next); } catch (error) { /* sin almacenamiento */ }
 });
 
+const SITE = {"name": {"fr": "Ligue 1", "it": "Ligue 1"}, "inLeague": {"fr": "en Ligue 1", "it": "in Ligue 1"}, "crumb": {"fr": "Ligue 1, de 1988-89 à 2022-23", "it": "Ligue 1, dal 1988-89 al 2022-23"}, "scope": {"fr": "Ligue 1, de 1988-89 à 2022-23, à 20 équipes et 3 points, sans 1995-96 ni 2019-20 (23 saisons).", "it": "Ligue 1, dal 1988-89 al 2022-23, con 20 squadre e 3 punti, senza il 1995-96 e il 2019-20 (23 stagioni)."}, "first": "1988-89", "last": "2022-23", "seasons": 23, "note": {"fr": "† En 1994-95 le 18e a été repêché et en 2017-18, 2018-19 et 2020-21 il a gagné un barrage ; quatre équipes sont descendues en 1996-97 et 2022-23. Ici, les trois dernières descendent toujours.", "it": "† Nel 1994-95 la 18ª fu ripescata e nel 2017-18, 2018-19 e 2020-21 vinse uno spareggio; nel 1996-97 e 2022-23 retrocessero in quattro. Qui retrocedono sempre le ultime tre."}, "admin": {"fr": "‡ Aucune source partageable ne donne les journées de 1988-89, 1994-95, 1996-97 et 2011-12 : elles sont déduites des dates, et un match reporté peut se trouver dans la mauvaise.", "it": "‡ Nessuna fonte condivisibile dà le giornate del 1988-89, 1994-95, 1996-97 e 2011-12: sono dedotte dalle date e una partita rinviata può finire in quella sbagliata."}};
+const I18N = {};
+// Textes en français. translations.py les insère dans chaque page; SITE décrit le championnat.
+I18N.fr = {
+  header: {
+    doc_title: "Le point de non-retour · " + SITE.name.fr,
+    title: "Le point de non-retour",
+    breadcrumb: SITE.crumb.fr,
+    nav_main: "Accueil", nav_track: "Suivi", nav_next: "Prochain match", nav_pred: "Simulateur", nav_hist: "Historique",
+    nav_min: "Point de non-retour", nav_max: "Point de retour maximal",
+    theme_button: "Clair / sombre"
+  },
+  main: {
+    doc_title: "Le point de non-retour · " + SITE.name.fr,
+    intro: "La ligne rouge indique, à chaque moment de la saison, le total de points avec lequel (ou avec moins) personne n'a évité la relégation ; la verte, le total avec lequel (ou avec plus) personne n'a été relégué. Entre les deux, tout est arrivé. " + SITE.scope.fr,
+    order_label: "Ordre", order_matchday: "Par journée officielle", order_played: "Par matchs joués",
+    compare_label: "Comparer avec", compare_season_none: "— saison —", compare_league_none: "— championnat —", compare_none: "— équipe —",
+    chart_aria: "Ligne de non-retour par journée", view_table: "Voir en tableau",
+    matchday: "Journée", match: "Match", who: "Qui", point: "point", points: "points",
+    no_later: "Aucune journée ultérieure",
+    and_more: count => "et " + count + " de plus",
+    max_holder: points => "avec " + points + " ou plus, personne n'a été relégué", min_holder: points => "avec " + points + " ou moins, personne ne s'est sauvé", over_min: "au-dessus de la ligne rouge", seen: points => "avec " + points + ", c'est arrivé :",
+    min_name: "Avec ce total ou moins, personne ne s'est sauvé", max_name: "Avec ce total ou plus, personne n'a été relégué",
+    col_min: "Personne sauvé avec ≤", col_max: "Personne relégué avec ≥",
+    advanced: items => "À part, match joué en avance : " + items,
+    advanced_item: (matchday, pointsText) => "journée " + matchday + " (" + pointsText + ")",
+    outcome_salvado: "maintenu", outcome_campo: "relégué", outcome_administrativo: "relégué sur décision administrative",
+    "outcome_salvado_administrativo": "repêché sur décision administrative", "outcome_play-off": "relégué en barrage", "outcome_en curso": "en cours",
+    season_title: season => "Saison " + season,
+    season_intro: date => "Résultats jusqu'au " + date + ". Chaque équipe est comparée aux courbes après le même nombre de matchs joués.",
+    col_team: "Équipe", col_played: "J", col_points: "Points", col_zone: "Situation",
+    zone_above: "Sur la ligne verte ou au-dessus : personne n'a été relégué ainsi", zone_below: "Sur la ligne rouge ou en dessous : personne ne s'est sauvé ainsi", zone_middle: "Zone intermédiaire",
+    short_min: "Rouge", short_max: "Verte", short_above: "Sûre", short_below: "Critique", short_middle: "Moyenne",
+    promotion_tip: SITE.note.fr, admin_tip: SITE.admin.fr, promotion_note: SITE.note.fr
+  },
+  pages: {
+    min_title: "Le point de non-retour",
+    min_doc_title: "Le point de non-retour · " + SITE.name.fr,
+    min_intro: "Après chaque journée, la ligne classique indique le total avec lequel (ou avec moins) personne ne s'est sauvé. Le « véritable point de non-retour » indique le total avec lequel (ou avec moins) aucune équipe parmi les trois dernières n'a réussi à en sortir, pas même pour y retomber ensuite. " + SITE.scope.fr,
+    min_classic: "Avec ce total ou moins, personne ne s'est sauvé",
+    min_true: "Véritable point de non-retour : avec ce total ou moins, personne n'est sorti de la zone rouge",
+    min_band: "Ici, seules des équipes reléguées par la suite en sont sorties",
+    min_holder_classic: points => "avec " + points + " ou moins, personne ne s'est sauvé", min_holder_true: points => "avec " + points + " ou moins, personne n'en est sorti",
+    min_vs_true: "par rapport au véritable point de non-retour",
+    min_col_classic: "Personne sauvé avec ≤", min_col_true: "Personne sorti avec ≤",
+    min_rec_h: "Ils ont beaucoup remonté sans jamais en sortir",
+    min_rec_p: "Parmi les équipes qui étaient dans les trois dernières après chaque journée et n'en sont sorties à aucune journée ultérieure, la plus grande distance à la 17e place qu'elles ont réussi à combler (le retard à cette journée moins le meilleur retard ultérieur).",
+    min_rec_name: "Remontée maximale sans quitter les trois dernières places", min_rec_col: "Points repris",
+    max_title: "Le point de retour maximal",
+    max_doc_title: "Le point de retour maximal · " + SITE.name.fr,
+    max_intro: "Après chaque journée, la ligne classique indique le total avec lequel (ou avec plus) personne n'a été relégué. Le « véritable point de retour maximal » indique le total avec lequel (ou avec plus) aucune équipe hors des trois dernières n'a fini par y tomber, pas même pour se sauver ensuite. " + SITE.scope.fr,
+    max_classic: "Avec ce total ou plus, personne n'a été relégué",
+    max_true: "Véritable point de retour maximal : avec ce total ou plus, personne n'est tombé dans la zone rouge",
+    max_band: "Ici, seules des équipes sauvées par la suite y sont tombées",
+    max_holder_classic: points => "avec " + points + " ou plus, personne n'a été relégué", max_holder_true: points => "avec " + points + " ou plus, personne n'y est tombé",
+    max_vs_true: "par rapport au véritable point de retour maximal",
+    max_col_classic: "Personne relégué avec ≥", max_col_true: "Personne tombé avec ≥",
+    max_rec_h: "Ils ont beaucoup perdu sans jamais y tomber",
+    max_rec_p: "Parmi les équipes qui étaient hors des trois dernières après chaque journée et n'y sont tombées à aucune journée ultérieure, la plus grande avance sur la 18e place qu'elles ont perdue (la marge à cette journée moins la pire marge ultérieure).",
+    max_rec_name: "Avance maximale perdue sans entrer dans les trois dernières places", max_rec_col: "Points perdus",
+    foot: "À la 38e journée, il n'y a plus de journée ultérieure : les courbes « véritables » et le graphique du bas s'arrêtent à la 37e. Seul l'ordre par journée officielle existe : être dans les trois dernières n'a pas d'équivalent « par matchs joués ».",
+    above_h: "Relégués malgré une marge",
+    above_p: "La plus grande avance sur la 18e place (la meilleure des trois dernières) qu'ait eue, après une journée officielle, une équipe finalement reléguée. On classe selon l'issue de la saison ; « Ils ont beaucoup perdu sans jamais y tomber », plus bas, regarde les mouvements en cours de saison.",
+    above_name: "Record de points au-dessus de la 18e place pour une équipe finalement reléguée", above_col: "Au-dessus du 18e",
+    below_h: "Sauvés alors qu'ils coulaient",
+    below_p: "La plus grande distance à la 17e place (le maintien) à laquelle s'est trouvée, après une journée officielle, une équipe finalement sauvée. On classe selon l'issue de la saison ; « Ils ont beaucoup remonté sans jamais en sortir », plus bas, regarde les mouvements en cours de saison.",
+    below_name: "Record de points sous la 17e place pour une équipe finalement sauvée", below_col: "Sous le 17e",
+    fell_h: "Tombés malgré une marge, puis sauvés",
+    fell_p: "La plus grande avance sur la 18e place qu'ait eue, après une journée officielle, une équipe tombée ensuite dans les trois dernières et pourtant sauvée à la fin.",
+    fell_name: "Record de points au-dessus de la 18e place pour une équipe tombée ensuite dans les trois dernières et sauvée", fell_col: "Au-dessus du 18e",
+    escaped_h: "Ils ont sorti la tête de l'eau et sont descendus",
+    escaped_p: "La plus grande distance à la 17e place depuis laquelle une équipe a réussi à sortir des trois dernières et a pourtant fini reléguée.",
+    escaped_name: "Record de points sous la 17e place pour une équipe sortie ensuite des trois dernières et reléguée", escaped_col: "Sous le 17e",
+    idx_line: "La ligne",
+    compare_label: "Comparer avec", compare_season_none: "— saison —", compare_league_none: "— championnat —", compare_none: "— équipe —",
+    view_table: "Voir en tableau", seen: points => "avec " + points + ", c'est arrivé :",
+    matchday: "Journée", who: "Qui", point: "point", points: "points",
+    no_later: "Aucune journée ultérieure",
+    and_more: count => "et " + count + " de plus",
+    outcome_salvado: "maintenu", outcome_campo: "relégué", outcome_administrativo: "relégué sur décision administrative",
+    "outcome_salvado_administrativo": "repêché sur décision administrative", "outcome_play-off": "relégué en barrage", "outcome_en curso": "en cours",
+    promotion_tip: SITE.note.fr, admin_tip: SITE.admin.fr, promotion_note: SITE.note.fr
+  },
+  dialog: {
+    title: (matchday, season) => "Classement après la journée " + matchday + " · " + season,
+    position: "Pos", team: "Équipe", played: "J", points: "Pts", goals_for: "BP", goals_against: "BC", difference: "Diff",
+    won: "V", drawn: "N", lost: "D", form: "5 derniers", form_of: team => "5 derniers matchs : " + team,
+    form_note: "Forme dans l'ordre des journées, la plus ancienne à gauche. Touchez une équipe pour voir ses matchs.",
+    matchday_short: "J",
+    previous: "Journée précédente", next: "Journée suivante", close: "Fermer",
+    counted: "Sans journées officielles : la « journée N » est le classement avec chaque équipe après son N-ième match.",
+    cut: (seventeenth, eighteenth) => "Le 17e a " + seventeenth + " points et le 18e, " + eighteenth + ".",
+    provisional: "Ordre provisoire en cours de saison : entre équipes à égalité de points, les confrontations directes comptent seulement si toutes ont joué l'aller et le retour (dans les championnats qui les appliquent) ; sinon, c'est la différence de buts. « J » compte les matchs des journées jusqu'à celle choisie : un match reporté ne compte qu'à sa journée.",
+    final: "Classement final, avec les ajustements officiels de points.",
+    admin: SITE.admin.fr, promotion: SITE.note.fr,
+    hint_mouse: "Cliquez pour fixer l'encadré, puis sur une équipe pour voir son classement.",
+    hint_touch: "Touchez une équipe pour voir son classement à cette journée."
+  },
+  team: {
+    team_label: "Équipe",
+    pointsText: count => count + (count <= 1 ? " point" : " points"),
+    match: "Match",
+    result_won: "V", result_drawn: "N", result_lost: "D",
+    home: "D", away: "E",
+    none: "—",
+    zone_safe: range => "Avec ce total, c'est la zone sûre : personne n'a été relégué avec " + range + " ou plus.",
+    zone_danger: (minimum, maximum) => "C'est la zone de danger historique, qui allait de " + minimum + " à " + maximum + ".",
+    zone_danger_early: maximum => "C'est la zone de danger historique : des équipes ont été reléguées avec jusqu'à " + maximum + ".",
+    zone_down: minimum => "C'est sous la zone de danger : personne ne s'est sauvé avec " + minimum + " ou moins.",
+    zone_name_safe: "Zone sûre", zone_name_danger: "Zone de danger", zone_name_down: "Personne sauvé",
+    legend_max: "Avec ce total ou plus, personne n'a été relégué", legend_min: "Avec ce total ou moins, personne ne s'est sauvé",
+    outcome_salvado: "maintenu", outcome_campo: "relégué", outcome_administrativo: "relégué sur décision administrative",
+    outcome_salvado_administrativo: "repêché sur décision administrative", "outcome_play-off": "relégué en barrage",
+    league_title: "Classement de la saison en cours",
+    league_note: date => "Avec tous les matchs joués jusqu'au " + date + ". Départage provisoire : confrontations directes seulement si toutes les équipes à égalité ont joué l'aller et le retour (là où elles s'appliquent) ; sinon, différence de buts. Les trois dernières sont en rouge.",
+    col_position: "Pos", col_team: "Équipe", col_played: "J", col_won: "V", col_drawn: "N", col_lost: "D",
+    col_goals_for: "BP", col_goals_against: "BC", col_goal_difference: "Diff", col_points_total: "Pts",
+    admin_tip: SITE.admin.fr, promotion_note: SITE.note.fr,
+    small_sample: "Petit échantillon : regardez aussi l'intervalle.",
+    no_current: "Aucune donnée pour la saison en cours."
+  },
+  tracker: {
+    doc_title: "Suivi du maintien · " + SITE.name.fr,
+    title_track: "Suivi du maintien",
+    intro_track: "Où en est chaque équipe de la saison en cours face à l'histoire : dans quelle zone tombent ses points après le même nombre de matchs, et combien d'équipes avec exactement ce total ont été reléguées. La référence : " + SITE.seasons + " saisons, de " + SITE.first + " à " + SITE.last + ". C'est une analyse historique, pas une prévision.",
+    stat_points: "Points", stat_played: "Joués", stat_per_game: "Points par match", stat_last: "5 derniers", stat_position: "Position", stat_relegated: "Relégués dans l'histoire",
+    of_total: (count, total) => count + " sur " + total,
+    summary: (team, points, played, zone) => team + " : " + points + " après " + played + " matchs. " + zone,
+    chart_title: "Points cumulés face à l'histoire",
+    chart_aria: "Points cumulés de l'équipe face aux zones historiques, par matchs joués",
+    tip_match: (game, opponent, isHome, goalsFor, goalsAgainst) => "Match " + game + " · " + (isHome ? "contre " : "chez ") + opponent + " " + goalsFor + "-" + goalsAgainst,
+    tip_future: game => "Match " + game,
+    tip_team: points => "<b>" + points + "</b> cumulés",
+    tip_max: points => "avec " + points + " ou plus, personne n'a été relégué",
+    tip_min: points => "avec " + points + " ou moins, personne ne s'est sauvé",
+    step: (game, played) => "Match " + game + " sur " + played + " joués (sur " + SEASON_GAMES + ")",
+    previous_match: "Match précédent", next_match: "Match suivant",
+    view_table: "Voir en tableau", col_match: "Match", col_points: "Points de l'équipe", col_max: "Personne relégué avec ≥", col_min: "Personne sauvé avec ≤",
+    outlook_title: "Ce que dit l'histoire",
+    outlook_exact: (total, points, game, saved, relegated) => total === 0
+      ? "Aucune équipe n'avait exactement " + points + " après " + game + " matchs."
+      : "Équipes avec exactement " + points + " après " + game + " matchs : " + total + " ; maintenues : " + saved + " ; reléguées : " + relegated + ".",
+    outlook_band: (low, high, total, relegated, percent) => total === 0
+      ? "Entre " + low + " et " + high + " points : aucune équipe."
+      : "Entre " + low + " et " + high + " points : équipes, " + total + " ; reléguées, " + relegated + " (" + percent + " %).",
+    comparable_title: count => "Les équipes comparables (" + count + ")",
+    col_season: "Saison", col_final_points: "Points finaux", col_final_position: "Place finale", col_result: "Issue",
+    matches_title: "Matchs joués",
+    col_matchday: "Journée", col_date: "Date", col_opponent: "Adversaire", col_venue: "Terrain", col_score: "Score", col_gained: "Pts", col_total: "Cumul"
+  },
+  next: {
+    doc_title: "Prochain match · " + SITE.name.fr,
+    title_next: "Prochain match",
+    intro_next: "Le prochain match de chaque équipe de la saison en cours, son bilan face à l'adversaire et ce que signifierait chaque résultat : avec les points qu'elle aurait, combien d'équipes à ce total exact après le même nombre de matchs ont fini reléguées. C'est une analyse historique, pas une prévision.",
+    matchday_label: matchday => "Journée " + matchday,
+    at_home: "à domicile", away_from_home: "à l'extérieur",
+    versus_word: "contre",
+    date_exact: (date, time) => date + " · " + time + " (heure d'Europe centrale)",
+    date_provisional: date => "Date approximative : " + date + ". L'horaire n'est pas encore fixé.",
+    date_note: "Les dates et horaires annoncés viennent de football-data.co.uk et de Wikipédia ; tant qu'ils ne le sont pas, la date est approximative.",
+    no_fixture: "Cette équipe n'a plus de match à jouer.",
+    stat_points: "Points", stat_played: "Joués", stat_per_game: "Points par match", stat_position: "Position", stat_last: "5 derniers", stat_relegated: "Relégués dans l'histoire",
+    of_total: (count, total) => count + " sur " + total,
+    chart_title: "Points cumulés et les trois résultats possibles",
+    chart_aria: "Points cumulés de l'équipe face aux zones historiques, avec ceux qu'elle aurait après une victoire, un nul ou une défaite au prochain match",
+    tip_match: (game, opponent, isHome, goalsFor, goalsAgainst) => "Match " + game + " · " + (isHome ? "contre " : "chez ") + opponent + " " + goalsFor + "-" + goalsAgainst,
+    tip_future: game => "Match " + game,
+    tip_team: points => "<b>" + points + "</b> cumulés",
+    tip_max: points => "avec " + points + " ou plus, personne n'a été relégué",
+    tip_min: points => "avec " + points + " ou moins, personne ne s'est sauvé",
+    results_title: "Que signifierait chaque résultat ?",
+    results_intro: (team, points, game) => team + " : " + points + " après " + (game - 1) + " matchs. Selon le résultat du prochain match, après " + game + " matchs :",
+    result_win: "Victoire", result_draw: "Nul", result_loss: "Défaite",
+    col_result: "Résultat", col_points_after: "Points", col_zone: "Zone", col_comparable: "Équipes à ce total", col_relegated_count: "Reléguées", col_percent: "% relégués",
+    short_result: "Rés.", short_points_after: "Pts", short_zone: "Zone", short_comparable: "Idem", short_relegated_count: "Rel.", short_percent: "%", short_band: "±1", zone_short_safe: "Sûre", zone_short_danger: "Danger", zone_short_down: "Aucun",
+    col_band: "À ±1 point",
+    comparable_text: (total, saved) => total === 0 ? "aucune" : total + " (maintenues : " + saved + ")",
+    band_text: (total, relegated, percent) => total === 0 ? "aucune" : relegated + " sur " + total + " (" + percent + " %)",
+    h2h_title: "Confrontations directes",
+    h2h_record: (team, total, wins, draws, losses) => total === 0 ? "Aucune rencontre " + SITE.inLeague.fr + " depuis " + SITE.first + "."
+      : "Depuis " + SITE.first + ", matchs " + SITE.inLeague.fr + " : " + total + ". Pour " + team + " : victoires " + wins + ", nuls " + draws + ", défaites " + losses + ".",
+    h2h_last: "Dernières rencontres",
+    col_date: "Date", col_season: "Saison", col_match: "Match", col_outcome: "Pour",
+    played_label: "déjà joué"
+  },
+  predictor: {
+    doc_title: "Simulateur de maintien · " + SITE.name.fr,
+    title_pred: "Simulateur de maintien",
+    intro_pred: "Choisissez un résultat pour chaque match restant d'une équipe et voyez avec combien de points elle finirait et ce qui est arrivé, sur " + SITE.seasons + " saisons de " + SITE.first + " à " + SITE.last + ", aux équipes à ce même total. Ce n'est pas un modèle de prévision : c'est un calculateur de scénarios sur des données historiques.",
+    stat_points: "Points", stat_played: "Joués", stat_left: "Restants", stat_position: "Position",
+    picks_title: "Vos pronostics",
+    picks_help: "Appuyez sur V (victoire), N (nul) ou D (défaite) pour chaque match ; appuyez de nouveau pour effacer. La projection avance match par match et s'arrête au premier sans choix. Seule la prochaine journée a une date réelle ; pour les autres, seule la journée est indiquée.",
+    all_won: "Tout gagner", all_drawn: "Tout en nul", all_lost: "Tout perdre", reset: "Effacer", share: "Copier le lien",
+    link_copied: "Lien copié.", link_failed: "Copie impossible : copiez l'adresse dans le navigateur.",
+    fixture_line: (matchday, dateLabel, opponent, isHome) => "<b>J" + matchday + "</b> " + dateLabel + "· " + (isHome ? "contre " : "chez ") + opponent,
+    no_fixtures: "Cette équipe n'a plus de match à jouer.",
+    projection_none: (team, points, played) => team + " : " + points + " points après " + played + " matchs. Choisissez des résultats pour voir la projection.",
+    projection: (team, points, game, picked, total) => team + " aurait " + points + " points après " + game + " matchs (résultats choisis : " + picked + " sur " + total + ").",
+    projection_gap: "Certains résultats sont choisis après un match sans choix : ils ne comptent pas.",
+    chart_aria: "Points cumulés de l'équipe et projection face aux zones historiques, par matchs joués",
+    tip_match: (game, opponent, isHome, goalsFor, goalsAgainst) => "Match " + game + " · " + (isHome ? "contre " : "chez ") + opponent + " " + goalsFor + "-" + goalsAgainst,
+    tip_projected: (game, points) => "Match " + game + " (projection) : " + points,
+    tip_future: game => "Match " + game,
+    tip_team: points => "<b>" + points + "</b> cumulés",
+    tip_max: points => "avec " + points + " ou plus, personne n'a été relégué",
+    tip_min: points => "avec " + points + " ou moins, personne ne s'est sauvé",
+    legend_projection: "Projection",
+    outlook_title: "Ce qui est arrivé aux équipes comme celle-ci",
+    outlook_exact: (total, points, game, saved, relegated) => total === 0
+      ? "Aucune équipe n'avait exactement " + points + " après " + game + " matchs."
+      : "Équipes avec exactement " + points + " après " + game + " matchs : " + total + " ; maintenues : " + saved + " ; reléguées : " + relegated + ".",
+    outlook_final: (total, points, saved, relegated) => total === 0
+      ? "Aucune équipe n'a fini une saison avec exactement " + points + "."
+      : "Équipes ayant fini avec exactement " + points + " : " + total + " ; maintenues : " + saved + " ; reléguées : " + relegated + ".",
+    outlook_band: (low, high, total, relegated, percent) => total === 0
+      ? "Entre " + low + " et " + high + " points : aucune équipe."
+      : "Entre " + low + " et " + high + " points : équipes, " + total + " ; reléguées, " + relegated + " (" + percent + " %).",
+    relegated_list: names => "Reléguées : " + names,
+    target_title: "Que faut-il pour atteindre un total de points ?",
+    target_label: "Points en fin de saison",
+    target_done: (team, points) => team + " a déjà " + points + " points.",
+    target_impossible: (team, target, maximum, left) => team + " ne peut pas atteindre " + target + " : en gagnant les matchs restants (" + left + "), le total serait de " + maximum + ".",
+    target_needs: (team, needed, left, average, wins, draws) => team + " : points manquants, " + needed + " ; matchs restants, " + left + " (" + average + " par match). Par exemple, victoires : " + wins + ", nuls : " + draws + ".",
+    target_history: (total, target, saved, relegated) => total === 0
+      ? "Aucune équipe n'a fini une saison avec exactement " + target + " points."
+      : total === 1 ? "Une seule équipe a fini une saison avec exactement " + target + " points, et elle " + (saved ? "s'est maintenue" : "est descendue") + "."
+      : "Sur les " + total + " équipes ayant fini avec exactement " + target + " points, maintenues : " + saved + ", reléguées : " + relegated + ".",
+    totals_title: "Comparer d'autres totaux",
+    col_points: "Points finaux", col_teams: "Équipes", col_relegated: "Reléguées", col_percent: "% relégués"
+  },
+  history: {
+    doc_title: "Historique des 17e et 18e places · " + SITE.name.fr,
+    title_hist: "Historique : le 17e face au 18e",
+    intro_hist: "Chaque saison, les points de la dernière équipe maintenue (le 17e) et de la première reléguée (le 18e). La différence est la marge entre se sauver et descendre. " + SITE.scope.fr + " Classement final sur le terrain.",
+    chart_aria: "Points finaux du 17e et du 18e à chaque saison",
+    legend_stayed: "17e : dernier maintenu", legend_down: "18e : premier relégué",
+    pointsText: count => count + (count <= 1 ? " point" : " points"),
+    tip_stayed: "17e (maintenu)", tip_down: "18e (relégué)", tip_gap: "écart", tip_all_down: "Relégués",
+    tip_level: "À égalité de points : le départage a tranché",
+    records_title: "Records",
+    record_most_down: "Plus de points pour un relégué", record_fewest_up: "Moins de points pour un maintenu",
+    record_largest_gap: "Plus grand écart entre le 17e et le 18e", record_level: "Saisons avec le 17e et le 18e à égalité",
+    record_average: "Moyenne de points du 17e",
+    average_detail: down => "Moyenne de points du 18e : " + down,
+    seasons_count: count => count + (count <= 1 ? " saison" : " saisons"),
+    table_title: "Saison par saison",
+    table_note: "Classement final sur le terrain. Dans les saisons où le 17e et le 18e ont fini à égalité (ombrées), le départage a tranché.",
+    col_season: "Saison", col_stayed: "17e (maintenu)", col_down: "18e (relégué)", col_gap: "Écart", col_relegated: "Relégués", col_points: "Pts",
+    admin_tip: SITE.admin.fr, promotion_note: SITE.note.fr
+  },
+  historyAll: {
+    doc_title: "Historique des quatre championnats",
+    title_hist: "Historique : les quatre championnats",
+    intro_hist: "Les points qu'il a fallu chaque saison, championnat par championnat : ceux du premier relégué (le 18e) ou du dernier maintenu (le 17e), au classement final sur le terrain. Seulement les saisons à 20 équipes et 3 points.",
+    chart_aria: "Points finaux du 17e ou du 18e par saison et championnat",
+    place_label: "Place", place_17: "18e : premier relégué", place_16: "17e : dernier maintenu",
+    summary_title: "Résumé par championnat", league: "Championnat", seasons: "Saisons", average_17: "Moyenne du 17e", average_18: "Moyenne du 18e",
+    most_down: "Plus de points pour un relégué", fewest_up: "Moins de points pour un maintenu",
+    table_title: "Saison par saison", table_note: "Dans chaque case, les points du 17e et du 18e. † La réalité n'a pas été exactement « les trois derniers descendent » ; voir la page du championnat.",
+    col_season: "Saison", points: "points"
+  }
+};
+// Testi in italiano. translations.py li inserisce in ogni pagina; SITE descrive il campionato.
+I18N.it = {
+  header: {
+    doc_title: "Il punto di non ritorno · " + SITE.name.it,
+    title: "Il punto di non ritorno",
+    breadcrumb: SITE.crumb.it,
+    nav_main: "Principale", nav_track: "Andamento", nav_next: "Prossima partita", nav_pred: "Simulatore", nav_hist: "Storico",
+    nav_min: "Punto di non ritorno", nav_max: "Punto di massimo ritorno",
+    theme_button: "Chiaro / scuro"
+  },
+  main: {
+    doc_title: "Il punto di non ritorno · " + SITE.name.it,
+    intro: "La linea rossa indica, in ogni momento della stagione, i punti con i quali (o con meno) nessuno ha evitato la retrocessione; la verde, quelli con i quali (o con più) nessuno è retrocesso. Tra le due è successo di tutto. " + SITE.scope.it,
+    order_label: "Ordine", order_matchday: "Per giornata ufficiale", order_played: "Per partite giocate",
+    compare_label: "Confronta con", compare_season_none: "— stagione —", compare_league_none: "— campionato —", compare_none: "— squadra —",
+    chart_aria: "Linea di non ritorno per giornata", view_table: "Vedi come tabella",
+    matchday: "Giornata", match: "Partita", who: "Chi", point: "punto", points: "punti",
+    no_later: "Nessuna giornata successiva",
+    and_more: count => "e altri " + count,
+    max_holder: points => "con " + points + " o più, nessuno è retrocesso", min_holder: points => "con " + points + " o meno, nessuno si è salvato", over_min: "sopra la linea rossa", seen: points => "con " + points + ", è successo:",
+    min_name: "Con questi punti o meno, nessuno si è salvato", max_name: "Con questi punti o più, nessuno è retrocesso",
+    col_min: "Nessuno salvo con ≤", col_max: "Nessuno retrocesso con ≥",
+    advanced: items => "A parte, partita giocata in anticipo: " + items,
+    advanced_item: (matchday, pointsText) => "giornata " + matchday + " (" + pointsText + ")",
+    outcome_salvado: "salvo", outcome_campo: "retrocesso", outcome_administrativo: "retrocesso d'ufficio",
+    "outcome_salvado_administrativo": "ripescato d'ufficio", "outcome_play-off": "retrocesso allo spareggio", "outcome_en curso": "in corso",
+    season_title: season => "Stagione " + season,
+    season_intro: date => "Risultati fino al " + date + ". Ogni squadra è confrontata con le curve dopo lo stesso numero di partite giocate.",
+    col_team: "Squadra", col_played: "G", col_points: "Punti", col_zone: "Situazione",
+    zone_above: "Sulla linea verde o sopra: così nessuno è retrocesso", zone_below: "Sulla linea rossa o sotto: così nessuno si è salvato", zone_middle: "Zona intermedia",
+    short_min: "Rossa", short_max: "Verde", short_above: "Sicura", short_below: "Critica", short_middle: "Media",
+    promotion_tip: SITE.note.it, admin_tip: SITE.admin.it, promotion_note: SITE.note.it
+  },
+  pages: {
+    min_title: "Il punto di non ritorno",
+    min_doc_title: "Il punto di non ritorno · " + SITE.name.it,
+    min_intro: "Dopo ogni giornata, la linea classica indica i punti con i quali (o con meno) nessuno si è salvato. Il «vero punto di non ritorno» indica i punti con i quali (o con meno) nessuna squadra tra le ultime tre è riuscita a uscirne, nemmeno per ricaderci dopo. " + SITE.scope.it,
+    min_classic: "Con questi punti o meno, nessuno si è salvato",
+    min_true: "Vero punto di non ritorno: con questi punti o meno, nessuno è uscito dalla zona retrocessione",
+    min_band: "Qui ne sono uscite solo squadre poi retrocesse",
+    min_holder_classic: points => "con " + points + " o meno, nessuno si è salvato", min_holder_true: points => "con " + points + " o meno, nessuno ne è uscito",
+    min_vs_true: "rispetto al vero punto di non ritorno",
+    min_col_classic: "Nessuno salvo con ≤", min_col_true: "Nessuno uscito con ≤",
+    min_rec_h: "Hanno recuperato molto senza mai uscirne",
+    min_rec_p: "Tra le squadre che erano nelle ultime tre dopo ogni giornata e non ne sono uscite in nessuna giornata successiva, la maggiore distanza dal 17º posto che sono riuscite a recuperare (il ritardo in quella giornata meno il miglior ritardo successivo).",
+    min_rec_name: "Massimo recupero senza lasciare le ultime tre", min_rec_col: "Punti recuperati",
+    max_title: "Il punto di massimo ritorno",
+    max_doc_title: "Il punto di massimo ritorno · " + SITE.name.it,
+    max_intro: "Dopo ogni giornata, la linea classica indica i punti con i quali (o con più) nessuno è retrocesso. Il «vero punto di massimo ritorno» indica i punti con i quali (o con più) nessuna squadra fuori dalle ultime tre è poi finita tra di esse, nemmeno per salvarsi dopo. " + SITE.scope.it,
+    max_classic: "Con questi punti o più, nessuno è retrocesso",
+    max_true: "Vero punto di massimo ritorno: con questi punti o più, nessuno è caduto nella zona retrocessione",
+    max_band: "Qui vi sono cadute solo squadre poi salvate",
+    max_holder_classic: points => "con " + points + " o più, nessuno è retrocesso", max_holder_true: points => "con " + points + " o più, nessuno vi è caduto",
+    max_vs_true: "rispetto al vero punto di massimo ritorno",
+    max_col_classic: "Nessuno retrocesso con ≥", max_col_true: "Nessuno caduto con ≥",
+    max_rec_h: "Hanno perso molto senza mai caderci",
+    max_rec_p: "Tra le squadre che erano fuori dalle ultime tre dopo ogni giornata e non vi sono cadute in nessuna giornata successiva, il maggiore vantaggio sul 18º posto che hanno perso (il margine in quella giornata meno il peggior margine successivo).",
+    max_rec_name: "Massimo vantaggio perso senza entrare nelle ultime tre", max_rec_col: "Punti persi",
+    foot: "Alla 38ª giornata non ci sono giornate successive: le curve «vere» e il grafico in basso finiscono alla 37ª. Esiste solo l'ordine per giornata ufficiale: stare nelle ultime tre non ha un equivalente «per partite giocate».",
+    above_h: "Retrocessi nonostante il margine",
+    above_p: "Il maggiore vantaggio sul 18º posto (il migliore delle ultime tre) che ha avuto, dopo una giornata ufficiale, una squadra poi retrocessa. Conta come è finita la stagione; «Hanno perso molto senza mai caderci», più sotto, guarda i movimenti durante la stagione.",
+    above_name: "Record di punti sopra il 18º per una squadra poi retrocessa", above_col: "Sopra il 18º",
+    below_h: "Salvi mentre affondavano",
+    below_p: "La maggiore distanza dal 17º posto (la salvezza) a cui si è trovata, dopo una giornata ufficiale, una squadra poi salvata. Conta come è finita la stagione; «Hanno recuperato molto senza mai uscirne», più sotto, guarda i movimenti durante la stagione.",
+    below_name: "Record di punti sotto il 17º per una squadra poi salvata", below_col: "Sotto il 17º",
+    fell_h: "Caduti nonostante il margine e poi salvi",
+    fell_p: "Il maggiore vantaggio sul 18º posto che ha avuto, dopo una giornata ufficiale, una squadra poi caduta nelle ultime tre e comunque salva alla fine.",
+    fell_name: "Record di punti sopra il 18º per una squadra poi caduta nelle ultime tre e salvata", fell_col: "Sopra il 18º",
+    escaped_h: "Hanno messo fuori la testa e sono retrocessi",
+    escaped_p: "La maggiore distanza dal 17º posto da cui una squadra è riuscita a uscire dalle ultime tre ed è comunque retrocessa.",
+    escaped_name: "Record di punti sotto il 17º per una squadra poi uscita dalle ultime tre e retrocessa", escaped_col: "Sotto il 17º",
+    idx_line: "La linea",
+    compare_label: "Confronta con", compare_season_none: "— stagione —", compare_league_none: "— campionato —", compare_none: "— squadra —",
+    view_table: "Vedi come tabella", seen: points => "con " + points + ", è successo:",
+    matchday: "Giornata", who: "Chi", point: "punto", points: "punti",
+    no_later: "Nessuna giornata successiva",
+    and_more: count => "e altri " + count,
+    outcome_salvado: "salvo", outcome_campo: "retrocesso", outcome_administrativo: "retrocesso d'ufficio",
+    "outcome_salvado_administrativo": "ripescato d'ufficio", "outcome_play-off": "retrocesso allo spareggio", "outcome_en curso": "in corso",
+    promotion_tip: SITE.note.it, admin_tip: SITE.admin.it, promotion_note: SITE.note.it
+  },
+  dialog: {
+    title: (matchday, season) => "Classifica dopo la giornata " + matchday + " · " + season,
+    position: "Pos", team: "Squadra", played: "G", points: "Pti", goals_for: "GF", goals_against: "GS", difference: "DR",
+    won: "V", drawn: "N", lost: "P", form: "Ultime 5", form_of: team => "Ultime 5 partite: " + team,
+    form_note: "Forma in ordine di giornata, la più vecchia a sinistra. Tocca una squadra per vedere le sue partite.",
+    matchday_short: "G",
+    previous: "Giornata precedente", next: "Giornata successiva", close: "Chiudi",
+    counted: "Senza giornate ufficiali: la «giornata N» è la classifica con ogni squadra dopo la sua N-esima partita.",
+    cut: (seventeenth, eighteenth) => "La 17ª ha " + seventeenth + " punti e la 18ª, " + eighteenth + ".",
+    provisional: "Ordine provvisorio a stagione in corso: tra squadre a pari punti gli scontri diretti contano solo se tutte hanno giocato andata e ritorno (nei campionati che li applicano); altrimenti decide la differenza reti. «G» conta le partite delle giornate fino a quella scelta: un rinvio conta solo alla sua giornata.",
+    final: "Classifica finale, con le correzioni ufficiali di punti.",
+    admin: SITE.admin.it, promotion: SITE.note.it,
+    hint_mouse: "Clicca per fissare il riquadro, poi una squadra per vedere la classifica.",
+    hint_touch: "Tocca una squadra per vedere la classifica di quella giornata."
+  },
+  team: {
+    team_label: "Squadra",
+    pointsText: count => count + (count === 1 ? " punto" : " punti"),
+    match: "Partita",
+    result_won: "V", result_drawn: "N", result_lost: "P",
+    home: "C", away: "T",
+    none: "—",
+    zone_safe: range => "Con questi punti si è in zona sicura: nessuno è retrocesso con " + range + " o più.",
+    zone_danger: (minimum, maximum) => "È la zona di pericolo storica, che andava da " + minimum + " a " + maximum + ".",
+    zone_danger_early: maximum => "È la zona di pericolo storica: qualcuno è retrocesso con fino a " + maximum + ".",
+    zone_down: minimum => "È sotto la zona di pericolo: nessuno si è salvato con " + minimum + " o meno.",
+    zone_name_safe: "Zona sicura", zone_name_danger: "Zona di pericolo", zone_name_down: "Nessuno salvo",
+    legend_max: "Con questi punti o più, nessuno è retrocesso", legend_min: "Con questi punti o meno, nessuno si è salvato",
+    outcome_salvado: "salvo", outcome_campo: "retrocesso", outcome_administrativo: "retrocesso d'ufficio",
+    outcome_salvado_administrativo: "ripescato d'ufficio", "outcome_play-off": "retrocesso allo spareggio",
+    league_title: "Classifica della stagione in corso",
+    league_note: date => "Con tutte le partite giocate fino al " + date + ". Spareggio provvisorio: scontri diretti solo se tutte le squadre a pari punti hanno giocato andata e ritorno (dove si applicano); altrimenti differenza reti. Le ultime tre sono in rosso.",
+    col_position: "Pos", col_team: "Squadra", col_played: "G", col_won: "V", col_drawn: "N", col_lost: "P",
+    col_goals_for: "GF", col_goals_against: "GS", col_goal_difference: "DR", col_points_total: "Pti",
+    admin_tip: SITE.admin.it, promotion_note: SITE.note.it,
+    small_sample: "Campione piccolo: conviene guardare anche l'intervallo.",
+    no_current: "Non ci sono dati sulla stagione in corso."
+  },
+  tracker: {
+    doc_title: "Andamento salvezza · " + SITE.name.it,
+    title_track: "Andamento salvezza",
+    intro_track: "Come va ogni squadra della stagione in corso rispetto alla storia: in quale zona cadono i suoi punti dopo lo stesso numero di partite e quante squadre con esattamente quei punti sono poi retrocesse. Il riferimento: " + SITE.seasons + " stagioni, dal " + SITE.first + " al " + SITE.last + ". È un'analisi storica, non una previsione.",
+    stat_points: "Punti", stat_played: "Giocate", stat_per_game: "Punti a partita", stat_last: "Ultime cinque", stat_position: "Posizione", stat_relegated: "Retrocesse nella storia",
+    of_total: (count, total) => count + " su " + total,
+    summary: (team, points, played, zone) => team + ": " + points + " dopo " + played + " partite. " + zone,
+    chart_title: "Punti accumulati contro la storia",
+    chart_aria: "Punti accumulati della squadra contro le zone storiche, per partite giocate",
+    tip_match: (game, opponent, isHome, goalsFor, goalsAgainst) => "Partita " + game + " · " + (isHome ? "contro " : "in casa di ") + opponent + " " + goalsFor + "-" + goalsAgainst,
+    tip_future: game => "Partita " + game,
+    tip_team: points => "<b>" + points + "</b> accumulati",
+    tip_max: points => "con " + points + " o più, nessuno è retrocesso",
+    tip_min: points => "con " + points + " o meno, nessuno si è salvato",
+    step: (game, played) => "Partita " + game + " di " + played + " giocate (su " + SEASON_GAMES + ")",
+    previous_match: "Partita precedente", next_match: "Partita successiva",
+    view_table: "Vedi come tabella", col_match: "Partita", col_points: "Punti della squadra", col_max: "Nessuno retrocesso con ≥", col_min: "Nessuno salvo con ≤",
+    outlook_title: "Cosa dice la storia",
+    outlook_exact: (total, points, game, saved, relegated) => total === 0
+      ? "Nessuna squadra aveva esattamente " + points + " dopo " + game + " partite."
+      : "Squadre con esattamente " + points + " dopo " + game + " partite: " + total + "; salve: " + saved + "; retrocesse: " + relegated + ".",
+    outlook_band: (low, high, total, relegated, percent) => total === 0
+      ? "Tra " + low + " e " + high + " punti: nessuna squadra."
+      : "Tra " + low + " e " + high + " punti: squadre, " + total + "; retrocesse, " + relegated + " (" + percent + "%).",
+    comparable_title: count => "Le squadre confrontabili (" + count + ")",
+    col_season: "Stagione", col_final_points: "Punti finali", col_final_position: "Posizione finale", col_result: "Esito",
+    matches_title: "Partite giocate",
+    col_matchday: "Giornata", col_date: "Data", col_opponent: "Avversaria", col_venue: "Campo", col_score: "Risultato", col_gained: "Pti", col_total: "Tot."
+  },
+  next: {
+    doc_title: "Prossima partita · " + SITE.name.it,
+    title_next: "Prossima partita",
+    intro_next: "La prossima partita di ogni squadra della stagione in corso, i precedenti contro l'avversaria e cosa significherebbe ogni risultato: con i punti che avrebbe, quante squadre con esattamente quel totale dopo lo stesso numero di partite sono poi retrocesse. È un'analisi storica, non una previsione.",
+    matchday_label: matchday => "Giornata " + matchday,
+    at_home: "in casa", away_from_home: "in trasferta",
+    versus_word: "contro",
+    date_exact: (date, time) => date + " · " + time + " (ora dell'Europa centrale)",
+    date_provisional: date => "Data approssimativa: " + date + ". L'orario non è ancora fissato.",
+    date_note: "Le date e gli orari annunciati vengono da football-data.co.uk e Wikipedia; finché non sono annunciati, la data è approssimativa.",
+    no_fixture: "Questa squadra non ha più partite da giocare.",
+    stat_points: "Punti", stat_played: "Giocate", stat_per_game: "Punti a partita", stat_position: "Posizione", stat_last: "Ultime cinque", stat_relegated: "Retrocesse nella storia",
+    of_total: (count, total) => count + " su " + total,
+    chart_title: "Punti accumulati e i tre risultati possibili",
+    chart_aria: "Punti accumulati della squadra contro le zone storiche, con quelli che avrebbe dopo una vittoria, un pareggio o una sconfitta nella prossima partita",
+    tip_match: (game, opponent, isHome, goalsFor, goalsAgainst) => "Partita " + game + " · " + (isHome ? "contro " : "in casa di ") + opponent + " " + goalsFor + "-" + goalsAgainst,
+    tip_future: game => "Partita " + game,
+    tip_team: points => "<b>" + points + "</b> accumulati",
+    tip_max: points => "con " + points + " o più, nessuno è retrocesso",
+    tip_min: points => "con " + points + " o meno, nessuno si è salvato",
+    results_title: "Cosa significherebbe ogni risultato?",
+    results_intro: (team, points, game) => team + ": " + points + " dopo " + (game - 1) + " partite. A seconda del risultato della prossima, dopo " + game + " partite:",
+    result_win: "Vittoria", result_draw: "Pareggio", result_loss: "Sconfitta",
+    col_result: "Risultato", col_points_after: "Punti", col_zone: "Zona", col_comparable: "Squadre con quei punti", col_relegated_count: "Retrocesse", col_percent: "% retrocesse",
+    short_result: "Ris.", short_points_after: "Pti", short_zone: "Zona", short_comparable: "Pari", short_relegated_count: "Retr.", short_percent: "%", short_band: "±1", zone_short_safe: "Sicura", zone_short_danger: "Pericolo", zone_short_down: "Nessuno",
+    col_band: "Entro ±1 punto",
+    comparable_text: (total, saved) => total === 0 ? "nessuna" : total + " (salve: " + saved + ")",
+    band_text: (total, relegated, percent) => total === 0 ? "nessuna" : relegated + " su " + total + " (" + percent + "%)",
+    h2h_title: "Scontri diretti",
+    h2h_record: (team, total, wins, draws, losses) => total === 0 ? "Nessun incontro " + SITE.inLeague.it + " dal " + SITE.first + "."
+      : "Dal " + SITE.first + ", partite " + SITE.inLeague.it + ": " + total + ". Per " + team + ": vittorie " + wins + ", pareggi " + draws + ", sconfitte " + losses + ".",
+    h2h_last: "Ultimi incontri",
+    col_date: "Data", col_season: "Stagione", col_match: "Partita", col_outcome: "Per",
+    played_label: "già giocata"
+  },
+  predictor: {
+    doc_title: "Simulatore salvezza · " + SITE.name.it,
+    title_pred: "Simulatore salvezza",
+    intro_pred: "Scegli un risultato per ogni partita che resta a una squadra e guarda con quanti punti chiuderebbe e cosa è successo, in " + SITE.seasons + " stagioni dal " + SITE.first + " al " + SITE.last + ", alle squadre con quei punti. Non è un modello di previsione: è un calcolatore di scenari su dati storici.",
+    stat_points: "Punti", stat_played: "Giocate", stat_left: "Da giocare", stat_position: "Posizione",
+    picks_title: "I tuoi pronostici",
+    picks_help: "Premi V (vittoria), N (pareggio) o P (sconfitta) per ogni partita; premi di nuovo per cancellare. La proiezione avanza partita per partita e si ferma alla prima senza scelta. Solo il prossimo turno ha una data reale; per gli altri è indicata la giornata.",
+    all_won: "Vinci tutte", all_drawn: "Pareggia tutte", all_lost: "Perdi tutte", reset: "Cancella", share: "Copia il link",
+    link_copied: "Link copiato.", link_failed: "Copia non riuscita: copia l'indirizzo dal browser.",
+    fixture_line: (matchday, dateLabel, opponent, isHome) => "<b>G" + matchday + "</b> " + dateLabel + "· " + (isHome ? "contro " : "in casa di ") + opponent,
+    no_fixtures: "Questa squadra non ha più partite da giocare.",
+    projection_none: (team, points, played) => team + ": " + points + " punti dopo " + played + " partite. Scegli i risultati per vedere la proiezione.",
+    projection: (team, points, game, picked, total) => team + " avrebbe " + points + " punti dopo " + game + " partite (risultati scelti: " + picked + " su " + total + ").",
+    projection_gap: "Alcuni risultati sono scelti dopo una partita senza scelta: non vengono contati.",
+    chart_aria: "Punti accumulati della squadra e proiezione contro le zone storiche, per partite giocate",
+    tip_match: (game, opponent, isHome, goalsFor, goalsAgainst) => "Partita " + game + " · " + (isHome ? "contro " : "in casa di ") + opponent + " " + goalsFor + "-" + goalsAgainst,
+    tip_projected: (game, points) => "Partita " + game + " (proiezione): " + points,
+    tip_future: game => "Partita " + game,
+    tip_team: points => "<b>" + points + "</b> accumulati",
+    tip_max: points => "con " + points + " o più, nessuno è retrocesso",
+    tip_min: points => "con " + points + " o meno, nessuno si è salvato",
+    legend_projection: "Proiezione",
+    outlook_title: "Cosa è successo a squadre così",
+    outlook_exact: (total, points, game, saved, relegated) => total === 0
+      ? "Nessuna squadra aveva esattamente " + points + " dopo " + game + " partite."
+      : "Squadre con esattamente " + points + " dopo " + game + " partite: " + total + "; salve: " + saved + "; retrocesse: " + relegated + ".",
+    outlook_final: (total, points, saved, relegated) => total === 0
+      ? "Nessuna squadra ha chiuso una stagione con esattamente " + points + "."
+      : "Squadre che hanno chiuso con esattamente " + points + ": " + total + "; salve: " + saved + "; retrocesse: " + relegated + ".",
+    outlook_band: (low, high, total, relegated, percent) => total === 0
+      ? "Tra " + low + " e " + high + " punti: nessuna squadra."
+      : "Tra " + low + " e " + high + " punti: squadre, " + total + "; retrocesse, " + relegated + " (" + percent + "%).",
+    relegated_list: names => "Retrocesse: " + names,
+    target_title: "Cosa serve per arrivare a un certo punteggio?",
+    target_label: "Punti a fine stagione",
+    target_done: (team, points) => team + " ha già " + points + " punti.",
+    target_impossible: (team, target, maximum, left) => team + " non può arrivare a " + target + ": vincendo le partite che restano (" + left + ") chiuderebbe a " + maximum + ".",
+    target_needs: (team, needed, left, average, wins, draws) => team + ": punti mancanti, " + needed + "; partite rimaste, " + left + " (" + average + " a partita). Per esempio, vittorie: " + wins + ", pareggi: " + draws + ".",
+    target_history: (total, target, saved, relegated) => total === 0
+      ? "Nessuna squadra ha chiuso una stagione con esattamente " + target + " punti."
+      : total === 1 ? "Solo una squadra ha chiuso una stagione con esattamente " + target + " punti, e " + (saved ? "si è salvata" : "è retrocessa") + "."
+      : "Delle " + total + " squadre che hanno chiuso con esattamente " + target + " punti, salve: " + saved + ", retrocesse: " + relegated + ".",
+    totals_title: "Confronta altri punteggi",
+    col_points: "Punti finali", col_teams: "Squadre", col_relegated: "Retrocesse", col_percent: "% retrocesse"
+  },
+  history: {
+    doc_title: "Storico del 17º e del 18º posto · " + SITE.name.it,
+    title_hist: "Storico: la 17ª contro la 18ª",
+    intro_hist: "Ogni stagione, i punti dell'ultima squadra salva (la 17ª) e della prima retrocessa (la 18ª). La differenza è il margine tra salvarsi e no. " + SITE.scope.it + " Classifica finale sul campo.",
+    chart_aria: "Punti finali della 17ª e della 18ª in ogni stagione",
+    legend_stayed: "17ª: ultima salva", legend_down: "18ª: prima retrocessa",
+    pointsText: count => count + (count === 1 ? " punto" : " punti"),
+    tip_stayed: "17ª (salva)", tip_down: "18ª (retrocessa)", tip_gap: "differenza", tip_all_down: "Retrocesse",
+    tip_level: "A pari punti: ha deciso lo spareggio in classifica",
+    records_title: "Record",
+    record_most_down: "Più punti di una retrocessa", record_fewest_up: "Meno punti di una salva",
+    record_largest_gap: "Maggiore differenza tra la 17ª e la 18ª", record_level: "Stagioni con la 17ª e la 18ª a pari punti",
+    record_average: "Media punti della 17ª",
+    average_detail: down => "Media punti della 18ª: " + down,
+    seasons_count: count => count + (count === 1 ? " stagione" : " stagioni"),
+    table_title: "Stagione per stagione",
+    table_note: "Classifica finale sul campo. Nelle stagioni con la 17ª e la 18ª a pari punti (ombreggiate) ha deciso lo spareggio in classifica.",
+    col_season: "Stagione", col_stayed: "17ª (salva)", col_down: "18ª (retrocessa)", col_gap: "Differenza", col_relegated: "Retrocesse", col_points: "Pti",
+    admin_tip: SITE.admin.it, promotion_note: SITE.note.it
+  },
+  historyAll: {
+    doc_title: "Storico dei quattro campionati",
+    title_hist: "Storico: i quattro campionati",
+    intro_hist: "I punti che sono serviti ogni stagione, campionato per campionato: quelli della prima retrocessa (la 18ª) o dell'ultima salva (la 17ª), nella classifica finale sul campo. Solo stagioni con 20 squadre e 3 punti.",
+    chart_aria: "Punti finali della 17ª o della 18ª per stagione e campionato",
+    place_label: "Posizione", place_17: "18ª: prima retrocessa", place_16: "17ª: ultima salva",
+    summary_title: "Riepilogo per campionato", league: "Campionato", seasons: "Stagioni", average_17: "Media della 17ª", average_18: "Media della 18ª",
+    most_down: "Più punti di una retrocessa", fewest_up: "Meno punti di una salva",
+    table_title: "Stagione per stagione", table_note: "In ogni casella, i punti della 17ª e della 18ª. † La realtà non è stata esattamente «retrocedono le ultime tre»; vedi la pagina del campionato.",
+    col_season: "Stagione", points: "punti"
+  }
+};
+Object.entries(I18N).forEach(([code, texts]) => {
+  if (typeof TEXT !== "undefined") TEXT[code] = Object.assign({}, texts.header, texts.pages);
+  if (typeof STANDINGS_TEXT !== "undefined") STANDINGS_TEXT[code] = texts.dialog;
+});
+if (typeof SITE_TEXT !== "undefined") {
+  Object.assign(SITE_TEXT, {
+    fr: { title: "Le point de non-retour", breadcrumb: "Primera División, Premier League, Serie A et Ligue 1", nav_main: "Accueil", nav_track: "Suivi", nav_next: "Prochain match", nav_pred: "Simulateur", nav_hist: "Historique", nav_min: "Point de non-retour", nav_max: "Point de retour maximal", theme_button: "Clair / sombre" },
+    it: { title: "Il punto di non ritorno", breadcrumb: "Primera División, Premier League, Serie A e Ligue 1", nav_main: "Principale", nav_track: "Andamento", nav_next: "Prossima partita", nav_pred: "Simulatore", nav_hist: "Storico", nav_min: "Punto di non ritorno", nav_max: "Punto di massimo ritorno", theme_button: "Chiaro / scuro" }
+  });
+}
+function pickLanguage(saved) {
+  const supported = ["es", "en", "fr", "it"];
+  if (supported.includes(saved)) return saved;
+  const browser = (navigator.language || "es").toLowerCase().slice(0, 2);
+  return supported.includes(browser) ? browser : "en";
+}
 let savedLanguage = null;
 try { savedLanguage = localStorage.getItem("ponr-idioma"); } catch (error) { /* sin almacenamiento */ }
-applyLanguage(savedLanguage === "es" || savedLanguage === "en" ? savedLanguage : (navigator.language || "es").toLowerCase().startsWith("es") ? "es" : "en", false);
+applyLanguage(pickLanguage(savedLanguage), false);
 draw();
 
 </script>

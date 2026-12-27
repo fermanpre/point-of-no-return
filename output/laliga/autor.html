@@ -51,7 +51,8 @@
   .tipnote { display:block; margin-top:8px; padding-top:6px; border-top:1px solid var(--grid); font-size:11px; color:var(--muted); }
   .footnote { font-size:12px; color:var(--muted); max-width:900px; }
   .footnote a { color:var(--line); }
-  [data-lang="es"] .i18n-en, [data-lang="en"] .i18n-es { display:none; }
+  [data-lang] .i18n-es, [data-lang] .i18n-en, [data-lang] .i18n-fr, [data-lang] .i18n-it { display:none; }
+  [data-lang="es"] .i18n-es, [data-lang="en"] .i18n-en, [data-lang="fr"] .i18n-fr, [data-lang="it"] .i18n-it { display:inline; }
 
   .prosa { max-width:760px; line-height:1.55; }
   .prosa h2 { font-size:17px; margin:24px 0 6px; }
@@ -60,12 +61,12 @@
   .prosa code { background:var(--grid); padding:1px 5px; border-radius:4px; }
   .prosa ul.lista-enlaces { list-style:none; padding:0; }
   .prosa ul.lista-enlaces li { margin:8px 0; }
-  .prosa ul.lista-enlaces li span { display:block; font-size:13px; color:var(--muted); }
+  .prosa ul.lista-enlaces li > span { display:block; font-size:13px; color:var(--muted); }
 
 </style>
 <script>try{var savedTheme=localStorage.getItem('ponr-tema');if(savedTheme==='light'||savedTheme==='dark'){document.documentElement.setAttribute('data-theme',savedTheme);}}catch(e){}</script>
 </head>
-<body data-title-es="Sobre el autor · La línea de no retorno" data-title-en="About the author · The point of no return">
+<body data-title-es="Sobre el autor · La línea de no retorno" data-title-en="About the author · The point of no return" data-title-fr="À propos de l'auteur · Le point de non-retour" data-title-it="L'autore · Il punto di non ritorno">
 <header class="sitio">
   <div>
     <div class="marca" data-i18n="title"></div>
@@ -79,21 +80,23 @@
     <div class="selector-idioma">
       <button class="opcion-idioma" data-lang-opcion="es" type="button"><img class="bandera-boton" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NDAgNDgwJz48cGF0aCBmaWxsPScjQUExNTFCJyBkPSdNMCAwaDY0MHY0ODBIMHonLz48cGF0aCBmaWxsPScjRjFCRjAwJyBkPSdNMCAxMjBoNjQwdjI0MEgweicvPjwvc3ZnPg==" alt="ES"> ESP</button>
       <button class="opcion-idioma" data-lang-opcion="en" type="button"><img class="bandera-boton" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJmbGFnLWljb25zLWdiIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCI+IDxwYXRoIGZpbGw9IiMwMTIxNjkiIGQ9Ik0wIDBoNjQwdjQ4MEgweiIvPiA8cGF0aCBmaWxsPSIjRkZGIiBkPSJtNzUgMCAyNDQgMTgxTDU2MiAwaDc4djYyTDQwMCAyNDFsMjQwIDE3OHY2MWgtODBMMzIwIDMwMSA4MSA0ODBIMHYtNjBsMjM5LTE3OEwwIDY0VjB6Ii8+IDxwYXRoIGZpbGw9IiNDODEwMkUiIGQ9Im00MjQgMjgxIDIxNiAxNTl2NDBMMzY5IDI4MXptLTE4NCAyMCA2IDM1TDU0IDQ4MEgwek02NDAgMHYzTDM5MSAxOTFsMi00NEw1OTAgMHpNMCAwbDIzOSAxNzZoLTYwTDAgNDJ6Ii8+IDxwYXRoIGZpbGw9IiNGRkYiIGQ9Ik0yNDEgMHY0ODBoMTYwVjB6TTAgMTYwdjE2MGg2NDBWMTYweiIvPiA8cGF0aCBmaWxsPSIjQzgxMDJFIiBkPSJNMCAxOTN2OTZoNjQwdi05NnpNMjczIDB2NDgwaDk2VjB6Ii8+IDwvc3ZnPg==" alt="EN"> ENG</button>
+      <button class="opcion-idioma" data-lang-opcion="fr" type="button"><img class="bandera-boton" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzIDIiPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0wIDBoM3YySDB6Ii8+PHBhdGggZmlsbD0iIzAwMjY1NCIgZD0iTTAgMGgxdjJIMHoiLz48cGF0aCBmaWxsPSIjY2UxMTI2IiBkPSJNMiAwaDF2MkgyeiIvPjwvc3ZnPg==" alt="FR"> FRA</button>
+      <button class="opcion-idioma" data-lang-opcion="it" type="button"><img class="bandera-boton" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzIDIiPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0wIDBoM3YySDB6Ii8+PHBhdGggZmlsbD0iIzAwOTI0NiIgZD0iTTAgMGgxdjJIMHoiLz48cGF0aCBmaWxsPSIjY2UyYjM3IiBkPSJNMiAwaDF2MkgyeiIvPjwvc3ZnPg==" alt="IT"> ITA</button>
     </div>
     <button class="boton-tema" type="button" data-i18n="theme_button"></button>
   </div>
 </header>
 <main>
-  <h1><span class="i18n-es">Sobre el autor</span><span class="i18n-en">About the author</span></h1>
-  <p class="subtitulo" style="color:var(--ink-2)"><span class="i18n-es">Fernando Manzanares Preciado.</span><span class="i18n-en">Fernando Manzanares Preciado.</span></p>
+  <h1><span class="i18n-es">Sobre el autor</span><span class="i18n-en">About the author</span><span class="i18n-fr">À propos de l'auteur</span><span class="i18n-it">L'autore</span></h1>
+  <p class="subtitulo" style="color:var(--ink-2)"><span class="i18n-es">Fernando Manzanares Preciado.</span><span class="i18n-en">Fernando Manzanares Preciado.</span><span class="i18n-fr">Fernando Manzanares Preciado.</span><span class="i18n-it">Fernando Manzanares Preciado.</span></p>
   <div class="prosa">
-    <p><span class="i18n-es">Me dedico al análisis de datos y la inteligencia de negocio: Power BI, DAX y Python, construyendo paneles y pipelines. Tengo la certificación Microsoft Power BI Data Analyst Associate (PL-300).</span><span class="i18n-en">I work in data analysis and business intelligence: Power BI, DAX and Python, building dashboards and pipelines. I hold the Microsoft Power BI Data Analyst Associate (PL-300) certification.</span></p>
-    <p><span class="i18n-es">Este sitio es ese mismo oficio aplicado a una afición personal: descarga, extracción, validación, cálculo y publicación automática. Es el tercero de este estilo, después de <a href="https://fermanpre.github.io/f1-stats/" target="_blank" rel="noopener">F1 Lap Times &amp; Gap Chart</a> y <a href="https://fermanpre.github.io/pondera/" target="_blank" rel="noopener">PONDERA</a>.</span><span class="i18n-en">This site is that same craft applied to a personal hobby: download, extraction, validation, calculation and automatic publication. It is the third of its kind, after <a href="https://fermanpre.github.io/f1-stats/" target="_blank" rel="noopener">F1 Lap Times &amp; Gap Chart</a> and <a href="https://fermanpre.github.io/pondera/" target="_blank" rel="noopener">PONDERA</a>.</span></p>
-    <h2><span class="i18n-es">Dónde encontrarme</span><span class="i18n-en">Where to find me</span></h2>
+    <p><span class="i18n-es">Me dedico al análisis de datos y la inteligencia de negocio: Power BI, DAX y Python, construyendo paneles y pipelines. Tengo la certificación Microsoft Power BI Data Analyst Associate (PL-300).</span><span class="i18n-en">I work in data analysis and business intelligence: Power BI, DAX and Python, building dashboards and pipelines. I hold the Microsoft Power BI Data Analyst Associate (PL-300) certification.</span><span class="i18n-fr">Je travaille dans l'analyse de données et l'informatique décisionnelle : Power BI, DAX et Python, à construire des tableaux de bord et des pipelines. J'ai la certification Microsoft Power BI Data Analyst Associate (PL-300).</span><span class="i18n-it">Lavoro nell'analisi dei dati e nella business intelligence: Power BI, DAX e Python, costruendo dashboard e pipeline. Ho la certificazione Microsoft Power BI Data Analyst Associate (PL-300).</span></p>
+    <p><span class="i18n-es">Este sitio es ese mismo oficio aplicado a una afición personal: descarga, extracción, validación, cálculo y publicación automática. Es el tercero de este estilo, después de <a href="https://fermanpre.github.io/f1-stats/" target="_blank" rel="noopener">F1 Lap Times &amp; Gap Chart</a> y <a href="https://fermanpre.github.io/pondera/" target="_blank" rel="noopener">PONDERA</a>.</span><span class="i18n-en">This site is that same craft applied to a personal hobby: download, extraction, validation, calculation and automatic publication. It is the third of its kind, after <a href="https://fermanpre.github.io/f1-stats/" target="_blank" rel="noopener">F1 Lap Times &amp; Gap Chart</a> and <a href="https://fermanpre.github.io/pondera/" target="_blank" rel="noopener">PONDERA</a>.</span><span class="i18n-fr">Ce site, c'est le même métier appliqué à un loisir : téléchargement, extraction, validation, calcul et publication automatique. C'est le troisième du genre, après <a href="https://fermanpre.github.io/f1-stats/" target="_blank" rel="noopener">F1 Lap Times &amp; Gap Chart</a> et <a href="https://fermanpre.github.io/pondera/" target="_blank" rel="noopener">PONDERA</a>.</span><span class="i18n-it">Questo sito è lo stesso mestiere applicato a un passatempo: scaricamento, estrazione, verifica, calcolo e pubblicazione automatica. È il terzo del genere, dopo <a href="https://fermanpre.github.io/f1-stats/" target="_blank" rel="noopener">F1 Lap Times &amp; Gap Chart</a> e <a href="https://fermanpre.github.io/pondera/" target="_blank" rel="noopener">PONDERA</a>.</span></p>
+    <h2><span class="i18n-es">Dónde encontrarme</span><span class="i18n-en">Where to find me</span><span class="i18n-fr">Où me trouver</span><span class="i18n-it">Dove trovarmi</span></h2>
     <ul class="lista-enlaces">
-    <li><a href="https://github.com/fermanpre" target="_blank" rel="noopener"><span class="i18n-es">GitHub: @fermanpre</span><span class="i18n-en">GitHub: @fermanpre</span></a></li>
-    <li><a href="https://www.linkedin.com/in/fernandomanzanarespreciado/" target="_blank" rel="noopener"><span class="i18n-es">LinkedIn: Fernando Manzanares Preciado</span><span class="i18n-en">LinkedIn: Fernando Manzanares Preciado</span></a></li>
-    <li><a href="cerveza.html"><span class="i18n-es">Invítame a una cerveza</span><span class="i18n-en">Buy me a beer</span></a></li>
+    <li><a href="https://github.com/fermanpre" target="_blank" rel="noopener"><span class="i18n-es">GitHub: @fermanpre</span><span class="i18n-en">GitHub: @fermanpre</span><span class="i18n-fr">GitHub : @fermanpre</span><span class="i18n-it">GitHub: @fermanpre</span></a></li>
+    <li><a href="https://www.linkedin.com/in/fernandomanzanarespreciado/" target="_blank" rel="noopener"><span class="i18n-es">LinkedIn: Fernando Manzanares Preciado</span><span class="i18n-en">LinkedIn: Fernando Manzanares Preciado</span><span class="i18n-fr">LinkedIn : Fernando Manzanares Preciado</span><span class="i18n-it">LinkedIn: Fernando Manzanares Preciado</span></a></li>
+    <li><a href="cerveza.html"><span class="i18n-es">Invítame a una cerveza</span><span class="i18n-en">Buy me a beer</span><span class="i18n-fr">Offrez-moi une bière</span><span class="i18n-it">Offrimi una birra</span></a></li>
     </ul>
   </div>
 </main>
@@ -105,14 +108,14 @@
   footer.pie a:hover { text-decoration:underline; }
 </style>
 <footer class="pie">
-  <p><span class="i18n-es">Proyecto personal, no asociado a ninguna liga, club ni medio. Resultados: football-data.co.uk; jornadas: openfootball y footballcsv; clasificaciones y descensos: Wikipedia (CC BY-SA 4.0).</span><span class="i18n-en">Personal project, not affiliated with any league, club or media outlet. Results: football-data.co.uk; matchdays: openfootball and footballcsv; standings and relegations: Wikipedia (CC BY-SA 4.0).</span></p>
+  <p><span class="i18n-es">Proyecto personal, no asociado a ninguna liga, club ni medio. Resultados: football-data.co.uk; jornadas: openfootball y footballcsv; clasificaciones y descensos: Wikipedia (CC BY-SA 4.0).</span><span class="i18n-en">Personal project, not affiliated with any league, club or media outlet. Results: football-data.co.uk; matchdays: openfootball and footballcsv; standings and relegations: Wikipedia (CC BY-SA 4.0).</span><span class="i18n-fr">Projet personnel, sans lien avec aucune ligue, aucun club ni aucun média. Résultats : football-data.co.uk ; journées : openfootball et footballcsv ; classements et relégations : Wikipédia (CC BY-SA 4.0).</span><span class="i18n-it">Progetto personale, non affiliato ad alcuna lega, club o testata. Risultati: football-data.co.uk; giornate: openfootball e footballcsv; classifiche e retrocessioni: Wikipedia (CC BY-SA 4.0).</span></p>
   <nav aria-label="Footer">
-    <a href="licencia.html"><span class="i18n-es">Licencia</span><span class="i18n-en">Licence</span></a>
-    <a href="privacidad.html"><span class="i18n-es">Privacidad</span><span class="i18n-en">Privacy</span></a>
-    <a href="acerca.html"><span class="i18n-es">Acerca de</span><span class="i18n-en">About</span></a>
-    <a href="autor.html"><span class="i18n-es">Sobre el autor</span><span class="i18n-en">About the author</span></a>
-    <a href="enlaces.html"><span class="i18n-es">Enlaces</span><span class="i18n-en">Links</span></a>
-    <a href="cerveza.html"><span class="i18n-es">Invítame a una cerveza</span><span class="i18n-en">Buy me a beer</span></a>
+    <a href="licencia.html"><span class="i18n-es">Licencia</span><span class="i18n-en">Licence</span><span class="i18n-fr">Licence</span><span class="i18n-it">Licenza</span></a>
+    <a href="privacidad.html"><span class="i18n-es">Privacidad</span><span class="i18n-en">Privacy</span><span class="i18n-fr">Confidentialité</span><span class="i18n-it">Privacy</span></a>
+    <a href="acerca.html"><span class="i18n-es">Acerca de</span><span class="i18n-en">About</span><span class="i18n-fr">À propos</span><span class="i18n-it">Informazioni</span></a>
+    <a href="autor.html"><span class="i18n-es">Sobre el autor</span><span class="i18n-en">About the author</span><span class="i18n-fr">À propos de l'auteur</span><span class="i18n-it">L'autore</span></a>
+    <a href="enlaces.html"><span class="i18n-es">Enlaces</span><span class="i18n-en">Links</span><span class="i18n-fr">Liens</span><span class="i18n-it">Collegamenti</span></a>
+    <a href="cerveza.html"><span class="i18n-es">Invítame a una cerveza</span><span class="i18n-en">Buy me a beer</span><span class="i18n-fr">Offrez-moi une bière</span><span class="i18n-it">Offrimi una birra</span></a>
     <a href="https://github.com/fermanpre/point-of-no-return" target="_blank" rel="noopener">GitHub</a>
   </nav>
 </footer>
@@ -146,9 +149,27 @@ document.querySelector(".boton-tema").addEventListener("click", () => {
   document.documentElement.setAttribute("data-theme", next);
   try { localStorage.setItem("ponr-tema", next); } catch (error) { /* sin almacenamiento */ }
 });
+const SITE = {"name": {"fr": "Primera División", "it": "Primera División"}, "inLeague": {"fr": "en Primera División", "it": "in Primera División"}, "crumb": {"fr": "Primera División, de 1997-98 à 2025-26", "it": "Primera División, dal 1997-98 al 2025-26"}, "scope": {"fr": "Primera División, de 1997-98 à 2025-26 (29 saisons).", "it": "Primera División, dal 1997-98 al 2025-26 (29 stagioni)."}, "first": "1997-98", "last": "2025-26", "seasons": 29, "note": {"fr": "† En 1997-98 et 1998-99, le 17e disputait aussi un barrage et pouvait descendre (et le 18e se maintenir) ; il n'en est pas tenu compte : reléguées = les trois dernières.", "it": "† Nel 1997-98 e 1998-99 anche la 17ª giocava uno spareggio e poteva retrocedere (e la 18ª salvarsi); non se ne tiene conto: retrocesse = le ultime tre."}, "admin": {"fr": "‡ 2014-15 : la référence de la 18e place est Eibar, qui a fini en position de relégable sur le terrain, même si c'est Elche qui est descendu sur décision administrative.", "it": "‡ 2014-15: il riferimento per il 18º posto è l'Eibar, finito in zona retrocessione sul campo, anche se a scendere fu l'Elche per decisione amministrativa."}};
+const I18N = {};
+Object.entries(I18N).forEach(([code, texts]) => {
+  if (typeof TEXT !== "undefined") TEXT[code] = Object.assign({}, );
+  if (typeof STANDINGS_TEXT !== "undefined") STANDINGS_TEXT[code] = texts.dialog;
+});
+if (typeof SITE_TEXT !== "undefined") {
+  Object.assign(SITE_TEXT, {
+    fr: { title: "Le point de non-retour", breadcrumb: "Primera División, Premier League, Serie A et Ligue 1", nav_main: "Accueil", nav_track: "Suivi", nav_next: "Prochain match", nav_pred: "Simulateur", nav_hist: "Historique", nav_min: "Point de non-retour", nav_max: "Point de retour maximal", theme_button: "Clair / sombre" },
+    it: { title: "Il punto di non ritorno", breadcrumb: "Primera División, Premier League, Serie A e Ligue 1", nav_main: "Principale", nav_track: "Andamento", nav_next: "Prossima partita", nav_pred: "Simulatore", nav_hist: "Storico", nav_min: "Punto di non ritorno", nav_max: "Punto di massimo ritorno", theme_button: "Chiaro / scuro" }
+  });
+}
+function pickLanguage(saved) {
+  const supported = ["es", "en", "fr", "it"];
+  if (supported.includes(saved)) return saved;
+  const browser = (navigator.language || "es").toLowerCase().slice(0, 2);
+  return supported.includes(browser) ? browser : "en";
+}
 let savedLanguage = null;
 try { savedLanguage = localStorage.getItem("ponr-idioma"); } catch (error) { /* sin almacenamiento */ }
-applyLanguage(savedLanguage === "es" || savedLanguage === "en" ? savedLanguage : (navigator.language || "es").toLowerCase().startsWith("es") ? "es" : "en");
+applyLanguage(pickLanguage(savedLanguage));
 </script>
 </body>
 </html>

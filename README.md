@@ -108,7 +108,7 @@ Se generan con `scripts/tracker_pages.py` desde `tracker_template.html`, `next_t
 
 ## Pie y páginas informativas
 
-Todas las páginas llevan el mismo pie que PONDERA y F1-stats (Licencia, Privacidad, Acerca de, Sobre el autor, Enlaces, Invítame a una cerveza y GitHub). Se genera desde `scripts/footer_fragment.html`; las seis páginas informativas (`acerca`, `autor`, `cerveza`, `enlaces`, `privacidad`, `licencia`) salen de `scripts/info_pages.py`, bilingües y con la cabecera de la principal. No hay cookies ni analítica, y la página de privacidad lo dice así.
+Todas las páginas llevan el mismo pie que PONDERA y F1-stats (Licencia, Privacidad, Acerca de, Sobre el autor, Enlaces, Invítame a una cerveza y GitHub). Se genera desde `scripts/footer_fragment.html`; las seis páginas informativas (`acerca`, `autor`, `cerveza`, `enlaces`, `privacidad`, `licencia`) salen de `scripts/info_pages.py`, en cuatro idiomas y con la cabecera de la principal. No hay cookies; las visitas se cuentan con GoatCounter, y la página de privacidad lo dice así.
 
 ## Equipos ya decididos matemáticamente
 
@@ -202,3 +202,13 @@ python scripts/build_combined.py
 ```
 
 Escribe en `docs/europa/` el gráfico principal, las dos páginas de retorno y el historial de las cuatro ligas. No recalcula nada: toma, jornada a jornada, el valor más extremo de los de cada liga, con sus equipos (108 temporadas de 1988-89 a 2025-26, sin temporada en curso). Hay que volver a ejecutarlo si cambian los datos históricos o las plantillas; la tarea programada no lo necesita.
+
+## Idiomas
+
+Español, inglés, francés e italiano. Las plantillas solo tienen español e inglés; `scripts/translations.py` añade francés e italiano a cada página ya generada:
+
+- `scripts/i18n/fr.js` e `it.js`: textos de la interfaz.
+- `scripts/i18n/html_texts.py`: textos del HTML (pie y páginas informativas), con el inglés como clave. La generación se detiene si falta alguno.
+- Los datos de cada liga (alcance, número de temporadas y notas al pie) están en `translations.py`. **Al añadir una temporada o cambiar una nota hay que actualizarlos ahí.**
+
+Al cambiar un texto de interfaz hay que cambiarlo también en `fr.js` e `it.js`: nada avisa si se quedan atrás.

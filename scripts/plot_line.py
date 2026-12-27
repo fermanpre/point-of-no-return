@@ -22,6 +22,7 @@ import league_pages
 import leagues
 import standings
 import tracker_pages
+import translations
 
 REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_DIRECTORY = leagues.ACTIVE.output_directory
@@ -312,6 +313,7 @@ def write_info_pages(main_template):
         directory.mkdir(parents=True, exist_ok=True)
         for file_name, builder in info_pages.PAGES.items():
             html = info_pages.build_info_page(main_template, footer_html, builder, main_href)
+            html = translations.localise(html, "laliga", file_name)
             (directory / file_name).write_text(html, encoding="utf-8")
 
 

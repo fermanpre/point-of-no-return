@@ -12,6 +12,7 @@ import re
 from dataclasses import dataclass
 
 import leagues
+import translations
 
 # Textos que cambian en la Premier, en este orden (los más largos, primero).
 PREMIER_TEXTS = [
@@ -359,5 +360,6 @@ def write_page(path, html):
     if html.count(SELECTOR_ANCHOR) != 1:
         raise ValueError(f"La cabecera de {path.name} no admite el selector de liga")
     html = html.replace(SELECTOR_ANCHOR, SELECTOR_ANCHOR + league_selector(path.name, path.parent))
+    html = translations.localise(html, leagues.ACTIVE.key, path.name)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(html, encoding="utf-8")

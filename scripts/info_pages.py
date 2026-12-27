@@ -228,7 +228,7 @@ EXTRA_CSS = """
   .prosa code { background:var(--grid); padding:1px 5px; border-radius:4px; }
   .prosa ul.lista-enlaces { list-style:none; padding:0; }
   .prosa ul.lista-enlaces li { margin:8px 0; }
-  .prosa ul.lista-enlaces li span { display:block; font-size:13px; color:var(--muted); }
+  .prosa ul.lista-enlaces li > span { display:block; font-size:13px; color:var(--muted); }
 """
 
 PAGE_SCRIPT = """

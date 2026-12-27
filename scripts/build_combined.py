@@ -283,6 +283,7 @@ def finish_page(html, path, merged):
     """Menú sin páginas de temporada en curso, selector de liga y enlaces a las páginas informativas."""
     import league_pages
     import leagues
+    import translations
 
     replacement = "const TEAM_COLORS = " + compact_json(merged["colors"]) + ";"
     html = re.sub(r"const TEAM_COLORS = \{.*?\};", lambda match: replacement, html, flags=re.DOTALL)
@@ -296,6 +297,7 @@ def finish_page(html, path, merged):
     html = replace_exactly(html, league_pages.SELECTOR_ANCHOR, league_pages.SELECTOR_ANCHOR + selector)
     if "Primera División, " in html:
         raise ValueError(f"Quedan textos de la Primera División en {path}")
+    html = translations.localise(html, leagues.COMBINED_KEY, path.name)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(html, encoding="utf-8")
 
