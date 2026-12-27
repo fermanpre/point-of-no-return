@@ -212,3 +212,19 @@ Español, inglés, francés e italiano. Las plantillas solo tienen español e in
 - Los datos de cada liga (alcance, número de temporadas y notas al pie) están en `translations.py`. **Al añadir una temporada o cambiar una nota hay que actualizarlos ahí.**
 
 Al cambiar un texto de interfaz hay que cambiarlo también en `fr.js` e `it.js`: nada avisa si se quedan atrás.
+
+## Temporadas de 2 puntos por victoria
+
+50 temporadas de 20 equipos: Inglaterra 1905-06 a 1914-15, España 1987-88 a 1994-95, Italia 1948-49 a 1951-52 y 28 de Francia entre 1958-59 y 1993-94. Fuera quedan Francia 1973-74 a 1975-76 (punto extra por goles) y Francia e Italia 1946-47 (faltan partidos en la fuente).
+
+No son homogéneas con las demás, así que van en una copia del sitio, `docs/con-2-puntos/`, a la que se llega con el interruptor de la cabecera (apagado por defecto). En ellas la jornada de cada equipo es su número de partido (ninguna fuente da la jornada) y descienden siempre los tres últimos.
+
+```
+python scripts/build_two_points.py                      # data/con-2-puntos/ (necesita data/raw/two-points/)
+PONR_TWO_POINTS=1 PONR_LEAGUE=premier python scripts/build_tables.py
+PONR_TWO_POINTS=1 PONR_LEAGUE=premier python scripts/plot_line.py
+PONR_TWO_POINTS=1 python scripts/build_combined.py
+```
+
+Los resultados salen de `jalapic/engsoccerdata` y el puesto final, de las tablas de la Wikipedia en inglés. Difieren en 10 filas (algún gol y tres resultados); `build_two_points.py` las lista. Francia 1991-92 no tiene tabla legible y se ordena por puntos y diferencia de goles. `engsoccerdata` no se descarga solo: los CSV `england`, `spain`, `italy` y `france` de `data-raw/` van en `data/raw/two-points/`, y los artículos de cada temporada en su subcarpeta `wiki/`.
+

@@ -284,6 +284,7 @@ def finish_page(html, path, merged):
     import league_pages
     import leagues
     import translations
+    import two_points_pages
 
     replacement = "const TEAM_COLORS = " + compact_json(merged["colors"]) + ";"
     html = re.sub(r"const TEAM_COLORS = \{.*?\};", lambda match: replacement, html, flags=re.DOTALL)
@@ -298,6 +299,8 @@ def finish_page(html, path, merged):
     if "Primera División, " in html:
         raise ValueError(f"Quedan textos de la Primera División en {path}")
     html = translations.localise(html, leagues.COMBINED_KEY, path.name)
+    html = two_points_pages.extend_texts(html, leagues.COMBINED_KEY)
+    html = two_points_pages.add_toggle(html, path, leagues.COMBINED_KEY)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(html, encoding="utf-8")
 
@@ -305,8 +308,10 @@ def finish_page(html, path, merged):
 def output_targets():
     """(carpeta de salida, nombre del archivo principal) para la copia local y la publicada."""
     import leagues
-    return ((leagues.REPOSITORY_ROOT / "output" / leagues.COMBINED_KEY, "line_of_no_return.html"),
-            (leagues.REPOSITORY_ROOT / "docs" / leagues.COMBINED_KEY, "index.html"))
+    import two_points
+    folder = two_points.SITE_FOLDER if leagues.TWO_POINTS else ""
+    return ((leagues.REPOSITORY_ROOT / "output" / folder / leagues.COMBINED_KEY, "line_of_no_return.html"),
+            (leagues.REPOSITORY_ROOT / "docs" / folder / leagues.COMBINED_KEY, "index.html"))
 
 
 def write_pages(merged):

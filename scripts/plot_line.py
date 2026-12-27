@@ -159,7 +159,7 @@ def load_standings():
 
 def load_final_standings():
     """Clasificación final de cada temporada histórica: {temporada: [[equipo, puntos], ...]}, del 1.º al 20.º."""
-    path = leagues.ACTIVE.data_directory / "standings_final.csv"
+    path = leagues.ACTIVE.history_directory / "standings_final.csv"
     entries_by_season = {}
     with open(path, encoding="utf-8", newline="") as handle:
         for row in csv.DictReader(handle):

@@ -13,6 +13,7 @@ from dataclasses import dataclass
 
 import leagues
 import translations
+import two_points_pages
 
 # Textos que cambian en la Premier, en este orden (los más largos, primero).
 PREMIER_TEXTS = [
@@ -359,7 +360,10 @@ def write_page(path, html):
             html = html.replace(f'href="{name}.html"', f'href="{information}{name}.html"')
     if html.count(SELECTOR_ANCHOR) != 1:
         raise ValueError(f"La cabecera de {path.name} no admite el selector de liga")
-    html = html.replace(SELECTOR_ANCHOR, SELECTOR_ANCHOR + league_selector(path.name, path.parent))
+    selector = league_selector(path.name, path.parent)
+    html = html.replace(SELECTOR_ANCHOR, SELECTOR_ANCHOR + selector)
     html = translations.localise(html, leagues.ACTIVE.key, path.name)
+    html = two_points_pages.extend_texts(html, leagues.ACTIVE.key)
+    html = two_points_pages.add_toggle(html, path, leagues.ACTIVE.key)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(html, encoding="utf-8")

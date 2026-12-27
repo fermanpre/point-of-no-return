@@ -7,8 +7,10 @@ Sin la variable, todo corresponde a la Primera División, como antes de que hubi
 """
 
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
+
+import two_points
 
 REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
 
@@ -47,6 +49,12 @@ class League:
     season_start_years: tuple = ()
     # La Ligue 1 juega ahora con 18 equipos: solo historia, sin páginas de la temporada en curso.
     has_current_season: bool = True
+    # Carpeta de partidos, clasificaciones y descensos históricos cuando no es «data_directory».
+    extended_history_directory: Path = None
+
+    @property
+    def history_directory(self):
+        return self.extended_history_directory or self.data_directory
 
 
 LEAGUES = {
@@ -130,6 +138,24 @@ LEAGUES = {
 # Página agregada de las cuatro ligas (build_combined.py): carpeta y nombre en el selector.
 COMBINED_KEY = "europa"
 COMBINED_NAME = '<span class="i18n-es">Las cuatro</span><span class="i18n-en">All four</span>'
+
+
+# Copia del sitio con las temporadas de 2 puntos (PONR_TWO_POINTS=1).
+TWO_POINTS = os.environ.get("PONR_TWO_POINTS") == "1"
+
+
+def with_two_point_seasons(league):
+    site_directory = REPOSITORY_ROOT / "docs" / two_points.SITE_FOLDER
+    return replace(
+        league,
+        extended_history_directory=REPOSITORY_ROOT / "data" / two_points.SITE_FOLDER / league.key,
+        output_directory=REPOSITORY_ROOT / "output" / two_points.SITE_FOLDER / league.key,
+        site_directory=site_directory if league.key == "laliga" else site_directory / league.key,
+    )
+
+
+if TWO_POINTS:
+    LEAGUES = {key: with_two_point_seasons(league) for key, league in LEAGUES.items()}
 
 
 ACTIVE = LEAGUES[os.environ.get("PONR_LEAGUE", "laliga")]

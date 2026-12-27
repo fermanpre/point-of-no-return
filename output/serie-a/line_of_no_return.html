@@ -88,6 +88,7 @@
   }
 </style>
 <script>try{var savedTheme=localStorage.getItem('ponr-tema');if(savedTheme==='light'||savedTheme==='dark'){document.documentElement.setAttribute('data-theme',savedTheme);}}catch(e){}</script>
+<style>.dos-puntos { margin:8px 0 0; font-size:13px; } .dos-puntos label { display:inline-flex; gap:6px; align-items:center; cursor:pointer; font-weight:600; } .dos-puntos p { margin:4px 0 0; color:var(--muted); max-width:70ch; }</style>
 </head>
 <body>
 <header class="sitio">
@@ -95,6 +96,7 @@
     <div class="marca" data-i18n="title"></div>
     <div class="migas" data-i18n="breadcrumb"></div>
     <div class="paginas ligas"><a href="../laliga/line_of_no_return.html">Primera División</a> · <a href="../premier/line_of_no_return.html">Premier League</a> · <strong>Serie A</strong> · <a href="../ligue-1/line_of_no_return.html">Ligue 1</a> · <a href="../europa/line_of_no_return.html"><span class="i18n-es">Las cuatro</span><span class="i18n-en">All four</span><span class="i18n-fr">Les quatre</span><span class="i18n-it">Tutti e quattro</span></a></div>
+    <div class="dos-puntos"><label><input type="checkbox" autocomplete="off" data-other="../con-2-puntos/serie-a/line_of_no_return.html" onchange="location.href=this.dataset.other+location.hash"><span><span class="i18n-es">Incluir las temporadas de 2 puntos por victoria</span><span class="i18n-en">Include the seasons with 2 points for a win</span><span class="i18n-fr">Inclure les saisons à 2 points par victoire</span><span class="i18n-it">Includi le stagioni con 2 punti a vittoria</span></span></label><p><span class="i18n-es">No son homogéneas con las demás: un sistema de puntos diferente cambia los incentivos de los equipos (un empate vale más).</span><span class="i18n-en">They are not comparable like for like: a different points system changes the teams’ incentives (a draw is worth more).</span><span class="i18n-fr">Elles ne sont pas homogènes avec les autres : un barème différent change les incitations des équipes (un match nul vaut davantage).</span><span class="i18n-it">Non sono omogenee con le altre: un diverso sistema di punteggio cambia gli incentivi delle squadre (un pareggio vale di più).</span></p></div>
     <div class="paginas"><a href="#" aria-current="page" data-i18n="nav_main"></a> · <a href="seguimiento.html" data-i18n="nav_track"></a> · <a href="proximo.html" data-i18n="nav_next"></a> · <a href="predictor.html" data-i18n="nav_pred"></a> · <a href="historial.html" data-i18n="nav_hist"></a> · <a href="no_return.html" data-i18n="nav_min"></a> · <a href="max_return.html" data-i18n="nav_max"></a></div>
   </div>
   <div class="acciones">

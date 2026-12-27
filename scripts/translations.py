@@ -10,6 +10,7 @@ import json
 import re
 from pathlib import Path
 
+import leagues
 from i18n.html_texts import TEXTS
 
 I18N_DIRECTORY = Path(__file__).resolve().parent / "i18n"
@@ -80,6 +81,18 @@ ADMIN_NOTES = {
         "it": "‡ Giornate dedotte dalle date (Ligue 1 1988-89, 1994-95, 1996-97 e 2011-12): una partita rinviata può finire in quella sbagliata.",
     },
 }
+
+# En la copia del sitio con las temporadas de 2 puntos cambian los años, el número y los huecos.
+if leagues.TWO_POINTS:
+    for key, first, seasons in (("laliga", "1987-88", 37), ("premier", "1905-06", 44), ("serie-a", "1948-49", 26),
+                                ("ligue-1", "1958-59", 51), ("europa", "1905-06", 158)):
+        LEAGUES[key].update(first=first, seasons=seasons)
+    GAPS = {
+        "laliga": {"fr": ", sans 1995-96 ni 1996-97", "it": ", senza il 1995-96 e il 1996-97"},
+        "premier": {"fr": ", avec 20 équipes", "it": ", con 20 squadre"},
+        "serie-a": {"fr": ", avec 20 équipes", "it": ", con 20 squadre"},
+        "ligue-1": {"fr": ", à 20 équipes", "it": ", con 20 squadre"},
+    }
 
 FLAGS = {
     "fr": ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 2"><path fill="#fff" d="M0 0h3v2H0z"/>'
@@ -179,8 +192,9 @@ def site_constant(league_key):
         name = {"fr": "Les quatre championnats", "it": "I quattro campionati"}
         in_league = {"fr": "dans les quatre championnats", "it": "nei quattro campionati"}
         crumb = {"fr": f"Les quatre championnats, de {first} à {last}", "it": f"I quattro campionati, dal {first} al {last}"}
-        scope = {"fr": f"Les quatre championnats réunis, de {first} à {last} : {seasons} saisons à 20 équipes et 3 points.",
-                 "it": f"I quattro campionati insieme, dal {first} al {last}: {seasons} stagioni con 20 squadre e 3 punti."}
+        points = {"fr": "", "it": ""} if leagues.TWO_POINTS else {"fr": " et 3 points", "it": " e 3 punti"}
+        scope = {"fr": f"Les quatre championnats réunis, de {first} à {last} : {seasons} saisons à 20 équipes{points['fr']}.",
+                 "it": f"I quattro campionati insieme, dal {first} al {last}: {seasons} stagioni con 20 squadre{points['it']}."}
     empty = {"fr": "", "it": ""}
     return {"name": name, "inLeague": in_league, "crumb": crumb, "scope": scope, "first": first, "last": last,
             "seasons": seasons, "note": NOTES.get(league_key, empty), "admin": ADMIN_NOTES.get(league_key, empty)}

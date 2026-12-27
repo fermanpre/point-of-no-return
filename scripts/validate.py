@@ -31,7 +31,7 @@ import standings
 
 DATA_DIRECTORY = leagues.ACTIVE.data_directory
 OUTPUT_DIRECTORY = leagues.ACTIVE.output_directory
-STANDINGS_PATH = DATA_DIRECTORY / "standings_final.csv"
+STANDINGS_PATH = leagues.ACTIVE.history_directory / "standings_final.csv"
 
 MATCHDAYS_PER_SEASON = 38
 MATCHES_PER_MATCHDAY = 10

@@ -11,6 +11,7 @@ from datetime import date, datetime
 from pathlib import Path
 
 import leagues
+import two_points
 
 REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
 RAW_DIRECTORY = leagues.ACTIVE.raw_directory
@@ -30,6 +31,8 @@ def season_label(start_year):
 def all_season_labels():
     years = leagues.ACTIVE.season_start_years or (
         list(leagues.ACTIVE.earlier_start_years) + list(range(FIRST_START_YEAR, LAST_START_YEAR + 1)))
+    if leagues.TWO_POINTS:
+        years = sorted([*two_points.START_YEARS[leagues.ACTIVE.key], *years])
     return [season_label(year) for year in years]
 
 

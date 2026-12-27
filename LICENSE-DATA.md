@@ -32,7 +32,7 @@ Suggested attribution: "Point of no return", `fermanpre/point-of-no-return`,
 | Wikipedia (es, en) | Descendidos, clasificaciones finales, contraste de 2011-12, resultados recientes de la temporada en curso / relegated teams, final standings, 2011-12 cross-check, latest results of the current season | CC BY-SA 4.0 |
 | openfootball/england | Premier: jornada oficial desde 2000-01, calendario y resultados recientes / official matchday, fixtures and latest results | Dominio público / public domain |
 | footballcsv/england | Premier: jornada 1995-96 a 1999-00 / matchday | CC0 |
-| jalapic/engsoccerdata | Premier: resultados 1988-89 a 1990-91 / results | Paquete con licencia GPL (>= 2); se usan solo resultados (hechos) / package under GPL (>= 2); only results (facts) are used |
+| jalapic/engsoccerdata | Premier: resultados 1988-89 a 1990-91; las cuatro ligas: temporadas de 2 puntos / results, two-point seasons | Paquete con licencia GPL (>= 2); se usan solo resultados (hechos) / package under GPL (>= 2); only results (facts) are used |
 | openfootball/italy | Serie A: resultados y jornada desde 2013-14 y calendario / results and matchday from 2013-14, fixtures | CC0 |
 | footballcsv/france (ficheros `it.csv` / `it.csv` files) | Serie A: resultados de 2004-05 a 2012-13 / results | CC0 |
 | Wikipedia (it, en) | Serie A: jornada hasta 2012-13, resultados de la temporada en curso, clasificaciones finales y sanciones / matchday up to 2012-13, current results, final standings, deductions | CC BY-SA 4.0 |

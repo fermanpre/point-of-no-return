@@ -31,6 +31,7 @@ import italian
 import laliga_sources as sources
 import leagues
 import plot_line
+import two_points
 import wikipedia_results
 
 CURRENT_START_YEAR = 2026
@@ -49,7 +50,9 @@ INFO_PAGE_NAMES = ["acerca", "autor", "cerveza", "enlaces", "privacidad", "licen
 def published_files():
     """Ficheros que la actualización automática sube al repositorio, de todas las ligas."""
     files = [f"docs/{name}.html" for name in INFO_PAGE_NAMES]
-    for league in leagues.LEAGUES.values():
+    files += [f"docs/{two_points.SITE_FOLDER}/{name}.html" for name in INFO_PAGE_NAMES]
+    # Cada liga, y su copia con las temporadas de 2 puntos.
+    for league in [*leagues.LEAGUES.values(), *map(leagues.with_two_point_seasons, leagues.LEAGUES.values())]:
         data = league.data_directory.relative_to(sources.REPOSITORY_ROOT).as_posix()
         output = league.output_directory.relative_to(sources.REPOSITORY_ROOT).as_posix()
         site = league.site_directory.relative_to(sources.REPOSITORY_ROOT).as_posix()
@@ -307,6 +310,9 @@ def update():
         writer.writerows(current)
     current_fixtures.write_fixtures(remaining)
     plot_line.main()
+    # La copia del sitio con las temporadas de 2 puntos enseña la misma temporada en curso.
+    subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "plot_line.py")], check=True,
+                   env={**os.environ, "PONR_TWO_POINTS": "1"}, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     log(f"{leagues.ACTIVE.name}: actualizado {len(previous)} -> {len(matches)} partidos; faltan {len(remaining)}")
 
     result = subprocess.run(

@@ -7,6 +7,9 @@ si encuentra un texto inglés que no esté aquí.
 
 # (inglés, francés, italiano)
 TEXTS = [
+    ("The switch in the header adds the seasons with 20 teams and 2 points for a win, from 1905-06 on. They are not comparable like for like: a different points system changes the teams' incentives.",
+     "L'interrupteur de l'en-tête ajoute les saisons à 20 équipes et 2 points par victoire, depuis 1905-06. Elles ne sont pas homogènes avec les autres : un barème différent change les incitations des équipes.",
+     "L'interruttore nell'intestazione aggiunge le stagioni con 20 squadre e 2 punti a vittoria, dal 1905-06. Non sono omogenee con le altre: un diverso sistema di punteggio cambia gli incentivi delle squadre."),
     ("About", "À propos", "Informazioni"),
     ("What this site is and how it is maintained.", "Ce qu'est ce site et comment il est tenu à jour.", "Che cos'è questo sito e come viene aggiornato."),
     ("What it is", "Ce que c'est", "Che cos'è"),
@@ -120,7 +123,7 @@ TEXTS = [
     ("footballcsv/england", "footballcsv/england", "footballcsv/england"),
     ("Matchday from 1995-96 to 1999-00 (CC0).", "Journées de 1995-96 à 1999-00 (CC0).", "Giornate dal 1995-96 al 1999-00 (CC0)."),
     ("jalapic/engsoccerdata", "jalapic/engsoccerdata", "jalapic/engsoccerdata"),
-    ("First Division results from 1988-89 to 1990-91 (GPL).", "Résultats de First Division de 1988-89 à 1990-91 (GPL).", "Risultati della First Division dal 1988-89 al 1990-91 (GPL)."),
+    ("First Division results from 1988-89 to 1990-91 and the two-point seasons of all four leagues (GPL).", "Résultats de First Division de 1988-89 à 1990-91 et des saisons à 2 points des quatre championnats (GPL).", "Risultati della First Division dal 1988-89 al 1990-91 e delle stagioni da 2 punti dei quattro campionati (GPL)."),
     ("Wikipedia: Premier League", "Wikipédia : Premier League", "Wikipedia: Premier League"),
     ("Final standings, relegated teams, points deductions and stadiums (CC BY-SA 4.0).", "Classements finaux, relégués, retraits de points et stades (CC BY-SA 4.0).", "Classifiche finali, retrocesse, penalizzazioni e stadi (CC BY-SA 4.0)."),
     ("Code", "Code", "Codice"),
